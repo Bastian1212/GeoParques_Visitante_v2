@@ -1,0 +1,78 @@
+import React, { useEffect, useState } from 'react';
+import MapaPrincipal from '../components/Mapa/MapaPrincipal';
+import Drawer from '../components/Drawer';
+import PopupHandler from '../components/Modales/PopupHandler';
+const PaginaMapa = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalInfo, setModalInfo] = useState(null);
+  const [modalType, setModalType] = useState(null);
+  const [seleccionados, setSeleccionados] = useState([]);
+  const [seleccionadosSenderos , setSeleccionadosSenderos]=  useState([]);
+
+  const openModal = (markerInfo, markerType) => {
+    setIsModalOpen(true);
+    setModalInfo(markerInfo);
+    setModalType(markerType);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setModalInfo(null);
+    setModalType(null);
+  };
+
+
+  const toggleDrawer = () => {
+    setDrawerOpen(!isDrawerOpen);
+  };
+
+  const [isDrawerOpen, setDrawerOpen] = useState(false);
+
+  // Agregar este código para deshabilitar el scroll en la página del mapa
+  const disableScroll = () => {
+    // Guarda la posición actual del scroll
+    const scrollY = window.scrollY;
+  
+    // Deshabilita el scroll
+    document.body.style.overflow = 'hidden';
+  
+    // Restaura la posición de desplazamiento a la parte superior
+    window.scrollTo(0, 0);
+  
+    // Devuelve la posición de desplazamiento original cuando se salga de la página del mapa
+    return () => {
+      document.body.style.overflow = 'auto';
+      window.scrollTo(0, scrollY);
+    };
+  };
+  
+
+  // Agregar este código para habilitar el scroll cuando salgas de la página del mapa
+  const enableScroll = () => {
+    document.body.style.overflow = 'auto';
+  };
+
+  // Usar useEffect para llamar a disableScroll cuando ingreses a la página del mapa
+  useEffect(() => {
+    disableScroll();
+
+    // Usar el retorno de useEffect para llamar a enableScroll cuando salgas de la página del mapa
+    return () => {
+      enableScroll();
+    };
+  }, []); // Asegúrate de pasar un array vacío como segundo argumento para que se ejecute solo una vez al montar el componente
+
+  return (
+    <div className="min-h-screen flex items-center justify-center overflow-hidden bg-gray-100 relative  z-0">
+      <div className="w-full">
+        <div className="mx-auto relative z-0" style={{ overflow: 'hidden' }}>
+          <MapaPrincipal openModal={openModal} toggleDrawer={toggleDrawer} />
+        </div>
+      </div>
+      <Drawer isDrawerOpen={isDrawerOpen} toggleDrawer={toggleDrawer} className="z-index"  />
+      {isModalOpen && <PopupHandler type={modalType} info={modalInfo} isOpen={isModalOpen} closePopup={closeModal} />}
+    </div>
+  );
+}  
+
+export default PaginaMapa;
