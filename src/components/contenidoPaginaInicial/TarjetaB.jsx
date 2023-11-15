@@ -1,13 +1,33 @@
-import React from 'react'
+
+import React, {useState, useEffect} from 'react'
+import clienteAxiosBackVisitante from '../../config/clienteAxiosBackVisitante';
+
 
 const TarjetaB = () => {
+  const  [titulo , setTitulo] = useState("");
+  const  [contenido , setContenido] = useState("");
+  const getTarjeta = async () => {
+    try {
+       const {data} = await clienteAxiosBackVisitante.get("/info-vista-inicial/tarjeta-inicial/B") 
+    //    setData(data.data)
+       setTitulo(data.data[0].titulo)
+       setContenido(data.data[0].contenido)
+      //  setId(data.data[0]._id)
+    } catch (error) {
+        toast.error("Error...")
+    }
+  };
+
+  useEffect(() => {
+    getTarjeta()
+  })
   return (
     <>
         <div className="h-full flex">
           <div class="p-12 m flex flex-col items-start  bg-white rounded-lg shadow-md  ">
             <span class="inline-block py-1 px-2 rounded bg-green-50 text-green-500 text-xs font-medium tracking-widest">IMPORTANTE</span>
-            <h2 class="sm:text-3xl text-2xl title-font font-medium text-gray-900 mt-4 mb-4">Tecnología Georreferenciada en Parques Turísticos</h2>
-            <p class="leading-relaxed mb-8 text-justify ">Geoparques es una forma de digitalizar parques turísticos al ofrecer una plataforma georreferenciada que enriquece la experiencia de los visitantes con información actualizada y detallada a través de un mapa interactivo o códigos QR. Además, permite a los visitantes aprender sobre las distintas especies que habitan en el parque, promoviendo así la conciencia ambiental y el disfrute al aire libre.</p>
+            <h2 class="sm:text-3xl text-2xl title-font font-medium text-gray-900 mt-4 mb-4">{titulo}</h2>
+            <p class="leading-relaxed mb-8 text-justify ">{contenido}</p>
             <div class="flex items-center flex-wrap pb-4 mb-4 border-b-2 border-gray-100 mt-auto w-full">
             <a class="text-green-500 inline-flex items-center">Learn More
                 <svg class="w-4 h-4 ml-2" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">

@@ -1,13 +1,34 @@
-import React from 'react'
+
+import React, {useState, useEffect} from 'react'
+import clienteAxiosBackVisitante from '../../config/clienteAxiosBackVisitante';
 
 const TarjetaA = () => {
+  const  [titulo , setTitulo] = useState("");
+  const  [contenido , setContenido] = useState("");
+  const [id ,setId] = useState(""); 
+  
+  const getTarjeta = async () => {
+    try {
+       const {data} = await clienteAxiosBackVisitante.get("/info-vista-inicial/tarjeta-inicial/A") 
+    //    setData(data.data)
+       setTitulo(data.data[0].titulo)
+       setContenido(data.data[0].contenido)
+      //  setId(data.data[0]._id)
+    } catch (error) {
+        toast.error("Error...")
+    }
+  };
+
+  useEffect(() => {
+    getTarjeta()
+  })
   return (
     <>
         <div className="h-full flex">
             <div class="p-12   bg-white flex flex-col items-start rounded-lg shadow-md">
             <span class="inline-block py-1 px-2 rounded bg-green-50 text-green-500 text-xs font-medium tracking-widest">IMPORTANTE</span>
-            <h2 class="sm:text-3xl text-2xl title-font font-medium text-gray-900 mt-4 mb-4">Tesoros Botánicos en Valdivia: El Jardín Botánico de la UACh</h2>
-            <p class="leading-relaxed mb-8 text-justify">El Jardín Botánico de la Universidad Austral de Chile se encuentra en Valdivia y fue fundado en 1958. Alberga una variedad de plantas nativas y exóticas, promoviendo la conservación y la investigación botánica. Ofrece programas educativos y está abierto al público para visitas turísticas. Para obtener información actualizada, consulta el sitio web de la universidad o comunícate directamente con el jardín.</p>
+            <h2 class="sm:text-3xl text-2xl title-font font-medium text-gray-900 mt-4 mb-4">{titulo}</h2>
+            <p class="leading-relaxed mb-8 text-justify">{contenido}</p>
             <div class="flex items-center flex-wrap pb-4 mb-4 border-b-2 border-gray-100 mt-auto w-full">
             <a class="text-green-500 inline-flex items-center">Learn More
                 <svg class="w-4 h-4 ml-2" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
