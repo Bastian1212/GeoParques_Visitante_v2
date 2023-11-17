@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import MapaPrincipal from '../components/Mapa/MapaPrincipal';
 import Drawer from '../components/Drawer';
 import PopupHandler from '../components/Modales/PopupHandler';
+//
 const PaginaMapa = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalInfo, setModalInfo] = useState(null);
