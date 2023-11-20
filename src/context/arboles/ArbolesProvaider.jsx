@@ -1,0 +1,51 @@
+import { useState,  useEffect ,createContext } from "react";
+import clientAxios from "../../config/ClienteAxios";
+const ArbolesContext = createContext();
+
+const ArbolesProvider = ({ children }) => {
+    // Estados básicos
+    const [treesData, setTreesData] = useState([]);
+    const [editTree, setEditTree] = useState(false);
+
+    // Aquí podrías agregar más estados y lógica
+
+
+    const getTree = async () => {
+        
+        try {
+            
+            const {data} = await clientAxios("/arboles-habilitados")
+            setTreesData(data.data)
+            
+        } catch (error) {
+            console.log(error)
+        }
+
+    }
+
+
+    useEffect(() => {
+        getTree();
+
+        const intervalId = setInterval(getTree, 15000);
+
+        return () => clearInterval(intervalId);
+    }, [])
+
+    return (
+        <ArbolesContext.Provider
+            value={{
+                treesData,
+                setTreesData,
+                editTree,
+                setEditTree
+                // Aquí podrías pasar más estados y funciones como parte del contexto
+            }}
+        >
+            {children}
+        </ArbolesContext.Provider>
+    );
+};
+
+export { ArbolesProvider };
+export default ArbolesContext;

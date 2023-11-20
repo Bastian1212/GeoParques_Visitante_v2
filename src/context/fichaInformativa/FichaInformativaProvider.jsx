@@ -10,7 +10,7 @@ const FichaInformativaProvider = ({ children }) => {
 
   const fetchData = async () => {
     try {
-      const { data } = await clientAxios("/ficha-informativa");
+      const { data } = await clientAxios("/ficha-informativa-habilitados");
       setFichaInformativaData(data.data);
     } catch (error) {
       console.log(error);
