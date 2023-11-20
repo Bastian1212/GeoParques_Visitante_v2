@@ -7,7 +7,7 @@ import MarkersInfoCards from '../Marcadores/MarkersInfoCards';
 
 import MarkersArboles from '../Marcadores/MarkersArboles';
 import 'leaflet.locatecontrol';
-const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, toggleDrawer }) => {
+const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, toggleDrawer, opciones  }) => {
     const center = [-39.804092305408524, -73.25013058088139]; // Coordenadas iniciales del centro del mapa
 
     const handleMarkerClick = (markerInfo, markerType) => {
@@ -44,17 +44,18 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           />
-          <MarkersInfoCards onMarkerClick={handleMarkerClick} />
-          <MarkersArboles/>
-
+          {/* <MarkersInfoCards onMarkerClick={handleMarkerClick} />
+          <MarkersArboles  onMarkerClick={handleMarkerClick} /> */}
+          {opciones.find(opcion => opcion.texto === 'Arboles' && opcion.seleccionada) && <MarkersArboles  onMarkerClick={handleMarkerClick} /> }
+          {opciones.find(opcion => opcion.texto === 'Ficha informativa' && opcion.seleccionada) && <MarkersInfoCards onMarkerClick={handleMarkerClick} />}
           <LocateControlWrapper />
 
           <div className="button-container">
             <button 
-              className="bg-blue-500 text-white px-2 py-1 rounded"
+              className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600"
               onClick={toggleDrawer}
             >
-              -
+              Filtrado
             </button>
           </div>
         </MapContainer>

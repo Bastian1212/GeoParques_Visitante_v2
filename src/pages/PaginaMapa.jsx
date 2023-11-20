@@ -10,6 +10,13 @@ const PaginaMapa = () => {
   const [seleccionados, setSeleccionados] = useState([]);
   const [seleccionadosSenderos , setSeleccionadosSenderos]=  useState([]);
 
+  const [opciones, setOpciones] = useState([
+    { id: 1, texto: 'Ficha informativa', seleccionada: true },
+    { id: 2, texto: 'Arboles', seleccionada: true },
+    { id: 3, texto: 'Opción 3', seleccionada: true },
+    // ... más opciones
+  ]);
+
   const openModal = (markerInfo, markerType) => {
     setIsModalOpen(true);
     setModalInfo(markerInfo);
@@ -67,10 +74,10 @@ const PaginaMapa = () => {
     <div className="min-h-screen flex items-center justify-center overflow-hidden bg-gray-100 relative  z-0">
       <div className="w-full">
         <div className="mx-auto relative z-0" style={{ overflow: 'hidden' }}>
-          <MapaPrincipal openModal={openModal} toggleDrawer={toggleDrawer} />
+          <MapaPrincipal openModal={openModal} toggleDrawer={toggleDrawer} opciones={opciones}  />
         </div>
       </div>
-      <Drawer isDrawerOpen={isDrawerOpen} toggleDrawer={toggleDrawer} className="z-index"  />
+      <Drawer isDrawerOpen={isDrawerOpen} toggleDrawer={toggleDrawer}  opciones={opciones}  setOpciones ={setOpciones} lassName="z-index"  />
       {isModalOpen && <PopupHandler type={modalType} info={modalInfo} isOpen={isModalOpen} closePopup={closeModal} />}
     </div>
   );
