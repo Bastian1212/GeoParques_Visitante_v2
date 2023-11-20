@@ -18,6 +18,7 @@ import PaginaSugerencias from './pages/PaginaSugerencias'
 import { FichaInformativaProvider } from './context/fichaInformativa/FichaInformativaProvider'
 import { ArbolesProvider } from './context/Arboles/ArbolesProvaider'
 import { FichaArbolProvider } from './context/fichaArboles/FichaArbolProvider'
+import { ConfiguracionProvaider } from './context/configuracion/ConfiguracionProvaider'
 
 const App = () => {
   return (
@@ -25,14 +26,16 @@ const App = () => {
       <FichaInformativaProvider>
         <ArbolesProvider>
           <FichaArbolProvider>
-              <Routes>
-                  <Route path='/' element={<LayoutsPrincipal/>}>
-                    <Route index element={<PaginaIncial />} />
-                    <Route path="mapa" element={<PaginaMapa/>} />
-                    <Route path='especies' element={<PaginaTodasEspecies />} />
-                    <Route path='sugerencias' element={<PaginaSugerencias />} />
-                  </Route>
-              </Routes>
+            <ConfiguracionProvaider>
+                <Routes>
+                    <Route path='/' element={<LayoutsPrincipal/>}>
+                      <Route index element={<PaginaIncial />} />
+                      <Route path="mapa" element={<PaginaMapa/>} />
+                      <Route path='especies' element={<PaginaTodasEspecies />} />
+                      <Route path='sugerencias' element={<PaginaSugerencias />} />
+                    </Route>
+                </Routes>
+              </ConfiguracionProvaider>
           </FichaArbolProvider>
         </ArbolesProvider>
       </FichaInformativaProvider>
