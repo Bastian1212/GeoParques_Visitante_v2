@@ -5,7 +5,7 @@ import L from 'leaflet';
 import 'leaflet.locatecontrol/dist/L.Control.Locate.min.css';
 import MarkersInfoCards from '../Marcadores/MarkersInfoCards';
 
-
+import MarkersArboles from '../Marcadores/MarkersArboles';
 import 'leaflet.locatecontrol';
 const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, toggleDrawer }) => {
     const center = [-39.804092305408524, -73.25013058088139]; // Coordenadas iniciales del centro del mapa
@@ -45,6 +45,8 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           />
           <MarkersInfoCards onMarkerClick={handleMarkerClick} />
+          <MarkersArboles/>
+
           <LocateControlWrapper />
 
           <div className="button-container">

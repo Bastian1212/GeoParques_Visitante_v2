@@ -16,21 +16,23 @@ import PaginaSugerencias from './pages/PaginaSugerencias'
 
 
 import { FichaInformativaProvider } from './context/fichaInformativa/FichaInformativaProvider'
-
+import { ArbolesProvider } from './context/Arboles/ArbolesProvaider'
 
 
 const App = () => {
   return (
     <BrowserRouter>
       <FichaInformativaProvider>
-        <Routes>
-            <Route path='/' element={<LayoutsPrincipal/>}>
-              <Route index element={<PaginaIncial />} />
-              <Route path="mapa" element={<PaginaMapa/>} />
-              <Route path='especies' element={<PaginaTodasEspecies />} />
-              <Route path='sugerencias' element={<PaginaSugerencias />} />
-            </Route>
-        </Routes>
+        <ArbolesProvider>
+          <Routes>
+              <Route path='/' element={<LayoutsPrincipal/>}>
+                <Route index element={<PaginaIncial />} />
+                <Route path="mapa" element={<PaginaMapa/>} />
+                <Route path='especies' element={<PaginaTodasEspecies />} />
+                <Route path='sugerencias' element={<PaginaSugerencias />} />
+              </Route>
+          </Routes>
+        </ArbolesProvider>
       </FichaInformativaProvider>
     </BrowserRouter>
   )
