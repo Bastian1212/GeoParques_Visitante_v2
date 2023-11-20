@@ -3,17 +3,19 @@ import MapaPrincipal from '../components/Mapa/MapaPrincipal';
 import Drawer from '../components/Drawer';
 import PopupHandler from '../components/Modales/PopupHandler';
 //
+import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 const PaginaMapa = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalInfo, setModalInfo] = useState(null);
   const [modalType, setModalType] = useState(null);
   const [seleccionados, setSeleccionados] = useState([]);
   const [seleccionadosSenderos , setSeleccionadosSenderos]=  useState([]);
+  
 
+  const {filtros, setFiltros} = useConfiguracion();
   const [opciones, setOpciones] = useState([
     { id: 1, texto: 'Ficha informativa', seleccionada: true },
     { id: 2, texto: 'Arboles', seleccionada: true },
-    { id: 3, texto: 'Opción 3', seleccionada: true },
     // ... más opciones
   ]);
 
@@ -74,10 +76,10 @@ const PaginaMapa = () => {
     <div className="min-h-screen flex items-center justify-center overflow-hidden bg-gray-100 relative  z-0">
       <div className="w-full">
         <div className="mx-auto relative z-0" style={{ overflow: 'hidden' }}>
-          <MapaPrincipal openModal={openModal} toggleDrawer={toggleDrawer} opciones={opciones}  />
+          <MapaPrincipal openModal={openModal} toggleDrawer={toggleDrawer} opciones={filtros}  />
         </div>
       </div>
-      <Drawer isDrawerOpen={isDrawerOpen} toggleDrawer={toggleDrawer}  opciones={opciones}  setOpciones ={setOpciones} lassName="z-index"  />
+      <Drawer isDrawerOpen={isDrawerOpen} toggleDrawer={toggleDrawer}  opciones={filtros}  setOpciones ={setFiltros} lassName="z-index"  />
       {isModalOpen && <PopupHandler type={modalType} info={modalInfo} isOpen={isModalOpen} closePopup={closeModal} />}
     </div>
   );
