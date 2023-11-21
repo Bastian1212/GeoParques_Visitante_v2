@@ -1,38 +1,36 @@
 import React, { useState } from 'react';
 import OpcionMarcadores from './OpcionMarcadores/OpcionMarcadores';
 
-const Drawer = ({setDrawerOpen,isDrawerOpen, toggleDrawer , opciones,  setOpciones}) => {
-
-
+const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpciones}) => {
   // Función para manejar el cambio de selección
   const handleSelectionChange = id => {
     setOpciones(opciones.map(opcion => 
       opcion.id === id ? { ...opcion, seleccionada: !opcion.seleccionada } : opcion
     ));
   };
-  
 
   return (
-    <div className="">
+    <div>
       <div className={`drawer ${isDrawerOpen ? 'open' : ''}`}>
         <input id="my-drawer" type="checkbox" className="drawer-toggle" checked={isDrawerOpen} readOnly />
-        <div className="drawer-content ">
+        <div className="drawer-content">
           {/* Page content here */}
-           
         </div>
-        <div className="drawer-side ">
+        <div className="drawer-side">
           <label htmlFor="my-drawer" aria-label="close sidebar" className="drawer-overlay" onClick={toggleDrawer}></label>
-          <ul className="menu p-4 w-80 min-h-full bg-white text-base-content">
-            {/* Sidebar content here */}
-            {opciones.map((opcion, index) => (
-              <li key={opcion.id} className="my-2">
-              <OpcionMarcadores
-                opcion={opcion.texto}
-                seleccionada={opcion.seleccionada}
-                onClick={() => handleSelectionChange(opcion.id)}
-              />
-            </li>
-            ))}
+          <ul className="menu p-4 w-80 min-h-full bg-white text-base-content"> {/* Añadido mt-16 para margen superior */}
+          <div className='mt-16'>
+              {/* Sidebar content here */}
+              {opciones.map((opcion, index) => (
+                <li key={opcion.id} className="my-2  ">
+                  <OpcionMarcadores
+                    opcion={opcion.texto}
+                    seleccionada={opcion.seleccionada}
+                    onClick={() => handleSelectionChange(opcion.id)}
+                  />
+                </li>
+              ))}
+            </div>
           </ul>
         </div>
       </div>

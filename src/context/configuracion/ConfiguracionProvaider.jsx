@@ -43,4 +43,6 @@ const ConfiguracionProvaider = ({ children }) => {
     );
 };
 
-export { ConfiguracionProvaider, ConfiguracionContext };
+export { ConfiguracionProvaider };
+
+export default ConfiguracionContext;
