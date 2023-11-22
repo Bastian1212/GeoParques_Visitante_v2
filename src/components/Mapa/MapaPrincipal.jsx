@@ -17,22 +17,22 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
     const LocateControlWrapper = () => {
       const map = useMap();
 
-      useEffect(() => {
+      // useEffect(() => {
 
-        if (!map) return;
-        const locateControl = L.control.locate({
-          position: 'topright',
-          strings: {
-            title: "Mostrar mi ubicación"
-          },
-          // Otras opciones que quieras configurar...
-        }).addTo(map);
+      //   if (!map) return;
+      //   const locateControl = L.control.locate({
+      //     position: 'topright',
+      //     strings: {
+      //       title: "Mostrar mi ubicación"
+      //     },
+      //     // Otras opciones que quieras configurar...
+      //   }).addTo(map);
 
-        return () => {
+      //   return () => {
 
-          locateControl.remove();
-        };
-      }, [map]);
+      //     locateControl.remove();
+      //   };
+      // }, [map]);
 
       
     };

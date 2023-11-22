@@ -16,7 +16,8 @@ const PaginaMapa = () => {
   const [opciones, setOpciones] = useState([
     { id: 1, texto: 'Ficha informativa', seleccionada: true },
     { id: 2, texto: 'Arboles', seleccionada: true },
-    
+    { id: 3, texto: 'Totem', seleccionada: true },
+    { id: 4, texto: 'Miradores', seleccionada: true }
   ]);
 
   const openModal = (markerInfo, markerType) => {
