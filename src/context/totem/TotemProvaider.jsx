@@ -1,4 +1,4 @@
-import { useState, createContext } from "react";
+import { useState, createContext, useEffect } from "react";
 import clientAxios from "../../config/ClienteAxios";
 
 const TotemContext = createContext();
@@ -8,6 +8,11 @@ const TotemProvider = ({ children }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalInfo, setModalInfo] = useState(null);
   const [modalType, setModalType] = useState(null);
+
+
+  useEffect(() => {
+    getTotems();    
+  }, []);
 
   const openModal = (info, type) => {
     setIsModalOpen(true);
@@ -21,10 +26,10 @@ const TotemProvider = ({ children }) => {
     setModalType(null);
   };
 
-  const getTotemDataById = async (id) => {
+  const getTotems = async () => {
     try {
-      const { data } = await clientAxios(`/totems/${id}`);
-      return data.data;
+      const { data } = await clientAxios(`/totems`);
+      setTotemData(data.data);
     } catch (error) {
       console.log(error);
     }
@@ -35,7 +40,7 @@ const TotemProvider = ({ children }) => {
       value={{
         totemData,
         setTotemData,
-        getTotemDataById,
+    
         isModalOpen,
         modalInfo,
         modalType,

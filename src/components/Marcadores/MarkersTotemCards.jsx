@@ -2,20 +2,20 @@ import React, { useState, useEffect } from 'react';
 import { Marker } from 'react-leaflet'
 
 import YellowIcon from '../Iconos/YellowIcon'
-import useTotem from '../../hooks/totem/useTotem';
-import CardPopupTotem from '../AddTotem/CardPopupTotem';
+import useTotem from '../../hooks/totem/useTotem'
+
 const MarkersTotemCards = ({onMarkerClick}) => {
 
   const handleMarkerClick = (markerInfo, markerType) =>   {
     onMarkerClick(markerInfo, markerType);
   }
 
-  const {TotemData} = useTotem();
+  const {totemData} = useTotem();
 
   
 
   // Markers contiene todos marcadores posibles que se puedan crear con Info.
-  const Markers = TotemData.map((info) => (
+  const Markers = totemData.map((info) => (
 
     <Marker
     // eventHandlers={{ click: () => handleMarkerClick(info, "TotemCard")}}
@@ -23,7 +23,7 @@ const MarkersTotemCards = ({onMarkerClick}) => {
       position={{ lat: info.geometry.coordinates[1], lng: info.geometry.coordinates[0] }} // Posición del marcador en el mapa
       icon={YellowIcon}  // Icono utilizado.
     >
-      <CardPopupTotem data={info}/>
+
     </Marker>
   ));
 

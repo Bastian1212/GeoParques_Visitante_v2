@@ -19,6 +19,8 @@ import { FichaInformativaProvider } from './context/fichaInformativa/FichaInform
 import { ArbolesProvider } from './context/Arboles/ArbolesProvaider'
 import { FichaArbolProvider } from './context/fichaArboles/FichaArbolProvider'
 import { ConfiguracionProvaider } from './context/configuracion/ConfiguracionProvaider'
+import { MiradorProvider } from './context/mirador/MiradorProvaider'
+import { TotemProvider } from './context/totem/TotemProvaider'
 
 const App = () => {
   return (
@@ -27,14 +29,18 @@ const App = () => {
         <ArbolesProvider>
           <FichaArbolProvider>
             <ConfiguracionProvaider>
-                <Routes>
-                    <Route path='/' element={<LayoutsPrincipal/>}>
-                      <Route index element={<PaginaIncial />} />
-                      <Route path="mapa" element={<PaginaMapa/>} />
-                      <Route path='especies' element={<PaginaTodasEspecies />} />
-                      <Route path='sugerencias' element={<PaginaSugerencias />} />
-                    </Route>
-                </Routes>
+              <MiradorProvider>
+                <TotemProvider>
+                    <Routes>
+                        <Route path='/' element={<LayoutsPrincipal/>}>
+                          <Route index element={<PaginaIncial />} />
+                          <Route path="mapa" element={<PaginaMapa/>} />
+                          <Route path='especies' element={<PaginaTodasEspecies />} />
+                          <Route path='sugerencias' element={<PaginaSugerencias />} />
+                        </Route>
+                    </Routes>
+                </TotemProvider>
+              </MiradorProvider>
               </ConfiguracionProvaider>
           </FichaArbolProvider>
         </ArbolesProvider>

@@ -1,5 +1,4 @@
 import React from 'react'
-import QRCode from 'qrcode.react'
 
 const temperature = (info) => {
     if (info && info.temperature) {
@@ -11,17 +10,6 @@ const temperature = (info) => {
     }
 }
 
-const QR = (info) => {
-    if (info && info.qr) {
-
-        return (
-            <div className="py-2">
-                <p className="text-lg font-semibold text-gray-800">Codigo QR</p>
-                <QRCode value={info.qr}/>
-            </div>
-        )
-    }
-}
 
 const PopupTotemCard = ({ info }) => {
     // Crea un Popup/Modal de tipo "Carta de Informacion".
@@ -36,7 +24,7 @@ const PopupTotemCard = ({ info }) => {
             <div class="relative flex w-full items-center overflow-hidden rounded-bl-lg rounded-br-lg bg-white px-4 pb-8 pt-14 shadow-2xl outline-double outline-yellow-500 sm:px-6 sm:pt-8 md:p-6 lg:p-8">
                 <div class="grid w-full grid-cols-1 items-start gap-x-6 gap-y-8 sm:grid-cols-12 lg:gap-x-8">
                     <div class="aspect-h-3 aspect-w-2 overflow-hidden rounded-lg items-center bg-gray-100 sm:col-span-4 lg:col-span-5">
-                        {QR(info)}
+           
                     </div>
                     <div class="sm:col-span-8 lg:col-span-7">
                         <h2 class="align-center text-2xl font-bold text-gray-900 sm:pr-12">PLACEHOLDER NOMBRE</h2>
