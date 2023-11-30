@@ -6,6 +6,8 @@ import 'leaflet.locatecontrol/dist/L.Control.Locate.min.css';
 import MarkersInfoCards from '../Marcadores/MarkersInfoCards';
 
 import MarkersArboles from '../Marcadores/MarkersArboles';
+import MarkersTotemCards from '../Marcadores/MarkersTotemCards';
+import MarkersViewpointCards from '../Marcadores/MarkersViewpointCards';
 import 'leaflet.locatecontrol';
 const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, toggleDrawer, opciones  }) => {
     const center = [-39.804092305408524, -73.25013058088139]; // Coordenadas iniciales del centro del mapa
@@ -48,6 +50,8 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
           <MarkersArboles  onMarkerClick={handleMarkerClick} /> */}
           {opciones.find(opcion => opcion.texto === 'Arboles' && opcion.seleccionada) && <MarkersArboles  onMarkerClick={handleMarkerClick} /> }
           {opciones.find(opcion => opcion.texto === 'Ficha informativa' && opcion.seleccionada) && <MarkersInfoCards onMarkerClick={handleMarkerClick} />}
+          {opciones.find(opcion => opcion.texto === 'Totem' && opcion.seleccionada) && <MarkersTotemCards onMarkerClick={handleMarkerClick} />}
+          {opciones.find(opcion => opcion.texto === 'Miradores' && opcion.seleccionada) && <MarkersViewpointCards onMarkerClick={handleMarkerClick} />}
           <LocateControlWrapper />
 
           <div className="button-container">

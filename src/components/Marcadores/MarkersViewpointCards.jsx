@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Marker } from 'react-leaflet'
 import BlueIcon from '../Iconos/BlueIcon'
-import useViewpoint from '../../hooks/viewpoint/useViewpoint';
-import CardPopupViewpoint from '../addViewpoint/CardPopupViewpoint';
+import useMirador from '../../hooks/mirador/useMirador';
+
 const MarkersViewpointCards = ({onMarkerClick}) => {
 
   const handleMarkerClick = (markerInfo, markerType) =>   {
     onMarkerClick(markerInfo, markerType);
   }
 
-  const {viewpointData} = useViewpoint();
+  const {viewpointData} = useMirador();
 
 
   // Markers contiene todos marcadores posibles que se puedan crear con Info.
@@ -21,7 +21,6 @@ const MarkersViewpointCards = ({onMarkerClick}) => {
       position={{ lat: info.geometry.coordinates[1], lng: info.geometry.coordinates[0] }} // Posición del marcador en el mapa
       icon={BlueIcon}  // Icono utilizado.
     >
-      <CardPopupViewpoint data={info}/>
 
 
     </Marker>

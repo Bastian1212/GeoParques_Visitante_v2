@@ -1,14 +1,21 @@
-import { useState, createContext } from "react";
+import { useState, createContext, useEffect } from "react";
 import clientAxios from "../../config/ClienteAxios";
 
 const MiradorContext = createContext();
 
 
 const MiradorProvider = ({ children }) => {
-    const [miradorData, setMiradorData] = useState([]);
+    const [viewpointData, setViewpointData] = useState([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [modalInfo, setModalInfo] = useState(null);
     const [modalType, setModalType] = useState(null);
+
+
+
+    useEffect(() => { 
+        getMiradores();
+    }, []);
+        
 
     const openModal = (info, type) => {
         setIsModalOpen(true);
@@ -22,10 +29,12 @@ const MiradorProvider = ({ children }) => {
         setModalType(null);
     };
 
-    const getMiradorDataById = async (id) => {
+
+
+    const getMiradores = async () => {
         try {
-            const { data } = await clientAxios(`/miradores/${id}`);
-            return data.data;
+            const { data } = await clientAxios(`/viewpointcard`);
+            setViewpointData(data.data);
         } catch (error) {
             console.log(error);
         }
@@ -34,9 +43,9 @@ const MiradorProvider = ({ children }) => {
     return (
         <MiradorContext.Provider
             value={{
-                miradorData,
-                setMiradorData,
-                getMiradorDataById,
+                viewpointData,
+                setViewpointData,
+                
                 isModalOpen,
                 modalInfo,
                 modalType,
