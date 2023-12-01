@@ -35,12 +35,15 @@ const LayoutPrincipal = () => {
     },
   };
 
+
+
   const navLinks = [
     { label: "Inicio", href: "", icon: "bx bx-home" },
-    { label: "Mapa", href: "mapa", icon: "bx bx-info-circle" },
-    { label: "Especies", href: "especies", icon: "bx bx-edit" },
+    { label: "Mapa", href: "mapa", icon: "bx bx-map-alt" },
+    { label: "Especies", href: "especies", icon: "bx bxs-tree" },
+    {label: "QR", icon: "bx bx-qr bx-flip-horizontal" },
     { label: "Sugerencia", href: "sugerencias", icon: "bx bx-edit" },
-    { label: "Camara QR", icon: "bx bx-info-circle" },
+    
     // { label: "Coctactanos", icon: "bx bx-info-circle" },
   ];
 
