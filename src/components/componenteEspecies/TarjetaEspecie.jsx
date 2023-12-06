@@ -1,0 +1,40 @@
+import React from 'react'
+import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol';
+import useArboles from '../../hooks/Arboles/useArboles';
+import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
+export const TarjetaEspecie = ({especieData}) => {
+    const {getTreeByFilterFicha} = useArboles();
+    const {openModalI} = useFichaArbol();
+    const {setOpcionArbolesFiltroFicha} = useConfiguracion();
+    const handleClick = () => {
+        openModalI(especieData, "TreeCard" );
+       
+    }
+
+    const handleMapClick = () => {
+        console.log(especieData._id)
+        getTreeByFilterFicha(especieData._id);
+        setOpcionArbolesFiltroFicha(true);
+    }
+
+    return (
+        <div className="w-full max-w-sm transition duration-500 border border-gray-900 rounded-3xl bg-slate-100 hover:scale-110">
+            <img  onClick={handleClick}  className="rounded-t-lg object-cover h-48 w-full" src={especieData.images[0]} alt="Imagen" />
+            <div className="p-5">
+                <h5   onClick={handleClick} className="mb-2 overflow-hidden text-2xl font-bold tracking-tight text-gray-900 truncate">
+                    {especieData.commonName[0]}
+                </h5>
+                <div className="flex justify-between items-center">
+                    <p  onClick={handleClick} className="mb-3 font-normal text-gray-700">
+                        {especieData.binomialName}
+                    </p>
+                    <button  onClick={handleMapClick} className="px-3 py-1 text-white bg-green-500 rounded-md">
+                        <i className='bx bx-map'></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default TarjetaEspecie;

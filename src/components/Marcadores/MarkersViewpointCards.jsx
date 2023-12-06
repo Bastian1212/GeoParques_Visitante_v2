@@ -16,7 +16,7 @@ const MarkersViewpointCards = ({onMarkerClick}) => {
   const Markers = viewpointData.map((info) => (
     
     <Marker
-      // eventHandlers={{ click: () => handleMarkerClick(info, "ViewpointCard") }}
+      eventHandlers={{ click: () => handleMarkerClick(info, "ViewpointCard") }}
       key={info._id}  // ID del marcador
       position={{ lat: info.geometry.coordinates[1], lng: info.geometry.coordinates[0] }} // Posición del marcador en el mapa
       icon={BlueIcon}  // Icono utilizado.

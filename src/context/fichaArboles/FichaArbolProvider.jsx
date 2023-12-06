@@ -7,6 +7,7 @@ const FichaArbolContext = createContext();
 const FichaArbolProvider = ({ children }) => {
     // Estados que podrías necesitar, ajusta según tus necesidades
     const [fichaArbolDataUnitaria, setFichaArbolDataUnitaria] = useState([]);
+    const [fichaArbolData, setFichaArbolData] = useState([]);
    
     // para el modal de informacion 
     const [isModalOpenI, setIsModalOpenI] = useState(false);
@@ -14,7 +15,9 @@ const FichaArbolProvider = ({ children }) => {
     const [modalType, setModalType] = useState(null);
 
 
-    
+    useEffect(() => {
+        getFichaArbol();
+    }, []);   
 
 
 
@@ -29,6 +32,16 @@ const FichaArbolProvider = ({ children }) => {
         setModalInfo(null);
         setModalType(null);
       }; 
+
+
+    const getFichaArbol = async () => {
+        try {
+            const {data} = await clientAxios(`/fichas`)
+            setFichaArbolData(data.data)
+        } catch (error) {
+            console.log(error)
+        }
+    }
 
     const getFichaArbolById = async  (id) => {
         try {
@@ -63,6 +76,7 @@ const FichaArbolProvider = ({ children }) => {
             modalType,
             openModalI,
             closeModalI,
+            fichaArbolData
             
 
         

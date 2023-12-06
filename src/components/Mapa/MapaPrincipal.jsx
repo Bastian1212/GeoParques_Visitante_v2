@@ -8,36 +8,38 @@ import MarkersInfoCards from '../Marcadores/MarkersInfoCards';
 import MarkersArboles from '../Marcadores/MarkersArboles';
 import MarkersTotemCards from '../Marcadores/MarkersTotemCards';
 import MarkersViewpointCards from '../Marcadores/MarkersViewpointCards';
+import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import 'leaflet.locatecontrol';
 const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, toggleDrawer, opciones  }) => {
     const center = [-39.804092305408524, -73.25013058088139]; // Coordenadas iniciales del centro del mapa
 
+    const  {opcionArbolesFiltroFicha} = useConfiguracion();
     const handleMarkerClick = (markerInfo, markerType) => {
       openModal(markerInfo, markerType);
     }
 
-    const LocateControlWrapper = () => {
-      const map = useMap();
+    // const LocateControlWrapper = () => {
+    //   const map = useMap();
 
-      // useEffect(() => {
+    //   useEffect(() => {
 
-      //   if (!map) return;
-      //   const locateControl = L.control.locate({
-      //     position: 'topright',
-      //     strings: {
-      //       title: "Mostrar mi ubicación"
-      //     },
-      //     // Otras opciones que quieras configurar...
-      //   }).addTo(map);
+    //     if (!map) return;
+    //     const locateControl = L.control.locate({
+    //       position: 'topright',
+    //       strings: {
+    //         title: "Mostrar mi ubicación"
+    //       },
+    //       // Otras opciones que quieras configurar...
+    //     }).addTo(map);
 
-      //   return () => {
+    //     return () => {
 
-      //     locateControl.remove();
-      //   };
-      // }, [map]);
+    //       locateControl.remove();
+    //     };
+    //   }, [map]);
 
       
-    };
+    // };
 
     return (
       <div style={{ height: '100vh', width: '100%', position: 'relative' }}>
@@ -48,12 +50,17 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
           />
           {/* <MarkersInfoCards onMarkerClick={handleMarkerClick} />
           <MarkersArboles  onMarkerClick={handleMarkerClick} /> */}
-          {opciones.find(opcion => opcion.texto === 'Arboles' && opcion.seleccionada) && <MarkersArboles  onMarkerClick={handleMarkerClick} /> }
-          {opciones.find(opcion => opcion.texto === 'Ficha informativa' && opcion.seleccionada) && <MarkersInfoCards onMarkerClick={handleMarkerClick} />}
-          {opciones.find(opcion => opcion.texto === 'Totem' && opcion.seleccionada) && <MarkersTotemCards onMarkerClick={handleMarkerClick} />}
-          {opciones.find(opcion => opcion.texto === 'Miradores' && opcion.seleccionada) && <MarkersViewpointCards onMarkerClick={handleMarkerClick} />}
-          <LocateControlWrapper />
 
+          {opcionArbolesFiltroFicha ? (
+            <MarkersArboles onMarkerClick={handleMarkerClick} />
+          ) : (
+            <>
+              {opciones.find(opcion => opcion.texto === 'Arboles' && opcion.seleccionada) && <MarkersArboles  onMarkerClick={handleMarkerClick} /> }
+              {opciones.find(opcion => opcion.texto === 'Ficha informativa' && opcion.seleccionada) && <MarkersInfoCards onMarkerClick={handleMarkerClick} />}
+              {opciones.find(opcion => opcion.texto === 'Totem' && opcion.seleccionada) && <MarkersTotemCards onMarkerClick={handleMarkerClick} />}
+              {opciones.find(opcion => opcion.texto === 'Miradores' && opcion.seleccionada) && <MarkersViewpointCards onMarkerClick={handleMarkerClick} />}
+            </>
+          )}
           <div className="button-container">
             <button 
               className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600"
