@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Outlet, Link } from "react-router-dom";
+import { Outlet, Link } from  'react-router-dom';
 import { Icon } from "@iconify/react";
 
 const LayoutPrincipal = () => {
