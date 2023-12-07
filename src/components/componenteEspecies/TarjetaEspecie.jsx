@@ -1,4 +1,6 @@
-import React from 'react'
+
+import { useNavigate } from 'react-router-dom';
+
 import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol';
 import useArboles from '../../hooks/Arboles/useArboles';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
@@ -6,15 +8,21 @@ export const TarjetaEspecie = ({especieData}) => {
     const {getTreeByFilterFicha} = useArboles();
     const {openModalI} = useFichaArbol();
     const {setOpcionArbolesFiltroFicha} = useConfiguracion();
+
     const handleClick = () => {
         openModalI(especieData, "TreeCard" );
        
     }
 
+    const navigate = useNavigate();
+ 
     const handleMapClick = () => {
         console.log(especieData._id)
         getTreeByFilterFicha(especieData._id);
         setOpcionArbolesFiltroFicha(true);
+
+        navigate("/mapa");
+
     }
 
     return (

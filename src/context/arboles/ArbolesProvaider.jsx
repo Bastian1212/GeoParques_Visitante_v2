@@ -52,8 +52,9 @@ const ArbolesProvider = ({ children }) => {
                 setTreesData,
                 editTree,
                 setEditTree,
-                dataTreeFiltroArbol,
-                getTreeByFilterFicha
+                dataTreeFiltroArbol,               
+                getTreeByFilterFicha,
+                setdataTreeFiltroArbol
 
                 // Aquí podrías pasar más estados y funciones como parte del contexto
             }}
