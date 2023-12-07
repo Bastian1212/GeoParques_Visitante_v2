@@ -6,8 +6,19 @@ const ArbolesProvider = ({ children }) => {
     // Estados básicos
     const [treesData, setTreesData] = useState([]);
     const [editTree, setEditTree] = useState(false);
-
+    const [dataTreeFiltroArbol, setdataTreeFiltroArbol] = useState([]);
     // Aquí podrías agregar más estados y lógica
+
+
+    
+
+    useEffect(() => {
+        getTree();
+
+        const intervalId = setInterval(getTree, 15000);
+
+        return () => clearInterval(intervalId);
+    }, [])
 
 
     const getTree = async () => {
@@ -23,14 +34,16 @@ const ArbolesProvider = ({ children }) => {
 
     }
 
-
-    useEffect(() => {
-        getTree();
-
-        const intervalId = setInterval(getTree, 15000);
-
-        return () => clearInterval(intervalId);
-    }, [])
+    const getTreeByFilterFicha = async (id) => {
+        try {
+            const {data} = await clientAxios(`/arboles-filter-ficha/${id}`)
+            setdataTreeFiltroArbol(data.data)
+            return (data.data)
+        } catch (error) {
+            console.log(error)
+        }
+    }
+    
 
     return (
         <ArbolesContext.Provider
@@ -38,7 +51,10 @@ const ArbolesProvider = ({ children }) => {
                 treesData,
                 setTreesData,
                 editTree,
-                setEditTree
+                setEditTree,
+                dataTreeFiltroArbol,
+                getTreeByFilterFicha
+
                 // Aquí podrías pasar más estados y funciones como parte del contexto
             }}
         >

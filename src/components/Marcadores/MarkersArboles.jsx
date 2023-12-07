@@ -1,13 +1,14 @@
 import React , {useState} from 'react'
 import { Marker } from 'react-leaflet'
 import useArboles from '../../hooks/Arboles/useArboles'
+import useConfiguracion from '../../hooks/configuracion/useConfiguracion'
 import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol'
 import TreeIcon from '../Iconos/TreeIcon'
 import { info } from 'autoprefixer'
 const MarkersArboles = ({onMarkerClick}) => {
  
-    const {treesData } = useArboles();
-
+    const {treesData, dataTreeFiltroArbol } = useArboles();
+    const {opcionArbolesFiltroFicha} = useConfiguracion();
     const {getFichaArbolById} = useFichaArbol();
     
     const handleMarkerClick = (markerInfo, markerType, idTreeCard) =>   {
@@ -18,7 +19,8 @@ const MarkersArboles = ({onMarkerClick}) => {
         
 
       }
-    const markers = treesData.map((info) =>(
+    const data = opcionArbolesFiltroFicha ? dataTreeFiltroArbol : treesData;
+    const markers = data.map((info) =>(
         
         <Marker  
             eventHandlers={{ click: () => handleMarkerClick(info, "TreeCard", info.treeCard)}}

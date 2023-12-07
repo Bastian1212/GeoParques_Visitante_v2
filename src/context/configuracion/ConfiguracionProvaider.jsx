@@ -9,6 +9,9 @@ const ConfiguracionProvaider = ({ children }) => {
 
     const [filtros, setFiltros] = useState([]); 
 
+
+    const [opcionArbolesFiltroFicha, setOpcionArbolesFiltroFicha] = useState(false);
+
     // Ejemplo de función para actualizar la configuración
     const actualizarConfiguracion = (nuevaConfig) => {
         setConfiguracion({ ...configuracion, ...nuevaConfig });
@@ -35,7 +38,9 @@ const ConfiguracionProvaider = ({ children }) => {
             setConfiguracion,
             actualizarConfiguracion,
             filtros,
-            setFiltros
+            setFiltros, 
+            setOpcionArbolesFiltroFicha,
+            opcionArbolesFiltroFicha
 
         }}>
             {children}
