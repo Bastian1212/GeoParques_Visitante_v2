@@ -41,7 +41,7 @@ const LayoutPrincipal = () => {
     { label: "Inicio", href: "", icon: "bx bx-home" },
     { label: "Mapa", href: "mapa", icon: "bx bx-map-alt" },
     { label: "Especies", href: "especies", icon: "bx bxs-tree" },
-    {label: "QR", icon: "bx bx-qr bx-flip-horizontal" },
+    {label: "QR" ,  href:"qr", icon: "bx bx-qr bx-flip-horizontal" },
     { label: "Sugerencia", href: "sugerencias", icon: "bx bx-edit" },
     
     // { label: "Coctactanos", icon: "bx bx-info-circle" },

@@ -13,6 +13,7 @@ import PaginaIncial from './pages/PaginaIncial'
 import PaginaMapa from './pages/PaginaMapa'
 import PaginaTodasEspecies from './pages/PaginaTodasEspecies'
 import PaginaSugerencias from './pages/PaginaSugerencias'
+import PaginaQR from './pages/PaginaQR'
 
 
 import { FichaInformativaProvider } from './context/fichaInformativa/FichaInformativaProvider'
@@ -37,6 +38,7 @@ const App = () => {
                           <Route path="mapa" element={<PaginaMapa/>} />
                           <Route path='especies' element={<PaginaTodasEspecies />} />
                           <Route path='sugerencias' element={<PaginaSugerencias />} />
+                          <Route path='qr' element={<PaginaQR />} />
                         </Route>
                     </Routes>
                 </TotemProvider>
