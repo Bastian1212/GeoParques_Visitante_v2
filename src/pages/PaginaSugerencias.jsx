@@ -1,16 +1,57 @@
 import React from 'react';
 import useConfiguracion from '../hooks/configuracion/useConfiguracion';
-
+import 'react-toastify/dist/ReactToastify.css';
+import { configToast } from '../helpers/ConfigToast';
+import { ToastContainer, toast } from 'react-toastify';
 import { Link } from 'react-router-dom'
 
 
 const PaginaSugerencias = () => {
 
-
+  const {gustoExperienciaGeoParques, setGustoExperienciaGeoParques, gustoParque, setGustoParque, correoPersona, setCorreoPersona, opinion, setOpinoion,  postSugerencia } = useConfiguracion();
   const enviarSugerencia = (e) => {
     e.preventDefault();
-    console.log(e.target.email.value);
-    console.log(e.target.experience.value);
+  
+    console.log(gustoExperienciaGeoParques, gustoParque, correoPersona, opinion);
+
+    const regexCorreo = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (!regexCorreo.test(correoPersona)) {
+        toast.error('Por favor, ingresa un correo electrónico válido', configToast);
+        return;
+    }
+
+    if (gustoExperienciaGeoParques === null) {
+        toast.error('Por favor, ingresa si te gustó la experiencia de GeoParques', configToast);
+        return;
+    }
+
+    if (gustoParque === null) { 
+        toast.error('Por favor, ingresa si te gustó el parque', configToast);
+        return;
+    } 
+
+    if (opinion.trim() === "") {  
+        toast.error('Por favor, ingresa tu Comentarios', configToast);
+        return;
+    }
+    postSugerencia().then((res) => {
+        console.log(res);
+        if (res === true) {
+            toast.success('Sugerencia enviada con éxito', configToast);
+            setCorreoPersona("");
+            setGustoExperienciaGeoParques(null);
+            setGustoParque(null);
+            setOpinoion("");
+        } else {
+            toast.error('Error al enviar sugerencia', configToast);
+        }
+    });
+
+
+
+
+
     
   };
   
@@ -31,7 +72,7 @@ const PaginaSugerencias = () => {
         ></iframe>
       </div>
       <div className="container px-5 py-24 mx-auto flex">
-        <div onSubmit={enviarSugerencia} className="lg:w-1/3 md:w-1/2 bg-white rounded-lg p-8 flex flex-col md:ml-auto w-full mt-10 md:mt-0 relative z-10 shadow-md">
+        <div onSubmit={ () => enviarSugerencia} className="lg:w-1/3 md:w-1/2 bg-white rounded-lg p-8 flex flex-col md:ml-auto w-full mt-10 md:mt-0 relative z-10 shadow-md">
           <h2 className="text-gray-900 text-lg mb-1 font-medium title-font">¡Tu opinión importa!</h2>
           <p className="leading-relaxed mb-5 text-gray-600">
             Coméntanos qué te pareció la experiencia en el jardín botánico de la UACh.
@@ -43,8 +84,10 @@ const PaginaSugerencias = () => {
             </label>
             <input
               type="email"
-              id="email"
-              name="email"
+              value={correoPersona}
+              onChange={(e) => setCorreoPersona(e.target.value)}
+              id="correoPersona"
+              name="correoPersona"
               className="w-full bg-white rounded border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
             />
           </div>
@@ -59,6 +102,7 @@ const PaginaSugerencias = () => {
                   id="experience-yes"
                   name="experience"
                   value={true}
+                  onChange={(e) => setGustoExperienciaGeoParques(e.target.value)}
                   className="form-radio text-green-500"
                 />
                 Sí
@@ -69,7 +113,7 @@ const PaginaSugerencias = () => {
                   id="experience-no"
                   name="experience"
                   value={false}
-                  className="form-radio text-green-500"
+                  onChange={(e) => setGustoExperienciaGeoParques(e.target.value)}
                 />
                  No
               </label>
@@ -86,6 +130,7 @@ const PaginaSugerencias = () => {
                   id="park-yes"
                   name="park"
                   value={true}
+                  onChange={(e) => setGustoParque(e.target.value)}
                   className="form-radio text-green-500"
                 />
                  Sí
@@ -96,6 +141,7 @@ const PaginaSugerencias = () => {
                   id="park-no"
                   name="park"
                   value={false}
+                  onChange={(e) => setGustoParque(e.target.value)}
                   className="form-radio text-green-500"
                 />
                 No
@@ -109,6 +155,8 @@ const PaginaSugerencias = () => {
             <textarea
               id="message"
               name="message"
+              value={opinion}
+              onChange={(e) => setOpinoion(e.target.value)}
               className="w-full bg-white rounded border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200 h-32 text-base outline-none text-gray-700 py-1 px-3 resize-none leading-6 transition-colors duration-200 ease-in-out"
             ></textarea>
           </div>
@@ -117,7 +165,7 @@ const PaginaSugerencias = () => {
           </button>
           </form>
          
-          <Link to="/agendar" className="text-green-500 inline-flex items-center mt-3">
+          <Link to="/agendar-visita" className="text-green-500 inline-flex items-center mt-3">
           ¿Quieres Agendar una visita?{' '}
             <svg
               className="w-4 h-4 ml-2"
@@ -133,6 +181,7 @@ const PaginaSugerencias = () => {
           </Link>
         </div>
       </div>
+      <ToastContainer />
     </section>
   );
 };

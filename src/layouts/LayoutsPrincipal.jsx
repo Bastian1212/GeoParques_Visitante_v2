@@ -43,6 +43,7 @@ const LayoutPrincipal = () => {
     { label: "Especies", href: "especies", icon: "bx bxs-tree" },
     {label: "QR" ,  href:"qr", icon: "bx bx-qr bx-flip-horizontal" },
     { label: "Sugerencia", href: "sugerencias", icon: "bx bx-edit" },
+    // { label: "Iniciar sesión", href: "inicio-de-sesion", icon: "bx bx-log-in" },
     
     // { label: "Coctactanos", icon: "bx bx-info-circle" },
   ];
