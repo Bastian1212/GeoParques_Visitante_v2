@@ -128,7 +128,7 @@ const PaginaSugerencias = () => {
               strokeLinecap="round"
               strokeLinejoin="round"
             >
-            
+              
             </svg>
           </Link>
         </div>

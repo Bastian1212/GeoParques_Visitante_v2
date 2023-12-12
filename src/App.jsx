@@ -14,7 +14,8 @@ import PaginaMapa from './pages/PaginaMapa'
 import PaginaTodasEspecies from './pages/PaginaTodasEspecies'
 import PaginaSugerencias from './pages/PaginaSugerencias'
 import PaginaQR from './pages/PaginaQR'
-
+import PaginaRegistro from './pages/PaginaRegistro'
+import PaginaLogin from './pages/PaginaLogin'
 
 import { FichaInformativaProvider } from './context/fichaInformativa/FichaInformativaProvider'
 import { ArbolesProvider } from './context/Arboles/ArbolesProvaider'
@@ -35,10 +36,13 @@ const App = () => {
                     <Routes>
                         <Route path='/' element={<LayoutsPrincipal/>}>
                           <Route index element={<PaginaIncial />} />
+                          <Route path='inicio-de-sesion' element={<PaginaLogin />} />
+                          <Route path='registro' element={<PaginaRegistro />} />
                           <Route path="mapa" element={<PaginaMapa/>} />
                           <Route path='especies' element={<PaginaTodasEspecies />} />
                           <Route path='sugerencias' element={<PaginaSugerencias />} />
                           <Route path='qr' element={<PaginaQR />} />
+
                         </Route>
                     </Routes>
                 </TotemProvider>

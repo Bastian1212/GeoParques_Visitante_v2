@@ -14,7 +14,7 @@ const PaginaQR = () => {
           </div>
           <div className="max-w-xl mb-6">
             <h2 className="max-w-lg mb-6 font-sans text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl sm:leading-none">
-              Si encuentras un código QR
+              Si encuentras un código QR,
               <br className="hidden md:block" />
               No dudes en  {' '}
               <span className="inline-block text-deep-purple-accent-400">
