@@ -1,8 +1,63 @@
 import React from 'react';
+import useConfiguracion from '../hooks/configuracion/useConfiguracion';
+import 'react-toastify/dist/ReactToastify.css';
+import { configToast } from '../helpers/ConfigToast';
+import { ToastContainer, toast } from 'react-toastify';
+import { Link } from 'react-router-dom'
+
 
 const PaginaSugerencias = () => {
+
+  const {gustoExperienciaGeoParques, setGustoExperienciaGeoParques, gustoParque, setGustoParque, correoPersona, setCorreoPersona, opinion, setOpinoion,  postSugerencia } = useConfiguracion();
+  const enviarSugerencia = (e) => {
+    e.preventDefault();
+  
+    console.log(gustoExperienciaGeoParques, gustoParque, correoPersona, opinion);
+
+    const regexCorreo = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (!regexCorreo.test(correoPersona)) {
+        toast.error('Por favor, ingresa un correo electrónico válido', configToast);
+        return;
+    }
+
+    if (gustoExperienciaGeoParques === null) {
+        toast.error('Por favor, ingresa si te gustó la experiencia de GeoParques', configToast);
+        return;
+    }
+
+    if (gustoParque === null) { 
+        toast.error('Por favor, ingresa si te gustó el parque', configToast);
+        return;
+    } 
+
+    if (opinion.trim() === "") {  
+        toast.error('Por favor, ingresa tu Comentarios', configToast);
+        return;
+    }
+    postSugerencia().then((res) => {
+        console.log(res);
+        if (res === true) {
+            toast.success('Sugerencia enviada con éxito', configToast);
+            setCorreoPersona("");
+            setGustoExperienciaGeoParques(null);
+            setGustoParque(null);
+            setOpinoion("");
+        } else {
+            toast.error('Error al enviar sugerencia', configToast);
+        }
+    });
+
+
+
+
+
+    
+  };
+  
+  
   return (
-    <section className="text-gray-600 body-font relative">
+    <section  className="text-gray-600 body-font relative">
       <div className="absolute inset-0 bg-gray-300">
         <iframe
           width="100%"
@@ -17,41 +72,116 @@ const PaginaSugerencias = () => {
         ></iframe>
       </div>
       <div className="container px-5 py-24 mx-auto flex">
-        <div className="lg:w-1/3 md:w-1/2 bg-white rounded-lg p-8 flex flex-col md:ml-auto w-full mt-10 md:mt-0 relative z-10 shadow-md">
-          <h2 className="text-gray-900 text-lg mb-1 font-medium title-font">Feedback</h2>
+        <div onSubmit={ () => enviarSugerencia} className="lg:w-1/3 md:w-1/2 bg-white rounded-lg p-8 flex flex-col md:ml-auto w-full mt-10 md:mt-0 relative z-10 shadow-md">
+          <h2 className="text-gray-900 text-lg mb-1 font-medium title-font">¡Tu opinión importa!</h2>
           <p className="leading-relaxed mb-5 text-gray-600">
-            Post-ironic portland shabby chic echo park, banjo fashion axe
+            Coméntanos qué te pareció la experiencia en el jardín botánico de la UACh.
           </p>
+          <form onSubmit={enviarSugerencia}>
           <div className="relative mb-4">
             <label htmlFor="email" className="leading-7 text-sm text-gray-600">
-              Email
+              Tu correo electrónico
             </label>
             <input
               type="email"
-              id="email"
-              name="email"
+              value={correoPersona}
+              onChange={(e) => setCorreoPersona(e.target.value)}
+              id="correoPersona"
+              name="correoPersona"
               className="w-full bg-white rounded border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
             />
           </div>
           <div className="relative mb-4">
+            <label htmlFor="experience" className="leading-7 text-sm text-gray-600">
+              ¿Te gustó la experiencia de GeoParques?
+            </label>
+            <div className="flex  space-x-4">
+              <label>
+                <input
+                  type="radio"
+                  id="experience-yes"
+                  name="experience"
+                  value={true}
+                  onChange={(e) => setGustoExperienciaGeoParques(e.target.value)}
+                  className="form-radio text-green-500"
+                />
+                Sí
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  id="experience-no"
+                  name="experience"
+                  value={false}
+                  onChange={(e) => setGustoExperienciaGeoParques(e.target.value)}
+                />
+                 No
+              </label>
+            </div>
+          </div>
+          <div className="relative mb-4">
+            <label htmlFor="park" className="leading-7 text-sm text-gray-600">
+              ¿Te gustó el parque?
+            </label>
+            <div className="flex  space-x-4">
+              <label>
+                <input
+                  type="radio"
+                  id="park-yes"
+                  name="park"
+                  value={true}
+                  onChange={(e) => setGustoParque(e.target.value)}
+                  className="form-radio text-green-500"
+                />
+                 Sí
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  id="park-no"
+                  name="park"
+                  value={false}
+                  onChange={(e) => setGustoParque(e.target.value)}
+                  className="form-radio text-green-500"
+                />
+                No
+              </label>
+            </div>
+          </div>
+          <div className="relative mb-4">
             <label htmlFor="message" className="leading-7 text-sm text-gray-600">
-              Message
+            Comentarios
             </label>
             <textarea
               id="message"
               name="message"
+              value={opinion}
+              onChange={(e) => setOpinoion(e.target.value)}
               className="w-full bg-white rounded border border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200 h-32 text-base outline-none text-gray-700 py-1 px-3 resize-none leading-6 transition-colors duration-200 ease-in-out"
             ></textarea>
           </div>
-          <button className="text-white bg-green-500 border-0 py-2 px-6 focus:outline-none hover:bg-green-600 rounded text-lg">
-            Button
+          <button  className="text-white bg-green-500 border-0 py-2 px-6 focus:outline-none hover:bg-green-600 rounded text-lg">
+            Enviar
           </button>
-          <p className="text-xs text-gray-500 mt-3">
-            Chicharrones blog helvetica normcore iceland tousled brook viral
-            artisan.
-          </p>
+          </form>
+         
+          <Link to="/agendar-visita" className="text-green-500 inline-flex items-center mt-3">
+          ¿Quieres Agendar una visita?{' '}
+            <svg
+              className="w-4 h-4 ml-2"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              
+            </svg>
+          </Link>
         </div>
       </div>
+      <ToastContainer />
     </section>
   );
 };

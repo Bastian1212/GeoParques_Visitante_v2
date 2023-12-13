@@ -12,6 +12,12 @@ const ConfiguracionProvaider = ({ children }) => {
 
     const [opcionArbolesFiltroFicha, setOpcionArbolesFiltroFicha] = useState(false);
 
+    const [correoPersona, setCorreoPersona] = useState("");
+    const [gustoExperienciaGeoParques, setGustoExperienciaGeoParques] = useState(null);
+    const [gustoParque, setGustoParque] = useState(null);  
+    const [opinion, setOpinoion] = useState("");
+
+
     // Ejemplo de función para actualizar la configuración
     const actualizarConfiguracion = (nuevaConfig) => {
         setConfiguracion({ ...configuracion, ...nuevaConfig });
@@ -21,6 +27,23 @@ const ConfiguracionProvaider = ({ children }) => {
     const getfiltros  = async () => { 
         const {data} = await clienteAxiosBackVisitante("/config-map/filtros"); 
         setFiltros(data.data)
+        
+    }
+
+    const postSugerencia = async () => {
+        try {
+            const {data} = await clienteAxiosBackVisitante.post("/sugerencia", 
+            {
+            correoPersona : correoPersona,
+            gustoExperienciaGeoParque : gustoExperienciaGeoParques, 
+            gustoParque : gustoParque, 
+            opinion : opinion
+            });
+            return data.status;
+            
+        } catch (error) {
+            return error.response.data.status;
+        }
         
     }
 
@@ -40,7 +63,17 @@ const ConfiguracionProvaider = ({ children }) => {
             filtros,
             setFiltros, 
             setOpcionArbolesFiltroFicha,
-            opcionArbolesFiltroFicha
+            opcionArbolesFiltroFicha,
+            correoPersona,
+            setCorreoPersona,
+            gustoExperienciaGeoParques,
+            setGustoExperienciaGeoParques,
+            gustoParque,
+            setGustoParque,
+            opinion,   
+            setOpinoion,
+            postSugerencia
+
 
         }}>
             {children}
