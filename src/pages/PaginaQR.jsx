@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import ModalQR from '../components/QR/ModalQR'
 import imagen1 from '../assets/qr.png'
 import imagen2 from '../assets/qr2.png'
 import imagen3 from '../assets/qr3.png'
@@ -28,12 +29,15 @@ const PaginaQR = () => {
             </p>
           </div>
           <div>
-            <a
-              href="/"
-              aria-label=""
-              className="inline-flex items-center font-semibold transition-colors duration-200 text-deep-purple-accent-400 hover:text-deep-purple-800"
-            >
+            
+              
+            {/* <Link to="/QrScan" className="inline-flex items-center font-semibold transition-colors duration-200 text-deep-purple-accent-400 hover:text-deep-purple-800">
               Escanea un código QR
+            </Link> */}
+           
+            <button className="inline-flex items-center font-semibold transition-colors duration-200 text-deep-purple-accent-400 hover:text-deep-purple-800" data-toggle="modal" data-target="#exampleModal"  onClick={()=>document.getElementById('my_modal_3').showModal()}>
+              Escanea un código QR 
+            </button>
               <svg
                 className="inline-block w-3 ml-2"
                 fill="currentColor"
@@ -41,7 +45,7 @@ const PaginaQR = () => {
               >
                 <path d="M9.707,5.293l-5-5A1,1,0,0,0,3.293,1.707L7.586,6,3.293,10.293a1,1,0,1,0,1.414,1.414l5-5A1,1,0,0,0,9.707,5.293Z" />
               </svg>
-            </a>
+            
           </div>
         </div>
         <div className="flex items-center justify-center -mx-4 lg:pl-8">
@@ -67,6 +71,10 @@ const PaginaQR = () => {
         </div>
       </div>
     </div>
+    <div className='relative  z-0' >
+      <ModalQR/>
+    </div>
+
     </div>
   )
 }
