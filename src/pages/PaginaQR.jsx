@@ -4,6 +4,15 @@ import ModalQR from '../components/QR/ModalQR'
 import imagen1 from '../assets/qr.png'
 import imagen2 from '../assets/qr2.png'
 import imagen3 from '../assets/qr3.png'
+import 'react-toastify/dist/ReactToastify.css';
+import { configToast } from '../helpers/ConfigToast'
+import { ToastContainer, toast } from 'react-toastify';
+
+const avsioErrorCodigoQR = () => { 
+  toast.error('El código QR no es válido', configToast);
+
+}
+
 const PaginaQR = () => {
   return (
     <div className="bg-white">
@@ -72,7 +81,8 @@ const PaginaQR = () => {
       </div>
     </div>
     <div className='relative  z-0' >
-      <ModalQR/>
+      <ModalQR avsioErrorCodigoQR={avsioErrorCodigoQR} />
+      <ToastContainer />
     </div>
 
     </div>

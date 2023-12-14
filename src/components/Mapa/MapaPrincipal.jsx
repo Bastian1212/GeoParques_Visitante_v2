@@ -20,28 +20,28 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
       openModal(markerInfo, markerType);
     }
 
-    // const LocateControlWrapper = () => {
-    //   const map = useMap();
+    const LocateControlWrapper = () => {
+      const map = useMap();
 
-    //   useEffect(() => {
+      useEffect(() => {
 
-    //     if (!map) return;
-    //     const locateControl = L.control.locate({
-    //       position: 'topright',
-    //       strings: {
-    //         title: "Mostrar mi ubicación"
-    //       },
-    //       // Otras opciones que quieras configurar...
-    //     }).addTo(map);
+        if (!map) return;
+        const locateControl = L.control.locate({
+          position: 'topright',
+          strings: {
+            title: "Mostrar mi ubicación"
+          },
+          // Otras opciones que quieras configurar...
+        }).addTo(map);
 
-    //     return () => {
+        return () => {
 
-    //       locateControl.remove();
-    //     };
-    //   }, [map]);
+          locateControl.remove();
+        };
+      }, [map]);
 
       
-    // };
+    };
 
     const clickRef = () => {
       setdataTreeFiltroArbol([])
@@ -59,7 +59,7 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
           />
           {/* <MarkersInfoCards onMarkerClick={handleMarkerClick} />
           <MarkersArboles  onMarkerClick={handleMarkerClick} /> */}
-
+          
           {opciones.find(opcion => opcion.texto === 'Ficha informativa' && opcion.seleccionada) && <MarkersInfoCards onMarkerClick={handleMarkerClick} />}
           {opciones.find(opcion => opcion.texto === 'Totem' && opcion.seleccionada) && <MarkersTotemCards onMarkerClick={handleMarkerClick} />}
           {opciones.find(opcion => opcion.texto === 'Miradores' && opcion.seleccionada) && <MarkersViewpointCards onMarkerClick={handleMarkerClick} />}

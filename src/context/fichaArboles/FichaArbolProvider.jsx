@@ -54,6 +54,7 @@ const FichaArbolProvider = ({ children }) => {
             return (data.data)
 
         } catch (error) {
+            return error.response.data.status
             console.log(error)
         }
 

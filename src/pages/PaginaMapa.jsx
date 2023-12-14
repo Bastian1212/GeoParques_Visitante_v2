@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import { useParams, Outlet } from 'react-router-dom';
 import MapaPrincipal from '../components/Mapa/MapaPrincipal';
 import Drawer from '../components/Drawer';
 import PopupHandler from '../components/Modales/PopupHandler';
+import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol';
 //
 import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 const PaginaMapa = () => {
@@ -11,7 +13,9 @@ const PaginaMapa = () => {
   const [seleccionados, setSeleccionados] = useState([]);
   const [seleccionadosSenderos , setSeleccionadosSenderos]=  useState([]);
   
-
+  const {getFichaArbolById} = useFichaArbol();
+  const { id } = useParams();
+  
   // const {filtros, setFiltros} = useConfiguracion();
   const [opciones, setOpciones] = useState([
     { id: 1, texto: 'Ficha informativa', seleccionada: true },
@@ -19,6 +23,16 @@ const PaginaMapa = () => {
     { id: 3, texto: 'Totem', seleccionada: true },
     { id: 4, texto: 'Miradores', seleccionada: true }
   ]);
+
+  const llamadaFichaArbol = () => {
+    if(id !== undefined && id !== null) {
+      getFichaArbolById(id).then(( info ) => {
+        if(info!== false )
+          openModal(info, "TreeCard");
+      });
+     
+    }
+  }
 
   const openModal = (markerInfo, markerType) => {
     setIsModalOpen(true);
@@ -65,6 +79,7 @@ const PaginaMapa = () => {
 
   // Usar useEffect para llamar a disableScroll cuando ingreses a la página del mapa
   useEffect(() => {
+    llamadaFichaArbol();
     disableScroll();
 
     // Usar el retorno de useEffect para llamar a enableScroll cuando salgas de la página del mapa
