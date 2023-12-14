@@ -45,7 +45,16 @@ const App = () => {
                           <Route path='inicio-de-sesion' element={<PaginaLogin />} />
                           <Route path='registro' element={<PaginaRegistro />} />
 
-                          <Route path="mapa" element={<PaginaMapa/>} />
+                       
+
+                          <Route path="mapa" element={<PaginaMapa />}>
+                            <Route index element={<PaginaMapa/>} />
+                            <Route path="ficha-arbol/:id" element={<PaginaMapa />} />
+   
+                          </Route>
+
+                          
+                      
                           <Route path='especies' element={<PaginaTodasEspecies />} />
                           <Route path='sugerencias' element={<PaginaSugerencias />} />
                           <Route path='qr' element={<PaginaQR />} />
