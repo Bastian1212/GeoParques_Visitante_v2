@@ -5,6 +5,12 @@ const ArbolesContext = createContext();
 const ArbolesProvider = ({ children }) => {
     // Estados básicos
     const [treesData, setTreesData] = useState([]);
+
+
+
+    const [treeDataTracker, setTreeDataTracker] = useState([]);
+    const [trackerActive, setTrackerActive] = useState(false);
+
     const [editTree, setEditTree] = useState(false);
     const [dataTreeFiltroArbol, setdataTreeFiltroArbol] = useState([]);
     // Aquí podrías agregar más estados y lógica
@@ -14,7 +20,7 @@ const ArbolesProvider = ({ children }) => {
 
     useEffect(() => {
         getTree();
-
+        
         const intervalId = setInterval(getTree, 15000);
 
         return () => clearInterval(intervalId);
@@ -43,6 +49,13 @@ const ArbolesProvider = ({ children }) => {
             console.log(error)
         }
     }
+
+
+    const  getTreedataTracker = async () => {
+        setTreeDataTracker(treesData);
+        setTrackerActive(true);
+        console.log(trackerActive)
+    }
     
 
     return (
@@ -54,7 +67,12 @@ const ArbolesProvider = ({ children }) => {
                 setEditTree,
                 dataTreeFiltroArbol,               
                 getTreeByFilterFicha,
-                setdataTreeFiltroArbol
+                setdataTreeFiltroArbol,
+                getTreedataTracker,
+                treeDataTracker,
+                trackerActive,
+                setTrackerActive,
+                setTreeDataTracker
 
                 // Aquí podrías pasar más estados y funciones como parte del contexto
             }}
