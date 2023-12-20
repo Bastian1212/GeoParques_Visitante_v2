@@ -12,6 +12,8 @@ const BuscadorMapa = () => {
     const [selecionado, setSelecionado] = useState(null);
     const [inputValue, setInputValue] = useState('');
   
+
+    //busca las especies que coincidan con lo ingresado en el buscador
     const onChange = (e) => {
       const userInput = e.target.value;
       setInputValue(userInput);
@@ -21,16 +23,15 @@ const BuscadorMapa = () => {
     }
 
 
-
+    //cuando se selecciona una especie en la lista del buscador
     const handleClick = (e) => {
-        console.log(e)
         setInputValue(e.binomialName);
         setFilteredSuggestions([]);
         setSelecionado(e);
     }
 
+    // realiza la busqueda de la especie seleccionada. Ademas de validar que se haya seleccionado una especie
     const handleClickBusqueda = (e) => {
-
         if (inputValue !== '' && selecionado !== null ) {
             getTreeByFilterFicha(selecionado._id);
             setOpcionArbolesFiltroFicha(true);
