@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import fs from 'fs';
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import dotenv from 'dotenv';
@@ -40,6 +41,10 @@ export default defineConfig({
     })
   ],
   server :{
+    https: {
+      key: fs.readFileSync('/Users/basti/mkcert/192.168.191.100-key.pem'),
+      cert: fs.readFileSync('/Users/basti/mkcert/192.168.191.100.pem'),
+    },
     host: process.env.VITE_APP_HOST,
     port: process.env.VITE_APP_PORT,
   },

@@ -6,6 +6,9 @@ export default {
   theme: {
     extend: {},
   },
+  // daisyui: {
+  //   themes: ["light",  "cupcake"],
+  // },
   plugins: [require('flowbite/plugin'), require("daisyui")],
 }
 

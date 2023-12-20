@@ -1,0 +1,69 @@
+import React, { useState } from 'react';
+import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol';
+import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
+import useArboles from '../../hooks/Arboles/useArboles';
+const BuscadorMapa = () => {
+   
+    const  {fichaArbolData} = useFichaArbol();
+    const {getTreeByFilterFicha} = useArboles();
+    const {setOpcionArbolesFiltroFicha} = useConfiguracion();
+    
+    const [filteredSuggestions, setFilteredSuggestions] = useState([]);
+    const [selecionado, setSelecionado] = useState(null);
+    const [inputValue, setInputValue] = useState('');
+  
+    const onChange = (e) => {
+      const userInput = e.target.value;
+      setInputValue(userInput);
+      setFilteredSuggestions(fichaArbolData.filter(
+        (suggestion) => suggestion.binomialName.toLowerCase().indexOf(userInput.toLowerCase()) > -1
+      ));
+    }
+
+
+
+    const handleClick = (e) => {
+        console.log(e)
+        setInputValue(e.binomialName);
+        setFilteredSuggestions([]);
+        setSelecionado(e);
+    }
+
+    const handleClickBusqueda = (e) => {
+
+        if (inputValue !== '' && selecionado !== null ) {
+            getTreeByFilterFicha(selecionado._id);
+            setOpcionArbolesFiltroFicha(true);
+            setInputValue('');
+        }
+    }
+
+    
+    return ( 
+        <div className="relative">
+  <input
+    type="text"
+    value={inputValue}
+    onChange={onChange}
+    className="border border-gray-300 rounded-full py-2 pl-4 pr-10 block w-full focus:outline-none focus:border-green-500"
+    placeholder="Buscador especie..."
+  />
+  <button className="absolute right-0 top-0 mt-2 mr-2" onClick={() => handleClickBusqueda()}>
+    <svg className="h-6 w-6 text-gray-600" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+      <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+    </svg>
+  </button>
+  {filteredSuggestions.length > 0 && inputValue !== '' && (
+    <ul className="absolute z-10 left-0 right-0 mt-1 rounded-md bg-white shadow-lg border border-gray-300 overflow-auto max-h-60">
+  {filteredSuggestions.map((suggestion, index) => (
+    <li key={index} className="px-4 py-2 hover:bg-gray-100 cursor-pointer" onClick={() =>handleClick(suggestion)} >
+      {suggestion.binomialName}
+    </li>
+  ))}
+</ul>
+  )}
+</div>
+      );
+}
+
+export default BuscadorMapa

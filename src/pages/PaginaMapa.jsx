@@ -6,6 +6,8 @@ import PopupHandler from '../components/Modales/PopupHandler';
 import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol';
 //
 import useConfiguracion from '../hooks/configuracion/useConfiguracion';
+
+import LocateControl from '../components/Mapa/LocateControl';
 const PaginaMapa = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalInfo, setModalInfo] = useState(null);

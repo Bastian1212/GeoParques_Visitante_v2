@@ -7,7 +7,7 @@ import TreeIcon from '../Iconos/TreeIcon'
 import { info } from 'autoprefixer'
 const MarkersArboles = ({onMarkerClick}) => {
  
-    const {treesData, dataTreeFiltroArbol , treeDataTracker  } = useArboles();
+    const {treesData, dataTreeFiltroArbol , treeDataTracker, trackerActive  } = useArboles();
     const {opcionArbolesFiltroFicha} = useConfiguracion();
     const {getFichaArbolById} = useFichaArbol();
     
@@ -19,8 +19,8 @@ const MarkersArboles = ({onMarkerClick}) => {
         
 
       }
-    // const data = opcionArbolesFiltroFicha ? dataTreeFiltroArbol : treesData;
-    const data = treeDataTracker;
+    const data = opcionArbolesFiltroFicha ? dataTreeFiltroArbol : treesData;
+    // const data =  trackerActive ? treeDataTracker : treesData;
     const markers = data.map((info) =>(
         
         <Marker  
