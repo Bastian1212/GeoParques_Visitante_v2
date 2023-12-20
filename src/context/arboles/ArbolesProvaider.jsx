@@ -1,5 +1,6 @@
 import { useState,  useEffect ,createContext } from "react";
 import clientAxios from "../../config/ClienteAxios";
+import L from 'leaflet';
 const ArbolesContext = createContext();
 
 const ArbolesProvider = ({ children }) => {
@@ -9,7 +10,7 @@ const ArbolesProvider = ({ children }) => {
 
 
     const [treeDataTracker, setTreeDataTracker] = useState([]);
-    const [trackerActive, setTrackerActive] = useState(false);
+   
 
     const [editTree, setEditTree] = useState(false);
     const [dataTreeFiltroArbol, setdataTreeFiltroArbol] = useState([]);
@@ -56,6 +57,30 @@ const ArbolesProvider = ({ children }) => {
         setTrackerActive(true);
         console.log(trackerActive)
     }
+
+    const filterArbolesByTrack = (latVisintante, lngVisitante) => {
+
+    
+    
+        const userLocation = L.latLng(latVisintante, lngVisitante);
+        console.log(latVisintante, lngVisitante)
+        console.log(treesData)
+        const datafilter = treesData.filter(tree => {
+          let marcadorPosicion = L.latLng(tree.geometry.coordinates[1], tree.geometry.coordinates[0]);
+          
+          return userLocation.distanceTo(marcadorPosicion) <= 100;
+        })
+        console.log(datafilter)
+        setTreeDataTracker(
+          datafilter
+        )
+    
+        
+    
+    
+      
+      }
+    
     
 
     return (
@@ -70,9 +95,8 @@ const ArbolesProvider = ({ children }) => {
                 setdataTreeFiltroArbol,
                 getTreedataTracker,
                 treeDataTracker,
-                trackerActive,
-                setTrackerActive,
-                setTreeDataTracker
+                setTreeDataTracker,
+                filterArbolesByTrack
 
                 // Aquí podrías pasar más estados y funciones como parte del contexto
             }}

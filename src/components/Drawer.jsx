@@ -1,13 +1,28 @@
 import React, { useState } from 'react';
 import OpcionMarcadores from './OpcionMarcadores/OpcionMarcadores';
+import BuscadorMapa from './buscador/BuscadorMapa';
+
+import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 
 const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpciones}) => {
+
+
+
+  const { activateGeoProximidad , setActivateGeoProximidad , setTrackerActive} = useConfiguracion();
+
   // Función para manejar el cambio de selección
   const handleSelectionChange = id => {
     setOpciones(opciones.map(opcion => 
       opcion.id === id ? { ...opcion, seleccionada: !opcion.seleccionada } : opcion
     ));
   };
+
+  const handleGeoProximidad = () => {
+    setActivateGeoProximidad(!activateGeoProximidad);
+    setTrackerActive(false);
+
+  }
+
 
   return (
     <div>
@@ -20,10 +35,17 @@ const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpcio
           <label htmlFor="my-drawer" aria-label="close sidebar" className="drawer-overlay" onClick={toggleDrawer}></label>
           <ul className="menu p-4 w-80 min-h-full bg-white text-base-content"> {/* Añadido mt-16 para margen superior */}
           <div className='mt-16'>
+
+      
+            <BuscadorMapa />
+          
+          <hr class="my-4 border-green-500 border-opacity-25" /> {/* Este es el separador */}
+
               {/* Sidebar content here */}
               {opciones.map((opcion, index) => (
                 <li key={opcion.id} className="my-2  ">
                   <OpcionMarcadores
+                    key={index}
                     opcion={opcion.texto}
                     seleccionada={opcion.seleccionada}
                     onClick={() => handleSelectionChange(opcion.id)}
@@ -31,6 +53,14 @@ const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpcio
                 </li>
               ))}
             </div>
+            <hr class="my-4 border-green-500 border-opacity-25" /> {/* Este es el separador */}
+
+            <button 
+                onClick={() => handleGeoProximidad()}
+                className={`btn btn-xs sm:btn-sm md:btn-md lg:btn-lg ${activateGeoProximidad ? 'bg-yellow-600' : 'bg-green-500'} text-white`}
+            >
+                {activateGeoProximidad ? 'Detener GeoProximidad' : 'Iniciar GeoProximidad'}
+              </button>
           </ul>
         </div>
       </div>
