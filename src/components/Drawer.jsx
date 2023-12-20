@@ -1,13 +1,28 @@
 import React, { useState } from 'react';
 import OpcionMarcadores from './OpcionMarcadores/OpcionMarcadores';
 import BuscadorMapa from './buscador/BuscadorMapa';
+
+import useConfiguracion from '../hooks/configuracion/useConfiguracion';
+
 const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpciones}) => {
+
+
+
+  const { activateGeoProximidad , setActivateGeoProximidad , setTrackerActive} = useConfiguracion();
+
   // Función para manejar el cambio de selección
   const handleSelectionChange = id => {
     setOpciones(opciones.map(opcion => 
       opcion.id === id ? { ...opcion, seleccionada: !opcion.seleccionada } : opcion
     ));
   };
+
+  const handleGeoProximidad = () => {
+    setActivateGeoProximidad(!activateGeoProximidad);
+    setTrackerActive(false);
+
+  }
+
 
   return (
     <div>
@@ -40,7 +55,12 @@ const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpcio
             </div>
             <hr class="my-4 border-green-500 border-opacity-25" /> {/* Este es el separador */}
 
-            <button class="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg bg-green-500 text-white">GeoProximidad</button>
+            <button 
+                onClick={() => handleGeoProximidad()}
+                className={`btn btn-xs sm:btn-sm md:btn-md lg:btn-lg ${activateGeoProximidad ? 'bg-yellow-600' : 'bg-green-500'} text-white`}
+            >
+                {activateGeoProximidad ? 'Detener GeoProximidad' : 'Iniciar GeoProximidad'}
+              </button>
           </ul>
         </div>
       </div>

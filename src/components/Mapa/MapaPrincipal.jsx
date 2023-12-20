@@ -57,8 +57,8 @@ import useArboles from '../../hooks/Arboles/useArboles';
 const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, toggleDrawer, opciones  }) => {
     const center = [-39.804092305408524, -73.25013058088139]; // Coordenadas iniciales del centro del mapa
 
-    const  {opcionArbolesFiltroFicha , setOpcionArbolesFiltroFicha} = useConfiguracion();
-    const {setdataTreeFiltroArbol , getTreedataTracker , setTreeDataTracker, treeDataTracker, treesData , trackerActive, setTrackerActive , filterArbolesByTrack} = useArboles();
+    const  {opcionArbolesFiltroFicha , setOpcionArbolesFiltroFicha, activateGeoProximidad,  trackerActive, setTrackerActive } = useConfiguracion();
+    const {setdataTreeFiltroArbol , getTreedataTracker , setTreeDataTracker, treeDataTracker, treesData , filterArbolesByTrack} = useArboles();
     const handleMarkerClick = (markerInfo, markerType) => {
       openModal(markerInfo, markerType);
     }
@@ -209,6 +209,8 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
               
             </>
           )}
+
+          {activateGeoProximidad ? <LocateControlWrapper /> : null } 
           {/* <LocateControlWrapper /> */}
         
           <div className="button-container">

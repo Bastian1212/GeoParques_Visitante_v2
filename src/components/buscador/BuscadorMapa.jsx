@@ -6,7 +6,7 @@ const BuscadorMapa = () => {
    
     const  {fichaArbolData} = useFichaArbol();
     const {getTreeByFilterFicha} = useArboles();
-    const {setOpcionArbolesFiltroFicha} = useConfiguracion();
+    const {setOpcionArbolesFiltroFicha, setTipoDeDataMapa} = useConfiguracion();
     
     const [filteredSuggestions, setFilteredSuggestions] = useState([]);
     const [selecionado, setSelecionado] = useState(null);
@@ -35,6 +35,7 @@ const BuscadorMapa = () => {
         if (inputValue !== '' && selecionado !== null ) {
             getTreeByFilterFicha(selecionado._id);
             setOpcionArbolesFiltroFicha(true);
+            setTipoDeDataMapa("data_filtrada_buscador");
             setInputValue('');
         }
     }

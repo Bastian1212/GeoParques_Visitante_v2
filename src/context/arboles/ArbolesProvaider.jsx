@@ -10,7 +10,7 @@ const ArbolesProvider = ({ children }) => {
 
 
     const [treeDataTracker, setTreeDataTracker] = useState([]);
-    const [trackerActive, setTrackerActive] = useState(false);
+   
 
     const [editTree, setEditTree] = useState(false);
     const [dataTreeFiltroArbol, setdataTreeFiltroArbol] = useState([]);
@@ -95,8 +95,6 @@ const ArbolesProvider = ({ children }) => {
                 setdataTreeFiltroArbol,
                 getTreedataTracker,
                 treeDataTracker,
-                trackerActive,
-                setTrackerActive,
                 setTreeDataTracker,
                 filterArbolesByTrack
 
