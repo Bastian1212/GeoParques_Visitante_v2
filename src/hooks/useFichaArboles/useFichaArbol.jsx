@@ -5,4 +5,4 @@ const useFichaArbol = () => {
     return useContext(FichaArbolContext);
 }
 
-export default useFichaArbol
+export default useFichaArbol;

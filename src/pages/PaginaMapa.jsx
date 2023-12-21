@@ -6,7 +6,7 @@ import PopupHandler from '../components/Modales/PopupHandler';
 import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol';
 //
 import useConfiguracion from '../hooks/configuracion/useConfiguracion';
-
+import DetalleCantidadArbol from '../components/Mapa/DetalleCantidadArbol';
 import LocateControl from '../components/Mapa/LocateControl';
 const PaginaMapa = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -100,6 +100,7 @@ const PaginaMapa = () => {
       </div>
       <Drawer isDrawerOpen={isDrawerOpen} toggleDrawer={toggleDrawer}  opciones={opciones}  setOpciones ={setOpciones} className=""  />
       {isModalOpen && <PopupHandler type={modalType} info={modalInfo} isOpen={isModalOpen} closePopup={closeModal} />}
+      
     </div>
   );
 }  

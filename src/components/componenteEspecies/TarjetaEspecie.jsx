@@ -4,13 +4,19 @@ import { useNavigate } from 'react-router-dom';
 import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol';
 import useArboles from '../../hooks/Arboles/useArboles';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
+import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 export const TarjetaEspecie = ({especieData}) => {
+    
     const {getTreeByFilterFicha} = useArboles();
     const {openModalI} = useFichaArbol();
     const {setOpcionArbolesFiltroFicha} = useConfiguracion();
+    const {postTackVistaEspecies} = useSistemaTrack();
 
     const handleClick = () => {
         openModalI(especieData, "TreeCard" );
+        postTackVistaEspecies(especieData);
+       
+        
        
     }
 
