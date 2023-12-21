@@ -5,7 +5,7 @@ import L from 'leaflet';
 import 'leaflet.locatecontrol/dist/L.Control.Locate.min.css';
 import 'leaflet.locatecontrol';
 
-
+import DetalleCantidadArbol from './DetalleCantidadArbol';
 import Locate from "leaflet.locatecontrol";
 
 import LocateControl from './LocateControl';
@@ -229,9 +229,11 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
                 <i class='bx  bx-xs bx-map-pin'></i>
               </button>
             )}
+            
           </div>
           {/* <LocateControl trackerActive={trackerActive}  setTrackerActive={setTrackerActive}   /> */}
           {/* <LocateControl2/>  */}
+
         </MapContainer>
       </div>
     );

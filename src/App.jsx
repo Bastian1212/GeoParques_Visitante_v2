@@ -29,6 +29,7 @@ import { FichaArbolProvider } from './context/fichaArboles/FichaArbolProvider'
 import { ConfiguracionProvaider } from './context/configuracion/ConfiguracionProvaider'
 import { MiradorProvider } from './context/mirador/MiradorProvaider'
 import { TotemProvider } from './context/totem/TotemProvaider'
+import { SistemaTrackProvider } from './context/sistemaTrack/SistemaTrackProvaider'
 
 const App = () => {
   return (
@@ -39,6 +40,7 @@ const App = () => {
             <ConfiguracionProvaider>
               <MiradorProvider>
                 <TotemProvider>
+                  <SistemaTrackProvider>
                     <Routes>
                         <Route path='/' element={<LayoutsPrincipal/>}>
                           <Route index element={<PaginaIncial />} />
@@ -65,6 +67,7 @@ const App = () => {
 
                         </Route>
                     </Routes>
+                  </SistemaTrackProvider>
                 </TotemProvider>
               </MiradorProvider>
               </ConfiguracionProvaider>
