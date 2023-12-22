@@ -4,10 +4,13 @@ import { Marker } from 'react-leaflet'
 import YellowIcon from '../Iconos/YellowIcon'
 import useTotem from '../../hooks/totem/useTotem'
 
-const MarkersTotemCards = ({onMarkerClick}) => {
+import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 
+const MarkersTotemCards = ({onMarkerClick}) => {
+  const {postTackProximidadMapa} = useSistemaTrack();
   const handleMarkerClick = (markerInfo, markerType) =>   {
     onMarkerClick(markerInfo, markerType);
+    postTackProximidadMapa("Totem",markerInfo);
   }
 
   const {totemData} = useTotem();

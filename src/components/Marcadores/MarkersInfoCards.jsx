@@ -3,15 +3,18 @@ import { Marker } from 'react-leaflet'
 
 
 import RedIcon from '../Iconos/RedIcon'
+import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 import useFichaInformativa from '../../hooks/fichaInformativa/useFichaInformativa';
 
 const MarkersInfoCards = ({onMarkerClick}) => {
+  const {fichaInformativaData} = useFichaInformativa();
+  const {postTackProximidadMapa} = useSistemaTrack();
 
   const handleMarkerClick = (markerInfo, markerType) =>   {
     onMarkerClick(markerInfo, markerType);
+    postTackProximidadMapa("Ficha_Informativa",markerInfo);å
   }
 
-  const {fichaInformativaData} = useFichaInformativa();
 
 
   // Markers contiene todos marcadores posibles que se puedan crear con Info.

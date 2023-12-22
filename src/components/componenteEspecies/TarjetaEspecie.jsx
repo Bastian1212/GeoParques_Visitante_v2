@@ -14,7 +14,7 @@ export const TarjetaEspecie = ({especieData}) => {
 
     const handleClick = () => {
         openModalI(especieData, "TreeCard" );
-        postTackVistaEspecies(especieData);
+        // postTackVistaEspecies(especieData);
        
         
        

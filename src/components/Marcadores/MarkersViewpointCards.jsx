@@ -2,11 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Marker } from 'react-leaflet'
 import BlueIcon from '../Iconos/BlueIcon'
 import useMirador from '../../hooks/mirador/useMirador';
-
+import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 const MarkersViewpointCards = ({onMarkerClick}) => {
-
+  const {postTackProximidadMapa} = useSistemaTrack();
   const handleMarkerClick = (markerInfo, markerType) =>   {
     onMarkerClick(markerInfo, markerType);
+    postTackProximidadMapa("Mirador",markerInfo);
   }
 
   const {viewpointData} = useMirador();
