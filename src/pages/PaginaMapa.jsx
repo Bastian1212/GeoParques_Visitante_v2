@@ -8,6 +8,7 @@ import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol';
 import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 import DetalleCantidadArbol from '../components/Mapa/DetalleCantidadArbol';
 import LocateControl from '../components/Mapa/LocateControl';
+import useSistemaTrack from '../hooks/sistemaTrack/useSistemaTrack';
 const PaginaMapa = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalInfo, setModalInfo] = useState(null);
@@ -16,7 +17,10 @@ const PaginaMapa = () => {
   const [seleccionadosSenderos , setSeleccionadosSenderos]=  useState([]);
   
   const {getFichaArbolById} = useFichaArbol();
+  const {} = useConfiguracion();
+  const {QRActivate , postTackQR} = useSistemaTrack();
   const { id } = useParams();
+
   
   // const {filtros, setFiltros} = useConfiguracion();
   const [opciones, setOpciones] = useState([
@@ -31,7 +35,12 @@ const PaginaMapa = () => {
       getFichaArbolById(id).then(( info ) => {
         if(info!== false )
           openModal(info, "TreeCard");
+          if (QRActivate){  
+            postTackQR("Ficha_Arbol",info);
+          }
+          
       });
+
      
     }
   }
