@@ -3,6 +3,9 @@ import clienteAxiosBackVisitante from "../../config/clienteAxiosBackVisitante";
 
 import Geoposicion from "../../helpers/Geoposicion";
 
+import Cookies from 'js-cookie';
+import { v4 as uuidv4 } from 'uuid';
+
 const SistemaTrackContext = createContext();
 
 
@@ -11,6 +14,21 @@ const SistemaTrackProvider = ({ children }) => {
 
     const [usuario, setUsuario] = useState("anonimo");
     // const [latlog, setLatlog] = useState({});
+
+
+
+    useEffect(() => {
+        getOrCreateUserId();
+    }, [])
+
+    const getOrCreateUserId = () => {
+        let userId = Cookies.get('userId');
+        if (!userId) {
+          userId = uuidv4();
+          Cookies.set('userId', userId, { expires: 7 }); // Expira en 7 días, por ejemplo
+        }
+        setUsuario(userId);
+      };
 
 
 
