@@ -3,19 +3,22 @@ import { Marker } from 'react-leaflet'
 import useArboles from '../../hooks/Arboles/useArboles'
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion'
 import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol'
+import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack'
 import TreeIcon from '../Iconos/TreeIcon'
 import { info } from 'autoprefixer'
 const MarkersArboles = ({onMarkerClick}) => {
  
     const {treesData, dataTreeFiltroArbol , treeDataTracker, tipoDeDataMapa  } = useArboles();
     const {opcionArbolesFiltroFicha , setTrackerActive  , trackerActive } = useConfiguracion();
+    const {postTackProximidadMapa} = useSistemaTrack();
     const {getFichaArbolById} = useFichaArbol();
     
     const handleMarkerClick = (markerInfo, markerType, idTreeCard) =>   {
-        console.log(idTreeCard)
+    
         getFichaArbolById(idTreeCard).then(( info ) => {
             onMarkerClick(info, markerType);
         })
+        postTackProximidadMapa("Ficha_Arbol",markerInfo);
         
 
       }

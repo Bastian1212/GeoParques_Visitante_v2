@@ -55,6 +55,49 @@ const SistemaTrackProvider = ({ children }) => {
         }
     } 
 
+
+    const postTackProximidadMapa = async (tipoFicha ,contenidoFicha) => {
+
+        let latlog = null; 
+        await Geoposicion.obtenerPosicionFormateada().then((data) => {    
+            
+            latlog = data;
+           
+        })
+
+        // const data = {
+        //     origen: "Geoparques",
+        //     fuente: "Geoparques_ListaExpecies",
+        //     contenido : {
+        //         idUsuario: usuario,
+        //         tipoHito: "Ficha_Arbol",
+        //         ficha : contenidoFicha,
+        //         geometry : latlog
+
+        //     }
+        // }
+
+        try {   
+     
+            const {data1} = await clienteAxiosBackVisitante.post("/track-sistema/", { 
+                origen: "Geoparques",
+            fuente: "Geoparques_Proximidad",
+            contenido : {
+                idUsuario: usuario,
+                tipoHito: tipoFicha,
+                ficha : contenidoFicha,
+                geometry : latlog
+
+            }
+                
+            })
+          
+        }catch (error) {
+            console.log(error)
+        }
+
+    }
+
         
 
 
@@ -65,6 +108,7 @@ const SistemaTrackProvider = ({ children }) => {
         value={{
             usuario,
             postTackVistaEspecies,
+            postTackProximidadMapa
             
 
         }}
