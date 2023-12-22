@@ -4,11 +4,12 @@ import { useNavigate } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
 import { configToast } from '../../helpers/ConfigToast';
 import { ToastContainer, toast } from 'react-toastify';
+import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 
 const QrScan = ({avsioErrorCodigoQR}) => {
         const navigate = useNavigate();
         const [qrCode, setQrCode] = useState('');
-      
+        const {setQRActivate} = useSistemaTrack();
         const handleScan = (result) => {
             if (result) {
               setQrCode(result.text); // Asumiendo que 'text' es la propiedad que contiene la cadena del código QR
@@ -19,6 +20,8 @@ const QrScan = ({avsioErrorCodigoQR}) => {
                 avsioErrorCodigoQR();
                 return;
               }
+              setQRActivate(true);
+               
                navigate(ruta);
             }
         };

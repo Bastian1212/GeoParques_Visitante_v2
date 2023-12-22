@@ -14,7 +14,7 @@ export const TarjetaEspecie = ({especieData}) => {
 
     const handleClick = () => {
         openModalI(especieData, "TreeCard" );
-        // postTackVistaEspecies(especieData);
+        postTackVistaEspecies(especieData);
        
         
        
@@ -24,7 +24,7 @@ export const TarjetaEspecie = ({especieData}) => {
  
     const handleMapClick = () => {
         console.log(especieData._id)
-        getTreeByFilterFicha(especieData._id);
+        getTreeByFilterFicha(especieData._id); 
         setOpcionArbolesFiltroFicha(true);
 
         navigate("/mapa");

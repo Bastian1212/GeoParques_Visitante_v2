@@ -12,6 +12,7 @@ const SistemaTrackContext = createContext();
 
 const SistemaTrackProvider = ({ children }) => {
 
+    const [QRActivate, setQRActivate] = useState(false);
     const [usuario, setUsuario] = useState("anonimo");
     // const [latlog, setLatlog] = useState({});
 
@@ -25,7 +26,7 @@ const SistemaTrackProvider = ({ children }) => {
         let userId = Cookies.get('userId');
         if (!userId) {
           userId = uuidv4();
-          Cookies.set('userId', userId, { expires: 7 }); // Expira en 7 días, por ejemplo
+          Cookies.set('userId', userId, { expires: 7 }); // Expira en 7 días
         }
         setUsuario(userId);
       };
@@ -116,6 +117,52 @@ const SistemaTrackProvider = ({ children }) => {
 
     }
 
+
+    const postTackQR= async (tipoFicha ,contenidoFicha) => {
+            
+            let latlog = null; 
+            await Geoposicion.obtenerPosicionFormateada().then((data) => {    
+                
+                latlog = data;
+            
+            })
+    
+            // const data = {
+            //     origen: "Geoparques",
+            //     fuente: "Geoparques_ListaExpecies",
+            //     contenido : {
+            //         idUsuario: usuario,
+            //         tipoHito: "Ficha_Arbol",
+            //         ficha : contenidoFicha,
+            //         geometry : latlog
+    
+            //     }
+            // }
+    
+            try {   
+        
+                const {data1} = await clienteAxiosBackVisitante.post("/track-sistema/", { 
+                    origen: "Geoparques",
+                fuente: "Geoparques_QR",
+                contenido : {
+                    idUsuario: usuario,
+                    tipoHito: tipoFicha,
+                    ficha : contenidoFicha,
+                    geometry : latlog
+    
+                }
+                    
+                })
+                
+            
+            }catch (error) {
+                console.log(error)
+
+            }
+            setQRActivate(false);   
+    
+        }
+
         
 
 
@@ -126,7 +173,10 @@ const SistemaTrackProvider = ({ children }) => {
         value={{
             usuario,
             postTackVistaEspecies,
-            postTackProximidadMapa
+            postTackProximidadMapa,
+            setQRActivate,
+            QRActivate,
+            postTackQR
             
 
         }}
