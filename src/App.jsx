@@ -34,13 +34,14 @@ import { SistemaTrackProvider } from './context/sistemaTrack/SistemaTrackProvaid
 const App = () => {
   return (
     <BrowserRouter>
+     <SistemaTrackProvider>
       <FichaInformativaProvider>
         <ArbolesProvider>
           <FichaArbolProvider>
             <ConfiguracionProvaider>
               <MiradorProvider>
                 <TotemProvider>
-                  <SistemaTrackProvider>
+                 
                     <Routes>
                         <Route path='/' element={<LayoutsPrincipal/>}>
                           <Route index element={<PaginaIncial />} />
@@ -67,13 +68,14 @@ const App = () => {
 
                         </Route>
                     </Routes>
-                  </SistemaTrackProvider>
+                  
                 </TotemProvider>
               </MiradorProvider>
               </ConfiguracionProvaider>
           </FichaArbolProvider>
         </ArbolesProvider>
       </FichaInformativaProvider>
+      </SistemaTrackProvider>
     </BrowserRouter>
   )
 }

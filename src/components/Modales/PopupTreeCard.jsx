@@ -100,14 +100,20 @@ const annexes = (info) => {
 const PopupTreeCard = ({ info }) => {
 
 
-    const {setIdFichaReporteProblema, setReporteProblemaActivate, idArbolReporteProblema} = useConfiguracion(); 
+    const { setReporteProblemaActivate, idArbolReporteProblema ,setDataFichaReporteProblema} = useConfiguracion(); 
     const reportarProblema = () => {
         
         console.log(info._id)
 
-        setIdFichaReporteProblema(info._id)
+        
         setReporteProblemaActivate(true)
+        
+        setDataFichaReporteProblema({
+            _idFicha : info._id,
+            nombreCientifico : info.binomialName,
+        })
         console.log(idArbolReporteProblema)
+
         document.getElementById('my_modal_5').showModal()
     }
     // Crea un Popup/Modal de tipo "Carta de Arbol".
