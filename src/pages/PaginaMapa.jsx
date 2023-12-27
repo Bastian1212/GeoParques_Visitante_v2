@@ -4,6 +4,7 @@ import MapaPrincipal from '../components/Mapa/MapaPrincipal';
 import Drawer from '../components/Drawer';
 import PopupHandler from '../components/Modales/PopupHandler';
 import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol';
+import ModalReporteVisitante from '../components/Modales/ModalReporteVisitante';
 //
 import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 import DetalleCantidadArbol from '../components/Mapa/DetalleCantidadArbol';
@@ -109,7 +110,7 @@ const PaginaMapa = () => {
       </div>
       <Drawer isDrawerOpen={isDrawerOpen} toggleDrawer={toggleDrawer}  opciones={opciones}  setOpciones ={setOpciones} className=""  />
       {isModalOpen && <PopupHandler type={modalType} info={modalInfo} isOpen={isModalOpen} closePopup={closeModal} />}
-      
+      <ModalReporteVisitante />
     </div>
   );
 }  

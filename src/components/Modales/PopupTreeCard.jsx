@@ -1,6 +1,6 @@
 import React from 'react'
 
-
+import useConfiguracion from '../../hooks/configuracion/useConfiguracion'
 const otherNames = (info) => {
 
     const count = info.commonName.length
@@ -98,6 +98,27 @@ const annexes = (info) => {
 
 
 const PopupTreeCard = ({ info }) => {
+
+
+    const { setReporteProblemaActivate, idArbolReporteProblema ,setDataFichaReporteProblema} = useConfiguracion(); 
+    const reportarProblema = () => {
+        
+        console.log(info._id)
+
+        
+        setReporteProblemaActivate(true)
+        
+        setDataFichaReporteProblema({
+            _idFicha : info._id,
+            nombreCientifico : info.binomialName,
+        })
+        console.log(idArbolReporteProblema)
+
+        document.getElementById('my_modal_5').showModal()
+    }
+    // Crea un Popup/Modal de tipo "Carta de Arbol".
+
+    // Resto del código...
     // Crea un Popup/Modal de tipo "Carta de Arbol".
 
     return (
@@ -110,8 +131,14 @@ const PopupTreeCard = ({ info }) => {
             <div class="relative flex w-full items-center overflow-hidden rounded-bl-lg rounded-br-lg bg-white px-4 pb-8 pt-14 shadow-2xl outline-double outline-green-500 sm:px-6 sm:pt-8 md:p-6 lg:p-8">
                 <div class="grid w-full grid-cols-1 items-start gap-x-6 gap-y-8 sm:grid-cols-12 lg:gap-x-8">
                     <div class="aspect-h-3 aspect-w-2 overflow-hidden rounded-lg bg-gray-100 sm:col-span-4 lg:col-span-5">
-                        <img src={info.images[0]} alt="Imagen informativa." class="object-cover object-center" />
-                    </div>
+                            <img src={info.images[0]} alt="Imagen informativa." class="object-cover object-center" />
+                            <button className="inline-flex items-center font-semibold transition-colors duration-200 text-deep-purple-accent-400 hover:text-deep-purple-800 mt-2  text-center" data-toggle="modal" data-target="#exampleModal"  onClick={() => reportarProblema()}>
+                                  ¿Quieres reportar un problema?
+                                <svg className="inline-block w-3 ml-2" fill="currentColor" viewBox="0 0 12 12">
+                                    <path d="M9.707,5.293l-5-5A1,1,0,0,0,3.293,1.707L7.586,6,3.293,10.293a1,1,0,1,0,1.414,1.414l5-5A1,1,0,0,0,9.707,5.293Z" />
+                                </svg>
+                            </button>
+                        </div>
                     <div class="sm:col-span-8 lg:col-span-7">
                         <h2 class="align-center text-2xl font-bold text-gray-900 sm:pr-12">{info.commonName[0]}</h2>
 

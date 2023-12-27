@@ -1,23 +1,27 @@
 import React, { useState, createContext, useEffect } from 'react';
 import clienteAxiosBackVisitante from '../../config/clienteAxiosBackVisitante';
+import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
+import Geoposicion from '../../helpers/Geoposicion';
 // Creación del contexto
 const ConfiguracionContext = createContext();
 
 const ConfiguracionProvaider = ({ children }) => {
+    
     // Estados para las configuraciones
     const [configuracion, setConfiguracion] = useState({});
 
     const [filtros, setFiltros] = useState([]); 
-
-
     const [opcionArbolesFiltroFicha, setOpcionArbolesFiltroFicha] = useState(false);
 
+
+// -----------------------------Sugerencias----------------------------------------------
     const [correoPersona, setCorreoPersona] = useState("");
     const [gustoExperienciaGeoParques, setGustoExperienciaGeoParques] = useState(null);
     const [gustoParque, setGustoParque] = useState(null);  
     const [opinion, setOpinoion] = useState("");
 
 
+    //-----------------------------Geolocalizacion----------------------------------------------
     // para activar la geolocalizacion del usuario, en donde se muestran las esepcies mas cercanas a el (100 metrod a la redonda)
     const [activateGeoProximidad, setActivateGeoProximidad] = useState(false);
     const [trackerActive, setTrackerActive] = useState(false);
@@ -30,6 +34,19 @@ const ConfiguracionProvaider = ({ children }) => {
 
     // se inicualiza con data_inicial_mapa
     const [tipoDeDataMapa, setTipoDeDataMapa] = useState("data_inicial_mapa");
+
+
+
+    //-----------------------------Reporte de problemas----------------------------------------------
+    const [reporteProblemaActivate , setReporteProblemaActivate] = useState(false);
+    const [dataFichaReporteProblema , setDataFichaReporteProblema] = useState(null);
+    const [dataArbolReporteProblema , setDataArbolReporteProblema] = useState(null);
+    const [idArbolReporteProblema , setIdArbolReporteProblema] = useState(null);
+    const [idFichaReporteProblema , setIdFichaReporteProblema] = useState(null);
+    const [descripcionReporteProblema , setDescripcionReporteProblema] = useState(""); 
+    const [seleccionReporte, setSeleccionReporte] = useState([]);
+
+    const {usuario} = useSistemaTrack();
 
 
     // Ejemplo de función para actualizar la configuración
@@ -67,6 +84,48 @@ const ConfiguracionProvaider = ({ children }) => {
     },[])
 
 
+    const postReporteProblema = async () => {
+
+        let latlog = null; 
+        await Geoposicion.obtenerPosicionFormateada().then((data) => {    
+            
+            latlog = data;
+           
+        })
+
+
+        try {
+            const {data} = await clienteAxiosBackVisitante.post("/reporte-fallo-visitante", 
+            {
+                tipoReporte: seleccionReporte,
+                idUsuario: usuario,
+                descripcion: descripcionReporteProblema,
+                tipoHito: "Ficha_Arbol",
+                hito: {
+                    nombre: dataFichaReporteProblema.binomialName,
+                    posicionHito: dataArbolReporteProblema.geometry,
+                    _idHito: dataFichaReporteProblema._idFicha,
+                    _idArbol:  dataArbolReporteProblema._id
+                },
+                posicionVisitante: latlog
+             
+                
+               
+            });
+            // setDescripcionReporteProblema("")
+            // setReporteProblemaActivate(false);
+            // setDataArbolReporteProblema(null);
+            // setDataFichaReporteProblema(null);
+
+            return data.status;
+            
+        } catch (error) {
+            return error.response.data.status;
+        }
+        
+    }
+
+
     // Otras funciones y estados que necesites
 
     return (
@@ -92,7 +151,22 @@ const ConfiguracionProvaider = ({ children }) => {
             tipoDeDataMapa,
             setTipoDeDataMapa, 
             trackerActive,
-            setTrackerActive
+            setTrackerActive,
+            setReporteProblemaActivate,
+            setIdFichaReporteProblema, 
+            setIdArbolReporteProblema,
+            reporteProblemaActivate,
+            idArbolReporteProblema,
+            idFichaReporteProblema,
+            seleccionReporte,
+            setSeleccionReporte,
+            descripcionReporteProblema,
+            setDescripcionReporteProblema, 
+            setDataFichaReporteProblema, 
+            setDataArbolReporteProblema, 
+            postReporteProblema
+
+
 
 
         }}>
