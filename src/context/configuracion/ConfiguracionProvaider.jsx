@@ -32,6 +32,13 @@ const ConfiguracionProvaider = ({ children }) => {
     const [tipoDeDataMapa, setTipoDeDataMapa] = useState("data_inicial_mapa");
 
 
+
+
+    const [reporteProblemaActivate , setReporteProblemaActivate] = useState(false);
+    const [idArbolReporteProblema , setIdArbolReporteProblema] = useState(null);
+    const [idFichaReporteProblema , setIdFichaReporteProblema] = useState(null);
+
+
     // Ejemplo de función para actualizar la configuración
     const actualizarConfiguracion = (nuevaConfig) => {
         setConfiguracion({ ...configuracion, ...nuevaConfig });
@@ -92,7 +99,15 @@ const ConfiguracionProvaider = ({ children }) => {
             tipoDeDataMapa,
             setTipoDeDataMapa, 
             trackerActive,
-            setTrackerActive
+            setTrackerActive,
+            setReporteProblemaActivate,
+            setIdFichaReporteProblema, 
+            setIdArbolReporteProblema,
+            reporteProblemaActivate,
+            idArbolReporteProblema,
+            idFichaReporteProblema
+            
+
 
 
         }}>

@@ -9,7 +9,7 @@ import { info } from 'autoprefixer'
 const MarkersArboles = ({onMarkerClick}) => {
  
     const {treesData, dataTreeFiltroArbol , treeDataTracker, tipoDeDataMapa  } = useArboles();
-    const {opcionArbolesFiltroFicha , setTrackerActive  , trackerActive } = useConfiguracion();
+    const {opcionArbolesFiltroFicha , setTrackerActive  , trackerActive , setIdArbolReporteProblema } = useConfiguracion();
     const {postTackProximidadMapa} = useSistemaTrack();
     const {getFichaArbolById} = useFichaArbol();
     
@@ -19,6 +19,8 @@ const MarkersArboles = ({onMarkerClick}) => {
             onMarkerClick(info, markerType);
         })
         postTackProximidadMapa("Ficha_Arbol",markerInfo);
+        setIdArbolReporteProblema(markerInfo._id)
+        
         
 
       }
