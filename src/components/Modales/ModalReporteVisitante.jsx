@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import AlertaWarning from '../alerta/AlertaWarning';
+import { ToastContainer, toast } from 'react-toastify';
 function ModalReporteVisitante() {
   const {setSeleccionReporte, seleccionReporte, descripcionReporteProblema,setDescripcionReporteProblema, setReporteProblemaActivate,  setDataArbolReporteProblema, setDataFichaReporteProblema, postReporteProblema} = useConfiguracion();
   const [mostrarAlerta, setMostrarAlerta] = useState(false);
@@ -18,6 +19,7 @@ function ModalReporteVisitante() {
     if (seleccionReporte.includes("Otros") && descripcionReporteProblema.trim() === "") {
         // Aquí puedes manejar el caso en que seleccionReporte incluye "Otros" y descripcionReporteProblema está vacío
         console.log("seleccionReporte incluye 'Otros' y descripcionReporteProblema está vacío");
+        toast.warning("Debe ingresar una descripción");
 
 
         return
@@ -25,8 +27,8 @@ function ModalReporteVisitante() {
     postReporteProblema().then((data) => {
         
         if(data === true){
-          console.log("reporte enviado")  
-        } 
+          toast.success("Reporte enviado correctamente")
+        }
     })
      document.getElementById('my_modal_5').close();
 

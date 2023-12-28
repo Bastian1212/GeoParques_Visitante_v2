@@ -10,6 +10,10 @@ import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 import DetalleCantidadArbol from '../components/Mapa/DetalleCantidadArbol';
 import LocateControl from '../components/Mapa/LocateControl';
 import useSistemaTrack from '../hooks/sistemaTrack/useSistemaTrack';
+
+import { configToastMapa } from '../helpers/ConfigToast'
+import { ToastContainer, toast } from 'react-toastify';
+
 const PaginaMapa = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalInfo, setModalInfo] = useState(null);
@@ -110,7 +114,9 @@ const PaginaMapa = () => {
       </div>
       <Drawer isDrawerOpen={isDrawerOpen} toggleDrawer={toggleDrawer}  opciones={opciones}  setOpciones ={setOpciones} className=""  />
       {isModalOpen && <PopupHandler type={modalType} info={modalInfo} isOpen={isModalOpen} closePopup={closeModal} />}
+      <ToastContainer {...configToastMapa} />
       <ModalReporteVisitante />
+      
     </div>
   );
 }  
