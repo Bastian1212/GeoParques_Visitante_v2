@@ -8,6 +8,7 @@ import TarjetaB from '../components/contenidoPaginaInicial/TarjetaB';
 import CarouselPrueba2 from '../components/carousel/CarouselPrueba2';
 import ImageCarousel from '../components/carousel/ImageCarousel';
 import Eventos from '../components/contenidoPaginaInicial/Eventos';
+import ModalEncuestaInicial from '../components/Modales/ModalEncuestaInicial';
 const PaginaIncial = () => {
   return (
     <div className="bg-gray-100 min-h-screen">
@@ -42,6 +43,7 @@ const PaginaIncial = () => {
           <Eventos/>
         </div>
       </main>
+      <ModalEncuestaInicial/>
     </div>
   );
 };

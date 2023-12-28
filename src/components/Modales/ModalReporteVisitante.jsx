@@ -154,7 +154,7 @@ function ModalReporteVisitante() {
                         </textarea>
                 </div>
                 <div className="flex justify-end space-x-4">
-                    <button  className="bg-green-500 text-white btn mt-4" type="submit" >Enviar</button>
+                    <button  className="bg-green-500 text-white btn mt-4" type="submit" onClick={handleSumit} >Enviar</button>
                     <button className="bg-red-500 text-white btn mt-4"  onClick={handleCancel} >Cancelar</button>
                 </div>
             </form>

@@ -45,6 +45,11 @@ const ConfiguracionProvaider = ({ children }) => {
     const [descripcionReporteProblema , setDescripcionReporteProblema] = useState(""); 
     const [seleccionReporte, setSeleccionReporte] = useState([]);
 
+
+    //-----------------------------Encuesta inicial ----------------------------------------------
+    const [encuestaInicialActivate, setEncuestaInicialActivate] = useState(true);
+
+
     const {usuario} = useSistemaTrack();
 
 
@@ -159,7 +164,9 @@ const ConfiguracionProvaider = ({ children }) => {
             setDescripcionReporteProblema, 
             setDataFichaReporteProblema, 
             setDataArbolReporteProblema, 
-            postReporteProblema
+            postReporteProblema,
+            encuestaInicialActivate,
+            setEncuestaInicialActivate,
 
 
 
