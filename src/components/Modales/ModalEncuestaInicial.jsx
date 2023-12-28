@@ -4,25 +4,37 @@ import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import Cookies from 'js-cookie';
 
 const ModalEncuestaInicial = () => {
-    const {encuestaInicialActivate, setEncuestaInicialActivate} = useConfiguracion();
+    const {encuestaInicialActivate, setEncuestaInicialActivate ,discapacidad , 
+        setDiscapacidad, 
+        rangoEtario,   
+        setRangoEtario, 
+        genero, 
+        setGenero, 
+        cantidadAcompanantes,
+        setCantidadAcompanantes,
+        aceptoCookies, 
+        setAceptoCookies,
+        postEncuestaInicial } = useConfiguracion();
 
-    const [discapacidad, setDiscapacidad] = useState([]);
-    const [rangoEtario, setRangoEtario] = useState("");
-    const [genero, setGenero] = useState("");
-    const [cantidadAcompanantes, setCantidadAcompanantes] = useState(0);
 
     useEffect(() => {
         const encuestaInicialActivateCookie = Cookies.get('encuestaInicialActivate');
-        if(true !== 'false') {
+        if(encuestaInicialActivateCookie !== 'false') {
             document.getElementById('my_modal_4').showModal();
         }
     }, []);
 
     const handleAceptar = () => {
         setEncuestaInicialActivate(false);
-        Cookies.set('encuestaInicialActivate', 'false');
-        document.getElementById('my_modal_4').close();
-    }
+        
+        postEncuestaInicial().then((status) => {
+            if(status === true){
+                Cookies.set('encuestaInicialActivate', false); 
+                document.getElementById('my_modal_4').close();
+            }
+        }
+        )};
+        
 
     return (
         <dialog id="my_modal_4" className="modal">
@@ -45,7 +57,7 @@ const ModalEncuestaInicial = () => {
                                 value={rangoEtario}
                                 onChange={e => setRangoEtario(e.target.value)}
                                 >
-                                    <option selected disabled>Seleccionar</option>
+                                    <option value = "" disabled>Seleccionar</option>
                                     <option>1-5</option>
                                     <option>6-12</option>
                                     <option>13-17</option>
@@ -65,7 +77,7 @@ const ModalEncuestaInicial = () => {
                                     value={genero}
                                     onChange={e => setGenero(e.target.value)}
                                     >
-                                    <option selected disabled>Seleccionar</option>
+                                    <option value = "" disabled>Seleccionar</option>
                                     <option>Masculino</option>
                                     <option>Femenino</option>
                                     <option>Otro</option>
@@ -185,6 +197,8 @@ const ModalEncuestaInicial = () => {
                                             type="checkbox" 
                                             id="acepto-cookies" 
                                             className="checkbox checkbox-accent mr-2"
+                                            checked={aceptoCookies}
+                                            onChange={e => setAceptoCookies(e.target.checked)}
                                             
                                         />
                                         <span className="ml-2 text-sm">Acepto el uso de cookies para mejorar mi experiencia en el sitio.</span>

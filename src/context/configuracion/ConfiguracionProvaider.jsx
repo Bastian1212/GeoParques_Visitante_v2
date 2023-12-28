@@ -48,6 +48,11 @@ const ConfiguracionProvaider = ({ children }) => {
 
     //-----------------------------Encuesta inicial ----------------------------------------------
     const [encuestaInicialActivate, setEncuestaInicialActivate] = useState(true);
+    const [discapacidad, setDiscapacidad] = useState([]);
+    const [rangoEtario, setRangoEtario] = useState("");
+    const [genero, setGenero] = useState("");
+    const [cantidadAcompanantes, setCantidadAcompanantes] = useState(0);
+    const [aceptoCookies, setAceptoCookies] = useState(false);
 
 
     const {usuario} = useSistemaTrack();
@@ -129,6 +134,31 @@ const ConfiguracionProvaider = ({ children }) => {
         
     }
 
+    const postEncuestaInicial = async () => {
+        try {
+            const {data} = await clienteAxiosBackVisitante.post("/encuesta-inicial", {
+                idUsuario: usuario,
+                rangoEtario: rangoEtario,
+                discapacidad: discapacidad,
+                genero: genero,
+                cantidadAcompañantes: cantidadAcompanantes,
+                
+                validador: {
+                    aceptoCookies : aceptoCookies,
+                }
+            })
+            setDiscapacidad(null);
+            setRangoEtario(null);
+            setGenero(null);
+            setCantidadAcompanantes(null);
+            return data.status;
+            
+        } catch (error) {
+            return error.response.data.status;
+        }
+        
+    }
+
 
     // Otras funciones y estados que necesites
 
@@ -167,6 +197,17 @@ const ConfiguracionProvaider = ({ children }) => {
             postReporteProblema,
             encuestaInicialActivate,
             setEncuestaInicialActivate,
+            discapacidad,
+            setDiscapacidad,
+            rangoEtario,
+            setRangoEtario,
+            genero,
+            setGenero,
+            cantidadAcompanantes,
+            setCantidadAcompanantes,
+            aceptoCookies,
+            setAceptoCookies,
+            postEncuestaInicial
 
 
 
