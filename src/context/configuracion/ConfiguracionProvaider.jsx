@@ -41,8 +41,7 @@ const ConfiguracionProvaider = ({ children }) => {
     const [reporteProblemaActivate , setReporteProblemaActivate] = useState(false);
     const [dataFichaReporteProblema , setDataFichaReporteProblema] = useState(null);
     const [dataArbolReporteProblema , setDataArbolReporteProblema] = useState(null);
-    const [idArbolReporteProblema , setIdArbolReporteProblema] = useState(null);
-    const [idFichaReporteProblema , setIdFichaReporteProblema] = useState(null);
+
     const [descripcionReporteProblema , setDescripcionReporteProblema] = useState(""); 
     const [seleccionReporte, setSeleccionReporte] = useState([]);
 
@@ -95,14 +94,13 @@ const ConfiguracionProvaider = ({ children }) => {
 
 
         try {
-            const {data} = await clienteAxiosBackVisitante.post("/reporte-fallo-visitante", 
-            {
+            const {data} = await clienteAxiosBackVisitante.post("/reporte-fallo-visitante", {
                 tipoReporte: seleccionReporte,
                 idUsuario: usuario,
                 descripcion: descripcionReporteProblema,
                 tipoHito: "Ficha_Arbol",
                 hito: {
-                    nombre: dataFichaReporteProblema.binomialName,
+                    nombre: dataFichaReporteProblema.nombreCientifico,
                     posicionHito: dataArbolReporteProblema.geometry,
                     _idHito: dataFichaReporteProblema._idFicha,
                     _idArbol:  dataArbolReporteProblema._id
@@ -111,11 +109,12 @@ const ConfiguracionProvaider = ({ children }) => {
              
                 
                
-            });
-            // setDescripcionReporteProblema("")
-            // setReporteProblemaActivate(false);
-            // setDataArbolReporteProblema(null);
-            // setDataFichaReporteProblema(null);
+            })
+            setSeleccionReporte([]);
+            setDescripcionReporteProblema("")
+            setReporteProblemaActivate(false);
+            setDataArbolReporteProblema(null);
+            setDataFichaReporteProblema(null);
 
             return data.status;
             
@@ -153,11 +152,7 @@ const ConfiguracionProvaider = ({ children }) => {
             trackerActive,
             setTrackerActive,
             setReporteProblemaActivate,
-            setIdFichaReporteProblema, 
-            setIdArbolReporteProblema,
             reporteProblemaActivate,
-            idArbolReporteProblema,
-            idFichaReporteProblema,
             seleccionReporte,
             setSeleccionReporte,
             descripcionReporteProblema,

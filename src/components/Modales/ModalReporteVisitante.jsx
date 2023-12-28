@@ -23,9 +23,12 @@ function ModalReporteVisitante() {
         return
     }
     postReporteProblema().then((data) => {
-        console.log(data)   
+        
+        if(data === true){
+          console.log("reporte enviado")  
+        } 
     })
-    // document.getElementById('my_modal_5').close();
+     document.getElementById('my_modal_5').close();
 
   }
 
@@ -55,6 +58,7 @@ function ModalReporteVisitante() {
                       name="reporte" 
                       value="Árbol no está en la posición correcta"  
                       className="checkbox checkbox-accent mr-2" 
+                      checked={seleccionReporte.includes("Árbol no está en la posición correcta")}
                       onChange={e => {
                         if (e.target.checked) {
                             setSeleccionReporte(prev => [...prev, e.target.value]);
@@ -69,8 +73,9 @@ function ModalReporteVisitante() {
                     <input 
                       type="checkbox" 
                       name="reporte" 
-                      value="Error en la información de la ficha del árbol<"  
+                      value="Error en la información de la ficha del árbol"  
                       className="checkbox checkbox-accent mr-2" 
+                      checked={seleccionReporte.includes("Error en la información de la ficha del árbol")}
                       onChange={e => {
                         if (e.target.checked) {
                             setSeleccionReporte(prev => [...prev, e.target.value]);
@@ -86,7 +91,8 @@ function ModalReporteVisitante() {
                       type="checkbox" 
                       name="reporte" 
                       value="Imagen no carga en la ficha"  
-                      className="checkbox checkbox-accent mr-2" 
+                      className="checkbox checkbox-accent mr-2"
+                      checked={seleccionReporte.includes("Imagen no carga en la ficha")} 
                       onChange={e => {
                         if (e.target.checked) {
                             setSeleccionReporte(prev => [...prev, e.target.value]);
@@ -103,6 +109,7 @@ function ModalReporteVisitante() {
                       name="reporte" 
                       value="QR en mal estado"  
                       className="checkbox checkbox-accent mr-2" 
+                      checked={seleccionReporte.includes("QR en mal estado")}
                       onChange={e => {
                         if (e.target.checked) {
                             setSeleccionReporte(prev => [...prev, e.target.value]);
@@ -119,6 +126,7 @@ function ModalReporteVisitante() {
                       name="reporte" 
                       value="Otros"  
                       className="checkbox checkbox-accent mr-2" 
+                      checked={seleccionReporte.includes("Otros")}
                       onChange={e => {
                         if (e.target.checked) {
                             setSeleccionReporte(prev => [...prev, e.target.value]);
@@ -134,6 +142,7 @@ function ModalReporteVisitante() {
                     <textarea 
                         className="textarea textarea-success w-full p-2 border rounded bg-white " 
                         placeholder="" 
+                        value={descripcionReporteProblema} 
                         onChange={e => setDescripcionReporteProblema(e.target.value)}
                         
                         >
