@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import QrScanner from 'react-qr-scanner';
 import { useNavigate } from 'react-router-dom';
 import 'react-toastify/dist/ReactToastify.css';
-import { configToast } from '../../helpers/ConfigToast';
-import { ToastContainer, toast } from 'react-toastify';
+
 import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 
 const QrScan = ({avsioErrorCodigoQR}) => {

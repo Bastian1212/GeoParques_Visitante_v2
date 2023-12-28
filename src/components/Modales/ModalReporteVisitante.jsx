@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import AlertaWarning from '../alerta/AlertaWarning';
+import { configToastMapa } from '../../helpers/ConfigToast'
+import { ToastContainer, toast } from 'react-toastify';
 function ModalReporteVisitante() {
   const {setSeleccionReporte, seleccionReporte, descripcionReporteProblema,setDescripcionReporteProblema, setReporteProblemaActivate,  setDataArbolReporteProblema, setDataFichaReporteProblema, postReporteProblema} = useConfiguracion();
   const [mostrarAlerta, setMostrarAlerta] = useState(false);
@@ -9,8 +11,9 @@ function ModalReporteVisitante() {
     console.log(seleccionReporte);
     console.log(descripcionReporteProblema);
     if(seleccionReporte.length === 0){
-        console.log("seleccione un reporte")
-        setMostrarAlerta(true);
+        
+        toast.warning("Seleccione un reporte");
+        // setMostrarAlerta(true);
 
         return
          
@@ -18,14 +21,18 @@ function ModalReporteVisitante() {
     if (seleccionReporte.includes("Otros") && descripcionReporteProblema.trim() === "") {
         // Aquí puedes manejar el caso en que seleccionReporte incluye "Otros" y descripcionReporteProblema está vacío
         console.log("seleccionReporte incluye 'Otros' y descripcionReporteProblema está vacío");
+        toast.warning("Debe ingresar una descripción");
 
 
         return
     }
     postReporteProblema().then((data) => {
-        console.log(data)   
+        
+        if(data === true){
+          toast.success("Reporte enviado correctamente")
+        }
     })
-    // document.getElementById('my_modal_5').close();
+     document.getElementById('my_modal_5').close();
 
   }
 
@@ -55,6 +62,7 @@ function ModalReporteVisitante() {
                       name="reporte" 
                       value="Árbol no está en la posición correcta"  
                       className="checkbox checkbox-accent mr-2" 
+                      checked={seleccionReporte.includes("Árbol no está en la posición correcta")}
                       onChange={e => {
                         if (e.target.checked) {
                             setSeleccionReporte(prev => [...prev, e.target.value]);
@@ -69,8 +77,9 @@ function ModalReporteVisitante() {
                     <input 
                       type="checkbox" 
                       name="reporte" 
-                      value="Error en la información de la ficha del árbol<"  
+                      value="Error en la información de la ficha del árbol"  
                       className="checkbox checkbox-accent mr-2" 
+                      checked={seleccionReporte.includes("Error en la información de la ficha del árbol")}
                       onChange={e => {
                         if (e.target.checked) {
                             setSeleccionReporte(prev => [...prev, e.target.value]);
@@ -86,7 +95,8 @@ function ModalReporteVisitante() {
                       type="checkbox" 
                       name="reporte" 
                       value="Imagen no carga en la ficha"  
-                      className="checkbox checkbox-accent mr-2" 
+                      className="checkbox checkbox-accent mr-2"
+                      checked={seleccionReporte.includes("Imagen no carga en la ficha")} 
                       onChange={e => {
                         if (e.target.checked) {
                             setSeleccionReporte(prev => [...prev, e.target.value]);
@@ -103,6 +113,7 @@ function ModalReporteVisitante() {
                       name="reporte" 
                       value="QR en mal estado"  
                       className="checkbox checkbox-accent mr-2" 
+                      checked={seleccionReporte.includes("QR en mal estado")}
                       onChange={e => {
                         if (e.target.checked) {
                             setSeleccionReporte(prev => [...prev, e.target.value]);
@@ -119,6 +130,7 @@ function ModalReporteVisitante() {
                       name="reporte" 
                       value="Otros"  
                       className="checkbox checkbox-accent mr-2" 
+                      checked={seleccionReporte.includes("Otros")}
                       onChange={e => {
                         if (e.target.checked) {
                             setSeleccionReporte(prev => [...prev, e.target.value]);
@@ -134,6 +146,7 @@ function ModalReporteVisitante() {
                     <textarea 
                         className="textarea textarea-success w-full p-2 border rounded bg-white " 
                         placeholder="" 
+                        value={descripcionReporteProblema} 
                         onChange={e => setDescripcionReporteProblema(e.target.value)}
                         
                         >
@@ -141,11 +154,12 @@ function ModalReporteVisitante() {
                         </textarea>
                 </div>
                 <div className="flex justify-end space-x-4">
-                    <button  className="bg-green-500 text-white btn mt-4" type="submit" >Enviar</button>
+                    <button  className="bg-green-500 text-white btn mt-4" type="submit" onClick={handleSumit} >Enviar</button>
                     <button className="bg-red-500 text-white btn mt-4"  onClick={handleCancel} >Cancelar</button>
                 </div>
             </form>
         </div>
+        <ToastContainer {...configToastMapa} />
         </dialog>
     </>
   )
