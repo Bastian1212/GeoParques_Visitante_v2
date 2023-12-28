@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import AlertaWarning from '../alerta/AlertaWarning';
+import { configToastMapa } from '../../helpers/ConfigToast'
 import { ToastContainer, toast } from 'react-toastify';
 function ModalReporteVisitante() {
   const {setSeleccionReporte, seleccionReporte, descripcionReporteProblema,setDescripcionReporteProblema, setReporteProblemaActivate,  setDataArbolReporteProblema, setDataFichaReporteProblema, postReporteProblema} = useConfiguracion();
@@ -10,8 +11,9 @@ function ModalReporteVisitante() {
     console.log(seleccionReporte);
     console.log(descripcionReporteProblema);
     if(seleccionReporte.length === 0){
-        console.log("seleccione un reporte")
-        setMostrarAlerta(true);
+        
+        toast.warning("Seleccione un reporte");
+        // setMostrarAlerta(true);
 
         return
          
@@ -157,6 +159,7 @@ function ModalReporteVisitante() {
                 </div>
             </form>
         </div>
+        <ToastContainer {...configToastMapa} />
         </dialog>
     </>
   )
