@@ -13,7 +13,7 @@ const SistemaTrackContext = createContext();
 const SistemaTrackProvider = ({ children }) => {
 
     const [QRActivate, setQRActivate] = useState(false);
-    const [usuario, setUsuario] = useState("anonimo");
+    const [usuario, setUsuario] = useState(null);
     // const [latlog, setLatlog] = useState({});
 
 
@@ -22,13 +22,19 @@ const SistemaTrackProvider = ({ children }) => {
         getOrCreateUserId();
     }, [])
 
-    const getOrCreateUserId = () => {
+    const getOrCreateUserId =  async () => {
         let userId = Cookies.get('userId');
-        if (!userId) {
+        let encuestaInicialCookie = Cookies.get('encuestaInicialActivate');
+        if (!userId  && encuestaInicialCookie ) {
           userId = uuidv4();
-          Cookies.set('userId', userId, { expires: 7 }); // Expira en 7 días
+          Cookies.set('userId', userId, { expires: 30 }); // Expira en 7 días
+          setUsuario(userId);
+         return userId;
         }
+        
         setUsuario(userId);
+
+
       };
 
 
@@ -176,7 +182,8 @@ const SistemaTrackProvider = ({ children }) => {
             postTackProximidadMapa,
             setQRActivate,
             QRActivate,
-            postTackQR
+            postTackQR,
+            getOrCreateUserId   
             
 
         }}

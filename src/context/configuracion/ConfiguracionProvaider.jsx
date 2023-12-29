@@ -2,6 +2,7 @@ import React, { useState, createContext, useEffect } from 'react';
 import clienteAxiosBackVisitante from '../../config/clienteAxiosBackVisitante';
 import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 import Geoposicion from '../../helpers/Geoposicion';
+import Cookies from 'js-cookie';
 // Creación del contexto
 const ConfiguracionContext = createContext();
 
@@ -55,7 +56,29 @@ const ConfiguracionProvaider = ({ children }) => {
     const [aceptoCookies, setAceptoCookies] = useState(false);
 
 
-    const {usuario} = useSistemaTrack();
+    const {usuario, getOrCreateUserId} = useSistemaTrack();
+
+
+
+    useEffect(() => { 
+        getCookiesEncuesta();
+
+    },  [])
+
+
+
+    const getCookiesEncuesta = () => { 
+        let encuestaInicialCookie = Cookies.get('encuestaInicialActivate');
+        if (!encuestaInicialCookie) {
+            setAceptoCookies(false);
+          
+        }
+        else{
+            setAceptoCookies(true);
+        }
+        
+       
+    } 
 
 
     // Ejemplo de función para actualizar la configuración
@@ -135,9 +158,20 @@ const ConfiguracionProvaider = ({ children }) => {
     }
 
     const postEncuestaInicial = async () => {
+        let idUsuario = null;
+
+        await getOrCreateUserId().then((id) => {
+            idUsuario = id;
+        })
+
+
+
+        
+       
         try {
+            console.log(usuario)
             const {data} = await clienteAxiosBackVisitante.post("/encuesta-inicial", {
-                idUsuario: usuario,
+                idUsuario: idUsuario,
                 rangoEtario: rangoEtario,
                 discapacidad: discapacidad,
                 genero: genero,

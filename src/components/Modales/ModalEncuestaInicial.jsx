@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import jardin2 from '../../assets/jardin1.jpg';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import Cookies from 'js-cookie';
+import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 
 const ModalEncuestaInicial = () => {
     const {encuestaInicialActivate, setEncuestaInicialActivate ,discapacidad , 
@@ -15,21 +16,22 @@ const ModalEncuestaInicial = () => {
         aceptoCookies, 
         setAceptoCookies,
         postEncuestaInicial } = useConfiguracion();
-
+    const {getOrCreateUserId} = useSistemaTrack();
 
     useEffect(() => {
         const encuestaInicialActivateCookie = Cookies.get('encuestaInicialActivate');
-        if(encuestaInicialActivateCookie !== 'false') {
+        if(encuestaInicialActivateCookie !== 'true') {
             document.getElementById('my_modal_4').showModal();
         }
     }, []);
 
-    const handleAceptar = () => {
+    const handleAceptar = async () => {
         setEncuestaInicialActivate(false);
+        Cookies.set('encuestaInicialActivate', true ); 
         
         postEncuestaInicial().then((status) => {
             if(status === true){
-                Cookies.set('encuestaInicialActivate', false); 
+                
                 document.getElementById('my_modal_4').close();
             }
         }
