@@ -5,7 +5,7 @@ import Cookies from 'js-cookie';
 import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 
 const ModalEncuestaInicial = () => {
-    const {encuestaInicialActivate, setEncuestaInicialActivate ,discapacidad , 
+    const {encuestaInicialActivate, setEncuestaInicialActivate  , 
         setDiscapacidad, 
         rangoEtario,   
         setRangoEtario, 
@@ -16,19 +16,18 @@ const ModalEncuestaInicial = () => {
         aceptoCookies, 
         setAceptoCookies,
         postEncuestaInicial } = useConfiguracion();
-    const {getOrCreateUserId} = useSistemaTrack();
-
+   
     useEffect(() => {
         const encuestaInicialActivateCookie = Cookies.get('encuestaInicialActivate');
         if(encuestaInicialActivateCookie !== 'true') {
             document.getElementById('my_modal_4').showModal();
+        }else{
+            document.getElementById('my_modal_4').close();
         }
     }, []);
 
     const handleAceptar = async () => {
-        setEncuestaInicialActivate(false);
         Cookies.set('encuestaInicialActivate', true ); 
-        
         postEncuestaInicial().then((status) => {
             if(status === true){
                 

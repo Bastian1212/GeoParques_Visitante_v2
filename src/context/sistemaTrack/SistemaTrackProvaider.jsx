@@ -2,9 +2,10 @@ import { useState,  useEffect ,createContext } from "react";
 import clienteAxiosBackVisitante from "../../config/clienteAxiosBackVisitante";
 
 import Geoposicion from "../../helpers/Geoposicion";
-
+import axios from "axios";
 import Cookies from 'js-cookie';
 import { v4 as uuidv4 } from 'uuid';
+import TrackInfoDisAndNav from "../../helpers/TrackInfoDisAndNav";
 
 const SistemaTrackContext = createContext();
 
@@ -12,15 +13,24 @@ const SistemaTrackContext = createContext();
 
 const SistemaTrackProvider = ({ children }) => {
 
+
+    // sirve para registrar las visitas de los usuarios a las fichas de las especies por medio de Qr 
     const [QRActivate, setQRActivate] = useState(false);
+
+
     const [usuario, setUsuario] = useState(null);
     // const [latlog, setLatlog] = useState({});
 
 
 
-    useEffect(() => {
-        getOrCreateUserId();
-    }, [])
+  useEffect(() => {
+    const fetchData = async () => {
+        const user = await getOrCreateUserId();
+        // postRegistroDeIngresoPersona(user);
+    };
+
+    fetchData();
+}, []);
 
     const getOrCreateUserId =  async () => {
         let userId = Cookies.get('userId');
@@ -30,9 +40,11 @@ const SistemaTrackProvider = ({ children }) => {
           Cookies.set('userId', userId, { expires: 30 }); // Expira en 7 días
           setUsuario(userId);
          return userId;
-        }
+        } 
         
+
         setUsuario(userId);
+        return userId;
 
 
       };
@@ -169,6 +181,38 @@ const SistemaTrackProvider = ({ children }) => {
     
         }
 
+
+        const  postRegistroDeIngresoPersona = async (usuario) => {
+            let latlog = null; 
+            await Geoposicion.obtenerPosicionFormateada().then((data) => {    
+
+                latlog = data;
+            
+            })
+            
+            try {
+                const {data} = await clienteAxiosBackVisitante.post("/seguimiento-ingreso",
+                {
+                idUsuario: usuario,
+                 posicionVisitante : latlog,
+                 navegador : TrackInfoDisAndNav.getBrowserInfo(),
+                 os : TrackInfoDisAndNav.getOSInfo(),
+                 dispositivo : TrackInfoDisAndNav.getDeviceInfo(), 
+                 ip : null,
+     
+     
+             })
+                
+            } catch (error) {
+                console.log(error)
+                
+            }
+          
+        
+        }
+
+        
+
         
 
 
@@ -178,6 +222,7 @@ const SistemaTrackProvider = ({ children }) => {
         <SistemaTrackContext.Provider v
         value={{
             usuario,
+            setUsuario,
             postTackVistaEspecies,
             postTackProximidadMapa,
             setQRActivate,

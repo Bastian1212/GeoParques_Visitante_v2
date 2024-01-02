@@ -56,7 +56,7 @@ const ConfiguracionProvaider = ({ children }) => {
     const [aceptoCookies, setAceptoCookies] = useState(false);
 
 
-    const {usuario, getOrCreateUserId} = useSistemaTrack();
+    const {usuario ,getOrCreateUserId} = useSistemaTrack();
 
 
 
@@ -69,8 +69,12 @@ const ConfiguracionProvaider = ({ children }) => {
 
     const getCookiesEncuesta = () => { 
         let encuestaInicialCookie = Cookies.get('encuestaInicialActivate');
+
+        
+
         if (!encuestaInicialCookie) {
             setAceptoCookies(false);
+
           
         }
         else{
@@ -181,10 +185,10 @@ const ConfiguracionProvaider = ({ children }) => {
                     aceptoCookies : aceptoCookies,
                 }
             })
-            setDiscapacidad(null);
-            setRangoEtario(null);
-            setGenero(null);
-            setCantidadAcompanantes(null);
+            setDiscapacidad([]);
+            setRangoEtario("");
+            setGenero("");
+            setCantidadAcompanantes(0);
             return data.status;
             
         } catch (error) {
