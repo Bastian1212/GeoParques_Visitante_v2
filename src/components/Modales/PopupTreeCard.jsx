@@ -122,7 +122,8 @@ const PopupTreeCard = ({ info }) => {
     // Crea un Popup/Modal de tipo "Carta de Arbol".
 
     return (
-        <div class="w-full transform flex-col text-left text-base transition md:my-8 md:max-w-2xl md:px-4 lg:max-w-4xl">
+        <div class="fixed inset-0 flex items-center justify-center">
+        <div class="w-full max-w-full mt-10 h-auto max-h-full overflow-auto transform flex-col text-left text-base transition md:my-8 md:max-w-2xl md:px-4 lg:max-w-4xl">
 
             <div class="flex h-10 w-full items-center justify-center rounded-tl-lg rounded-tr-lg bg-green-400 font-bold text-white outline-double outline-green-500">
                 <p class="">Especie</p>
@@ -155,6 +156,7 @@ const PopupTreeCard = ({ info }) => {
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     )
 }
