@@ -5,6 +5,7 @@ import Geoposicion from "../../helpers/Geoposicion";
 
 import Cookies from 'js-cookie';
 import { v4 as uuidv4 } from 'uuid';
+import TrackInfoDisAndNav from "../../helpers/TrackInfoDisAndNav";
 
 const SistemaTrackContext = createContext();
 
@@ -12,7 +13,11 @@ const SistemaTrackContext = createContext();
 
 const SistemaTrackProvider = ({ children }) => {
 
+
+    // sirve para registrar las visitas de los usuarios a las fichas de las especies por medio de Qr 
     const [QRActivate, setQRActivate] = useState(false);
+
+
     const [usuario, setUsuario] = useState(null);
     // const [latlog, setLatlog] = useState({});
 
@@ -20,6 +25,7 @@ const SistemaTrackProvider = ({ children }) => {
 
     useEffect(() => {
         getOrCreateUserId();
+        postRegistroDeIngresoPersona();
     }, [])
 
     const getOrCreateUserId =  async () => {
@@ -30,8 +36,10 @@ const SistemaTrackProvider = ({ children }) => {
           Cookies.set('userId', userId, { expires: 30 }); // Expira en 7 días
           setUsuario(userId);
          return userId;
+        }else{
+            setUsuario("Aninimo")
         }
-        
+
         setUsuario(userId);
 
 
@@ -169,6 +177,20 @@ const SistemaTrackProvider = ({ children }) => {
     
         }
 
+
+        const  postRegistroDeIngresoPersona = async () => {
+
+            // TrackInfoDisAndNav.getBrowserInfo().then((data) => {
+            //     console.log(data)
+            // })
+
+            console.log(TrackInfoDisAndNav.getBrowserInfo())
+           
+        
+        }
+
+        
+
         
 
 
@@ -178,6 +200,7 @@ const SistemaTrackProvider = ({ children }) => {
         <SistemaTrackContext.Provider v
         value={{
             usuario,
+            setUsuario,
             postTackVistaEspecies,
             postTackProximidadMapa,
             setQRActivate,

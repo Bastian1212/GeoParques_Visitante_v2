@@ -9,7 +9,9 @@ import CarouselPrueba2 from '../components/carousel/CarouselPrueba2';
 import ImageCarousel from '../components/carousel/ImageCarousel';
 import Eventos from '../components/contenidoPaginaInicial/Eventos';
 import ModalEncuestaInicial from '../components/Modales/ModalEncuestaInicial';
+import Cookies from 'js-cookie';
 const PaginaIncial = () => {
+  const encuestaInicialActivateCookie = Cookies.get('encuestaInicialActivate');
   return (
     <div className="bg-gray-100 min-h-screen">
       {/* Encabezado */}
@@ -43,7 +45,8 @@ const PaginaIncial = () => {
           <Eventos/>
         </div>
       </main>
-      <ModalEncuestaInicial/>
+
+      {encuestaInicialActivateCookie !== 'true' ? <ModalEncuestaInicial/> : null}
     </div>
   );
 };
