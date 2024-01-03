@@ -202,7 +202,7 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
           {opciones.find(opcion => opcion.texto === 'Miradores' && opcion.seleccionada) && <MarkersViewpointCards onMarkerClick={handleMarkerClick} />}
           {opcionArbolesFiltroFicha ? (
             
-            opciones.find(opcion => opcion.texto === 'Arboles' && opcion.seleccionada) && <MarkersArxboles  onMarkerClick={handleMarkerClick} /> 
+            opciones.find(opcion => opcion.texto === 'Arboles' && opcion.seleccionada) && <MarkersArboles  onMarkerClick={handleMarkerClick} /> 
           ) : (
             <>
               {opciones.find(opcion => opcion.texto === 'Arboles' && opcion.seleccionada) && <MarkersArboles  onMarkerClick={handleMarkerClick} /> }

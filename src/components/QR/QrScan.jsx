@@ -5,7 +5,7 @@ import 'react-toastify/dist/ReactToastify.css';
 
 import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 
-const QrScan = ({avsioErrorCodigoQR}) => {
+const QrScan = ({avsioErrorCodigoQR, facingMode}) => {
         const navigate = useNavigate();
         const [qrCode, setQrCode] = useState('');
         const {setQRActivate} = useSistemaTrack();
@@ -36,9 +36,12 @@ const QrScan = ({avsioErrorCodigoQR}) => {
             <div className="flex flex-col items-center justify-center">
                 <QrScanner
                     delay={300}
+                    facingMode={facingMode}
                     style={{ height: 240, width: 320 }}
                     onError={handleError}
                     onScan={handleScan}
+                
+
                     className="rounded-lg border border-gray-200 shadow-lg"
                 />
                 {/* <p className="mt-4 text-lg text-gray-600">Link: {qrCode}</p> */}
