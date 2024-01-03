@@ -3,19 +3,21 @@ import { Carousel } from 'react-responsive-carousel';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
 
 import ContenidoIncial from '../components/ContenidoIncial';
+
 import TarjetaA from '../components/contenidoPaginaInicial/TarjetaA';
 import TarjetaB from '../components/contenidoPaginaInicial/TarjetaB';
 import CarouselPrueba2 from '../components/carousel/CarouselPrueba2';
 import ImageCarousel from '../components/carousel/ImageCarousel';
 import Eventos from '../components/contenidoPaginaInicial/Eventos';
 import ModalEncuestaInicial from '../components/Modales/ModalEncuestaInicial';
+import ContenidoInicial2  from '../components/ContenidoInicial2';
 import Cookies from 'js-cookie';
 const PaginaIncial = () => {
   const encuestaInicialActivateCookie = Cookies.get('encuestaInicialActivate');
   return (
     <div className="bg-gray-100 min-h-screen">
       {/* Encabezado */}
-      <header className="bg-white shadow py-6 px-6 mb-4 border border-black rounded-md flex justify-between items-center">
+      <header className="bg-white shadow py-6 px-6  border border-black rounded-md flex justify-between items-center">
         <div className="container mx-auto">
           <h1 className="text-3xl font-bold tracking-tight text-gray-900">Jardin Botanico UACH</h1>
         </div>
@@ -27,12 +29,14 @@ const PaginaIncial = () => {
     
 
       {/* Cuerpo */}
-      <main className="container mx-auto p-4">
+      <main className="">
 
        
-        <ContenidoIncial/>
+        {/* <ContenidoIncial/> */}
+
+        <ContenidoInicial2/>
         
-        <ImageCarousel/>
+        {/* <ImageCarousel/> */}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Contenido A */}

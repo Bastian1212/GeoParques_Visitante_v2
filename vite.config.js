@@ -10,12 +10,7 @@ dotenv.config();
 export default defineConfig({
   plugins: [react(), 
     VitePWA({
-      registerType: 'autoUpdate', 
-      
-      workbox: {
-        clientsClaim: true,
-        skipWaiting: true
-     }, 
+
      manifest : {
       name: "Geoparques",
       short_name: "Geoparques",
@@ -27,17 +22,19 @@ export default defineConfig({
       theme_color: "#000000",
       icons: [
         {
-          src: "/logo.png",
+          src: "./public/logo.png",
           sizes: "192x192",
           type: "image/png"
         }
       ],
       orientation: "portrait-primary", 
       scope : "/"
-  
-  
-  
-    }
+
+    },
+    workbox: {
+      clientsClaim: true,
+      skipWaiting: true
+    }, 
     })
   ],
   server :{
