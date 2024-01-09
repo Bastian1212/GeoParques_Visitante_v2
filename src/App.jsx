@@ -19,6 +19,9 @@ import PaginaSugerencias from './pages/PaginaSugerencias'
 import PaginaQR from './pages/PaginaQR'
 
 import PaginaAgendarVisita from './pages/PaginaAgendarVisita'
+import Post from './components/post/Post'
+
+
 
 import QrScan from './components/QR/QrScan'
 
@@ -65,6 +68,8 @@ const App = () => {
                           
 
                           <Route path='agendar-visita' element={<PaginaAgendarVisita />} />
+
+                          <Route path="post" element={<Post />} />
 
                         </Route>
                     </Routes>
