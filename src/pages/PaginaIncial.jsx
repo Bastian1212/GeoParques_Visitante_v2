@@ -11,20 +11,21 @@ import ImageCarousel from '../components/carousel/ImageCarousel';
 import Eventos from '../components/contenidoPaginaInicial/Eventos';
 import ModalEncuestaInicial from '../components/Modales/ModalEncuestaInicial';
 import ContenidoInicial2  from '../components/ContenidoInicial2';
+import Footer from '../components/footer/Footer';
 import Cookies from 'js-cookie';
 const PaginaIncial = () => {
   const encuestaInicialActivateCookie = Cookies.get('encuestaInicialActivate');
   return (
     <div className="bg-gray-100 min-h-screen">
       {/* Encabezado */}
-      <header className="bg-white shadow py-6 px-6  border border-black rounded-md flex justify-between items-center">
+      {/* <header className="bg-white shadow py-6 px-6  border border-black rounded-md flex justify-between items-center">
         <div className="container mx-auto">
           <h1 className="text-3xl font-bold tracking-tight text-gray-900">Jardin Botanico UACH</h1>
         </div>
         <div className="bg-gray-300 w-16 h-8 rounded-md flex justify-center items-center">
           <span className="text-gray-600">19°C</span>
         </div>
-      </header>
+      </header> */}
 
     
 
@@ -38,7 +39,7 @@ const PaginaIncial = () => {
         
         {/* <ImageCarousel/> */}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4   mt-4 ">
           {/* Contenido A */}
           <TarjetaA/>
 
@@ -51,6 +52,9 @@ const PaginaIncial = () => {
       </main>
 
       {encuestaInicialActivateCookie !== 'true' ? <ModalEncuestaInicial/> : null}
+
+      {/* Pie de página */}
+      <Footer/>
     </div>
   );
 };

@@ -19,16 +19,21 @@ import PaginaSugerencias from './pages/PaginaSugerencias'
 import PaginaQR from './pages/PaginaQR'
 
 import PaginaAgendarVisita from './pages/PaginaAgendarVisita'
+import Post from './components/post/Post'
+
+
 
 import QrScan from './components/QR/QrScan'
 
 
 import { FichaInformativaProvider } from './context/fichaInformativa/FichaInformativaProvider'
-import { ArbolesProvider } from './context/Arboles/ArbolesProvaider'
+import { ArbolesProvider } from './context/arboles/ArbolesProvaider'
+
 import { FichaArbolProvider } from './context/fichaArboles/FichaArbolProvider'
 import { ConfiguracionProvaider } from './context/configuracion/ConfiguracionProvaider'
 import { MiradorProvider } from './context/mirador/MiradorProvaider'
 import { TotemProvider } from './context/totem/TotemProvaider'
+import { EventosProvaider } from './context/eventos/EventosProvaider'
 import { SistemaTrackProvider } from './context/sistemaTrack/SistemaTrackProvaider'
 
 const App = () => {
@@ -41,6 +46,9 @@ const App = () => {
             <ConfiguracionProvaider>
               <MiradorProvider>
                 <TotemProvider>
+                  <EventosProvaider>
+
+     
                  
                     <Routes>
                         <Route path='/' element={<LayoutsPrincipal/>}>
@@ -66,9 +74,11 @@ const App = () => {
 
                           <Route path='agendar-visita' element={<PaginaAgendarVisita />} />
 
+                          <Route path="post" element={<Post />} />
+
                         </Route>
                     </Routes>
-                  
+                    </EventosProvaider>
                 </TotemProvider>
               </MiradorProvider>
               </ConfiguracionProvaider>
