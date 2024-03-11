@@ -27,11 +27,13 @@ import QrScan from './components/QR/QrScan'
 
 
 import { FichaInformativaProvider } from './context/fichaInformativa/FichaInformativaProvider'
-import { ArbolesProvider } from './context/Arboles/ArbolesProvaider'
+import { ArbolesProvider } from './context/arboles/ArbolesProvaider'
+
 import { FichaArbolProvider } from './context/fichaArboles/FichaArbolProvider'
 import { ConfiguracionProvaider } from './context/configuracion/ConfiguracionProvaider'
 import { MiradorProvider } from './context/mirador/MiradorProvaider'
 import { TotemProvider } from './context/totem/TotemProvaider'
+import { EventosProvaider } from './context/eventos/EventosProvaider'
 import { SistemaTrackProvider } from './context/sistemaTrack/SistemaTrackProvaider'
 
 const App = () => {
@@ -44,6 +46,9 @@ const App = () => {
             <ConfiguracionProvaider>
               <MiradorProvider>
                 <TotemProvider>
+                  <EventosProvaider>
+
+     
                  
                     <Routes>
                         <Route path='/' element={<LayoutsPrincipal/>}>
@@ -73,7 +78,7 @@ const App = () => {
 
                         </Route>
                     </Routes>
-                  
+                    </EventosProvaider>
                 </TotemProvider>
               </MiradorProvider>
               </ConfiguracionProvaider>
