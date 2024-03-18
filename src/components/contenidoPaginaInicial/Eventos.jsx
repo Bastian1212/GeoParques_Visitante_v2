@@ -34,16 +34,24 @@ const Eventos = () => {
             );
           })}
         </div>
-        {eventosData.length > numEventosMostrados && (
-          <div className="mt-10">
-              <button 
-                className="font-bold py-2 px-4 rounded"
-                onClick={() => setNumEventosMostrados(numEventosMostrados + 3)}
-              >
-                Mostrar más eventos
-              </button>
-            </div>
-            )}
+        <div className="mt-10 flex justify-center space-x-4">
+          {numEventosMostrados > 3 && (
+            <button 
+              className=" font-bold py-2 px-4 rounded"
+              onClick={() => setNumEventosMostrados(numEventosMostrados - 3)}
+            >
+              Mostrar menos eventos
+            </button>
+          )}
+          {eventosData.length > numEventosMostrados && (
+            <button 
+              className="font-bold py-2 px-4 rounded"
+              onClick={() => setNumEventosMostrados(numEventosMostrados + 3)}
+            >
+              Mostrar más eventos
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );
