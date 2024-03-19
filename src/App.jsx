@@ -74,7 +74,11 @@ const App = () => {
 
                           <Route path='agendar-visita' element={<PaginaAgendarVisita />} />
 
-                          <Route path="post" element={<Post />} />
+                          <Route path="geo-blog" element={<Post />} > 
+                            <Route index element={<Post />} />
+                            <Route path=":id" element={<Post />} />
+
+                          </Route>
 
                         </Route>
                     </Routes>
