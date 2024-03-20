@@ -21,9 +21,10 @@ import PaginaQR from './pages/PaginaQR'
 import PaginaAgendarVisita from './pages/PaginaAgendarVisita'
 import Post from './components/post/Post'
 
+import PaginaPrueba from './components/QR/PaginaPrueba'
 
 
-import QrScan from './components/QR/QrScan'
+
 
 
 import { FichaInformativaProvider } from './context/fichaInformativa/FichaInformativaProvider'
@@ -69,10 +70,12 @@ const App = () => {
                           <Route path='especies' element={<PaginaTodasEspecies />} />
                           <Route path='sugerencias' element={<PaginaSugerencias />} />
                           <Route path='qr' element={<PaginaQR />} />
-                          <Route path='qrscan' element={<QrScan />} />
+                          {/* <Route path='qrscan' element={<QrScan />} /> */}
                           
 
                           <Route path='agendar-visita' element={<PaginaAgendarVisita />} />
+                          <Route path='pruebaqr' element={<PaginaPrueba />} />
+
 
                           <Route path="geo-blog" element={<Post />} > 
                             <Route index element={<Post />} />

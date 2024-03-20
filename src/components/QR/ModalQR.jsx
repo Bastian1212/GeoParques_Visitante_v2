@@ -1,37 +1,67 @@
-import React , {useState} from 'react'
-import QrScan from './QrScan'
-function ModalQR({avsioErrorCodigoQR}) {
-  const [facingMode, setFacingMode] = useState("rear");
+import React, { useEffect } from 'react';
+import { Scanner } from '@yudiel/react-qr-scanner';
+import { useNavigate } from 'react-router-dom';
+import 'react-toastify/dist/ReactToastify.css';
+
+import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
+
+const ModalQR = ({avsioErrorCodigoQR}) => {
+  const navigate = useNavigate();
+  const {setQRActivate} = useSistemaTrack();
+
+  const handleResult = (text, result) => {
+    const url = new URL(text);
+    const ruta = url.pathname
+   
+
+    if (!ruta.startsWith('/mapa/ficha-arbol/')) {
+      avsioErrorCodigoQR();
+      return;
+    }
+    setQRActivate(true);
+
+    // Scanner.stop();
+    navigate(ruta);
+   
+
+    return;
+  };
+
+  const handleError = (error) => {
+    console.error(error?.message);
+  };
+
+
   return (
-
-
     <>
-    <dialog id="my_modal_3" className="modal">
-           
+      <dialog id="my_modal_3" className="modal">
         <div className="modal-box  bg-white">
-            <form method="dialog">
-            {/* if there is a button in form, it will close the modal */}
+          <form method="dialog">
             <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
-            </form>
-            <QrScan 
-                key={facingMode}
-                avsioErrorCodigoQR={avsioErrorCodigoQR} 
-                facingMode={facingMode}
-            />
+          </form>
+          <div className="flex flex-col items-center justify-center">
+            <Scanner
+              onResult={handleResult}
+              onError={handleError}
+              styles={{
+                container: { width: '90%', height: '90%' }, // Cambia el tamaño del contenedor aquí
+                video: { width: '100%', height: '100%' } // Cambia el tamaño del video aquí
+              }}
+              components={{
+                audio: false, // Intenta desactivar el sonido aquí
+              }}
+
+
             
-            <div className="mt-4">
-                <button onClick={() => setFacingMode(facingMode === 'rear' ? 'front' : 'rear')}>
-
-                    Cambiar cámara
-                </button>
-            </div>
+              stopDecoding={true}
+             
+             
+            />
+          </div>
         </div>
-    </dialog>
+      </dialog>
     </>
-    
+  );
+};
 
-
-  )
-}
-
-export default ModalQR
+export default ModalQR;

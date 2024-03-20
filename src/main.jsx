@@ -5,12 +5,12 @@ import '../scss/style.scss'
 import { ThemeProvider } from "@material-tailwind/react";
 import * as serviceWorkerRegistration from "./serviceWorkerRegistration.js"
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
+  // <React.StrictMode>
     <ThemeProvider>
          <App />
     </ThemeProvider>
   
-  </React.StrictMode>,
+  // {/* </React.StrictMode>, */}
 )
 
 

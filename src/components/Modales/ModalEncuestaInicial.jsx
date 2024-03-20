@@ -90,6 +90,25 @@ const ModalEncuestaInicial = () => {
                                     Presenta algún tipo de discapacidad
                                 </label>
                                 <div className="mt-2">
+                                <div>
+                                    <label className="inline-flex items-center">
+                                        <input 
+                                        type="checkbox" 
+                                        className="checkbox checkbox-accent mr-2"
+                                        value={"Ninguna"}
+                                        onChange={e => {
+                                            if (e.target.checked) {
+                                            // Si se selecciona "Ninguna", se limpia cualquier otra selección
+                                            setDiscapacidad(['Ninguna']);
+                                            } else {
+                                            // Si se desmarca "Ninguna", se limpia el array
+                                            setDiscapacidad([]);
+                                            }
+                                        }}
+                                        />
+                                        <span className="ml-2">Ninguna</span>
+                                    </label>
+                                    </div>
                                     <div>
                                     <label className="inline-flex items-center">
                                         <input 
