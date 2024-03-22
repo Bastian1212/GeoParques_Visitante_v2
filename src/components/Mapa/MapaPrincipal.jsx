@@ -183,17 +183,23 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
     return null;
   };
 
- 
-  
+ //-39.80544970742226, -73.24554891303156
+ //-39.802016017678135, -73.25504707811797
+
+ const bounds = [
+  [-39.81034194989289, -73.23184827879575], // Punto suroeste
+  [-39.793395111368476, -73.27322047657253], // Punto noreste
+  ];
 
     return (
       <div style={{ height: '100vh', width: '100%', position: 'relative' }}>
-        <MapContainer key="unique_map_key"    center={center} zoom={18} style={{ height: '100%', width: '100%' }} scrollWheelZoom={true}>
+        <MapContainer key="unique_map_key"  maxBounds={bounds}    center={center} zoom={18} style={{ height: '100%', width: '100%' }} scrollWheelZoom={true}>
          
           <TileLayer
               url="https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}"
               attribution='Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Imagery © <a href="https://www.mapbox.com/">Mapbox</a>'
               maxZoom={18}
+              minZoom={16} 
               id="mapbox/streets-v12" // Asegúrate de cambiar esto por el ID de tu estilo oscuro en Mapbox
               tileSize={512}
               zoomOffset={-1}
