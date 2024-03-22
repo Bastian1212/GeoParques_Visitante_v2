@@ -19,7 +19,7 @@ const PaginaTodasEspecies = () => {
         )
       : fichaArbolData;
   return (
-    <div className="bg-gray-100 min-h-screen">
+    <div className="bg-gray-100 min-h-screen pb-20 md:pb-0">
       {/* Encabezado */}
       <header className="bg-white shadow py-6 px-6 mb-4 border rounded-md flex justify-between items-center">
         <div className="container mx-auto flex flex-col sm:flex-row justify-between">

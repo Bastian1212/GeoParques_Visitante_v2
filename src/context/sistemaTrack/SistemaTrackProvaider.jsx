@@ -26,7 +26,7 @@ const SistemaTrackProvider = ({ children }) => {
   useEffect(() => {
     const fetchData = async () => {
         const user = await getOrCreateUserId();
-        // postRegistroDeIngresoPersona(user);
+        postRegistroDeIngresoPersona(user);
     };
 
     fetchData();
@@ -191,7 +191,7 @@ const SistemaTrackProvider = ({ children }) => {
             })
             
             try {
-                const {data} = await clienteAxiosBackVisitante.post("/seguimiento-ingreso",
+                 await clienteAxiosBackVisitante.post("/seguimiento-ingreso",
                 {
                 idUsuario: usuario,
                  posicionVisitante : latlog,

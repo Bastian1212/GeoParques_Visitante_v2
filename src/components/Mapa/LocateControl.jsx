@@ -53,7 +53,8 @@ const onLocationUpdate = (event) => {
       // Limpiar el control y los manejadores de eventos al desmontar
       map.stopLocate();
       map.off('locationfound', onLocationUpdate);
-    //   lc.remove();
+     
+      lc.remove();
     };
   }, [map]);  // Dependencias del efecto
   

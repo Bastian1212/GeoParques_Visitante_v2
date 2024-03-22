@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 const Footer = () => {
   return (
-    <div>
+    <div className='pb-20 md:pb-0'>
         <footer className="footer p-10 bg-base-200 text-base-content">
             <nav>
                 <header className="footer-title">Servicios</header> 
@@ -17,17 +17,17 @@ const Footer = () => {
               
             </nav> 
             <nav>
-                <header className="footer-title">Company</header> 
-                <a className="link link-hover">About us</a>
-                <a className="link link-hover">Contact</a>
-                <a className="link link-hover">Jobs</a>
-                <a className="link link-hover">Press kit</a>
+            <header className="footer-title">Compañía</header> 
+                <a className="link link-hover">Sobre nosotros</a>
+                <a className="link link-hover">Contacto</a>
+                <a className="link link-hover">Empleos</a>
+              
             </nav> 
             <nav>
-                <header className="footer-title">Legal</header> 
-                <a className="link link-hover">Terms of use</a>
-                <a className="link link-hover">Privacy policy</a>
-                <a className="link link-hover">Cookie policy</a>
+            <header className="footer-title">Legal</header> 
+                <a className="link link-hover">Términos de uso</a>
+                <a className="link link-hover">Política de privacidad</a>
+                <a className="link link-hover">Política de cookies</a>
             </nav>
             </footer> 
             <footer className="footer px-10 py-4 border-t bg-base-200 text-base-content border-base-300">

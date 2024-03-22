@@ -1,35 +1,39 @@
-import React from 'react'
+import React from 'react';
+import { motion } from 'framer-motion';
 
 const description = (info) => {
     if (info && info.description) {
         return (
             <div className="py-2">
-                <p class="mr-4 text-gray-900 text-justify">{info.description}</p>
+                <p className="mr-4 text-gray-900 text-justify">{info.description}</p>
             </div>
         )
     }
 }
 
 const PopupInfoCard = ({ info }) => {
-    // Crea un Popup/Modal de tipo "Carta de Informacion".
-
     return (
-        <div class="w-full transform flex-col text-left text-base transition md:my-8 md:max-w-2xl md:px-4 lg:max-w-4xl">
+        <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8, ease: "easeInOut" }} // Aumentamos la duración y aplicamos un easing suave
+        className="w-full transform flex-col text-left text-base transition md:my-8 md:max-w-2xl md:px-4 lg:max-w-4xl"
+        >
 
-            <div class="flex h-10 w-10/12 mx-auto items-center justify-center rounded-tl-lg rounded-tr-lg bg-red-400 font-bold text-white outline-double outline-red-500">
-                <p class="">Información</p>
+            <div className="flex h-10 w-10/12 mx-auto items-center justify-center rounded-tl-lg rounded-tr-lg bg-red-400 font-bold text-white outline-double outline-red-500">
+                <p className="">Información</p>
             </div>
 
-            <div class="relative flex w-10/12 mx-auto h-6/12 my-auto items-center overflow-hidden rounded-bl-lg rounded-br-lg bg-white px-4 pb-8 pt-14 shadow-2xl outline-double outline-red-500 sm:px-6 sm:pt-8 md:p-6 lg:p-8">
-                <div class="grid w-full grid-cols-1 items-start gap-x-6 gap-y-8 sm:grid-cols-12 lg:gap-x-8">
-                    <div class="aspect-h-3 aspect-w-2 overflow-hidden rounded-lg bg-gray-100 sm:col-span-4 lg:col-span-5">
-                        <img src={info.images[0]} alt="Imagen informativa." class="object-cover object-center" />
+            <div className="relative flex w-10/12 mx-auto h-6/12 my-auto items-center overflow-hidden rounded-bl-lg rounded-br-lg bg-white px-4 pb-8 pt-14 shadow-2xl outline-double outline-red-500 sm:px-6 sm:pt-8 md:p-6 lg:p-8">
+                <div className="grid w-full grid-cols-1 items-start gap-x-6 gap-y-8 sm:grid-cols-12 lg:gap-x-8">
+                    <div className="aspect-h-3 aspect-w-2 overflow-hidden rounded-lg bg-gray-100 sm:col-span-4 lg:col-span-5">
+                        <img src={info.images[0]} alt="Imagen informativa." className="object-cover object-center" />
                     </div>
-                    <div class="sm:col-span-8 lg:col-span-7">
-                        <h2 class="align-center text-2xl font-bold text-gray-900 sm:pr-12">{info.name}</h2>
+                    <div className="sm:col-span-8 lg:col-span-7">
+                        <h2 className="align-center text-2xl font-bold text-gray-900 sm:pr-12">{info.name}</h2>
 
-                        <section aria-labelledby="information-heading" class="mt-2">
-                            <div class="max-h-96 overflow-y-scroll">
+                        <section aria-labelledby="information-heading" className="mt-2">
+                            <div className="max-h-96 overflow-y-scroll">
                                 {description(info)}
                             </div>
                         </section>
@@ -37,7 +41,7 @@ const PopupInfoCard = ({ info }) => {
                     </div>
                 </div>
             </div>
-        </div>
+        </motion.div>
     )
 }
 

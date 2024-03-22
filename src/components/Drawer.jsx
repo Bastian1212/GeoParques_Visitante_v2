@@ -56,11 +56,12 @@ const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpcio
             <hr class="my-4 border-green-500 border-opacity-25" /> {/* Este es el separador */}
 
             <button 
-                onClick={() => handleGeoProximidad()}
-                className={`btn btn-xs sm:btn-sm md:btn-md lg:btn-lg ${activateGeoProximidad ? 'bg-yellow-600' : 'bg-green-500'} text-white`}
+              onClick={() => handleGeoProximidad()}
+              className={`btn btn-block sm:btn-sm md:btn-md  ${activateGeoProximidad ? 'bg-yellow-600' : 'bg-green-500'} text-white mb-4`}
             >
-                {activateGeoProximidad ? 'Detener GeoProximidad' : 'Iniciar GeoProximidad'}
-              </button>
+              {activateGeoProximidad ? 'Detener GeoProximidad' : 'Iniciar GeoProximidad'}
+            </button>
+            <button class="btn btn-block" data-toggle="modal" data-target="#exampleModal"  onClick={()=>document.getElementById('my_modal_3').showModal() }>Escanear Qr</button>
           </ul>
         </div>
       </div>
