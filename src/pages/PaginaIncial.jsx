@@ -36,19 +36,24 @@ const PaginaIncial = () => {
         {/* <ContenidoIncial/> */}
 
         <ContenidoInicial2/>
+        <div className="border-t  mb-2" />
         
         {/* <ImageCarousel/> */}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4   mt-4 ">
+
+          
           {/* Contenido A */}
           <TarjetaA/>
 
           {/* Contenido B */}
           <TarjetaB/>
         </div>
+        <div className="border-t  mb-2" />
         <div>
           <Eventos/>
         </div>
+        <div className="border-t mt-5 " />
       </main>
 
       {encuestaInicialActivateCookie !== 'true' ? <ModalEncuestaInicial/> : null}

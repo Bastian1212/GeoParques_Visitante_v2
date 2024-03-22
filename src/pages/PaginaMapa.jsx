@@ -11,6 +11,7 @@ import DetalleCantidadArbol from '../components/Mapa/DetalleCantidadArbol';
 import LocateControl from '../components/Mapa/LocateControl';
 import useSistemaTrack from '../hooks/sistemaTrack/useSistemaTrack';
 
+import ModalQR from '../components/QR/ModalQR';
 import { configToastMapa } from '../helpers/ConfigToast'
 import { ToastContainer, toast } from 'react-toastify';
 
@@ -116,7 +117,10 @@ const PaginaMapa = () => {
       {isModalOpen && <PopupHandler type={modalType} info={modalInfo} isOpen={isModalOpen} closePopup={closeModal} />}
       <ToastContainer {...configToastMapa} />
       <ModalReporteVisitante />
-      
+      <div className='relative  z-0' >
+      <ModalQR />
+   
+    </div> 
     </div>
   );
 }  

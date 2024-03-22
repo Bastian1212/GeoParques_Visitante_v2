@@ -191,8 +191,13 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
         <MapContainer key="unique_map_key"    center={center} zoom={18} style={{ height: '100%', width: '100%' }} scrollWheelZoom={true}>
          
           <TileLayer
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              url="https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}"
+              attribution='Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Imagery © <a href="https://www.mapbox.com/">Mapbox</a>'
+              maxZoom={18}
+              id="mapbox/streets-v12" // Asegúrate de cambiar esto por el ID de tu estilo oscuro en Mapbox
+              tileSize={512}
+              zoomOffset={-1}
+              accessToken="pk.eyJ1IjoiYmFzdGlhbjEyMTIiLCJhIjoiY2x1MnphNXc1MHBwdzJsdGdqNGQ4OGN5byJ9.ITbzAjzDNO-bWIfyriY2Pw" // Asegúrate de reemplazar esto con tu token de acceso
           />
           {/* <MarkersInfoCards onMarkerClick={handleMarkerClick} />
           <MarkersArboles  onMarkerClick={handleMarkerClick} /> */}
