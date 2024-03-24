@@ -1,5 +1,5 @@
 import React from 'react'
-
+import { motion } from 'framer-motion';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion'
 const otherNames = (info) => {
 
@@ -31,14 +31,16 @@ const taxonomy = (info) => {
 
         return (
             <div className=" py-2">
-                <p className="text-lg font-semibold text-gray-800">Taxonomía:</p>
-                {kingdom && <p>Reino: {kingdom}</p>}
-                {division && <p>División: {division}</p>}
-                {taxClass && <p>Clase: {taxClass}</p>}
-                {order && <p>Orden: {order}</p>}
-                {family && <p>Familia: {family}</p>}
-                {genus && <p>Género: {genus}</p>}
-                {species && <p>Especie: {species}</p>}
+                <h2 className="text-lg font-semibold text-gray-800 mb-1">Taxonomía</h2>
+                <div className="pl-4" style={{ listStyleType: "'• '" }}>
+                {kingdom && <p style={{ display: "list-item" }}> Reino: {kingdom}</p>}
+                {division && <p style={{ display: "list-item" }}>División: {division}</p>}
+                {taxClass && <p style={{ display: "list-item" }}>Clase: {taxClass}</p>}
+                {order && <p style={{ display: "list-item" }}>Orden: {order}</p>}
+                {family && <p style={{ display: "list-item" }}>Familia: {family}</p>}
+                {genus && <p style={{ display: "list-item" }}>Género: {genus}</p>}
+                {species && <p style={{ display: "list-item" }}>Especie: {species}</p>}
+                </div>
             </div>
         );
     }
@@ -50,10 +52,16 @@ const conservation = (info) => {
 
         return (
             <div className="py-2">
-                <p className="text-lg font-semibold text-gray-800">Estado de Conservación</p>
-                {acronym && description && <p>{description} ({acronym})</p>}
+                <p className="text-lg font-semibold text-gray-800 mb-1">Estado de Conservación</p>
+                <div className="pl-4" style={{ listStyleType: "'• '" }}>
+                    {acronym && description && (
+                        <p style={{ display: "list-item" }}>{description} ({acronym})</p>
+                    )}
+                </div>
             </div>
-        )
+        );
+        
+        
     }
 }
 
@@ -62,17 +70,19 @@ const extra = (info) => {
 
         return (
             <div className="py-2">
-                <p className="text-lg font-semibold text-gray-800">Información Adicional</p>
-                {info.isNative ? (
-                    <p>Es un árbol nativo de la región.</p>
-                ): (
-                    <p>No es un árbol nativo.</p>
-                )}
-                {info.origin && info.origin.length > 0 && <p>Origen: {info.origin.join(", ")}.</p>}
-                {info.sector && info.sector.length > 0 && <p>Sector: {info.sector.join(", ")}.</p>}
-                {info.classification && info.classification.length > 0 && <p>Clasificación: {info.classification.join(", ")}.</p>}
+                <p className="text-lg font-semibold text-gray-800 mb-1">Información Adicional</p>
+                <div className="pl-4" style={{ listStyleType: "'• '" }}>
+                    {info.isNative ? (
+                        <p style={{ display: "list-item" }}>Es un árbol nativo de la región.</p>
+                    ) : (
+                        <p style={{ display: "list-item" }}>No es un árbol nativo.</p>
+                    )}
+                    {info.origin && info.origin.length > 0 && <p style={{ display: "list-item" }}>Origen: {info.origin.join(", ")}.</p>}
+                    {info.sector && info.sector.length > 0 && <p style={{ display: "list-item" }}>Sector: {info.sector.join(", ")}.</p>}
+                    {info.classification && info.classification.length > 0 && <p style={{ display: "list-item" }}>Clasificación: {info.classification.join(", ")}.</p>}
+                </div>
             </div>
-        )
+        );
     }
 }
 
@@ -80,15 +90,18 @@ const annexes = (info) => {
     if (info && info.annexes) {
 
         return (
-    <div className="py-2">
-        <p className="text-lg font-semibold text-gray-800">Anexos e Investigaciones</p>
-        {info.annexes.map((link, index) => (
             <div className="py-2">
-                <a className="text-sm text-blue-500 overflow-hidden overflow-ellipsis whitespace-nowrap max-w-[200px]" href={link} target="_blank" rel="noopener noreferrer">{link}</a>
+                <p className="text-lg font-semibold text-gray-800 mb-1">Anexos e Investigaciones</p>
+                <div className="pl-4" style={{ listStyleType: "'• '" }}>
+                    {info.annexes.map((link, index) => (
+                        <div key={index} className="py-1" style={{ display: "list-item" }}>
+                            <a className="text-sm text-blue-500 overflow-hidden overflow-ellipsis whitespace-nowrap max-w-[200px]" href={link} target="_blank" rel="noopener noreferrer">{link}</a>
+                        </div>
+                    ))}
+                </div>
             </div>
-        ))}
-    </div>
-)
+        );
+        
     }
 }
 
@@ -118,42 +131,55 @@ const PopupTreeCard = ({ info }) => {
     // Crea un Popup/Modal de tipo "Carta de Arbol".
 
     return (
-        <div class="fixed inset-0 flex items-center justify-center pb-20 md:pb-0">
-            <div class="flex flex-col w-full max-w-full mt-10 h-auto max-h-full overflow-auto transform text-left text-base transition md:my-8 md:max-w-2xl md:px-4 lg:max-w-4xl">
-    
-                <div class="flex h-10 w-full items-center justify-center rounded-tl-lg rounded-tr-lg bg-green-400 font-bold text-white outline-double outline-green-500  ">
-                    <p class="">Especie</p>
-                </div>
-    
-                <div class="relative flex w-full items-center overflow-hidden rounded-bl-lg rounded-br-lg bg-white px-4 pb-8 pt-14 shadow-2xl outline-double outline-green-500 sm:px-6 sm:pt-8 md:p-6 lg:p-8 overflow-y-auto  ">
-                    <div class="grid w-full grid-cols-1 items-start gap-x-6 gap-y-8 sm:grid-cols-12 lg:gap-x-8">
-                        <div class="aspect-h-3 aspect-w-2 overflow-hidden rounded-lg bg-gray-100 sm:col-span-4 lg:col-span-5 ">
-                            <img src={info.images[0]} alt="Imagen informativa." class="object-cover object-center mt-4 sm:mt-0 " />
-                            <button className="inline-flex items-center font-semibold transition-colors duration-200 text-deep-purple-accent-400 hover:text-deep-purple-800 mt-2  text-center" data-toggle="modal" data-target="#exampleModal"  onClick={() => reportarProblema()}>
-                                ¿Quieres reportar un problema?
-                                <svg className="inline-block w-3 ml-2" fill="currentColor" viewBox="0 0 12 12">
-                                    <path d="M9.707,5.293l-5-5A1,1,0,0,0,3.293,1.707L7.586,6,3.293,10.293a1,1,0,1,0,1.414,1.414l5-5A1,1,0,0,0,9.707,5.293Z" />
-                                </svg>
-                            </button>
-                        </div>
-                        <div class="sm:col-span-8 lg:col-span-7">
-                            <h2 class="align-center text-2xl font-bold text-gray-900 sm:pr-12">{info.commonName[0]}</h2>
-    
-                            <section aria-labelledby="information-heading" class="mt-2">
-                                <div class="max-h-96 ">
-                                    {otherNames(info)}
-                                    {taxonomy(info)}
-                                    {conservation(info)}
-                                    {extra(info)}
-                                    {annexes(info)}
-                                </div>
-                            </section>
-    
+        <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+            className="fixed inset-0 flex items-center justify-center pb-20 md:pb-0"
+        >
+            <div class="fixed inset-0 flex items-center justify-center pb-20 md:pb-0">
+                <div class="flex flex-col w-full max-w-full mt-10 h-auto max-h-full overflow-auto transform text-left text-base transition md:my-8 md:max-w-2xl md:px-4 lg:max-w-4xl">
+        
+                    <div class="flex h-10 w-full items-center justify-center rounded-tl-lg rounded-tr-lg bg-green-400 font-bold text-white outline-double outline-green-500  ">
+                        <p class="">Especie</p>
+                    </div>
+        
+                    <div class="relative flex w-full items-center overflow-hidden rounded-bl-lg rounded-br-lg bg-white px-4 pb-8 pt-14 shadow-2xl outline-double outline-green-500 sm:px-6 sm:pt-8 md:p-6 lg:p-8 overflow-y-auto  ">
+                        <div class="grid w-full grid-cols-1 items-start gap-x-6 gap-y-8 sm:grid-cols-12 lg:gap-x-8">
+                            <div class="aspect-h-3 aspect-w-2 overflow-hidden rounded-lg bg-gray-100 sm:col-span-4 lg:col-span-5 ">
+                                <img src={info.images[0]} alt="Imagen informativa." class="object-cover object-center mt-4 sm:mt-0 " />
+                                <button className="inline-flex items-center font-semibold transition-colors duration-200 text-deep-purple-accent-400 hover:text-deep-purple-800 mt-2  text-center" data-toggle="modal" data-target="#exampleModal"  onClick={() => reportarProblema()}>
+                                    ¿Quieres reportar un problema?
+                                    <svg className="inline-block w-3 ml-2" fill="currentColor" viewBox="0 0 12 12">
+                                        <path d="M9.707,5.293l-5-5A1,1,0,0,0,3.293,1.707L7.586,6,3.293,10.293a1,1,0,1,0,1.414,1.414l5-5A1,1,0,0,0,9.707,5.293Z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="sm:col-span-8 lg:col-span-7">
+                                <h2 class="align-center text-2xl font-bold text-gray-900 sm:pr-12">{info.commonName[0]}</h2>
+        
+                                <section aria-labelledby="information-heading" class="mt-2">
+                                    <div class="max-h-96 ">
+                                        
+                                        {otherNames(info)}
+                                        <hr className="my-4" />
+                                        {taxonomy(info)}
+                                        <hr className="my-4" />
+                                        {conservation(info)}
+                                        <hr className="my-4" />
+                                        {extra(info)}
+                                        <hr className="my-4" />
+                                        {annexes(info)}
+                                        <hr className="my-4" />
+                                    </div>
+                                </section>
+        
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </motion.div>
     )
 }
 
