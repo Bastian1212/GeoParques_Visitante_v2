@@ -16,7 +16,7 @@ const ModalEncuestaInicial = () => {
         aceptoCookies, 
         setAceptoCookies,
         postEncuestaInicial } = useConfiguracion();
-   
+        const [enLugar, setEnLugar] = useState("false");
     useEffect(() => {
         const encuestaInicialActivateCookie = Cookies.get('encuestaInicialActivate');
         if(encuestaInicialActivateCookie !== 'true') {
@@ -27,6 +27,11 @@ const ModalEncuestaInicial = () => {
     }, []);
 
     const handleAceptar = async () => {
+
+        if(enLugar === "true"){
+            document.getElementById('my_modal_4').close();
+            return;
+        }
         Cookies.set('encuestaInicialActivate', true ); 
         postEncuestaInicial().then((status) => {
             if(status === true){
@@ -47,9 +52,42 @@ const ModalEncuestaInicial = () => {
                         <p>Por favor contestar la siguiente encuesta y confirmar los términos y condiciones para utilizar la aplicación</p>
                         <div className="divider"></div>
                         <form className="w-full max-w-lg mx-auto">
-                        
+
                             <div className="flex flex-wrap -mx-3 mb-6">
-                                <div className="w-full px-3">
+
+
+                            <div className="w-full px-3">
+                                <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" htmlFor="en-lugar">
+                                    ¿Te encuentras en el Jardín Botánico?
+                                </label>
+                                <div className="flex items-center">
+                                    <input 
+                                        type="radio" 
+                                        className='checkbox checkbox-accent mr-2'
+                                        id="en-lugar-false" 
+                                        name="en-lugar" 
+                                        value="false" 
+                                        checked={enLugar === "false"} 
+                                        onChange={e => setEnLugar(e.target.value)}
+                                    />
+                                    <label htmlFor="en-lugar-true" className="mr-4">Sí</label>
+                                    <input 
+                                        type="radio" 
+                                        className='checkbox checkbox-accent mr-2'
+                                        id="en-lugar-true" 
+                                        name="en-lugar" 
+                                        value="true" 
+                                        checked={enLugar === "true"} 
+                                        onChange={e => setEnLugar(e.target.value)}
+                                    />
+                                    <label htmlFor="en-lugar-false">No</label>
+                                </div>
+                            </div>
+                            
+                            
+                            {enLugar === 'false' && (
+                                <div>
+                                   <div className="w-full px-3 mt-4">
                                 <label className="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" htmlFor="rango-etario">
                                     Rango Etario
                                 </label>
@@ -210,6 +248,10 @@ const ModalEncuestaInicial = () => {
                                     onChange={e => setCantidadAcompanantes(e.target.value)}
                                      />
                                 </div>
+                                </div>
+                            )}
+
+                                
                                 
                                 <div className="w-full px-3 mt-6">
                                     <label className="inline-flex items-center">
