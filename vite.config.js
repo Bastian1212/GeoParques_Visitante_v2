@@ -50,8 +50,8 @@ export default defineConfig({
   ],
   server :{
     https: {
-      key: fs.readFileSync('/Users/basti/mkcert/192.168.191.100-key.pem'),
-      cert: fs.readFileSync('/Users/basti/mkcert/192.168.191.100.pem'),
+      key: fs.readFileSync('/Users/basti/certificado/10.147.18.100-key.pem'),
+      cert: fs.readFileSync('/Users/basti/certificado/10.147.18.100.pem'),
     },
     host: process.env.VITE_APP_HOST,
     port: process.env.VITE_APP_PORT,
