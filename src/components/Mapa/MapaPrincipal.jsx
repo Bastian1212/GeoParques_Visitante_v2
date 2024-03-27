@@ -65,9 +65,13 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
       return () => {
         if (locateControlRef.current) {
           // Oculta el control de localización en lugar de desmontarlo
-          // locateControlRef.current._container.style.display = 'none';
+          locateControlRef.current._container.style.display = 'none';
+          
           //locateControlRef.current.stop();
-          locateControlRef.current.remove();
+          
+        
+          
+
 
 
         }
@@ -84,40 +88,40 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
   };
 
 
-  const LocateControl = () => {
-    const locateOptions = {
-      position: 'topright',
-      maxZoom: 19,
-      strings: {
-        title: 'Mostrar mi ubicación'
-      },
-      watch: true
+//   const LocateControl = () => {
+//     const locateOptions = {
+//       position: 'topright',
+//       maxZoom: 19,
+//       strings: {
+//         title: 'Mostrar mi ubicación'
+//       },
+//       watch: true
       
-      , // Continúa rastreando la ubicación
-      showPopup: false,
-      onActivate: () => {}  // Callback antes de empezar la localización
-    };
-    const map = useMap();
+//       , // Continúa rastreando la ubicación
+//       showPopup: false,
+//       onActivate: () => {}  // Callback antes de empezar la localización
+//     };
+//     const map = useMap();
     
-    useEffect(() => {
-      let lc;
+//     useEffect(() => {
+//       let lc;
 
-      if (map) {
-          lc = L.control.locate(locateOptions);
-          lc.addTo(map);
-      }
-        // // Escuchar el evento 'locationfound' para obtener la ubicación actual
+//       if (map) {
+//           lc = L.control.locate(locateOptions);
+//           lc.addTo(map);
+//       }
+//         // // Escuchar el evento 'locationfound' para obtener la ubicación actual
         
-        return () => {
-            // Limpiar en desmo ntaje
+//         return () => {
+//             // Limpiar en desmo ntaje
             
-            // map.off('locationfound', onLocationUpdate);
-            map.stopLocate();
-            lc.remove();
-        };
-    }, [map]); // Array de dependencias con 'map' para que el efecto se ejecute solo cuando 'map' cambie
-    return null;
-};
+//             // map.off('locationfound', onLocationUpdate);
+//             map.stopLocate();
+//             lc.remove();
+//         };
+//     }, [map]); // Array de dependencias con 'map' para que el efecto se ejecute solo cuando 'map' cambie
+//     return null;
+// };
 
 const useUserLocation = (callback, interval = 3000) => {
   useEffect(() => {

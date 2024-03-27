@@ -29,13 +29,16 @@ const ModalEncuestaInicial = () => {
     const handleAceptar = async () => {
 
         if(enLugar === "true"){
+            Cookies.set('desactivarEncuestaTemporal', 'true', { expires: 1/24 });
             document.getElementById('my_modal_4').close();
             return;
         }
+        if(aceptoCookies === false)
+            Cookies.set('userId', "Anonimo", { expires: 30 }); 
         Cookies.set('encuestaInicialActivate', true ); 
         postEncuestaInicial().then((status) => {
             if(status === true){
-                
+                console.log(status)
                 document.getElementById('my_modal_4').close();
             }
         }

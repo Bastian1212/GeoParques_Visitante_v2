@@ -60,6 +60,8 @@ const ConfiguracionProvaider = ({ children }) => {
 
 
 
+    const [sistemaDiscapasidades, setSistemaDiscapacidades] = useState();
+
     useEffect(() => { 
         getCookiesEncuesta();
 
@@ -198,7 +200,18 @@ const ConfiguracionProvaider = ({ children }) => {
     }
 
 
-    // Otras funciones y estados que necesites
+    //Sistema para texto de discapasidades
+    const getDiscapacidades = async () => {
+        try {
+            const {data} =  await  clienteAxiosBackVisitante.get("/sistema-encuesta-inicial-opciones-dis");
+            setSistemaDiscapacidades(data.data)
+            
+
+        }
+        catch (error) {
+            console.log(error)
+        }
+    }
 
     return (
         <ConfiguracionContext.Provider value={{
@@ -245,7 +258,10 @@ const ConfiguracionProvaider = ({ children }) => {
             setCantidadAcompanantes,
             aceptoCookies,
             setAceptoCookies,
-            postEncuestaInicial
+            postEncuestaInicial, 
+            getDiscapacidades,
+            sistemaDiscapasidades,
+            setSistemaDiscapacidades
 
 
 
