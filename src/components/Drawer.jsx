@@ -4,7 +4,7 @@ import BuscadorMapa from './buscador/BuscadorMapa';
 
 import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 
-const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpciones}) => {
+const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpciones, abrirModalQr}) => {
 
 
 
@@ -23,9 +23,9 @@ const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpcio
 
   }
 
-  const handleModalQR= () => {
+  const handleModalQR= async() => {
    
-
+    await abrirModalQr();
     toggleDrawer()
     document.getElementById('my_modal_3_mapa').showModal()
    

@@ -22,6 +22,9 @@ const PaginaMapa = () => {
   const [seleccionados, setSeleccionados] = useState([]);
   const [seleccionadosSenderos , setSeleccionadosSenderos]=  useState([]);
   
+
+  const [showModalQr, setShowModalQr] = useState(false);
+
   const {getFichaArbolById} = useFichaArbol();
   const {} = useConfiguracion();
   const {QRActivate , postTackQR} = useSistemaTrack();
@@ -57,6 +60,10 @@ const PaginaMapa = () => {
      
     }
   }
+
+  const abrirModalQr = () => {
+    setShowModalQr(true)
+  } 
 
  
 
@@ -122,13 +129,15 @@ const PaginaMapa = () => {
           
         </div>
       </div>
-      <Drawer isDrawerOpen={isDrawerOpen} toggleDrawer={toggleDrawer}  opciones={opciones}  setOpciones ={setOpciones} className=""  />
+      <Drawer isDrawerOpen={isDrawerOpen} toggleDrawer={toggleDrawer}  opciones={opciones}  setOpciones ={setOpciones}  abrirModalQr={abrirModalQr} className=""  />
       {isModalOpen && <PopupHandler type={modalType} info={modalInfo} isOpen={isModalOpen} closePopup={closeModal} />}
       <ToastContainer {...configToastMapa} />
       <ModalReporteVisitante />
       <div className='relative  z-0' >
-      <ModalQRMapa  obtnerInformacionFicha={obtnerInformacionFicha}/>
-   
+      <div>
+            {/* Otros componentes de tu página */}
+            {showModalQr && <ModalQRMapa obtnerInformacionFicha={obtnerInformacionFicha} />}
+        </div>
     </div> 
     </div>
   );

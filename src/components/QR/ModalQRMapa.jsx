@@ -49,7 +49,7 @@ const ModalQRMapa = ({obtnerInformacionFicha}) => {
                 onResult={handleResult}
                 onError={handleError}
                 styles={{
-                  container: { width: '90%', height: '90%' }, // Cambia el tamaño del contenedor aquí
+                  container: { width: '100%', height: '100%', borderRadius: '20px' }, // Cambia el tamaño del contenedor aquí
                   video: { width: '100%', height: '100%' } // Cambia el tamaño del video aquí
                 }}
                 components={{
