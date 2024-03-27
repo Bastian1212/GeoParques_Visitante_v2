@@ -5,15 +5,14 @@ import 'react-toastify/dist/ReactToastify.css';
 
 import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 
-const ModalQRMapa = ({obtnerInformacionFicha}) => {
+const ModalQRMapa = ({obtnerInformacionFicha,cerrarModalQr }) => {
     const navigate = useNavigate();
     const {setQRActivate} = useSistemaTrack();
   
+
     const handleResult = (text, result) => {
       const url = new URL(text);
       const ruta = url.pathname
-     
-  
       if (!ruta.startsWith('/mapa/ficha-arbol/')) {
         avsioErrorCodigoQR();
         return;
@@ -25,16 +24,19 @@ const ModalQRMapa = ({obtnerInformacionFicha}) => {
 
 
       document.getElementById('my_modal_3_mapa').close();
+      cerrarModalQr();
       obtnerInformacionFicha(idArbol)
-  
-     
-  
       return;
     };
   
     const handleError = (error) => {
       console.error(error?.message);
     };
+
+    const handleButtonClick = () => {
+      cerrarModalQr();
+      
+  }
   
   
     return (
@@ -42,14 +44,14 @@ const ModalQRMapa = ({obtnerInformacionFicha}) => {
         <dialog id="my_modal_3_mapa" className="modal">
           <div className="modal-box  bg-white">
             <form method="dialog">
-              <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+              <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" onClick={handleButtonClick}>✕</button>
             </form>
             <div className="flex flex-col items-center justify-center">
               <Scanner
                 onResult={handleResult}
                 onError={handleError}
                 styles={{
-                  container: { width: '100%', height: '100%', borderRadius: '20px' }, // Cambia el tamaño del contenedor aquí
+                  container: { width: '100%', height: '100%', borderRadius: '20px'  }, // Cambia el tamaño del contenedor aquí
                   video: { width: '100%', height: '100%' } // Cambia el tamaño del video aquí
                 }}
                 components={{

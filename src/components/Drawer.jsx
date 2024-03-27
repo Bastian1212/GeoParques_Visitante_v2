@@ -16,20 +16,41 @@ const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpcio
       opcion.id === id ? { ...opcion, seleccionada: !opcion.seleccionada } : opcion
     ));
   };
-
-  const handleGeoProximidad = () => {
+const handleGeoProximidad = () => {
+  
+  if (!activateGeoProximidad) {
+  setActivateGeoProximidad(false);
+  }else{
     setActivateGeoProximidad(!activateGeoProximidad);
-    setTrackerActive(false);
-
+      setTrackerActive(false);
+      return;
   }
+  toggleDrawer();
+  const modal = document.getElementById('my_modal_5_advertencia');
+  modal.showModal();
+  new Promise((resolve, reject) => {
+    modal.addEventListener('close', function onClose() {
+      modal.removeEventListener('close', onClose);
+      if (modal.returnValue === 'accepted') {
+        resolve();
+      } else {
+        reject();
+      }
+    });
+  })
+    .then(() => {
+      setActivateGeoProximidad(!activateGeoProximidad);
+      setTrackerActive(false);
+    })
+    .catch(() => {
+      
+    });
+}
 
   const handleModalQR= async() => {
-   
     await abrirModalQr();
     toggleDrawer()
     document.getElementById('my_modal_3_mapa').showModal()
-   
-
   }
 
 
