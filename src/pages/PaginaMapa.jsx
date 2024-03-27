@@ -11,7 +11,7 @@ import DetalleCantidadArbol from '../components/Mapa/DetalleCantidadArbol';
 import LocateControl from '../components/Mapa/LocateControl';
 import useSistemaTrack from '../hooks/sistemaTrack/useSistemaTrack';
 
-import ModalQR from '../components/QR/ModalQR';
+import ModalQRMapa from '../components/QR/ModalQRMapa';
 import { configToastMapa } from '../helpers/ConfigToast'
 import { ToastContainer, toast } from 'react-toastify';
 
@@ -22,6 +22,9 @@ const PaginaMapa = () => {
   const [seleccionados, setSeleccionados] = useState([]);
   const [seleccionadosSenderos , setSeleccionadosSenderos]=  useState([]);
   
+
+  const [showModalQr, setShowModalQr] = useState(false);
+
   const {getFichaArbolById} = useFichaArbol();
   const {} = useConfiguracion();
   const {QRActivate , postTackQR} = useSistemaTrack();
@@ -36,20 +39,33 @@ const PaginaMapa = () => {
     { id: 4, texto: 'Miradores', seleccionada: true }
   ]);
 
+
+  const obtnerInformacionFicha = (id_) =>{
+    getFichaArbolById(id_).then(( info ) => {
+      if(info!== false )
+        openModal(info, "TreeCard");
+        if (QRActivate){  
+          postTackQR("Ficha_Arbol",info);
+        }
+        
+    });
+
+  }
+
   const llamadaFichaArbol = () => {
     if(id !== undefined && id !== null) {
-      getFichaArbolById(id).then(( info ) => {
-        if(info!== false )
-          openModal(info, "TreeCard");
-          if (QRActivate){  
-            postTackQR("Ficha_Arbol",info);
-          }
-          
-      });
+      obtnerInformacionFicha();
+     
 
      
     }
   }
+
+  const abrirModalQr = () => {
+    setShowModalQr(true)
+  } 
+
+ 
 
   const openModal = (markerInfo, markerType) => {
     setIsModalOpen(true);
@@ -113,13 +129,15 @@ const PaginaMapa = () => {
           
         </div>
       </div>
-      <Drawer isDrawerOpen={isDrawerOpen} toggleDrawer={toggleDrawer}  opciones={opciones}  setOpciones ={setOpciones} className=""  />
+      <Drawer isDrawerOpen={isDrawerOpen} toggleDrawer={toggleDrawer}  opciones={opciones}  setOpciones ={setOpciones}  abrirModalQr={abrirModalQr} className=""  />
       {isModalOpen && <PopupHandler type={modalType} info={modalInfo} isOpen={isModalOpen} closePopup={closeModal} />}
       <ToastContainer {...configToastMapa} />
       <ModalReporteVisitante />
       <div className='relative  z-0' >
-      <ModalQR />
-   
+      <div>
+            {/* Otros componentes de tu página */}
+            {showModalQr && <ModalQRMapa obtnerInformacionFicha={obtnerInformacionFicha} />}
+        </div>
     </div> 
     </div>
   );

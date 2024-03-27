@@ -5,6 +5,7 @@ import L from 'leaflet';
 import 'leaflet.locatecontrol/dist/L.Control.Locate.min.css';
 import 'leaflet.locatecontrol';
 
+
 import DetalleCantidadArbol from './DetalleCantidadArbol';
 import Locate from "leaflet.locatecontrol";
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 import 'react-toastify/dist/ReactToastify.css';
 import { configToast } from '../helpers/ConfigToast';
@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom'
 
 
 const PaginaSugerencias = () => {
-
+  const [rating, setRating] = useState(null);
   const {gustoExperienciaGeoParques, setGustoExperienciaGeoParques, gustoParque, setGustoParque, correoPersona, setCorreoPersona, opinion, setOpinoion,  postSugerencia } = useConfiguracion();
   const enviarSugerencia = (e) => {
     e.preventDefault();
@@ -148,6 +148,21 @@ const PaginaSugerencias = () => {
               </label>
             </div>
           </div>
+{/* 
+          <div className="rating rating-lg">
+  <input type="radio" name="rating-10" className="mask mask-star-2" checked={rating === 1} onChange={() => setRating(1)} />
+  <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-1" checked={rating === 2} onChange={() => setRating(2)} />
+  <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2" checked={rating === 3} onChange={() => setRating(3)} />
+  <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-1" checked={rating === 4} onChange={() => setRating(4)} />
+  <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2" checked={rating === 5} onChange={() => setRating(5)} />
+  <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-1" checked={rating === 6} onChange={() => setRating(6)} />
+  <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2" checked={rating === 7} onChange={() => setRating(7)} />
+  <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-1" checked={rating === 8} onChange={() => setRating(8)} />
+  <input type="radio" name="rating-10" className="mask mask-star-2 mask-half-2" checked={rating === 9} onChange={() => setRating(9)} />
+  <input type="radio" name="rating-10" className="mask mask-star-2" checked={rating === 10} onChange={() => setRating(10)} />
+</div> */}
+    
+
           <div className="relative mb-4">
             <label htmlFor="message" className="leading-7 text-sm text-gray-600">
             Comentarios

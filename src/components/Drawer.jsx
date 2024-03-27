@@ -4,7 +4,7 @@ import BuscadorMapa from './buscador/BuscadorMapa';
 
 import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 
-const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpciones}) => {
+const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpciones, abrirModalQr}) => {
 
 
 
@@ -20,6 +20,15 @@ const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpcio
   const handleGeoProximidad = () => {
     setActivateGeoProximidad(!activateGeoProximidad);
     setTrackerActive(false);
+
+  }
+
+  const handleModalQR= async() => {
+   
+    await abrirModalQr();
+    toggleDrawer()
+    document.getElementById('my_modal_3_mapa').showModal()
+   
 
   }
 
@@ -74,7 +83,7 @@ const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpcio
             >
               {activateGeoProximidad ? 'Detener GeoProximidad' : 'Iniciar GeoProximidad'}
             </button>
-            <button className="btn btn-block bg-green-500   text-white " data-toggle="modal" data-target="#exampleModal"  onClick={()=>document.getElementById('my_modal_3').showModal() }>Escanear Qr</button>
+            <button className="btn btn-block bg-green-500   text-white " data-toggle="modal" data-target="#exampleModal"  onClick={()=> handleModalQR() }>Escanear QR</button>
 
             <hr class="my-4 border-green-500 border-opacity-25" /> {/* Este es el separador */}
           </ul>
