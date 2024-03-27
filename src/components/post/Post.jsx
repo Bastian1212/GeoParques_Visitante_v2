@@ -19,6 +19,7 @@ const Post = () => {
         try {
             const { data } = await clienteAxiosBackVisitante(`/info-vista-inicial/tarjeta-inicial-id/${id}`);
             setPost(data.data);
+            console.log(data.data)
            
         } catch (error) {
             console.log(error);
@@ -58,16 +59,16 @@ const Post = () => {
             {post ? post.titulo : "Cargando..."}
             </h1>
             <div className="hidden md:block md:mb-12">
-                <Avantar name={"Bastián Villanueva Meza"} picture={"http://geoparques.robleaustral.cl/api/image/villanueva-bastian.jpg"} />
+                <Avantar name={post.autorTarjeta} picture={"http://geoparques.robleaustral.cl/api/image/villanueva-bastian.jpg"} />
             </div>
 
             <div className="mb-8 md:mb-16 sm:mx-0">
-                <CoverImage title={"imagen"} src={jardin} />
+                <CoverImage title={"imagen"} src={post.urlImagen} />
             </div>
 
             <div className="max-w-2xl mx-auto">
                 <div className="block md:hidden mb-6">
-                    <Avantar name={"Bastian Villanueva Meza"} picture={"http://geoparques.robleaustral.cl/api/image/villanueva-bastian.jpg"} />
+                    <Avantar name={post.autorTarjeta} picture={"http://geoparques.robleaustral.cl/api/image/villanueva-bastian.jpg"} />
                 </div>
                 <div className="mb-6 text-lg text-black">
                     <DateFormatter dateString={"18/05/2024"} />

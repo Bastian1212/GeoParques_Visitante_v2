@@ -11,7 +11,7 @@ import DetalleCantidadArbol from '../components/Mapa/DetalleCantidadArbol';
 import LocateControl from '../components/Mapa/LocateControl';
 import useSistemaTrack from '../hooks/sistemaTrack/useSistemaTrack';
 
-import ModalQR from '../components/QR/ModalQR';
+import ModalQRMapa from '../components/QR/ModalQRMapa';
 import { configToastMapa } from '../helpers/ConfigToast'
 import { ToastContainer, toast } from 'react-toastify';
 
@@ -36,20 +36,29 @@ const PaginaMapa = () => {
     { id: 4, texto: 'Miradores', seleccionada: true }
   ]);
 
+
+  const obtnerInformacionFicha = (id_) =>{
+    getFichaArbolById(id_).then(( info ) => {
+      if(info!== false )
+        openModal(info, "TreeCard");
+        if (QRActivate){  
+          postTackQR("Ficha_Arbol",info);
+        }
+        
+    });
+
+  }
+
   const llamadaFichaArbol = () => {
     if(id !== undefined && id !== null) {
-      getFichaArbolById(id).then(( info ) => {
-        if(info!== false )
-          openModal(info, "TreeCard");
-          if (QRActivate){  
-            postTackQR("Ficha_Arbol",info);
-          }
-          
-      });
+      obtnerInformacionFicha();
+     
 
      
     }
   }
+
+ 
 
   const openModal = (markerInfo, markerType) => {
     setIsModalOpen(true);
@@ -118,7 +127,7 @@ const PaginaMapa = () => {
       <ToastContainer {...configToastMapa} />
       <ModalReporteVisitante />
       <div className='relative  z-0' >
-      <ModalQR />
+      <ModalQRMapa  obtnerInformacionFicha={obtnerInformacionFicha}/>
    
     </div> 
     </div>
