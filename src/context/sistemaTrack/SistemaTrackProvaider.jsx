@@ -35,12 +35,15 @@ const SistemaTrackProvider = ({ children }) => {
     const getOrCreateUserId =  async () => {
         let userId = Cookies.get('userId');
         let encuestaInicialCookie = Cookies.get('encuestaInicialActivate');
-        if (!userId  && encuestaInicialCookie ) {
+        if (userId !== "Anonimo"  && encuestaInicialCookie === "true" ) {
           userId = uuidv4();
-          Cookies.set('userId', userId, { expires: 30 }); // Expira en 7 días
+          Cookies.set('userId', userId, { expires: 30 }); 
           setUsuario(userId);
          return userId;
-        } 
+        }else{
+            setUsuario("Anonimo")
+            return ("Anonimo")
+        }
         
 
         setUsuario(userId);
@@ -116,7 +119,7 @@ const SistemaTrackProvider = ({ children }) => {
 
         try {   
      
-            const {data1} = await clienteAxiosBackVisitante.post("/track-sistema/", { 
+             await clienteAxiosBackVisitante.post("/track-sistema/", { 
                 origen: "Geoparques",
             fuente: "Geoparques_Proximidad",
             contenido : {
