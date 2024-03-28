@@ -9,6 +9,7 @@ const TotemProvider = ({ children }) => {
   const [modalInfo, setModalInfo] = useState(null);
   const [modalType, setModalType] = useState(null);
 
+  const [senderoData, setSenderoData] = useState(null);
 
   useEffect(() => {
     getTotems();    
@@ -33,14 +34,28 @@ const TotemProvider = ({ children }) => {
     } catch (error) {
       console.log(error);
     }
+
   };
+
+  const getSenderoAsociado = async (id) => {
+    try {
+      const { data } = await clientAxios(`/senderos/${id}`);
+      setSenderoData(data.data);
+    } catch (error) {
+      console.log(error);
+    }
+  }
 
   return (
     <TotemContext.Provider
       value={{
         totemData,
         setTotemData,
-    
+        senderoData,
+        getSenderoAsociado,
+        
+
+
         isModalOpen,
         modalInfo,
         modalType,
