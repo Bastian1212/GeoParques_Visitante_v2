@@ -21,7 +21,7 @@ const MarkersTotemCards = ({onMarkerClick}) => {
   const Markers = totemData.map((info) => (
 
     <Marker
-    // eventHandlers={{ click: () => handleMarkerClick(info, "TotemCard")}}
+      eventHandlers={{ click: () => handleMarkerClick(info, "TotemCard")}}
       key={info._id}  // ID del marcador
       position={{ lat: info.geometry.coordinates[1], lng: info.geometry.coordinates[0] }} // Posición del marcador en el mapa
       icon={YellowIcon}  // Icono utilizado.
