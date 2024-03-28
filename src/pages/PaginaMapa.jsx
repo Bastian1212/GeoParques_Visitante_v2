@@ -12,6 +12,7 @@ import LocateControl from '../components/Mapa/LocateControl';
 import useSistemaTrack from '../hooks/sistemaTrack/useSistemaTrack';
 
 import ModalQRMapa from '../components/QR/ModalQRMapa';
+import ModalAdvertenciaGeo from '../components/Modales/ModalAdvertenciaGeo';
 import { configToastMapa } from '../helpers/ConfigToast'
 import { ToastContainer, toast } from 'react-toastify';
 
@@ -24,6 +25,7 @@ const PaginaMapa = () => {
   
 
   const [showModalQr, setShowModalQr] = useState(false);
+  
 
   const {getFichaArbolById} = useFichaArbol();
   const {} = useConfiguracion();
@@ -64,6 +66,11 @@ const PaginaMapa = () => {
   const abrirModalQr = () => {
     setShowModalQr(true)
   } 
+
+  const cerrarModalQr = () => {
+    setShowModalQr(false)
+  }
+
 
  
 
@@ -136,7 +143,8 @@ const PaginaMapa = () => {
       <div className='relative  z-0' >
       <div>
             {/* Otros componentes de tu página */}
-            {showModalQr && <ModalQRMapa obtnerInformacionFicha={obtnerInformacionFicha} />}
+            {showModalQr && <ModalQRMapa obtnerInformacionFicha={obtnerInformacionFicha} cerrarModalQr={cerrarModalQr} />}
+            <ModalAdvertenciaGeo toggleDrawer={toggleDrawer}/>
         </div>
     </div> 
     </div>
