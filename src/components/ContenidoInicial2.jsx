@@ -39,7 +39,7 @@ const ContenidoInicial2 = () => {
               >
                 Ir al Mapa
               </Link> */}
-        <button className="btn btn-primary text-white bg-green-500">
+        <button className="btn bg-green-500 text-white">
             <Link to="/mapa">Ir al Mapa</Link>
         </button>
         </div>
