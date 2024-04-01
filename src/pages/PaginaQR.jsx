@@ -7,13 +7,21 @@ import imagen3 from '../assets/qr3.png'
 import 'react-toastify/dist/ReactToastify.css';
 import { configToast } from '../helpers/ConfigToast'
 import { ToastContainer, toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 const avsioErrorCodigoQR = () => { 
   toast.error('El código QR no es válido', configToast);
 
 }
 
+
+
 const PaginaQR = () => {
+
+  const { t } = useTranslation(); 
+
+  const textoPaginaQR = t('textoPaginaQR', { returnObjects: true });
+
   return (
     <div className="bg-white">
     <div className="px-4 py-16 mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl md:px-24 lg:px-8 lg:py-20 bg-white min-h-screen w-full">
@@ -24,17 +32,15 @@ const PaginaQR = () => {
           </div>
           <div className="max-w-xl mb-6">
             <h2 className="max-w-lg mb-6 font-sans text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl sm:leading-none">
-              Si encuentras un código QR,
+              {textoPaginaQR.titulo}
               <br className="hidden md:block" />
-              No dudes en  {' '}
+              {textoPaginaQR.titulo2}  {' '}
               <span className="inline-block text-deep-purple-accent-400">
-              escanearlo.
+              {textoPaginaQR.titulo3}
               </span>
             </h2>
             <p className="text-base text-gray-700 md:text-lg">
-            Si al recorrer el parque te topas con un código QR, no dudes en escanearlo, 
-            ya que te proporcionará información 
-            relevante sobre las diversas especies del parque.
+              {textoPaginaQR.descripcion1}
             </p>
           </div>
           <div>
@@ -45,7 +51,7 @@ const PaginaQR = () => {
             </Link> */}
            
             <button className="inline-flex items-center font-semibold transition-colors duration-200 text-deep-purple-accent-400 hover:text-deep-purple-800" data-toggle="modal" data-target="#exampleModal"  onClick={()=>document.getElementById('my_modal_3').showModal()}>
-              Escanea un código QR 
+              {textoPaginaQR.boton}
             </button>
               <svg
                 className="inline-block w-3 ml-2"

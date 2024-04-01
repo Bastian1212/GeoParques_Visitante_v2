@@ -39,8 +39,56 @@
           "nombreEmpresa": "RobleAustral - GeoParques.",
           "texto": "Digitalizing tourist parks"
         }
-      ]
+      ],
+
+      "textoReporte" : {
+        "titulos": {
+          "tituloH3": "Report Species",
+          "tituloH4": "What is your type of report?"
+        },
+        "tipoReporte": {
+          "arbolPosicion": "Tree is not in the correct position",
+          "errorFicha": "Error in the tree information sheet",
+          "imagenNoCarga": "Image does not load on the sheet",
+          "qrMalEstado": "QR in poor condition",
+          "otros": "Others"
+        },
+        "descripcion": "Description:",
       
+        "botton": {
+          "enviar": "Send",
+          "cancelar": "Cancel"
+        },
+        "mensajesAviso" : {
+            "msgWarningSelect" : "Select a report type",
+            "msgWarningDescription" : "Enter a description",
+            "msgWarningSend" : "Report sent successfully"
+        }
+      },
+
+
+      "textoDrawer" : {
+        "marcadores": "Markers",
+        "servicios": "Services",
+        "geoProximidad": {
+          "iniciar": "Start GeoProximity",
+          "detener": "Stop GeoProximity"
+        },
+        "escanearQR": "Scan QR"
+      }, 
+
+      "textoEspecies" : {
+        "titulo": "Our Species",
+        "buscar": "Search..."
+      }, 
+
+      "textoPaginaQR"  : {
+        "titulo": "If you find a QR code,",
+        "titulo2": "Do not hesitate to",
+        "titulo3": "scan it.",
+        "descripcion1": "If, while walking through the park, you come across a QR code, do not hesitate to scan it, as it will provide you with relevant information about the various species in the park.",
+        "boton": "Scan a QR code"
+      }
       
 }
 

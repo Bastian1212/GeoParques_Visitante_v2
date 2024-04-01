@@ -3,11 +3,11 @@ import OpcionMarcadores from './OpcionMarcadores/OpcionMarcadores';
 import BuscadorMapa from './buscador/BuscadorMapa';
 
 import useConfiguracion from '../hooks/configuracion/useConfiguracion';
-
+import { useTranslation } from 'react-i18next';
 const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpciones, abrirModalQr}) => {
 
 
-
+  const { t } = useTranslation();
   const { activateGeoProximidad , setActivateGeoProximidad , setTrackerActive} = useConfiguracion();
 
   // Función para manejar el cambio de selección
@@ -52,6 +52,8 @@ const handleGeoProximidad = () => {
     toggleDrawer()
     document.getElementById('my_modal_3_mapa').showModal()
   }
+  
+  const textoDrawer = t('textoDrawer', { returnObjects: true });
 
 
   return (
@@ -75,7 +77,7 @@ const handleGeoProximidad = () => {
           <div className="overflow-y-auto ">
               {/* Suponiendo que este es tu buscador */}
             
-              <p className="text-lg font-bold text-gray-800">Marcadores</p>
+              <p className="text-lg font-bold text-gray-800">{textoDrawer.marcadores}</p>
             </div>
             
 
@@ -96,15 +98,15 @@ const handleGeoProximidad = () => {
             <div className="overflow-y-auto mb-2">
               {/* Suponiendo que este es tu buscador */}
             
-              <p className="text-lg font-bold text-gray-800">Servicios</p>
+              <p className="text-lg font-bold text-gray-800">{textoDrawer.servicios}</p>
             </div>
             <button 
               onClick={() => handleGeoProximidad()}
               className={`btn btn-block sm:btn-sm md:btn-md  ${activateGeoProximidad ? 'bg-yellow-600' : 'bg-green-500'} text-white mb-4`}
             >
-              {activateGeoProximidad ? 'Detener GeoProximidad' : 'Iniciar GeoProximidad'}
+              {activateGeoProximidad ? textoDrawer.geoProximidad.detener : textoDrawer.geoProximidad.iniciar}
             </button>
-            <button className="btn btn-block bg-green-500   text-white " data-toggle="modal" data-target="#exampleModal"  onClick={()=> handleModalQR() }>Escanear QR</button>
+            <button className="btn btn-block bg-green-500   text-white " data-toggle="modal" data-target="#exampleModal"  onClick={()=> handleModalQR() }>{textoDrawer.escanearQR}</button>
 
             <hr class="my-4 border-green-500 border-opacity-25" /> {/* Este es el separador */}
           </ul>
