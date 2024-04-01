@@ -3,16 +3,20 @@ import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import AlertaWarning from '../alerta/AlertaWarning';
 import { configToastMapa } from '../../helpers/ConfigToast'
 import { ToastContainer, toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 function ModalReporteVisitante() {
   const {setSeleccionReporte, seleccionReporte, descripcionReporteProblema,setDescripcionReporteProblema, setReporteProblemaActivate,  setDataArbolReporteProblema, setDataFichaReporteProblema, postReporteProblema} = useConfiguracion();
   const [mostrarAlerta, setMostrarAlerta] = useState(false);
+  const { t } = useTranslation();
+  const textoReporte = t('textoReporte', { returnObjects: true });
+
   const handleSumit = (e) => {
     e.preventDefault();
     console.log(seleccionReporte);
     console.log(descripcionReporteProblema);
     if(seleccionReporte.length === 0){
         
-        toast.warning("Seleccione un reporte");
+        toast.warning(textoReporte.mensajesAviso.msgWarningSelect);
         // setMostrarAlerta(true);
 
         return
@@ -20,8 +24,8 @@ function ModalReporteVisitante() {
     }
     if (seleccionReporte.includes("Otros") && descripcionReporteProblema.trim() === "") {
         // Aquí puedes manejar el caso en que seleccionReporte incluye "Otros" y descripcionReporteProblema está vacío
-        console.log("seleccionReporte incluye 'Otros' y descripcionReporteProblema está vacío");
-        toast.warning("Debe ingresar una descripción");
+
+        toast.warning(textoReporte.mensajesAviso.msgWarningDescription);
 
 
         return
@@ -29,7 +33,7 @@ function ModalReporteVisitante() {
     postReporteProblema().then((data) => {
         
         if(data === true){
-          toast.success("Reporte enviado correctamente")
+          toast.success(textoReporte.mensajesAviso.msgWarningSend)
         }
     })
      document.getElementById('my_modal_5').close();
@@ -46,15 +50,17 @@ function ModalReporteVisitante() {
 
 }
 
+
+
   return (
     <>
         {mostrarAlerta && <AlertaWarning/>}
         <dialog id="my_modal_5" className="modal modal-bottom sm:modal-middle">
         <div className="modal-box bg-white p-4 sm:p-6 lg:p-8">
             
-            <h3 className="font-bold text-lg mb-4">Reportar especie </h3>
+            <h3 className="font-bold text-lg mb-4">{textoReporte.titulos.tituloH3} </h3>
         
-            <h4 className="mb-4">¿Cuál es tu tipo de reporte?</h4>
+            <h4 className="mb-4">{textoReporte.titulos.tituloH4}</h4>
             <form method="dialog" className="space-y-4" onSubmit={handleSumit}>
                 <div className="flex items-center">
                     <input 
@@ -71,7 +77,7 @@ function ModalReporteVisitante() {
                         }
                       }}
                     />
-                    <label>Árbol no está en la posición correcta</label>
+                    <label>{textoReporte.tipoReporte.arbolPosicion}</label>
                 </div>
                 <div className="flex items-center">
                     <input 
@@ -88,7 +94,7 @@ function ModalReporteVisitante() {
                         }
                       }}
                     />
-                    <label>Error en la información de la ficha del árbol</label>
+                    <label>{textoReporte.tipoReporte.errorFicha}</label>
                 </div>
                 <div className="flex items-center">
                     <input 
@@ -105,7 +111,7 @@ function ModalReporteVisitante() {
                         }
                       }}
                     />
-                    <label>Imagen no carga en la ficha</label>
+                    <label>{textoReporte.tipoReporte.imagenNoCarga}</label>
                 </div>
                 <div className="flex items-center">
                     <input 
@@ -122,7 +128,7 @@ function ModalReporteVisitante() {
                         }
                       }}
                     />
-                    <label>QR en mal estado</label>
+                    <label>{textoReporte.tipoReporte.qrMalEstado}</label>
                 </div>
                 <div className="flex items-center">
                     <input 
@@ -139,10 +145,10 @@ function ModalReporteVisitante() {
                         }
                       }}
                     />
-                    <label>Otros</label>
+                    <label>{textoReporte.tipoReporte.otros}</label>
                 </div>
                 <div>
-                    <label className="block mb-2">Descripción:</label>
+                    <label className="block mb-2">{textoReporte.descripcion}</label>
                     <textarea 
                         className="textarea textarea-success w-full p-2 border rounded bg-white " 
                         placeholder="" 
@@ -154,8 +160,8 @@ function ModalReporteVisitante() {
                         </textarea>
                 </div>
                 <div className="flex justify-end space-x-4">
-                    <button  className="bg-green-500 text-white btn mt-4" type="submit" onClick={handleSumit} >Enviar</button>
-                    <button className="bg-red-500 text-white btn mt-4"  onClick={handleCancel} >Cancelar</button>
+                    <button  className="bg-green-500 text-white btn mt-4" type="submit" onClick={handleSumit} >{textoReporte.botton.enviar}</button>
+                    <button className="bg-red-500 text-white btn mt-4"  onClick={handleCancel} >{textoReporte.botton.cancelar}</button>
                 </div>
             </form>
         </div>

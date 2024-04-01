@@ -3,6 +3,7 @@ import clienteAxiosBackVisitante from '../../config/clienteAxiosBackVisitante';
 import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 import Geoposicion from '../../helpers/Geoposicion';
 import Cookies from 'js-cookie';
+import { useTranslation } from 'react-i18next'; 
 // Creación del contexto
 const ConfiguracionContext = createContext();
 
@@ -62,8 +63,13 @@ const ConfiguracionProvaider = ({ children }) => {
 
     const [sistemaDiscapasidades, setSistemaDiscapacidades] = useState();
 
+    const { t, i18n } = useTranslation();
+    const [idioma, setIdioma] = useState("null");
+
     useEffect(() => { 
+        getIdiomacookie();
         getCookiesEncuesta();
+
 
     },  [])
 
@@ -85,6 +91,20 @@ const ConfiguracionProvaider = ({ children }) => {
         
        
     } 
+
+
+    const getIdiomacookie = () => {
+        let idiomaCookie = Cookies.get('idioma');
+        if (!idiomaCookie) {
+            setIdioma("es");
+            i18n.changeLanguage("es");
+
+        }   
+        else{
+            setIdioma(idiomaCookie);
+            i18n.changeLanguage(idiomaCookie);
+        }
+    }
 
 
     // Ejemplo de función para actualizar la configuración
@@ -261,7 +281,9 @@ const ConfiguracionProvaider = ({ children }) => {
             postEncuestaInicial, 
             getDiscapacidades,
             sistemaDiscapasidades,
-            setSistemaDiscapacidades
+            setSistemaDiscapacidades, 
+            idioma,
+            setIdioma,
 
 
 

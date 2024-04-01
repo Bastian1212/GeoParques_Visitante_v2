@@ -1,0 +1,96 @@
+{
+    "navLinks" : [
+        { "label": "Inicio", "href": "", "icon": "bx bx-home" },
+        { "label": "Mapa", "href": "mapa", "icon": "bx bx-map-alt" },
+        { "label": "Especies", "href": "especies", "icon": "bx bxs-tree" },
+        {"label": "QR" ,  "href":"qr", "icon": "bx bx-qr bx-flip-horizontal" },
+        { "label": "Sugerencia", "href": "sugerencias", "icon": "bx bx-edit" }
+
+    ],
+
+    "contenidoFooter" : [
+        {
+          "titulo": "Servicios",
+          "links": [
+            {"nombre": "Inicio", "url": ""},
+            {"nombre": "Mapa", "url": "Mapa"},
+            {"nombre": "Especies", "url": "Especies"},
+            {"nombre": "QR", "url": "QR"},
+            {"nombre": "Sugerencias", "url": "sugerencias"}
+          ]
+        },
+        {
+          "titulo": "Compañía",
+          "links": [
+            {"nombre": "Sobre nosotros", "url": ""},
+            {"nombre": "Contacto", "url": ""},
+            {"nombre": "Empleos", "url": ""}
+          ]
+        },
+        {
+          "titulo": "Legal",
+          "links": [
+            {"nombre": "Términos de uso", "url": ""},
+            {"nombre": "Política de privacidad", "url": ""},
+            {"nombre": "Política de cookies", "url": ""}
+          ]
+        },
+        {
+          "nombreEmpresa": "RobleAustral - GeoParques.",
+          "texto": "Digitalizando parques turísticos"
+        }
+      ],
+
+      "textoReporte" : {
+        "titulos": {
+          "tituloH3": "Reportar especie",
+          "tituloH4": "¿Cuál es tu tipo de reporte?"
+        },
+        "tipoReporte": {
+          "arbolPosicion": "Árbol no está en la posición correcta",
+          "errorFicha": "Error en la información de la ficha del árbol",
+          "imagenNoCarga": "Imagen no carga en la ficha",
+          "qrMalEstado": "QR en mal estado",
+          "otros": "Otros"
+        },
+        "descripcion": "Descripción:",
+        "botton": {
+          "enviar": "Enviar",
+          "cancelar": "Cancelar"
+        },
+        "mensajesAviso" : {
+            "msgWarningSelect": "Por favor seleccione un tipo de reporte",
+            "msgWarningDescripcion": "Por favor ingrese una descripción",
+            "msgWarningSuccess": "Reporte enviado con éxito"
+        }
+        
+      }, 
+
+      "textoDrawer" :    {
+        "marcadores": "Marcadores",
+        "servicios": "Servicios",
+        "geoProximidad": {
+          "iniciar": "Iniciar GeoProximidad",
+          "detener": "Detener GeoProximidad"
+        },
+        "escanearQR": "Escanear QR"
+      }, 
+
+      "textoEspecies" :  {
+        "titulo": "Nuestras Especies",
+        "buscar": "Buscar..."
+      },
+
+      "textoPaginaQR" :  {
+        "titulo": "Si encuentras un código QR,",
+        "titulo2": "No dudes en",
+        "titulo3": "escanearlo.",
+        "descripcion1": "Si al recorrer el parque te topas con un código QR, no dudes en escanearlo, ya que te proporcionará información relevante sobre las diversas especies del parque.",
+        "boton": "Escanea un código QR"
+      }
+      
+      
+         
+
+    
+}

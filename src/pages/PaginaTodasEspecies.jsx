@@ -2,7 +2,11 @@ import React, {useState} from 'react'
 import TarjetaEspecie from '../components/componenteEspecies/TarjetaEspecie'
 import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol'
 import PopupHandler from '../components/Modales/PopupHandler';
+import { useTranslation } from 'react-i18next';
+
 const PaginaTodasEspecies = () => {
+
+  const {t} = useTranslation();
   const {fichaArbolData, isModalOpenI, modalType, closeModalI, modalInfo} = useFichaArbol();
 
 
@@ -18,17 +22,19 @@ const PaginaTodasEspecies = () => {
           data.commonName.some(name => name.toLowerCase().includes(searchTerm.toLowerCase()))
         )
       : fichaArbolData;
+
+  const textoEspecies =  t('textoEspecies', { returnObjects: true });
   return (
     <div className="bg-gray-100 min-h-screen pb-20 md:pb-0">
       {/* Encabezado */}
       <header className="bg-white shadow py-6 px-6 mb-4 border rounded-md flex justify-between items-center">
         <div className="container mx-auto flex flex-col sm:flex-row justify-between">
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900 mb-4 sm:mb-0">Nuestras Especies</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-gray-900 mb-4 sm:mb-0">{textoEspecies.titulo}</h1>
           <div className="flex items-center sm:ml-10">
             <div className="rounded-md">
               <input 
                 type="search" 
-                placeholder="Buscar" 
+                placeholder={textoEspecies.buscar}
                 className="px-3 py-1 rounded-md border-2 border-gray-400 focus:outline-none sm:w-64"
                 value={searchTerm}
                 onChange={handleSearchChange} />

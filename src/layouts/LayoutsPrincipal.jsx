@@ -3,7 +3,12 @@ import { motion } from "framer-motion";
 import { Outlet, Link } from  'react-router-dom';
 import { Icon } from "@iconify/react";
 import ModalConfiguracion from "../components/modalConfiguracion/ModalConfiguracion";
+import { useTranslation } from 'react-i18next';
+
+
 const LayoutPrincipal = () => {
+
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => {
@@ -37,17 +42,12 @@ const LayoutPrincipal = () => {
 
 
 
-  const navLinks = [
-    { label: "Inicio", href: "", icon: "bx bx-home" },
-    { label: "Mapa", href: "mapa", icon: "bx bx-map-alt" },
-    { label: "Especies", href: "especies", icon: "bx bxs-tree" },
-    {label: "QR" ,  href:"qr", icon: "bx bx-qr bx-flip-horizontal" },
-    { label: "Sugerencia", href: "sugerencias", icon: "bx bx-edit" },
+  const navLinks = t('navLinks', { returnObjects: true });
   
     // { label: "Iniciar sesión", href: "inicio-de-sesion", icon: "bx bx-log-in" },
     
     // { label: "Coctactanos", icon: "bx bx-info-circle" },
-  ];
+  
 
   return (
     <div className="layout">

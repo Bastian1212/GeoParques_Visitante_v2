@@ -1,33 +1,38 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next';
+
 const Footer = () => {
+  
+const { t } = useTranslation();
+  const contenidoFooter = t('contenidoFooter', { returnObjects: true });
   return (
     <div className='pb-20 md:pb-0'>
         <footer className="footer p-10 bg-base-200 text-base-content">
             <nav>
-                <header className="footer-title">Servicios</header> 
-                <Link to={""} className="link link-hover">Inicio</Link>
-                <Link to={"Mapa"} className="link link-hover">Mapa</Link>
-                <Link to={"Especies"} className="link link-hover">Especies</Link>
-                <Link to={"QR"} className="link link-hover">QR</Link>
-                <Link to={"sugerencias"} className="link link-hover">Sugerencias</Link>
+                <header className="footer-title">{contenidoFooter[0].titulo}</header> 
+                <Link to={contenidoFooter[0].links[0].url} className="link link-hover">{contenidoFooter[0].links[0].nombre}</Link>
+                <Link to={contenidoFooter[0].links[1].url} className="link link-hover">{contenidoFooter[0].links[1].nombre}</Link>
+                <Link to={contenidoFooter[0].links[2].url} className="link link-hover">{contenidoFooter[0].links[2].nombre}</Link>
+                <Link to={contenidoFooter[0].links[3].url} className="link link-hover">{contenidoFooter[0].links[3].nombre}</Link>
+                <Link to={contenidoFooter[0].links[4].url} className="link link-hover">{contenidoFooter[0].links[4].nombre}</Link>
                 
                 
                 
               
             </nav> 
             <nav>
-            <header className="footer-title">Compañía</header> 
-                <a className="link link-hover">Sobre nosotros</a>
-                <a className="link link-hover">Contacto</a>
-                <a className="link link-hover">Empleos</a>
+            <header className="footer-title">{contenidoFooter[1].titulo}</header> 
+                <a className="link link-hover">{contenidoFooter[1].links[0].nombre}</a>
+                <a className="link link-hover">{contenidoFooter[1].links[1].nombre}</a>
+                <a className="link link-hover">{contenidoFooter[1].links[2].nombre}</a>
               
             </nav> 
             <nav>
-            <header className="footer-title">Legal</header> 
-                <a className="link link-hover">Términos de uso</a>
-                <a className="link link-hover">Política de privacidad</a>
-                <a className="link link-hover">Política de cookies</a>
+            <header className="footer-title">{contenidoFooter[2].titulo}</header> 
+                <a className="link link-hover">{contenidoFooter[2].links[0].nombre}</a>
+                <a className="link link-hover">{contenidoFooter[2].links[1].nombre}</a>
+                <a className="link link-hover">{contenidoFooter[2].links[2].nombre}</a>
             </nav>
             </footer> 
             <footer className="footer px-10 py-4 border-t bg-base-200 text-base-content border-base-300">
@@ -38,7 +43,7 @@ const Footer = () => {
                 width="44" 
                 height="44"
             />
-            <p>RobleAustral - GeoParques. <br/>Digitalizando parques turísticos</p>
+            <p>{contenidoFooter[3].nombreEmpresa} <br/>{contenidoFooter[3].texto}</p>
             </aside> 
             <nav className="md:place-self-center md:justify-self-end">
                 <div className="grid grid-flow-col gap-4">
