@@ -3,6 +3,7 @@ import clienteAxiosBackVisitante from '../../config/clienteAxiosBackVisitante';
 import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 import Geoposicion from '../../helpers/Geoposicion';
 import Cookies from 'js-cookie';
+import { useTranslation } from 'react-i18next'; 
 // Creación del contexto
 const ConfiguracionContext = createContext();
 
@@ -62,6 +63,7 @@ const ConfiguracionProvaider = ({ children }) => {
 
     const [sistemaDiscapasidades, setSistemaDiscapacidades] = useState();
 
+    const { t, i18n } = useTranslation();
     const [idioma, setIdioma] = useState("null");
 
     useEffect(() => { 
@@ -95,9 +97,12 @@ const ConfiguracionProvaider = ({ children }) => {
         let idiomaCookie = Cookies.get('idioma');
         if (!idiomaCookie) {
             setIdioma("es");
+            i18n.changeLanguage("es");
+
         }   
         else{
             setIdioma(idiomaCookie);
+            i18n.changeLanguage(idiomaCookie);
         }
     }
 

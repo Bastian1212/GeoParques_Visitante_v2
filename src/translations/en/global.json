@@ -1,0 +1,48 @@
+{
+    "navLinks" : [
+        { "label": "Home", "href": "", "icon": "bx bx-home" },
+        { "label": "Map", "href": "mapa", "icon": "bx bx-map-alt" },
+        { "label": "Species", "href": "especies", "icon": "bx bxs-tree" },
+        {"label": "QR" ,  "href":"qr", "icon": "bx bx-qr bx-flip-horizontal" },
+        { "label": "Suggestions", "href": "sugerencias", "icon": "bx bx-edit" }
+
+    ],
+
+    "contenidoFooter" : [
+        {
+          "titulo": "Services",
+          "links": [
+            {"nombre": "Home", "url": ""},
+            {"nombre": "Map", "url": "Map"},
+            {"nombre": "Species", "url": "Species"},
+            {"nombre": "QR", "url": "QR"},
+            {"nombre": "Suggestions", "url": "suggestions"}
+          ]
+        },
+        {
+          "titulo": "Company",
+          "links": [
+            {"nombre": "About Us", "url": ""},
+            {"nombre": "Contact", "url": ""},
+            {"nombre": "Jobs", "url": ""}
+          ]
+        },
+        {
+          "titulo": "Legal",
+          "links": [
+            {"nombre": "Terms of Use", "url": ""},
+            {"nombre": "Privacy Policy", "url": ""},
+            {"nombre": "Cookie Policy", "url": ""}
+          ]
+        },
+        {
+          "nombreEmpresa": "RobleAustral - GeoParques.",
+          "texto": "Digitalizing tourist parks"
+        }
+      ]
+      
+      
+}
+
+
+

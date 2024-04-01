@@ -1,0 +1,44 @@
+{
+    "navLinks" : [
+        { "label": "Inicio", "href": "", "icon": "bx bx-home" },
+        { "label": "Mapa", "href": "mapa", "icon": "bx bx-map-alt" },
+        { "label": "Especies", "href": "especies", "icon": "bx bxs-tree" },
+        {"label": "QR" ,  "href":"qr", "icon": "bx bx-qr bx-flip-horizontal" },
+        { "label": "Sugerencia", "href": "sugerencias", "icon": "bx bx-edit" }
+
+    ],
+
+    "contenidoFooter" : [
+        {
+          "titulo": "Servicios",
+          "links": [
+            {"nombre": "Inicio", "url": ""},
+            {"nombre": "Mapa", "url": "Mapa"},
+            {"nombre": "Especies", "url": "Especies"},
+            {"nombre": "QR", "url": "QR"},
+            {"nombre": "Sugerencias", "url": "sugerencias"}
+          ]
+        },
+        {
+          "titulo": "Compañía",
+          "links": [
+            {"nombre": "Sobre nosotros", "url": ""},
+            {"nombre": "Contacto", "url": ""},
+            {"nombre": "Empleos", "url": ""}
+          ]
+        },
+        {
+          "titulo": "Legal",
+          "links": [
+            {"nombre": "Términos de uso", "url": ""},
+            {"nombre": "Política de privacidad", "url": ""},
+            {"nombre": "Política de cookies", "url": ""}
+          ]
+        },
+        {
+          "nombreEmpresa": "RobleAustral - GeoParques.",
+          "texto": "Digitalizando parques turísticos"
+        }
+      ]
+    
+}

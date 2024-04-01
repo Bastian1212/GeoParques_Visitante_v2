@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
+import './helpers/i18n.js'
 import '../scss/style.scss'
 import { ThemeProvider } from "@material-tailwind/react";
 import * as serviceWorkerRegistration from "./serviceWorkerRegistration.js"
