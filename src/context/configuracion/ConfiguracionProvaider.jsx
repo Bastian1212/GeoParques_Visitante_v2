@@ -62,8 +62,12 @@ const ConfiguracionProvaider = ({ children }) => {
 
     const [sistemaDiscapasidades, setSistemaDiscapacidades] = useState();
 
+    const [idioma, setIdioma] = useState("null");
+
     useEffect(() => { 
+        getIdiomacookie();
         getCookiesEncuesta();
+
 
     },  [])
 
@@ -85,6 +89,17 @@ const ConfiguracionProvaider = ({ children }) => {
         
        
     } 
+
+
+    const getIdiomacookie = () => {
+        let idiomaCookie = Cookies.get('idioma');
+        if (!idiomaCookie) {
+            setIdioma("es");
+        }   
+        else{
+            setIdioma(idiomaCookie);
+        }
+    }
 
 
     // Ejemplo de función para actualizar la configuración
@@ -261,7 +276,9 @@ const ConfiguracionProvaider = ({ children }) => {
             postEncuestaInicial, 
             getDiscapacidades,
             sistemaDiscapasidades,
-            setSistemaDiscapacidades
+            setSistemaDiscapacidades, 
+            idioma,
+            setIdioma,
 
 
 

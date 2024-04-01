@@ -2,19 +2,25 @@
 import React, {useState, useEffect} from 'react'
 import { Link } from 'react-router-dom';
 import clienteAxiosBackVisitante from '../../config/clienteAxiosBackVisitante';
+import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 
 
 const TarjetaB = () => {
+  const {idioma} = useConfiguracion();
   const  [titulo , setTitulo] = useState("");
   const  [contenido , setContenido] = useState("");
   const [id ,setId] = useState("");
+  const [textoSuperior, setTextoSuperior] = useState("");
+  const [botonLeerMas, setBotonLeerMas] = useState("");
   const getTarjeta = async () => {
     try {
-       const {data} = await clienteAxiosBackVisitante.get("/info-vista-inicial/tarjeta-inicial/B") 
+       const {data} = await clienteAxiosBackVisitante.get(`/info-vista-inicial/tarjeta-inicial/B-${idioma}`) 
     //    setData(data.data)
        setId(data.data[0]._id)
        setTitulo(data.data[0].titulo)
        setContenido(data.data[0].contenido)
+       setTextoSuperior(data.data[0].textoSuperior)
+       setBotonLeerMas(data.data[0].botonLeerMas)
       //  setId(data.data[0]._id)
     } catch (error) {
         toast.error("Error...")
@@ -22,17 +28,20 @@ const TarjetaB = () => {
   };
 
   useEffect(() => {
-    getTarjeta()
-  })
+    if(idioma){
+      getTarjeta();
+    }
+
+  }, [idioma])
   return (
     <>
         <div className="h-full flex">
           <div class="p-12 m flex flex-col items-start  bg-white rounded-lg shadow-md  ">
-            <span class="inline-block py-1 px-2 rounded bg-green-50 text-green-500 text-xs font-medium tracking-widest">IMPORTANTE</span>
+            <span class="inline-block py-1 px-2 rounded bg-green-50 text-green-500 text-xs font-medium tracking-widest">{textoSuperior}</span>
             <h2 class="sm:text-3xl text-2xl title-font font-medium text-gray-900 mt-4 mb-4">{titulo}</h2>
             <p class="leading-relaxed mb-8 text-justify ">{contenido}</p>
             <div class="flex items-center flex-wrap pb-4 mb-4 border-b-2 border-gray-100 mt-auto w-full">
-            {<Link to={`/geo-blog/${id}`} className="text-green-500 inline-flex items-center">Leer más</Link>}
+            {<Link to={`/geo-blog/${id}`} className="text-green-500 inline-flex items-center">{botonLeerMas}</Link>}
                 <svg class="w-4 h-4 ml-2" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14"></path>
                 <path d="M12 5l7 7-7 7"></path>

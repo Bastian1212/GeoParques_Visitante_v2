@@ -2,18 +2,21 @@ import React, {useState, useEffect}from 'react'
 import jardin2 from '../assets/jardin2.jpg'
 import { Link} from "react-router-dom"
 import clienteAxiosBackVisitante from '../config/clienteAxiosBackVisitante'
+import useConfiguracion from '../hooks/configuracion/useConfiguracion'
 const ContenidoInicial2 = () => {
 
-
+    const {idioma} = useConfiguracion();
     const  [titulo , setTitulo] = useState("");
     const  [contenido , setcontenido] = useState("");
+    const  [textoBoton , setTextoBoton] = useState("");
     // const [id ,setId] = useState(""); 
     const getPortadaPrincipal = async () => {
         try {
-           const {data} = await clienteAxiosBackVisitante.get("/info-vista-inicial/portada-inicial") 
+           const {data} = await clienteAxiosBackVisitante.get(`/info-vista-inicial/portada-inicial/${idioma}`); 
           console.log(data)
            setTitulo(data.data[0].titulo)
            setcontenido(data.data[0]. contenido)
+           setTextoBoton(data.data[0].textoBoton)
           //  setId(data.data[0]._id)
         } catch (error) {
             
@@ -22,9 +25,10 @@ const ContenidoInicial2 = () => {
 
 
     useEffect(() => {
-      getPortadaPrincipal();
-      
-  }, [])
+    if (idioma) {
+        getPortadaPrincipal();
+    }
+}, [idioma])
   return (
     <div>
             <div className="hero min-h-screen w-full" style={{backgroundImage: `url(${jardin2})`  }}>
@@ -40,7 +44,7 @@ const ContenidoInicial2 = () => {
                 Ir al Mapa
               </Link> */}
         <button className="btn bg-green-500 text-white">
-            <Link to="/mapa">Ir al Mapa</Link>
+            <Link to="/mapa">{textoBoton}</Link>
         </button>
         </div>
     </div>
