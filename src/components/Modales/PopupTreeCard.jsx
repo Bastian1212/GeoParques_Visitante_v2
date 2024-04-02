@@ -1,112 +1,19 @@
 import React from 'react'
 import { motion } from 'framer-motion';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion'
-const otherNames = (info) => {
+import { useTranslation } from 'react-i18next';
 
-    const count = info.commonName.length
 
-    if (count == 2) {
-        return (
-            <div className="py-2">
-                <p class="mr-4 text-gray-900 text-justify">Esta especie también es conocida como {info.commonName[1]}.</p>
-            </div>
-        )
-    }
 
-    if (count > 2) {
-        const lastName = info.commonName[count - 1];
-        const middleNames = info.commonName.slice(1, count - 1).join(", ")
-
-        return (
-            <div className="py-2">
-                <p class="mr-4 text-gray-900 text-justify">Esta especie también es conocida como {middleNames} o {lastName}.</p>
-            </div>
-        )
-    }
-}
-
-const taxonomy = (info) => {
-    if (info && info.taxonomy) {
-        const { kingdom, division, class: taxClass, order, family, genus, species } = info.taxonomy;
-
-        return (
-            <div className=" py-2">
-                <h2 className="text-lg font-semibold text-gray-800 mb-1">Taxonomía</h2>
-                <div className="pl-4" style={{ listStyleType: "'• '" }}>
-                {kingdom && <p style={{ display: "list-item" }}> Reino: {kingdom}</p>}
-                {division && <p style={{ display: "list-item" }}>División: {division}</p>}
-                {taxClass && <p style={{ display: "list-item" }}>Clase: {taxClass}</p>}
-                {order && <p style={{ display: "list-item" }}>Orden: {order}</p>}
-                {family && <p style={{ display: "list-item" }}>Familia: {family}</p>}
-                {genus && <p style={{ display: "list-item" }}>Género: {genus}</p>}
-                {species && <p style={{ display: "list-item" }}>Especie: {species}</p>}
-                </div>
-            </div>
-        );
-    }
-}
-
-const conservation = (info) => {
-    if (info && info.conservationStatus) {
-        const { acronym, description } = info.conservationStatus;
-
-        return (
-            <div className="py-2">
-                <p className="text-lg font-semibold text-gray-800 mb-1">Estado de Conservación</p>
-                <div className="pl-4" style={{ listStyleType: "'• '" }}>
-                    {acronym && description && (
-                        <p style={{ display: "list-item" }}>{description} ({acronym})</p>
-                    )}
-                </div>
-            </div>
-        );
-        
-        
-    }
-}
-
-const extra = (info) => {
-    if (info) {
-
-        return (
-            <div className="py-2">
-                <p className="text-lg font-semibold text-gray-800 mb-1">Información Adicional</p>
-                <div className="pl-4" style={{ listStyleType: "'• '" }}>
-                    {info.isNative ? (
-                        <p style={{ display: "list-item" }}>Es un árbol nativo de la región.</p>
-                    ) : (
-                        <p style={{ display: "list-item" }}>No es un árbol nativo.</p>
-                    )}
-                    {info.origin && info.origin.length > 0 && <p style={{ display: "list-item" }}>Origen: {info.origin.join(", ")}.</p>}
-                    {info.sector && info.sector.length > 0 && <p style={{ display: "list-item" }}>Sector: {info.sector.join(", ")}.</p>}
-                    {info.classification && info.classification.length > 0 && <p style={{ display: "list-item" }}>Clasificación: {info.classification.join(", ")}.</p>}
-                </div>
-            </div>
-        );
-    }
-}
-
-const annexes = (info) => {
-    if (info && info.annexes) {
-
-        return (
-            <div className="py-2">
-                <p className="text-lg font-semibold text-gray-800 mb-1">Anexos e Investigaciones</p>
-                <div className="pl-4" style={{ listStyleType: "'• '" }}>
-                    {info.annexes.map((link, index) => (
-                        <div key={index} className="py-1" style={{ display: "list-item" }}>
-                            <a className="text-sm text-blue-500 overflow-hidden overflow-ellipsis whitespace-nowrap max-w-[200px]" href={link} target="_blank" rel="noopener noreferrer">{link}</a>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        );
-        
-    }
-}
+    
 
 
 const PopupTreeCard = ({ info }) => {
+
+
+    const { t } = useTranslation();
+    const textoFichaArbol = t('textoFichaArbol', { returnObjects: true });
+
 
 
     const { setReporteProblemaActivate, idArbolReporteProblema ,setDataFichaReporteProblema} = useConfiguracion(); 
@@ -130,6 +37,116 @@ const PopupTreeCard = ({ info }) => {
     // Resto del código...
     // Crea un Popup/Modal de tipo "Carta de Arbol".
 
+
+
+
+    const otherNames = (info) => {
+
+        const count = info.commonName.length
+
+        if (count == 2) {
+            return (
+                <div className="py-2">
+                    <p class="mr-4 text-gray-900 text-justify">{textoFichaArbol.otherNames.texto} {info.commonName[1]}.</p>
+                </div>
+            )
+        }
+
+        if (count > 2) {
+            const lastName = info.commonName[count - 1];
+            const middleNames = info.commonName.slice(1, count - 1).join(", ")
+
+            return (
+                <div className="py-2">
+                    <p class="mr-4 text-gray-900 text-justify">{textoFichaArbol.otherNames.texto} {middleNames} {textoFichaArbol.otherNames.texto2} {lastName}.</p>
+                </div>
+            )
+        }
+    }
+
+    const taxonomy = (info) => {
+        if (info && info.taxonomy) {
+            const { kingdom, division, class: taxClass, order, family, genus, species } = info.taxonomy;
+
+            return (
+                <div className=" py-2">
+                    <h2 className="text-lg font-semibold text-gray-800 mb-1">{textoFichaArbol.taxonomy.titulo}</h2>
+                    <div className="pl-4" style={{ listStyleType: "'• '" }}>
+                    {kingdom && <p style={{ display: "list-item" }}> {textoFichaArbol.taxonomy.kingdom}: {kingdom}</p>}
+                    {division && <p style={{ display: "list-item" }}>{textoFichaArbol.taxonomy.division}: {division}</p>}
+                    {taxClass && <p style={{ display: "list-item" }}>{textoFichaArbol.taxonomy.taxClass}: {taxClass}</p>}
+                    {order && <p style={{ display: "list-item" }}>{textoFichaArbol.taxonomy.order}: {order}</p>}
+                    {family && <p style={{ display: "list-item" }}>{textoFichaArbol.taxonomy.family}: {family}</p>}
+                    {genus && <p style={{ display: "list-item" }}>{textoFichaArbol.taxonomy.genus}: {genus}</p>}
+                    {species && <p style={{ display: "list-item" }}>{textoFichaArbol.taxonomy.species}: {species}</p>}
+                    </div>
+                </div>
+            );
+        }
+    }
+
+    const conservation = (info) => {
+        if (info && info.conservationStatus) {
+            const { acronym, description } = info.conservationStatus;
+
+            return (
+                <div className="py-2">
+                    <p className="text-lg font-semibold text-gray-800 mb-1">{textoFichaArbol.conservation.titulo}</p>
+                    <div className="pl-4" style={{ listStyleType: "'• '" }}>
+                        {acronym && description && (
+                            <p style={{ display: "list-item" }}>{description} ({acronym})</p>
+                        )}
+                    </div>
+                </div>
+            );
+            
+            
+        }
+    }
+
+    const extra = (info) => {
+        if (info) {
+
+            return (
+                <div className="py-2">
+                    <p className="text-lg font-semibold text-gray-800 mb-1">{textoFichaArbol.extra.titulo}</p>
+                    <div className="pl-4" style={{ listStyleType: "'• '" }}>
+                        {info.isNative ? (
+                            <p style={{ display: "list-item" }}>{textoFichaArbol.extra.nativo}</p>
+                        ) : (
+                            <p style={{ display: "list-item" }}>{textoFichaArbol.extra.noNativo}</p>
+                        )}
+                        {info.origin && info.origin.length > 0 && <p style={{ display: "list-item" }}>{textoFichaArbol.extra.origen}: {info.origin.join(", ")}.</p>}
+                        {info.sector && info.sector.length > 0 && <p style={{ display: "list-item" }}>{textoFichaArbol.extra.sector}: {info.sector.join(", ")}.</p>}
+                        {info.classification && info.classification.length > 0 && <p style={{ display: "list-item" }}>{textoFichaArbol.extra.clasificacion}: {info.classification.join(", ")}.</p>}
+                    </div>
+                </div>
+            );
+        }
+    }
+
+    const annexes = (info) => {
+        if (info && info.annexes) {
+
+            return (
+                <div className="py-2">
+                    <p className="text-lg font-semibold text-gray-800 mb-1">{textoFichaArbol.annexes.titulo}</p>
+                    <div className="pl-4" style={{ listStyleType: "'• '" }}>
+                        {info.annexes.map((link, index) => (
+                            <div key={index} className="py-1" style={{ display: "list-item" }}>
+                                <a className="text-sm text-blue-500 overflow-hidden overflow-ellipsis whitespace-nowrap max-w-[200px]" href={link} target="_blank" rel="noopener noreferrer">{link}</a>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+            
+        }
+    }
+
+
+
+
     return (
         <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -141,7 +158,7 @@ const PopupTreeCard = ({ info }) => {
                 <div class="flex flex-col w-full max-w-full mt-10 h-auto max-h-full overflow-auto transform text-left text-base transition md:my-8 md:max-w-2xl md:px-4 lg:max-w-4xl">
         
                     <div class="flex h-10 w-full items-center justify-center rounded-tl-lg rounded-tr-lg bg-green-400 font-bold text-white outline-double outline-green-500  ">
-                        <p class="">Especie</p>
+                        <p class="">{textoFichaArbol.titulo}</p>
                     </div>
         
                     <div class="relative flex w-full items-center overflow-hidden rounded-bl-lg rounded-br-lg bg-white px-4 pb-8 pt-14 shadow-2xl outline-double outline-green-500 sm:px-6 sm:pt-8 md:p-6 lg:p-8 overflow-y-auto  ">
@@ -149,7 +166,7 @@ const PopupTreeCard = ({ info }) => {
                             <div class="aspect-h-3 aspect-w-2 overflow-hidden rounded-lg bg-gray-100 sm:col-span-4 lg:col-span-5 ">
                                 <img src={info.images[0]} alt="Imagen informativa." class="object-cover object-center mt-4 sm:mt-0 " />
                                 <button className="inline-flex items-center font-semibold transition-colors duration-200 text-deep-purple-accent-400 hover:text-deep-purple-800 mt-2  text-center" data-toggle="modal" data-target="#exampleModal"  onClick={() => reportarProblema()}>
-                                    ¿Quieres reportar un problema?
+                                    {textoFichaArbol.texto}
                                     <svg className="inline-block w-3 ml-2" fill="currentColor" viewBox="0 0 12 12">
                                         <path d="M9.707,5.293l-5-5A1,1,0,0,0,3.293,1.707L7.586,6,3.293,10.293a1,1,0,1,0,1.414,1.414l5-5A1,1,0,0,0,9.707,5.293Z" />
                                     </svg>

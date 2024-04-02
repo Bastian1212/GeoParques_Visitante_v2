@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import useArboles from '../../hooks/Arboles/useArboles';
+import { useTranslation } from 'react-i18next';
 const BuscadorMapa = () => {
-   
+
+    const { t } = useTranslation();
     const  {fichaArbolData} = useFichaArbol();
     const {getTreeByFilterFicha} = useArboles();
     const {setOpcionArbolesFiltroFicha, setTipoDeDataMapa} = useConfiguracion();
@@ -46,6 +48,8 @@ const BuscadorMapa = () => {
         }
     }
 
+    const textoBuscadorDrawer = t('textoBuscadorDrawer', { returnObjects: true });
+
     
     return ( 
         <div className="relative">
@@ -54,7 +58,7 @@ const BuscadorMapa = () => {
     value={inputValue}
     onChange={onChange}
     className="border border-gray-300 rounded-full py-2 pl-4 pr-10 block w-full focus:outline-none focus:border-green-500"
-    placeholder="Buscador especie..."
+    placeholder={textoBuscadorDrawer.placeholder}
   />
   <button className="absolute inset-y-0 right-0 flex items-center px-4 bg-green-500 rounded-r-full" onClick={() => handleClickBusqueda()}>
     <svg className="h-6 w-6 text-white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
