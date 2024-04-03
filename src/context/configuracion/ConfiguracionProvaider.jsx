@@ -107,6 +107,16 @@ const ConfiguracionProvaider = ({ children }) => {
     }
 
 
+    const selectIdiomaI18neEncuesta= (idioma) => {
+        i18n.changeLanguage(idioma);
+        setIdioma(idioma);
+        Cookies.set('idioma', idioma, { expires: 360 });
+    }
+
+    
+
+
+
     // Ejemplo de función para actualizar la configuración
     const actualizarConfiguracion = (nuevaConfig) => {
         setConfiguracion({ ...configuracion, ...nuevaConfig });
@@ -195,13 +205,14 @@ const ConfiguracionProvaider = ({ children }) => {
         
        
         try {
-            console.log(usuario)
+         
             const {data} = await clienteAxiosBackVisitante.post("/encuesta-inicial", {
                 idUsuario: idUsuario,
                 rangoEtario: rangoEtario,
                 discapacidad: discapacidad,
                 genero: genero,
                 cantidadAcompañantes: cantidadAcompanantes,
+                idiomaPersona: idioma,
                 
                 validador: {
                     aceptoCookies : aceptoCookies,
@@ -284,6 +295,7 @@ const ConfiguracionProvaider = ({ children }) => {
             setSistemaDiscapacidades, 
             idioma,
             setIdioma,
+            selectIdiomaI18neEncuesta
 
 
 

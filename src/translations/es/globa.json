@@ -180,7 +180,42 @@
         "annexes": {
           "titulo": "Anexos e Investigaciones"
         }
+      },
+
+      "textoEncuesta" : {
+        "titulo": "Bienvenido al Jardín Botánico Uach",
+        "subtitulo": "Por favor contestar la siguiente encuesta y confirmar los términos y condiciones para utilizar la aplicación",
+        "idioma": "Selecciona tu idioma",
+        "idiomaSelect": {
+          "es": "Español",
+          "en": "Inglés"
+        },
+        "enLugar": "¿Te encuentras en el Jardín Botánico?",
+        "rangoEtario": "Rango Etario",
+        "genero": "Género",
+        "generoType": {
+          "masculino": "Masculino",
+          "femenino": "Femenino",
+          "otro": "Otro",
+          "prefieroNoDecirlo": "Prefiero no decirlo"
+        },
+        "discapacidad": "Presenta algún tipo de discapacidad",
+        "tipoDiscapacidad": {
+          "ninguna": "Ninguna",
+          "visual": "Visual",
+          "auditiva": "Auditiva",
+          "motriz": "Motriz",
+          "otra": "Otra",
+          "prefieroNoDecirlo": "Prefiero no decirlo"
+        },
+        "acompanantes": "Cantidad de Acompañantes",
+        "aceptoCookies": "Acepto el uso de cookies para mejorar mi experiencia en el sitio.",
+        "aceptar": "Aceptar",
+        "textoSeleccionar": "Seleccionar",
+        "si" : "Sí",
+        "no" : "No"
       }
+      
       
 
 

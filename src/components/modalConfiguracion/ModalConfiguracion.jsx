@@ -18,7 +18,7 @@ const ModalConfiguracion = () => {
 
     
     const handleClickAceptar = () => {
-        Cookies.set('idioma', idioma, { expires: 31 }); // Guarda el idioma en una cookie que expira en 7 días
+        Cookies.set('idioma', idioma, { expires: 360 }); // Guarda el idioma en una cookie que expira en 7 días
         // Aquí puedes agregar más lógica para el manejo del clic del botón, si es necesario
         window.location.reload();
     }
