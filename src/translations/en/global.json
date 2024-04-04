@@ -88,8 +88,139 @@
         "titulo3": "scan it.",
         "descripcion1": "If, while walking through the park, you come across a QR code, do not hesitate to scan it, as it will provide you with relevant information about the various species in the park.",
         "boton": "Scan a QR code"
+      }, 
+
+      "sugerencia" : {
+        "mensajesAviso": {
+          "msgWarningSelect": "Please select an option",
+          "msgWarningDescription": "Please enter a description",
+          "msgWarningSend": "Suggestion sent successfully"
+        },
+        "texto": {
+          "textoH2": "Your opinion matters!",
+          "textoP": "Tell us what you thought about the experience at the UACh botanical garden."
+        },
+        "textoInput": {
+          "textoCorreo": "Your email",
+          "textoExperiencia": "Did you enjoy the GeoParks experience?",
+          "textoParque": "Did you like the park?",
+          "textoComentarios": "Comments"
+        },
+        "textoBoton": {
+          "botonEnviar": "Send",
+          "botonAgendar": "Would you like to schedule a visit?"
+        },
+        "check": {
+          "checkSi": "Yes",
+          "checkNo": "No"
+        }
+      }, 
+
+      "textoConfiguracion" : {
+        "titulo": "Settings",
+        "idioma": "Language",
+        "espanol": "Spanish",
+        "ingles": "English",
+        "restaurarDatos": "Restore data",
+        "boton": {
+          "restaurarDatos": "Restore data",
+          "cancelar": "Cancel",
+          "aplicar": "Apply change"
+        }
+      }, 
+
+      "modalAdvertencia" : {
+        "titulo": "Geolocation Warning",
+        "mensajes": [
+          "By activating the geolocation function, all trees on the map will be hidden.",
+          "Only the trees that are closest to you will be shown.",
+          "Remember that you first have to activate geolocation on the button that appears on the map.",
+          "Please be aware that this function may change the way you interact with the map."
+        ],
+        "botones": {
+          "aceptar": "Understood",
+          "cancelar": "Cancel"
+        }
+      },
+
+      "textoBuscadorDrawer" : {
+        "placeholder": "Species search..."
+      },
+
+      "textoFichaArbol" : {
+        "titulo": "Species",
+        "tituloH3": "Report an issue",
+        "texto": "Do you want to report an issue?",
+        "otherNames": {
+          "texto": "This species is also known as",
+          "texto2": "or"
+        },
+        "taxonomy": {
+          "titulo": "Taxonomy",
+          "kingdom": "Kingdom",
+          "division": "Division",
+          "taxClass": "Class",
+          "order": "Order",
+          "family": "Family",
+          "genus": "Genus",
+          "species": "Species"
+        },
+        "conservation": {
+          "titulo": "Conservation Status"
+        },
+        "extra": {
+          "titulo": "Additional Information",
+          "nativo": "It is a native tree of the region.",
+          "noNativo": "It is not a native tree.",
+          "origen": "Origin",
+          "sector": "Sector",
+          "clasificacion": "Classification"
+        },
+        "annexes": {
+          "titulo": "Annexes and Research"
+        }
+      },
+
+      "textoEncuesta" : {
+        "titulo": "Welcome to the Uach Botanical Garden",
+        "subtitulo": "Please answer the following survey and confirm the terms and conditions to use the application",
+        "idioma": "Select your language",
+        "idiomaSelect": {
+          "es": "Spanish",
+          "en": "English"
+        },
+        "enLugar": "Are you at the Botanical Garden?",
+        "rangoEtario": "Age Range",
+        "genero": "Gender",
+        "generoType": {
+          "masculino": "Male",
+          "femenino": "Female",
+          "otro": "Other",
+          "prefieroNoDecirlo": "Prefer not to say"
+        },
+        "discapacidad": "Do you have any type of disability",
+        "tipoDiscapacidad": {
+          "ninguna": "None",
+          "visual": "Visual",
+          "auditiva": "Hearing",
+          "motriz": "Motor",
+          "otra": "Other",
+          "prefieroNoDecirlo": "Prefer not to say"
+        },
+        "acompanantes": "Number of Companions",
+        "aceptoCookies": "I accept the use of cookies to enhance my experience on the site.",
+        "aceptar": "Accept",
+        "textoSeleccionar": "Select",
+        "si": "Yes",
+        "no": "No"
+
       }
+       
       
+      
+      
+      
+            
 }
 
 

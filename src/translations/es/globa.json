@@ -87,7 +87,144 @@
         "titulo3": "escanearlo.",
         "descripcion1": "Si al recorrer el parque te topas con un código QR, no dudes en escanearlo, ya que te proporcionará información relevante sobre las diversas especies del parque.",
         "boton": "Escanea un código QR"
+      },  
+
+      "sugerencia" : {
+        "mensajesAviso": {
+          "msgWarningSelect": "Por favor, selecciona una opción",
+          "msgWarningDescription": "Por favor, ingresa una descripción",
+          "msgWarningSend": "Sugerencia enviada con éxito"
+        },
+        "texto": {
+          "textoH2": "¡Tu opinión importa!",
+          "textoP": "Coméntanos qué te pareció la experiencia en el jardín botánico de la UACh."
+        },
+        "textoInput": {
+          "textoCorreo": "Tu correo electrónico",
+          "textoExperiencia": "¿Te gustó la experiencia de GeoParques?",
+          "textoParque": "¿Te gustó el parque?",
+          "textoComentarios": "Comentarios"
+        },
+        "textoBoton": {
+          "botonEnviar": "Enviar",
+          "botonAgendar": "¿Quieres Agendar una visita?"
+        },
+        "check": {
+          "checkSi": "Sí",
+          "checkNo": "No"
+        }
+      }, 
+
+
+      "textoConfiguracion" : {
+        "titulo": "Configuración",
+        "idioma": "Idioma",
+        "espanol": "Español",
+        "ingles": "Inglés",
+        "restaurarDatos": "Restaurar datos",
+        "boton": {
+          "restaurarDatos": "Restaurar datos",
+          "cancelar": "Cancelar",
+          "aplicar": "Aplicar cambio"
+        }
+      },
+
+
+      "modalAdvertencia" : {
+        "titulo": "Advertencia de Geolocalización",
+        "mensajes": [
+          "Al activar la función de geolocalización, todos los árboles en el mapa serán ocultados.",
+          "Solo se mostrarán los árboles que están más cerca de ti.",
+          "Recuerda que primero tienes que activar la geolocalización en el botón que aparece en el mapa.",
+          "Por favor, ten en cuenta que esta función puede cambiar la forma en que interactúas con el mapa."
+        ],
+        "botones": {
+          "aceptar": "Entendido",
+          "cancelar": "Cancelar"
+        }
+      },
+
+      "textoBuscadorDrawer": {
+        "placeholder": "Buscador especie..."
+      }, 
+
+      "textoFichaArbol" : {
+        "titulo": "Especie",
+        "tituloH3": "Reportar un problema",
+        "texto": "¿Quieres reportar un problema?",
+        "otherNames": {
+          "texto": "Esta especie también es conocida como",
+          "texto2": "o"
+        },
+        "taxonomy": {
+          "titulo": "Taxonomía",
+          "kingdom": "Reino",
+          "division": "División",
+          "taxClass": "Clase",
+          "order": "Orden",
+          "family": "Familia",
+          "genus": "Género",
+          "species": "Especie"
+        },
+        "conservation": {
+          "titulo": "Estado de Conservación"
+        },
+        "extra": {
+          "titulo": "Información Adicional",
+          "nativo": "Es un árbol nativo de la región.",
+          "noNativo": "No es un árbol nativo.",
+          "origen": "Origen",
+          "sector": "Sector",
+          "clasificacion": "Clasificación"
+        },
+        "annexes": {
+          "titulo": "Anexos e Investigaciones"
+        }
+      },
+
+      "textoEncuesta" : {
+        "titulo": "Bienvenido al Jardín Botánico Uach",
+        "subtitulo": "Por favor contestar la siguiente encuesta y confirmar los términos y condiciones para utilizar la aplicación",
+        "idioma": "Selecciona tu idioma",
+        "idiomaSelect": {
+          "es": "Español",
+          "en": "Inglés"
+        },
+        "enLugar": "¿Te encuentras en el Jardín Botánico?",
+        "rangoEtario": "Rango Etario",
+        "genero": "Género",
+        "generoType": {
+          "masculino": "Masculino",
+          "femenino": "Femenino",
+          "otro": "Otro",
+          "prefieroNoDecirlo": "Prefiero no decirlo"
+        },
+        "discapacidad": "Presenta algún tipo de discapacidad",
+        "tipoDiscapacidad": {
+          "ninguna": "Ninguna",
+          "visual": "Visual",
+          "auditiva": "Auditiva",
+          "motriz": "Motriz",
+          "otra": "Otra",
+          "prefieroNoDecirlo": "Prefiero no decirlo"
+        },
+        "acompanantes": "Cantidad de Acompañantes",
+        "aceptoCookies": "Acepto el uso de cookies para mejorar mi experiencia en el sitio.",
+        "aceptar": "Aceptar",
+        "textoSeleccionar": "Seleccionar",
+        "si" : "Sí",
+        "no" : "No"
       }
+      
+      
+
+
+      
+
+      
+      
+      
+      
       
       
          

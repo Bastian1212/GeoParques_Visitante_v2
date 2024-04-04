@@ -4,6 +4,7 @@ import BuscadorMapa from './buscador/BuscadorMapa';
 
 import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 import { useTranslation } from 'react-i18next';
+
 const Drawer = ({setDrawerOpen, isDrawerOpen, toggleDrawer , opciones,  setOpciones, abrirModalQr}) => {
 
 

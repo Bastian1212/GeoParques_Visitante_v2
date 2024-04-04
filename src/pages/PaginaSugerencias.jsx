@@ -4,9 +4,13 @@ import 'react-toastify/dist/ReactToastify.css';
 import { configToast } from '../helpers/ConfigToast';
 import { ToastContainer, toast } from 'react-toastify';
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next';
+
 
 
 const PaginaSugerencias = () => {
+
+  const { t } = useTranslation();
   const [rating, setRating] = useState(null);
   const {gustoExperienciaGeoParques, setGustoExperienciaGeoParques, gustoParque, setGustoParque, correoPersona, setCorreoPersona, opinion, setOpinoion,  postSugerencia } = useConfiguracion();
   const enviarSugerencia = (e) => {
@@ -48,14 +52,13 @@ const PaginaSugerencias = () => {
         }
     });
 
-
-
-
-
     
   };
+
+
+
   
-  
+  const sugerencia = t('sugerencia', { returnObjects: true });  
   return (
     <section  className="text-gray-600 body-font relative">
       <div className="absolute inset-0 bg-gray-300">
@@ -73,14 +76,14 @@ const PaginaSugerencias = () => {
       </div>
       <div className="container px-5 py-24 mx-auto flex">
         <div onSubmit={ () => enviarSugerencia} className="lg:w-1/3 md:w-1/2 bg-white rounded-lg p-8 flex flex-col md:ml-auto w-full mt-10 md:mt-0 relative z-10 shadow-md">
-          <h2 className="text-gray-900 text-lg mb-1 font-medium title-font">¡Tu opinión importa!</h2>
+          <h2 className="text-gray-900 text-lg mb-1 font-medium title-font">{sugerencia.texto.textoH2 }</h2>
           <p className="leading-relaxed mb-5 text-gray-600">
-            Coméntanos qué te pareció la experiencia en el jardín botánico de la UACh.
+            {sugerencia.texto.textoP}
           </p>
           <form onSubmit={enviarSugerencia}>
           <div className="relative mb-4">
             <label htmlFor="email" className="leading-7 text-sm text-gray-600">
-              Tu correo electrónico
+              {sugerencia.textoInput.textoCorreo}
             </label>
             <input
               type="email"
@@ -93,7 +96,7 @@ const PaginaSugerencias = () => {
           </div>
           <div className="relative mb-4">
             <label htmlFor="experience" className="leading-7 text-sm text-gray-600">
-              ¿Te gustó la experiencia de GeoParques?
+              {sugerencia.textoInput.textoExperiencia}
             </label>
             <div className="flex  space-x-4">
               <label>
@@ -105,7 +108,7 @@ const PaginaSugerencias = () => {
                   onChange={(e) => setGustoExperienciaGeoParques(e.target.value)}
                   className="form-radio text-green-500"
                 />
-                Sí
+                {sugerencia.check.checkSi}
               </label>
               <label>
                 <input
@@ -115,13 +118,13 @@ const PaginaSugerencias = () => {
                   value={false}
                   onChange={(e) => setGustoExperienciaGeoParques(e.target.value)}
                 />
-                 No
+                {sugerencia.check.checkNo}
               </label>
             </div>
           </div>
           <div className="relative mb-4">
             <label htmlFor="park" className="leading-7 text-sm text-gray-600">
-              ¿Te gustó el parque?
+              {sugerencia.textoInput.textoParque}
             </label>
             <div className="flex  space-x-4">
               <label>
@@ -133,7 +136,7 @@ const PaginaSugerencias = () => {
                   onChange={(e) => setGustoParque(e.target.value)}
                   className="form-radio text-green-500"
                 />
-                 Sí
+                 {sugerencia.check.checkSi}
               </label>
               <label>
                 <input
@@ -144,7 +147,7 @@ const PaginaSugerencias = () => {
                   onChange={(e) => setGustoParque(e.target.value)}
                   className="form-radio text-green-500"
                 />
-                No
+                {sugerencia.check.checkNo}
               </label>
             </div>
           </div>
@@ -165,7 +168,7 @@ const PaginaSugerencias = () => {
 
           <div className="relative mb-4">
             <label htmlFor="message" className="leading-7 text-sm text-gray-600">
-            Comentarios
+              {sugerencia.textoInput.textoComentarios}
             </label>
             <textarea
               id="message"
@@ -176,12 +179,12 @@ const PaginaSugerencias = () => {
             ></textarea>
           </div>
           <button  className="text-white bg-green-500 border-0 py-2 px-6 focus:outline-none hover:bg-green-600 rounded text-lg">
-            Enviar
+            {sugerencia.textoBoton.botonEnviar}
           </button>
           </form>
          
           <Link to="/agendar-visita" className="text-green-500 inline-flex items-center mt-3">
-          ¿Quieres Agendar una visita?{' '}
+          {sugerencia.textoBoton.botonAgendar}{' '}
             <svg
               className="w-4 h-4 ml-2"
               viewBox="0 0 24 24"
