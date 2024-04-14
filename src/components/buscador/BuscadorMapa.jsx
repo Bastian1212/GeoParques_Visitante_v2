@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
-import useArboles from '../../hooks/Arboles/useArboles';
+import useArboles from '../../hooks/arboles/useArboles';
 import { useTranslation } from 'react-i18next';
 const BuscadorMapa = () => {
 

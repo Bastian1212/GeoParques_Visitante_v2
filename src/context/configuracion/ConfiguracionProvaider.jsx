@@ -1,7 +1,7 @@
 import React, { useState, createContext, useEffect } from 'react';
 import clienteAxiosBackVisitante from '../../config/clienteAxiosBackVisitante';
 import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
-import Geoposicion from '../../helpers/Geoposicion';
+import Geoposicion from '../../helpers/GeoPosicion';
 import Cookies from 'js-cookie';
 import { useTranslation } from 'react-i18next'; 
 // Creación del contexto

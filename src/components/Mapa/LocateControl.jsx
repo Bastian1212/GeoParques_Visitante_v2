@@ -10,7 +10,8 @@ import 'leaflet.locatecontrol';
 import Locate from "leaflet.locatecontrol";
 
 
-  import useArboles from '../../hooks/Arboles/useArboles';
+import useArboles from '../../hooks/arboles/useArboles';
+
 
 export default function LocateControl(props) {
 

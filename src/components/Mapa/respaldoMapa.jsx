@@ -16,7 +16,7 @@ import MarkersArboles from '../Marcadores/MarkersArboles';
 import MarkersTotemCards from '../Marcadores/MarkersTotemCards';
 import MarkersViewpointCards from '../Marcadores/MarkersViewpointCards';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
-import useArboles from '../../hooks/Arboles/useArboles';
+import useArboles from '../../hooks/arboles/useArboles';
 
 
 
