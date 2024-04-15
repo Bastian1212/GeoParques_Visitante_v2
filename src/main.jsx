@@ -5,6 +5,9 @@ import './helpers/i18n.js'
 import '../scss/style.scss'
 import { ThemeProvider } from "@material-tailwind/react";
 
+
+
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   // <React.StrictMode>
     <ThemeProvider>

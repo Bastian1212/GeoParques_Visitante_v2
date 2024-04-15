@@ -121,10 +121,26 @@ const PaginaMapa = () => {
   useEffect(() => {
     llamadaFichaArbol();
     disableScroll();
+    let watchId;
+    if (navigator.geolocation) {
+      watchId = navigator.geolocation.watchPosition(
+        function(position) {
+          console.log("Geolocalización exitosa. Latitud: " + position.coords.latitude + ", Longitud: " + position.coords.longitude);
+        },
+        function(error) {
+          console.error("Error al obtener la geolocalización: " + error.message);
+        }
+      );
+    } else {
+      console.error("Geolocalización no soportada por este navegador.");
+    }
 
     // Usar el retorno de useEffect para llamar a enableScroll cuando salgas de la página del mapa
     return () => {
       enableScroll();
+      if (watchId !== undefined) {
+        navigator.geolocation.clearWatch(watchId);
+      }
     };
   }, []); // Asegúrate de pasar un array vacío como segundo argumento para que se ejecute solo una vez al montar el componente
 

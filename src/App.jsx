@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import React, { useEffect } from 'react';
 import Header from "./components/Header"
 
 
@@ -38,6 +38,9 @@ import { EventosProvaider } from './context/eventos/EventosProvaider'
 import { SistemaTrackProvider } from './context/sistemaTrack/SistemaTrackProvaider'
 
 const App = () => {
+  
+  
+  
   return (
     <BrowserRouter>
      <SistemaTrackProvider>
