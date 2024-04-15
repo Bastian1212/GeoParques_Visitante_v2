@@ -56,7 +56,8 @@ const PaginaMapa = () => {
 
   const llamadaFichaArbol = () => {
     if(id !== undefined && id !== null) {
-      obtnerInformacionFicha();
+      console.log("id", id);
+      obtnerInformacionFicha(id);
      
 
      

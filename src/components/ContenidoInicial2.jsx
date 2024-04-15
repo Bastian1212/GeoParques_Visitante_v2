@@ -49,7 +49,7 @@ const navegarAMapa = () => {
               >
                 Ir al Mapa
               </Link> */}
-        <button  onClick={navegarAMapa} className="btn bg-green-500 text-white">
+        <button  onClick={navegarAMapa} className="btn bg-green-500 text-white  border border-black">
             {textoBoton}
         </button>
         </div>
