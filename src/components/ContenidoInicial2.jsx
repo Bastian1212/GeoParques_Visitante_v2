@@ -1,6 +1,6 @@
 import React, {useState, useEffect}from 'react'
 import jardin2 from '../assets/jardin2.jpg'
-import { Link, useHistory} from "react-router-dom"
+import { Link} from "react-router-dom"
 import clienteAxiosBackVisitante from '../config/clienteAxiosBackVisitante'
 import useConfiguracion from '../hooks/configuracion/useConfiguracion'
 

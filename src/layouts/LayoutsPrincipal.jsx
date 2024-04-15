@@ -32,7 +32,7 @@ const LayoutPrincipal = () => {
     closed: {
       clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)",
       transition: {
-        delay: 0.90,
+        delay: 0.1,
         type: "spring",
         stiffness: 400,
         damping: 40,
@@ -64,12 +64,15 @@ const LayoutPrincipal = () => {
           variants={navbar}
         >
           {navLinks.map((link) => (
-            <li className="nav-item" key={link.label} onClick={closeMenu}>
+            <Link className="" key={link.label} to={link.href}>
+            <li className="nav-item" key={link.label} onClick={closeMenu} >
               <i className={link.icon}></i>
-              <Link className="" key={link.label} to={link.href}>
+              
                 {link.label}
-              </Link>
+             
             </li>
+
+            </Link>
 
 
           ))}

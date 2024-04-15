@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next';
-
+import logoBlanco from '../../assets/logo_blanco.png'
 const Footer = () => {
   
 const { t } = useTranslation();
@@ -38,7 +38,7 @@ const { t } = useTranslation();
             <footer className="footer px-10 py-4 border-t bg-base-200 text-base-content border-base-300">
             <aside className="items-center grid-flow-col">
             <img 
-                src="http://146.83.216.170/api/image/logo_geoparque_sin_fondo_blanco_negro.png" 
+                src= {logoBlanco}
                 alt="Logo Geoparque" 
                 width="44" 
                 height="44"
