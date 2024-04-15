@@ -11,7 +11,7 @@ const BuscadorMapa = () => {
     const {setOpcionArbolesFiltroFicha, setTipoDeDataMapa} = useConfiguracion();
     
     const [filteredSuggestions, setFilteredSuggestions] = useState([]);
-    const [selecionado, setSelecionado] = useState(null);
+    const [selecionado, setSelecionado] = useState({} );
     const [inputValue, setInputValue] = useState('');
   
 
@@ -36,18 +36,17 @@ const BuscadorMapa = () => {
     } 
 
     // realiza la busqueda de la especie seleccionada. Ademas de validar que se haya seleccionado una especie
-    const handleClickBusqueda = (e) => {
-      setInputValue(e.binomialName);
-        setFilteredSuggestions([]);
-        setSelecionado(e);
-        if (inputValue !== '' && selecionado !== null ) {
-            getTreeByFilterFicha(selecionado._id);
-            setOpcionArbolesFiltroFicha(true);
-            setTipoDeDataMapa("data_filtrada_buscador");
-            setInputValue('');
-        }
-    }
-
+    const handleClickBusqueda = async (e) => {
+  setInputValue(e.binomialName);
+  setFilteredSuggestions([]);
+  setSelecionado(e);
+  if (inputValue !== '' && e !== null ) {
+    await getTreeByFilterFicha(e._id); // Utiliza e._id en lugar de selecionado._id
+    setOpcionArbolesFiltroFicha(true);
+    setTipoDeDataMapa("data_filtrada_buscador");
+    setInputValue('');
+  }
+}
     const textoBuscadorDrawer = t('textoBuscadorDrawer', { returnObjects: true });
 
     
@@ -68,7 +67,7 @@ const BuscadorMapa = () => {
   {filteredSuggestions.length > 0 && inputValue !== '' && (
   <ul className="absolute z-10 left-0 right-0 mt-1 rounded-md bg-white shadow-lg border border-gray-300 overflow-auto max-h-60">
     {filteredSuggestions.map((suggestion, index) => (
-      <li key={index} className="px-4 py-2 hover:bg-gray-100 cursor-pointer" onClick={() => handleClickBusqueda(suggestion)}>
+      <li key={index} className="px-4 py-2 hover:bg-gray-100 cursor-pointer" onClick={(e) => handleClickBusqueda(suggestion)}>
     
         {suggestion.commonName && ` (${suggestion.commonName.join(', ')})`}
       </li>

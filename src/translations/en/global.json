@@ -13,10 +13,10 @@
           "titulo": "Services",
           "links": [
             {"nombre": "Home", "url": ""},
-            {"nombre": "Map", "url": "Map"},
-            {"nombre": "Species", "url": "Species"},
-            {"nombre": "QR", "url": "QR"},
-            {"nombre": "Suggestions", "url": "suggestions"}
+            {"nombre": "Map", "url": "mapa"},
+            {"nombre": "Species", "url": "especies"},
+            {"nombre": "QR", "url": "qr"},
+            {"nombre": "Suggestions", "url": "sugerencias"}
           ]
         },
         {

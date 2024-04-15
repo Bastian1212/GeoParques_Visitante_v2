@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Outlet, Link } from  'react-router-dom';
+import { Outlet, Link, NavLink } from  'react-router-dom';
 import { Icon } from "@iconify/react";
+import Logo from "../../public/splash_screens/icon.png";
 import ModalConfiguracion from "../components/modalConfiguracion/ModalConfiguracion";
 import { useTranslation } from 'react-i18next';
 
@@ -53,7 +54,12 @@ const LayoutPrincipal = () => {
     <div className="layout">
       <div className="header">
         <div className="header__logo">
-          <h1>GeoParques</h1>
+        <Link to="/">
+          <img src={Logo} alt="logo" />
+        </Link>
+          <Link to="/">
+          GeoParques
+        </Link>
         </div>
         <div className="header__icon">
           <i className="bx bx-menu" onClick={toggleMenu}></i>

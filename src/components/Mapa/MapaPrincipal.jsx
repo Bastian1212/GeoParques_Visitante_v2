@@ -191,7 +191,7 @@ const GeoPosicion = () => {
                   className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600 mr-2"
                   onClick={toggleDrawer}
                 >
-                  <i class='bx bx-xs bx-filter-alt' ></i>
+                  <i className='bx bx-xs bx-filter-alt' ></i>
                 </button>
 
                 {opcionArbolesFiltroFicha && (
@@ -199,7 +199,7 @@ const GeoPosicion = () => {
                     className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600"
                     onClick={ () => clickRef()}
                   >
-                    <i class='bx  bx-xs bx-map-pin'></i>
+                    <i className='bx  bx-xs bx-map-pin'></i>
                   </button>
                 )}
                 
