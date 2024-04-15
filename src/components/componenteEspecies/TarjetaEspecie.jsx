@@ -2,7 +2,7 @@
 import { useNavigate } from 'react-router-dom';
 
 import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol';
-import useArboles from '../../hooks/Arboles/useArboles';
+import useArboles from '../../hooks/arboles/useArboles';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 export const TarjetaEspecie = ({especieData}) => {

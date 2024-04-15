@@ -15,7 +15,8 @@ import MarkersArboles from '../Marcadores/MarkersArboles';
 import MarkersTotemCards from '../Marcadores/MarkersTotemCards';
 import MarkersViewpointCards from '../Marcadores/MarkersViewpointCards';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
-import useArboles from '../../hooks/Arboles/useArboles';
+import useArboles from '../../hooks/arboles/useArboles';
+import { use } from 'i18next';
 
 
 const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, toggleDrawer, opciones  }) => {
@@ -152,6 +153,11 @@ const GeoPosicion = () => {
 
 
 
+
+
+
+
+
   // maxBounds={bounds}
   return (
       <div style={{ height: '100vh', width: '100%' }}>
@@ -185,7 +191,7 @@ const GeoPosicion = () => {
                   className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600 mr-2"
                   onClick={toggleDrawer}
                 >
-                  <i class='bx bx-xs bx-filter-alt' ></i>
+                  <i className='bx bx-xs bx-filter-alt' ></i>
                 </button>
 
                 {opcionArbolesFiltroFicha && (
@@ -193,7 +199,7 @@ const GeoPosicion = () => {
                     className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600"
                     onClick={ () => clickRef()}
                   >
-                    <i class='bx  bx-xs bx-map-pin'></i>
+                    <i className='bx  bx-xs bx-map-pin'></i>
                   </button>
                 )}
                 

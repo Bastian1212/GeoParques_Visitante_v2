@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Outlet, Link } from  'react-router-dom';
+import { Outlet, Link, NavLink } from  'react-router-dom';
 import { Icon } from "@iconify/react";
+import Logo from "../../public/splash_screens/icon.png";
 import ModalConfiguracion from "../components/modalConfiguracion/ModalConfiguracion";
 import { useTranslation } from 'react-i18next';
 
@@ -32,7 +33,7 @@ const LayoutPrincipal = () => {
     closed: {
       clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)",
       transition: {
-        delay: 0.90,
+        delay: 0.1,
         type: "spring",
         stiffness: 400,
         damping: 40,
@@ -53,7 +54,12 @@ const LayoutPrincipal = () => {
     <div className="layout">
       <div className="header">
         <div className="header__logo">
-          <h1>GeoParques</h1>
+        <Link to="/">
+          <img src={Logo} alt="logo" />
+        </Link>
+          <Link to="/">
+          GeoParques
+        </Link>
         </div>
         <div className="header__icon">
           <i className="bx bx-menu" onClick={toggleMenu}></i>
@@ -64,12 +70,15 @@ const LayoutPrincipal = () => {
           variants={navbar}
         >
           {navLinks.map((link) => (
-            <li className="nav-item" key={link.label} onClick={closeMenu}>
+            <Link className="" key={link.label} to={link.href}>
+            <li className="nav-item" key={link.label} onClick={closeMenu} >
               <i className={link.icon}></i>
-              <Link className="" key={link.label} to={link.href}>
+              
                 {link.label}
-              </Link>
+             
             </li>
+
+            </Link>
 
 
           ))}
