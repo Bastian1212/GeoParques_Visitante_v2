@@ -1,6 +1,6 @@
 import React , {useState} from 'react'
 import { Marker } from 'react-leaflet'
-import useArboles from '../../hooks/Arboles/useArboles'
+import useArboles from '../../hooks/arboles/useArboles'
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion'
 import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol'
 import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack'

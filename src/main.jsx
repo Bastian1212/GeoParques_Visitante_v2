@@ -4,7 +4,10 @@ import App from './App.jsx'
 import './helpers/i18n.js'
 import '../scss/style.scss'
 import { ThemeProvider } from "@material-tailwind/react";
-import * as serviceWorkerRegistration from "./serviceWorkerRegistration.js"
+
+
+
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   // <React.StrictMode>
     <ThemeProvider>
@@ -15,15 +18,14 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 )
 
 
-serviceWorkerRegistration.register({
-  onUpdate: async (registration) => {
-    // Corremos este código si hay una nueva versión de nuestra app
-    // Detalles en: https://developers.google.com/web/fundamentals/primers/service-workers/lifecycle
-    if (registration && registration.waiting) {
-      await registration.unregister();
-      registration.waiting.postMessage({ type: "SKIP_WAITING" });
-      // Des-registramos el SW para recargar la página y obtener la nueva versión. Lo cual permite que el navegador descargue lo nuevo y que invalida la cache que tenía previamente.
-      window.location.reload();
-    }
-  },
-});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(registration => {
+        console.log('SW registered: ', registration);
+      })
+      .catch(registrationError => {
+        console.log('SW registration failed: ', registrationError);
+      });
+  });
+}

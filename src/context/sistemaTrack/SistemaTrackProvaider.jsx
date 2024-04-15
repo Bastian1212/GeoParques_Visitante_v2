@@ -1,7 +1,7 @@
 import { useState,  useEffect ,createContext } from "react";
 import clienteAxiosBackVisitante from "../../config/clienteAxiosBackVisitante";
 
-import Geoposicion from "../../helpers/Geoposicion";
+import Geoposicion from '../../helpers/GeoPosicion';
 import axios from "axios";
 import Cookies from 'js-cookie';
 import { v4 as uuidv4 } from 'uuid';

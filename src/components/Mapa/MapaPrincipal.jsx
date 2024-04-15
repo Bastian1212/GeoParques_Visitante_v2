@@ -15,7 +15,8 @@ import MarkersArboles from '../Marcadores/MarkersArboles';
 import MarkersTotemCards from '../Marcadores/MarkersTotemCards';
 import MarkersViewpointCards from '../Marcadores/MarkersViewpointCards';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
-import useArboles from '../../hooks/Arboles/useArboles';
+import useArboles from '../../hooks/arboles/useArboles';
+import { use } from 'i18next';
 
 
 const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, toggleDrawer, opciones  }) => {
@@ -148,6 +149,11 @@ const GeoPosicion = () => {
   });
   // Resto del código del componente...
 };
+
+
+
+
+
 
 
 

@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import ArbolesContext from "../../context/Arboles/ArbolesProvaider";
+import ArbolesContext from "../../context/arboles/ArbolesProvaider";
 
 const useArboles = () => {
     return useContext(ArbolesContext)

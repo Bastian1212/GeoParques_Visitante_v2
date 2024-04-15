@@ -1,8 +1,10 @@
 import React, {useState, useEffect}from 'react'
 import jardin2 from '../assets/jardin2.jpg'
-import { Link} from "react-router-dom"
+import { Link, useHistory} from "react-router-dom"
 import clienteAxiosBackVisitante from '../config/clienteAxiosBackVisitante'
 import useConfiguracion from '../hooks/configuracion/useConfiguracion'
+
+
 const ContenidoInicial2 = () => {
 
     const {idioma} = useConfiguracion();
@@ -29,6 +31,10 @@ const ContenidoInicial2 = () => {
         getPortadaPrincipal();
     }
 }, [idioma])
+
+const navegarAMapa = () => {
+  window.location.href = '/mapa';
+};
   return (
     <div>
             <div className="hero min-h-screen w-full" style={{backgroundImage: `url(${jardin2})`  }}>
@@ -43,8 +49,8 @@ const ContenidoInicial2 = () => {
               >
                 Ir al Mapa
               </Link> */}
-        <button className="btn bg-green-500 text-white">
-            <Link to="/mapa">{textoBoton}</Link>
+        <button  onClick={navegarAMapa} className="btn bg-green-500 text-white">
+            {textoBoton}
         </button>
         </div>
     </div>
