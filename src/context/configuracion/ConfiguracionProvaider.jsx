@@ -14,6 +14,7 @@ const ConfiguracionProvaider = ({ children }) => {
 
     const [filtros, setFiltros] = useState([]); 
     const [opcionArbolesFiltroFicha, setOpcionArbolesFiltroFicha] = useState(false);
+    const [opcionesFiltroVistaEspecies, setOpcionesFiltroVistaEspecies] = useState(false);
 
 
 // -----------------------------Sugerencias----------------------------------------------
@@ -295,7 +296,9 @@ const ConfiguracionProvaider = ({ children }) => {
             setSistemaDiscapacidades, 
             idioma,
             setIdioma,
-            selectIdiomaI18neEncuesta
+            selectIdiomaI18neEncuesta,
+            opcionesFiltroVistaEspecies,
+            setOpcionesFiltroVistaEspecies
 
 
 

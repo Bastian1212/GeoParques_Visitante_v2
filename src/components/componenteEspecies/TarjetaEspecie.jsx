@@ -9,7 +9,7 @@ export const TarjetaEspecie = ({especieData}) => {
     
     const {getTreeByFilterFicha} = useArboles();
     const {openModalI} = useFichaArbol();
-    const {setOpcionArbolesFiltroFicha} = useConfiguracion();
+    const {setOpcionArbolesFiltroFicha, setOpcionesFiltroVistaEspecies} = useConfiguracion();
     const {postTackVistaEspecies} = useSistemaTrack();
 
     const handleClick = () => {
@@ -27,6 +27,7 @@ export const TarjetaEspecie = ({especieData}) => {
         console.log(especieData._id)
         getTreeByFilterFicha(especieData._id); 
         setOpcionArbolesFiltroFicha(true);
+        setOpcionesFiltroVistaEspecies(true);
 
         navigate("/mapa");
 

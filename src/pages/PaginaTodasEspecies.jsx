@@ -1,10 +1,13 @@
-import React, {useState} from 'react'
+import React, {useState, useEffect} from 'react'
+import { useLocation } from 'react-router-dom';
 import TarjetaEspecie from '../components/componenteEspecies/TarjetaEspecie'
 import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol'
 import PopupHandler from '../components/Modales/PopupHandler';
 import { useTranslation } from 'react-i18next';
 
 const PaginaTodasEspecies = () => {
+
+const location = useLocation();
 
   const {t} = useTranslation();
   const {fichaArbolData, isModalOpenI, modalType, closeModalI, modalInfo} = useFichaArbol();
@@ -24,6 +27,12 @@ const PaginaTodasEspecies = () => {
       : fichaArbolData;
 
   const textoEspecies =  t('textoEspecies', { returnObjects: true });
+
+  useEffect(() => {
+    if (location.state && location.state.scrollPosition) {
+      window.scrollTo(0, location.state.scrollPosition);
+    }
+  }, []);
   return (
     <div className="bg-gray-100 min-h-screen pb-20 md:pb-0  ">
       {/* Encabezado */}
