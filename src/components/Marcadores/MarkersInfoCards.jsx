@@ -12,7 +12,7 @@ const MarkersInfoCards = ({onMarkerClick}) => {
 
   const handleMarkerClick = (markerInfo, markerType) =>   {
     onMarkerClick(markerInfo, markerType);
-    postTackProximidadMapa("Ficha_Informativa",markerInfo);å
+    postTackProximidadMapa("Ficha_Informativa",markerInfo);
   }
 
 
@@ -21,7 +21,7 @@ const MarkersInfoCards = ({onMarkerClick}) => {
   const Markers = fichaInformativaData.map((info) => (
 
     <Marker
-      eventHandlers={{ click: () => handleMarkerClick(info, "InfoCard")}}
+      eventHandlers={ {click :   () => handleMarkerClick(info, "InfoCard")}}
       info={info}
       key={info._id}  // ID del marcador
       position={{ lat: info.geometry.coordinates[1], lng: info.geometry.coordinates[0] }} // Posición del marcador en el mapa

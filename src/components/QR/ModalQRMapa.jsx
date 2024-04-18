@@ -30,7 +30,7 @@ const ModalQRMapa = ({obtnerInformacionFicha,cerrarModalQr }) => {
     };
   
     const handleError = (error) => {
-      console.error(error?.message);
+      // console.error(error?.message);
     };
 
     const handleButtonClick = () => {

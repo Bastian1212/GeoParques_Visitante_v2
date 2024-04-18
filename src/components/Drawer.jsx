@@ -74,7 +74,7 @@ const handleGeoProximidad = () => {
           
 
            
-          <hr class="my-4 border-green-500 border-opacity-25" /> {/* Este es el separador */}
+          <hr className="my-4 border-green-500 border-opacity-25" /> {/* Este es el separador */}
           <div className="overflow-y-auto ">
               {/* Suponiendo que este es tu buscador */}
             
@@ -94,7 +94,7 @@ const handleGeoProximidad = () => {
                 </li>
               ))}
             </div>
-            <hr class="my-4 border-green-500 border-opacity-25" /> {/* Este es el separador */}
+            <hr className="my-4 border-green-500 border-opacity-25" /> {/* Este es el separador */}
             
             <div className="overflow-y-auto mb-2">
               {/* Suponiendo que este es tu buscador */}
@@ -109,7 +109,7 @@ const handleGeoProximidad = () => {
             </button>
             <button className="btn btn-block bg-green-500   text-white " data-toggle="modal" data-target="#exampleModal"  onClick={()=> handleModalQR() }>{textoDrawer.escanearQR}</button>
 
-            <hr class="my-4 border-green-500 border-opacity-25" /> {/* Este es el separador */}
+            <hr className="my-4 border-green-500 border-opacity-25" /> {/* Este es el separador */}
           </ul>
         </div>
       </div>

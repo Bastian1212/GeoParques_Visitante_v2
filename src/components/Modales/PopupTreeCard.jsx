@@ -58,7 +58,7 @@ const PopupTreeCard = ({ info }) => {
 
             return (
                 <div className="py-2">
-                    <p class="mr-4 text-gray-900 text-justify">{textoFichaArbol.otherNames.texto} {middleNames} {textoFichaArbol.otherNames.texto2} {lastName}.</p>
+                    <p className="mr-4 text-gray-900 text-justify">{textoFichaArbol.otherNames.texto} {middleNames} {textoFichaArbol.otherNames.texto2} {lastName}.</p>
                 </div>
             )
         }
@@ -154,16 +154,16 @@ const PopupTreeCard = ({ info }) => {
             transition={{ duration: 0.8, ease: "easeInOut" }}
             className="fixed inset-0 flex items-center justify-center pb-20 md:pb-0"
         >
-            <div class="fixed inset-0 flex items-center justify-center pb-20 md:pb-0">
-                <div class="flex flex-col w-full max-w-full mt-10 h-auto max-h-full overflow-auto transform text-left text-base transition md:my-8 md:max-w-2xl md:px-4 lg:max-w-4xl">
+            <div className="fixed inset-0 flex items-center justify-center pb-20 md:pb-0">
+                <div className="flex flex-col w-full max-w-full mt-10 h-auto max-h-full overflow-auto transform text-left text-base transition md:my-8 md:max-w-2xl md:px-4 lg:max-w-4xl">
         
-                    <div class="flex h-10 w-full items-center justify-center rounded-tl-lg rounded-tr-lg bg-green-400 font-bold text-white outline-double outline-green-500  ">
-                        <p class="">{textoFichaArbol.titulo}</p>
+                    <div className="flex h-10 w-full items-center justify-center rounded-tl-lg rounded-tr-lg bg-green-400 font-bold text-white outline-double outline-green-500  ">
+                        <p className="">{textoFichaArbol.titulo}</p>
                     </div>
         
-                    <div class="relative flex w-full items-center overflow-hidden rounded-bl-lg rounded-br-lg bg-white px-4 pb-8 pt-14 shadow-2xl outline-double outline-green-500 sm:px-6 sm:pt-8 md:p-6 lg:p-8 overflow-y-auto  ">
-                        <div class="grid w-full grid-cols-1 items-start gap-x-6 gap-y-8 sm:grid-cols-12 lg:gap-x-8">
-                            <div class="aspect-h-3 aspect-w-2 overflow-hidden rounded-lg bg-gray-100 sm:col-span-4 lg:col-span-5 ">
+                    <div className="relative flex w-full items-center overflow-hidden rounded-bl-lg rounded-br-lg bg-white px-4 pb-8 pt-14 shadow-2xl outline-double outline-green-500 sm:px-6 sm:pt-8 md:p-6 lg:p-8 overflow-y-auto  ">
+                        <div className="grid w-full grid-cols-1 items-start gap-x-6 gap-y-8 sm:grid-cols-12 lg:gap-x-8">
+                            <div className="aspect-h-3 aspect-w-2 overflow-hidden rounded-lg bg-gray-100 sm:col-span-4 lg:col-span-5 ">
                                 <img src={info.images[0]} alt="Imagen informativa." class="object-cover object-center mt-4 sm:mt-0 " />
                                 <button className="inline-flex items-center font-semibold transition-colors duration-200 text-deep-purple-accent-400 hover:text-deep-purple-800 mt-2  text-center" data-toggle="modal" data-target="#exampleModal"  onClick={() => reportarProblema()}>
                                     {textoFichaArbol.texto}
@@ -172,10 +172,10 @@ const PopupTreeCard = ({ info }) => {
                                     </svg>
                                 </button>
                             </div>
-                            <div class="sm:col-span-8 lg:col-span-7">
-                                <h2 class="align-center text-2xl font-bold text-gray-900 sm:pr-12">{info.commonName[0]}</h2>
+                            <div className="sm:col-span-8 lg:col-span-7">
+                                <h2 className="align-center text-2xl font-bold text-gray-900 sm:pr-12">{info.commonName[0]}</h2>
         
-                                <section aria-labelledby="information-heading" class="mt-2">
+                                <section aria-labelledby="information-heading" className="mt-2">
                                     <div class="max-h-96 ">
                                         
                                         {otherNames(info)}

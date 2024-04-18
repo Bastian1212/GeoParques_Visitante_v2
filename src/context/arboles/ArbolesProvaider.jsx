@@ -55,7 +55,7 @@ const ArbolesProvider = ({ children }) => {
     const  getTreedataTracker = async () => {
         setTreeDataTracker(treesData);
         setTrackerActive(true);
-        console.log(trackerActive)
+        
     }
 
     const filterArbolesByTrack = (latVisintante, lngVisitante) => {
@@ -70,7 +70,7 @@ const ArbolesProvider = ({ children }) => {
           
           return userLocation.distanceTo(marcadorPosicion) <= 100;
         })
-        console.log(datafilter)
+        // console.log(datafilter)
         setTreeDataTracker(
           datafilter
         )

@@ -15,7 +15,7 @@ const ContenidoInicial2 = () => {
     const getPortadaPrincipal = async () => {
         try {
            const {data} = await clienteAxiosBackVisitante.get(`/info-vista-inicial/portada-inicial/${idioma}`); 
-          console.log(data)
+
            setTitulo(data.data[0].titulo)
            setcontenido(data.data[0]. contenido)
            setTextoBoton(data.data[0].textoBoton)

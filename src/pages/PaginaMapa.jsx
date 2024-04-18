@@ -56,7 +56,7 @@ const PaginaMapa = () => {
 
   const llamadaFichaArbol = () => {
     if(id !== undefined && id !== null) {
-      console.log("id", id);
+      // console.log("id", id);
       obtnerInformacionFicha(id);
      
 
@@ -126,14 +126,14 @@ const PaginaMapa = () => {
     if (navigator.geolocation) {
       watchId = navigator.geolocation.watchPosition(
         function(position) {
-          console.log("Geolocalización exitosa. Latitud: " + position.coords.latitude + ", Longitud: " + position.coords.longitude);
+          // console.log("Geolocalización exitosa. Latitud: " + position.coords.latitude + ", Longitud: " + position.coords.longitude);
         },
         function(error) {
-          console.error("Error al obtener la geolocalización: " + error.message);
+          // console.error("Error al obtener la geolocalización: " + error.message);
         }
       );
     } else {
-      console.error("Geolocalización no soportada por este navegador.");
+      // console.error("Geolocalización no soportada por este navegador.");
     }
 
     // Usar el retorno de useEffect para llamar a enableScroll cuando salgas de la página del mapa
