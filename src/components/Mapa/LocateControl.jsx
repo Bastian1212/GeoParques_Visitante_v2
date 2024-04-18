@@ -23,7 +23,7 @@ export default function LocateControl(props) {
 const onLocationUpdate = (event) => {
     // Aquí tu lógica personalizada
     setTrackerActive(true);
-    console.log("Nueva ubicación:", event.latlng);
+    // console.log("Nueva ubicación:", event.latlng);
     filterArbolesByTrack(event.latlng.lat , event.latlng.lng)
     // Puedes acceder a la nueva ubicación usando event.latlng
   };

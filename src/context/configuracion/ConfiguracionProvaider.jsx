@@ -55,7 +55,7 @@ const ConfiguracionProvaider = ({ children }) => {
     const [genero, setGenero] = useState("");
     const [cantidadAcompanantes, setCantidadAcompanantes] = useState(0);
     const [aceptoCookies, setAceptoCookies] = useState(false);
-
+    
 
     const {usuario ,getOrCreateUserId} = useSistemaTrack();
 

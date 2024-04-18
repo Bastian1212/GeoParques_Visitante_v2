@@ -147,7 +147,7 @@ const GeoPosicion = () => {
    
       filterArbolesByTrack(location[0], location[1]);
   });
-  // Resto del código del componente...
+
 };
 
 

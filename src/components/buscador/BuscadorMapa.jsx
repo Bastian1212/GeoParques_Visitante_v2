@@ -60,9 +60,9 @@ const BuscadorMapa = () => {
     placeholder={textoBuscadorDrawer.placeholder}
   />
   <button className="absolute inset-y-0 right-0 flex items-center px-4 bg-green-500 rounded-r-full" onClick={() => handleClickBusqueda()}>
-    <svg className="h-6 w-6 text-white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
-      <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-    </svg>
+    <svg className="h-6 w-6 text-white" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor">
+  <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+</svg>
   </button>
   {filteredSuggestions.length > 0 && inputValue !== '' && (
   <ul className="absolute z-10 left-0 right-0 mt-1 rounded-md bg-white shadow-lg border border-gray-300 overflow-auto max-h-60">
