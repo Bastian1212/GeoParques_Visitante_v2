@@ -38,20 +38,7 @@ import { SistemaTrackProvider } from './context/sistemaTrack/SistemaTrackProvaid
 
 const App = () => {
   
-  useEffect(() => {
-    Notification.requestPermission().then(function(result) {
-      if (result === 'granted') {
-        navigator.serviceWorker.ready.then(function(registration) {
-          registration.showNotification('¡Hola mundo!', {
-            body: 'Aquí va el cuerpo de la notificación',
-            icon: '../public/splash_screens/icon.png',
-            vibrate: [200, 100, 200, 100, 200, 100, 200],
-            tag: 'tag-de-notificacion'
-          });
-        });
-      }
-    });
-  }, []);
+  
   
   return (
     <BrowserRouter>
