@@ -178,14 +178,14 @@ ul {
 
 
 
-  .button-container {
+.button-container {
     position: absolute;
     top: 20px; /* Ajusta según sea necesario */
     left: 60px; /* Ajusta este valor para posicionar correctamente el botón */
     z-index: 1000;
+    display: flex; /* Alinea los botones horizontalmente */
+}
   
-    
-  }
   
   @keyframes zoom {
     0% { transform: scale(1); }

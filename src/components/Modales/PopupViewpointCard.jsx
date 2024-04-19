@@ -27,7 +27,15 @@ const PopupViewpointCard = ({ info }) => {
                 <div className="flex flex-col w-full max-w-full mt-10 h-auto max-h-full overflow-auto transform text-left text-base transition md:my-8 md:max-w-2xl md:px-4 lg:max-w-4xl">
 
                     <div className="flex h-10 w-full items-center justify-center rounded-tl-lg rounded-tr-lg bg-blue-400 font-bold text-white outline-double outline-blue-500">
-                        <p className="">Mirador</p>
+                    <div className="w-full text-center">
+                            <p>Mirador</p>
+                        </div>
+                        <button  className="mr-4 focus:outline-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="feather feather-x cursor-pointer hover:text-gray-400">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
                     </div>
                     <div  className="overflow-y-auto" >
                         <div className="relative flex w-full items-center overflow-hidden rounded-bl-lg rounded-br-lg bg-white px-4 pb-8 pt-14 shadow-2xl outline-double outline-blue-500 sm:px-6 sm:pt-8 md:p-6 lg:p-8">

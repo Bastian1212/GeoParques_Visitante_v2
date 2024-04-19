@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -26,7 +27,7 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
     [-39.793395111368476, -73.27322047657253], // Punto noreste
   ];
 
-  const  {opcionArbolesFiltroFicha , setOpcionArbolesFiltroFicha, activateGeoProximidad,  trackerActive, setTrackerActive } = useConfiguracion();
+  const  {opcionArbolesFiltroFicha ,  opcionesFiltroVistaEspecies ,setOpcionesFiltroVistaEspecies, setOpcionArbolesFiltroFicha, activateGeoProximidad,  trackerActive, setTrackerActive } = useConfiguracion();
     const {setdataTreeFiltroArbol , getTreedataTracker , setTreeDataTracker, treeDataTracker, treesData , filterArbolesByTrack} = useArboles();
     const handleMarkerClick = (markerInfo, markerType) => {
       openModal(markerInfo, markerType);
@@ -37,9 +38,11 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
     const clickRef = () => {
       setdataTreeFiltroArbol([])
       setOpcionArbolesFiltroFicha(false)
+      setOpcionesFiltroVistaEspecies(false)
 
 
   }
+
 
 
   const LocateControlWrapper = () => {
@@ -161,7 +164,7 @@ const GeoPosicion = () => {
   // maxBounds={bounds}
   return (
       <div style={{ height: '100vh', width: '100%' }}>
-          <MapContainer key="map"  center={center} zoom={18} style={{ height: '100%', width: '100%' }} scrollWheelZoom={true}>
+          <MapContainer key="map"  center={center} zoom={17} style={{ height: '100%', width: '100%' }} scrollWheelZoom={true}>
               <TileLayer
                   url="https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}"
                   attribution='Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Imagery © <a href="https://www.mapbox.com/">Mapbox</a>'
@@ -187,6 +190,25 @@ const GeoPosicion = () => {
                         )}
               {activateGeoProximidad ? <GeoPosicion/> : null } 
               <div className="button-container">
+
+              {opcionesFiltroVistaEspecies && (  
+
+                <Link 
+                to={{
+                  pathname: "/especies",
+                  state: { scrollPosition: window.pageYOffset }
+                }}
+                className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600 mr-2 flex items-center"
+                >
+                <i className='bx bx-arrow-back bx-xs  text-white'></i>
+
+                </Link>
+
+
+
+                )}
+
+
                 <button 
                   className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600 mr-2"
                   onClick={toggleDrawer}
@@ -194,13 +216,22 @@ const GeoPosicion = () => {
                   <i className='bx bx-xs bx-filter-alt' ></i>
                 </button>
 
+               
+
                 {opcionArbolesFiltroFicha && (
+                  <>
+                  
+                                
                   <button 
                     className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600"
                     onClick={ () => clickRef()}
                   >
                     <i className='bx  bx-xs bx-map-pin'></i>
                   </button>
+                </>
+                  
+
+                  
                 )}
                 
               </div>
