@@ -68,7 +68,7 @@ const location = useLocation();
           ))}
         </div>
 
-        <div className="relative z-0">
+        <div className="relative z-10">
         {isModalOpenI && <PopupHandler type={modalType} info={modalInfo} isOpen={ isModalOpenI} closePopup={closeModalI} />}
         </div>
       </main>
