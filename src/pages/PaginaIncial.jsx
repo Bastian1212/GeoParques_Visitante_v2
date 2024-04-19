@@ -30,7 +30,7 @@ const PaginaIncial = () => {
     
 
       {/* Cuerpo */}
-      <main className="">
+      <main className="overflow-x-hidden">
 
        
         {/* <ContenidoIncial/> */}

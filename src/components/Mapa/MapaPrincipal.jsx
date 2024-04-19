@@ -190,6 +190,25 @@ const GeoPosicion = () => {
                         )}
               {activateGeoProximidad ? <GeoPosicion/> : null } 
               <div className="button-container">
+
+              {opcionesFiltroVistaEspecies && (  
+
+                <Link 
+                to={{
+                  pathname: "/especies",
+                  state: { scrollPosition: window.pageYOffset }
+                }}
+                className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600 mr-2 flex items-center"
+                >
+                <i className='bx bx-arrow-back bx-xs  text-white'></i>
+
+                </Link>
+
+
+
+                )}
+
+
                 <button 
                   className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600 mr-2"
                   onClick={toggleDrawer}
@@ -197,22 +216,7 @@ const GeoPosicion = () => {
                   <i className='bx bx-xs bx-filter-alt' ></i>
                 </button>
 
-                {opcionesFiltroVistaEspecies && (  
-
-                  <Link 
-                  to={{
-                    pathname: "/especies",
-                    state: { scrollPosition: window.pageYOffset }
-                  }}
-                  className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600 mr-2 flex items-center"
-                  >
-                  <i className='bx bx-arrow-back bx-xs  text-white'></i>
-
-                  </Link>
-
-
-
-                )}
+               
 
                 {opcionArbolesFiltroFicha && (
                   <>
