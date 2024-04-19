@@ -71,7 +71,7 @@ const Post = () => {
                     <Avantar name={post.autorTarjeta} picture={"http://geoparques.robleaustral.cl/api/image/villanueva-bastian.jpg"} />
                 </div>
                 <div className="mb-6 text-lg text-black">
-                    <DateFormatter dateString={"18/05/2024"} />
+                    <DateFormatter dateString={"18/04/2024"} />
                 </div>
 
                 <div className="mb-6 text-lg text-black">

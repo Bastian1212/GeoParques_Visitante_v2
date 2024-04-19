@@ -47,7 +47,7 @@ const FichaArbolProvider = ({ children }) => {
         try {
             const {data} = await clientAxios(`/fichas/${id}`)
             
-            console.log(data.data)
+            // console.log(data.data)
             // setFichaArbolDataUnitaria(data.data)
             
             // openModalI(data.data, "TreeCard" )
