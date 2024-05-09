@@ -19,35 +19,58 @@ const ModalEncuestaInicial = () => {
         postEncuestaInicial,
         setIdioma,
         idioma, 
-        selectIdiomaI18neEncuesta
+        selectIdiomaI18neEncuesta, 
+        generarInvitado
         } = useConfiguracion();
         const [enLugar, setEnLugar] = useState("false");
     useEffect(() => {
-        const encuestaInicialActivateCookie = Cookies.get('encuestaInicialActivate');
-        if(encuestaInicialActivateCookie !== 'true') {
-            document.getElementById('my_modal_4').showModal();
-        }else{
-            document.getElementById('my_modal_4').close();
-        }
-    }, []);
+    const encuestaInicialActivateCookie = Cookies.get('encuestaInicialActivate');
+    const desactivarEncuestaTemporaloCokie = Cookies.get('desactivarEncuestaTemporal');
 
+
+    if(encuestaInicialActivateCookie !== 'true'  && desactivarEncuestaTemporaloCokie !== 'true') {
+        document.getElementById('my_modal_4').showModal();
+    }else{
+        document.getElementById('my_modal_4').close();
+    }
+}, []);
     const handleAceptar = async () => {
 
-        if(enLugar === "true"){
-            Cookies.set('desactivarEncuestaTemporal', 'true', { expires: 1/24 });
-            document.getElementById('my_modal_4').close();
-            return;
-        }
-        if(aceptoCookies === false)
-            Cookies.set('userId', "Anonimo", { expires: 360 }); 
-        Cookies.set('encuestaInicialActivate', true  , { expires: 360 }); 
-        postEncuestaInicial().then((status) => {
-            if(status === true){
-                console.log(status)
+        if(enLugar === 'true'){
+
+            generarInvitado();
+
+            if(aceptoCookies === false){
+                Cookies.set('userId', "Anonimo", { expires: 1 }); 
                 document.getElementById('my_modal_4').close();
+                Cookies.set('desactivarEncuestaTemporal', true, { expires: 1 });
+                return;
             }
+            Cookies.set('desactivarEncuestaTemporal', true, { expires: 1 });
+            document.getElementById('my_modal_4').close();
+                 
+        }else{
+            if(aceptoCookies === false){
+                Cookies.set('userId', "Anonimo", { expires: 360 }); 
+                document.getElementById('my_modal_4').close();
+                return;
+            }
+            Cookies.set('encuestaInicialActivate', true  , { expires: 360 }); 
+            postEncuestaInicial().then((status) => {
+                if(status === true){
+                    console.log(status)
+                    document.getElementById('my_modal_4').close();
+                }
+            }
+            )};
+            
+
         }
-    )};
+        
+
+
+
+        
 
     const textoEncuesta = t('textoEncuesta', { returnObjects: true });
         
@@ -74,7 +97,7 @@ const ModalEncuestaInicial = () => {
                                         className="px-3 py-1 rounded-md border-2focus:outline-none sm:w-64 select select-success w-full max-w-xs"
                                         value={idioma}
                                         onChange={e => selectIdiomaI18neEncuesta(e.target.value)}
-                                    >
+                                    >   <option value = "" disabled>{textoEncuesta.textoSeleccionar}</option>
                                         <option value="es">{textoEncuesta.idiomaSelect.es}</option>
                                         <option value="en">{textoEncuesta.idiomaSelect.en}</option>
                                     </select>

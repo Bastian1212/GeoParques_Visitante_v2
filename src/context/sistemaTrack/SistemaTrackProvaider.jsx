@@ -35,9 +35,10 @@ const SistemaTrackProvider = ({ children }) => {
     const getOrCreateUserId =  async () => {
         let userId = Cookies.get('userId');
         let encuestaInicialCookie = Cookies.get('encuestaInicialActivate');
-        if (userId !== "Anonimo"  && encuestaInicialCookie === "true" ) {
+        let  desactivarEncuestaTemporal = Cookies.get('desactivarEncuestaTemporal' );
+        if (userId !== "Anonimo"  && encuestaInicialCookie === "true" || desactivarEncuestaTemporal == "true") {
           userId = uuidv4();
-          Cookies.set('userId', userId, { expires: 30 }); 
+          Cookies.set('userId', userId, { expires: 360 }); 
           setUsuario(userId);
          return userId;
         }else{

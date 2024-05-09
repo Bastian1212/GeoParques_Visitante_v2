@@ -194,6 +194,10 @@ const ConfiguracionProvaider = ({ children }) => {
         
     }
 
+    const generarInvitado = async  () => {
+        await getOrCreateUserId();
+    }
+
     const postEncuestaInicial = async () => {
         let idUsuario = null;
 
@@ -298,7 +302,8 @@ const ConfiguracionProvaider = ({ children }) => {
             setIdioma,
             selectIdiomaI18neEncuesta,
             opcionesFiltroVistaEspecies,
-            setOpcionesFiltroVistaEspecies
+            setOpcionesFiltroVistaEspecies, 
+            generarInvitado
 
 
 
