@@ -31,6 +31,8 @@ const ModalEncuestaInicial = () => {
     if(encuestaInicialActivateCookie !== 'true'  && desactivarEncuestaTemporaloCokie !== 'true') {
         document.getElementById('my_modal_4').showModal();
     }else{
+
+   
         document.getElementById('my_modal_4').close();
     }
 }, []);
@@ -48,6 +50,7 @@ const ModalEncuestaInicial = () => {
             }
             Cookies.set('desactivarEncuestaTemporal', true, { expires: 1 });
             document.getElementById('my_modal_4').close();
+            document.getElementById('my_modal_5_usabilidad').showModal();
                  
         }else{
             if(aceptoCookies === false){
