@@ -11,6 +11,15 @@ const TarjetaA = () => {
   const [id ,setId] = useState(""); 
   const [textoSuperior, setTextoSuperior] = useState("");
   const [botonLeerMas, setBotonLeerMas] = useState("");
+
+  const limitContent = (content, limit = 47) => {
+    const words = content.split(' ');
+    if (words.length > limit) {
+        return words.slice(0, limit).join(' ') + '...';
+    }
+    return content;
+};
+
   
   const getTarjeta = async () => {
     try {
@@ -37,7 +46,7 @@ const TarjetaA = () => {
     <div className="p-12   bg-white flex flex-col items-start rounded-lg shadow-md">
       <span className="inline-block py-1 px-2 rounded bg-green-50 text-green-500 text-xs font-medium tracking-widest">{textoSuperior}</span>
       <h2 className="sm:text-3xl text-2xl title-font font-medium text-gray-900 mt-4 mb-4">{titulo}</h2>
-      <p className="leading-relaxed mb-8 text-justify">{contenido}</p>
+      <p className="leading-relaxed mb-8 text-justify">{limitContent(contenido)}</p>
       <div className="flex items-center flex-wrap pb-4 mb-4 border-b-2 border-gray-100 mt-auto w-full">
         {<Link to={`/geo-blog/${id}`} className="text-green-500 inline-flex items-center">{botonLeerMas}</Link>}
         <svg className="w-4 h-4 ml-2" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">

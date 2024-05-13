@@ -17,7 +17,7 @@ const PopupInfoCard = ({ info }) => {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, ease: "easeInOut" }} // Aumentamos la duración y aplicamos un easing suave
-        className="w-full transform flex-col text-left text-base transition md:my-8 md:max-w-2xl md:px-4 lg:max-w-4xl"
+        className="w-full transform flex-col text-left text-base transition relative top-20 sm:top-8 md:my-8 md:max-w-2xl md:px-4 lg:max-w-4xl mb-24 sm:mb-20 h-screen sm:h-auto sm:max-h-[calc(100%-75px)]"
         >
 
             <div className="flex h-10 w-10/12 mx-auto items-center justify-between rounded-tl-lg rounded-tr-lg bg-red-400 font-bold text-white outline-double outline-red-500">

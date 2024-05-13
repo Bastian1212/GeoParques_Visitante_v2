@@ -97,6 +97,7 @@ const LayoutPrincipal = () => {
         <div className="body">
           <Outlet />
           <ModalConfiguracion />
+          
 
         </div>
       </main>
