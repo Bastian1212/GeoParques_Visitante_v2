@@ -67,6 +67,8 @@ const PaginaIncial = () => {
 
       {/* Pie de página */}
       <Footer/>
+
+
     </div>
   );
 };

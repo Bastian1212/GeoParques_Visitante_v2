@@ -46,16 +46,20 @@ const ModalEncuestaInicial = () => {
                 Cookies.set('userId', "Anonimo", { expires: 1 }); 
                 document.getElementById('my_modal_4').close();
                 Cookies.set('desactivarEncuestaTemporal', true, { expires: 1 });
+                Cookies.set('encuestaInicialActivate', true  , { expires: 1 });
+                document.getElementById('my_modal_5_usabilidad').showModal();
                 return;
             }
             Cookies.set('desactivarEncuestaTemporal', true, { expires: 1 });
             document.getElementById('my_modal_4').close();
-            document.getElementById('my_modal_5_usabilidad').showModal();
+           
                  
         }else{
             if(aceptoCookies === false){
                 Cookies.set('userId', "Anonimo", { expires: 360 }); 
                 document.getElementById('my_modal_4').close();
+                Cookies.set('encuestaInicialActivate', true  , { expires: 1 }); 
+                document.getElementById('my_modal_5_usabilidad').showModal();
                 return;
             }
             Cookies.set('encuestaInicialActivate', true  , { expires: 360 }); 
@@ -67,8 +71,10 @@ const ModalEncuestaInicial = () => {
             }
             )};
             
-
+            document.getElementById('my_modal_5_usabilidad').showModal();
         }
+
+     
         
 
 
