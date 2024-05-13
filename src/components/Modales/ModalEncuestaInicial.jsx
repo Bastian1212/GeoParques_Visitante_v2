@@ -40,7 +40,7 @@ const ModalEncuestaInicial = () => {
 
         if(enLugar === 'true'){
 
-            generarInvitado();
+            generarInvitado(); 
 
             if(aceptoCookies === false){
                 Cookies.set('userId', "Anonimo", { expires: 1 }); 
