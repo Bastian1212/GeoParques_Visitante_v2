@@ -12,8 +12,7 @@ function ModalReporteVisitante() {
 
   const handleSumit = (e) => {
     e.preventDefault();
-    console.log(seleccionReporte);
-    console.log(descripcionReporteProblema);
+   
     if(seleccionReporte.length === 0){
         
         toast.warning(textoReporte.mensajesAviso.msgWarningSelect);

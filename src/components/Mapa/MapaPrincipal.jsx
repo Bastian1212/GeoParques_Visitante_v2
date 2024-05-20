@@ -5,7 +5,6 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import 'leaflet.locatecontrol/dist/L.Control.Locate.min.css';
 import 'leaflet.locatecontrol';
-import DetalleCantidadArbol from './DetalleCantidadArbol';
 import Locate from "leaflet.locatecontrol";
 import MarkersInfoCards from '../Marcadores/MarkersInfoCards';
 import MarkersArboles from '../Marcadores/MarkersArboles';
@@ -13,9 +12,12 @@ import MarkersTotemCards from '../Marcadores/MarkersTotemCards';
 import MarkersViewpointCards from '../Marcadores/MarkersViewpointCards';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import useArboles from '../../hooks/arboles/useArboles';
-import { use } from 'i18next';
+import { useTranslation } from 'react-i18next';
+
+
 
 const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, toggleDrawer, opciones  }) => {
+  const { t } = useTranslation();
   const center = [-39.804092305408524, -73.25013058088139]; // Coordenadas iniciales del centro del mapa
   const bounds = [
     [-39.81034194989289, -73.23184827879575], // Punto suroeste
@@ -38,27 +40,35 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
     setOpcionesFiltroVistaEspecies(false)
   }
 
-  const useUserLocation = (callback, interval = 3000) => {
+ // Esta función  se utiliza para obtener la ubicación del usuario.
+const useUserLocation = (callback, interval = 3000) => {
     useEffect(() => {
+        // Se crea un intervalo que se ejecuta cada 3 segundos (o el intervalo proporcionado).
         const intervalId = setInterval(() => {
+            // Se obtiene la posición actual del usuario.
             navigator.geolocation.getCurrentPosition((position) => {
                 const { latitude, longitude } = position.coords;
+                // Se pasa la posición a la función de devolución de llamada en forma de un array con la latitud y la longitud.
                 callback([latitude, longitude]);
             });
         }, interval); // Actualizar la ubicación cada 3 segundos
 
+        // Cuando el componente se desmonta, se limpia el intervalo.
         return () => {
             clearInterval(intervalId); // Limpiar el intervalo cuando se desmonta el componente
         };
-    }, [callback, interval]);
-  };
+    }, [callback, interval]); // Los efectos se ejecutan cuando cambian la función de devolución de llamada o el intervalo.
+};
 
-  const GeoPosicion = () => {
+// Este Compomente se utiliza para obtener la ubicación del usuario y  filtrar los árboles por su proximidad.
+const GeoProximidad = () => {
     useUserLocation((location) => {
+        // Se activa el seguimiento de la ubicación del usuario.
         setTrackerActive(true);
+        // Se filtran los árboles por su proximidad a la ubicación actual del usuario.
         filterArbolesByTrack(location[0], location[1]);
     });
-  };
+};
 
   const LocateControlWrapper = () => {
     const map = useMap();
@@ -97,6 +107,8 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
     return null;
   };
 
+  const textoMapa = t('textoMapa', { returnObjects: true });
+
   return (
       <div style={{ height: '100vh', width: '100%' }}>
           <MapContainer key="map"  center={center} zoom={17} style={{ height: '100%', width: '100%' }} scrollWheelZoom={true}>
@@ -110,7 +122,7 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
                   zoomOffset={-1}
                   accessToken="pk.eyJ1IjoiYmFzdGlhbjEyMTIiLCJhIjoiY2x1MnphNXc1MHBwdzJsdGdqNGQ4OGN5byJ9.ITbzAjzDNO-bWIfyriY2Pw" // 
               />
-
+              <LocateControlWrapper />
               {opciones.find(opcion => opcion.texto === 'Ficha informativa' && opcion.seleccionada) && <MarkersInfoCards onMarkerClick={handleMarkerClick} />}
               {opciones.find(opcion => opcion.texto === 'Totem' && opcion.seleccionada) && <MarkersTotemCards onMarkerClick={handleMarkerClick} />}
               {opciones.find(opcion => opcion.texto === 'Miradores' && opcion.seleccionada) && <MarkersViewpointCards onMarkerClick={handleMarkerClick} />}
@@ -121,7 +133,7 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
                   {opciones.find(opcion => opcion.texto === 'Arboles' && opcion.seleccionada) && <MarkersArboles  onMarkerClick={handleMarkerClick} /> }
                 </>
               )}
-              {activateGeoProximidad ? <GeoPosicion/> : null } 
+              {activateGeoProximidad ? <GeoProximidad/> : null } 
               <div className="button-container">
                 {opcionesFiltroVistaEspecies && (  
                   <Link 
@@ -146,7 +158,8 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
                       className="bg-green-500 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline hover:bg-green-600"
                       onClick={ () => clickRef()}
                     >
-                      <i className='bx  bx-xs bx-map-pin'></i>
+                      {/* <i className='bx  bx-xs bx-map-pin'></i> */}
+                      <p>{textoMapa.botoRestaurar}</p>
                     </button>
                   </>
                 )}
@@ -161,7 +174,7 @@ const MapaPrincipal = ({ openModal, data, seleccionados, seleccionadosSenderos, 
                   </>
                 )}
               </div>
-              <LocateControlWrapper />
+             
           </MapContainer>
       </div>
   );
