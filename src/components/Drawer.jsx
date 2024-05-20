@@ -50,7 +50,7 @@ const handleGeoProximidad = () => {
 
   const handleModalQR= async() => {
     await abrirModalQr();
-    toggleDrawer()
+    toggleDrawer();
     document.getElementById('my_modal_3_mapa').showModal()
   }
   
@@ -70,7 +70,7 @@ const handleGeoProximidad = () => {
           <div className='mt-16'>
 
       
-            <BuscadorMapa />
+            <BuscadorMapa     toggleDrawer={toggleDrawer} />
           
 
            

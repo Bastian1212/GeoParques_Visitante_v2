@@ -3,7 +3,7 @@ import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import useArboles from '../../hooks/arboles/useArboles';
 import { useTranslation } from 'react-i18next';
-const BuscadorMapa = () => {
+const BuscadorMapa = ({toggleDrawer}) => {
 
     const { t } = useTranslation();
     const  {fichaArbolData} = useFichaArbol();
@@ -36,16 +36,22 @@ const BuscadorMapa = () => {
     } 
 
     // realiza la busqueda de la especie seleccionada. Ademas de validar que se haya seleccionado una especie
-    const handleClickBusqueda = async (e) => {
-  setInputValue(e.binomialName);
-  setFilteredSuggestions([]);
-  setSelecionado(e);
-  if (inputValue !== '' && e !== null ) {
-    await getTreeByFilterFicha(e._id); // Utiliza e._id en lugar de selecionado._id
-    setOpcionArbolesFiltroFicha(true);
-    setTipoDeDataMapa("data_filtrada_buscador");
-    setInputValue('');
-  }
+      const handleClickBusqueda = async (e) => {
+      setInputValue(e.binomialName);
+      setFilteredSuggestions([]);
+      setSelecionado(e);
+      if (inputValue !== '' && e !== null ) {
+        await getTreeByFilterFicha(e._id); // Utiliza e._id en lugar de selecionado._id
+        setOpcionArbolesFiltroFicha(true);
+        setTipoDeDataMapa("data_filtrada_buscador");
+        setInputValue('');
+
+        
+        
+      }
+      toggleDrawer();
+
+
 }
     const textoBuscadorDrawer = t('textoBuscadorDrawer', { returnObjects: true });
 

@@ -57,30 +57,28 @@ const ArbolesProvider = ({ children }) => {
         setTrackerActive(true);
         
     }
+    
+// Se importa la biblioteca leaflet para utilizar sus funciones.
 
-    const filterArbolesByTrack = (latVisintante, lngVisitante) => {
 
+// Esta función filtra los árboles en base a su proximidad a la ubicación del usuario.
+const filterArbolesByTrack = (latVisintante, lngVisitante) => {
+    // Se crea un objeto LatLng con la latitud y longitud del visitante.
+    const userLocation = L.latLng(latVisintante, lngVisitante);
     
-    
-        const userLocation = L.latLng(latVisintante, lngVisitante);
-        console.log(latVisintante, lngVisitante)
-        console.log(treesData)
-        const datafilter = treesData.filter(tree => {
-          let marcadorPosicion = L.latLng(tree.geometry.coordinates[1], tree.geometry.coordinates[0]);
-          
-          return userLocation.distanceTo(marcadorPosicion) <= 100;
-        })
-        // console.log(datafilter)
-        setTreeDataTracker(
-          datafilter
-        )
-    
+    // Se filtran los datos de los árboles. Solo se mantienen los árboles que están a 50 metros o menos del visitante.
+    const datafilter = treesData.filter(tree => {
+        // Para cada árbol, se crea un objeto LatLng con la latitud y longitud del árbol.
+        let marcadorPosicion = L.latLng(tree.geometry.coordinates[1], tree.geometry.coordinates[0]);
         
+        // Se calcula la distancia entre la ubicación del visitante y la del árbol.
+        // Si la distancia es menor o igual a 50 metros, el árbol se mantiene en el array.
+        return userLocation.distanceTo(marcadorPosicion) <= 50;
+    })
     
-    
-      
-      }
-    
+    // Se actualiza el estado con los árboles filtrados.
+    setTreeDataTracker(datafilter);
+}
     
 
     return (

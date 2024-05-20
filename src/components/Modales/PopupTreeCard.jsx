@@ -171,15 +171,15 @@ const PopupTreeCard = ({ info }) => {
                     </div>
                     <div className="relative flex w-full items-center overflow-hidden rounded-bl-lg rounded-br-lg bg-white px-4 pb-8 pt-14 shadow-2xl outline-double outline-green-500 sm:px-6 sm:pt-8 md:p-6 lg:p-8 overflow-y-auto  ">
                         <div className="grid w-full grid-cols-1 items-start gap-x-6 gap-y-8 sm:grid-cols-12 lg:gap-x-8">
-                           <div className="aspect-h-3 aspect-w-2 overflow-hidden rounded-lg sm:col-span-4 lg:col-span-5 mt-4 sm:mt-0 pt-4 lg:max-h-[500px] lg:object-cover">
-                                <img src={info.images[0]} alt="Imagen informativa." className="object-cover object-center rounded-lg mt-12 sm:mt-0 max-h-96 lg:h-full" />
-                                <button className="inline-flex items-center font-semibold transition-colors duration-200 text-deep-purple-accent-400 hover:text-deep-purple-800 mt-2  text-center" data-toggle="modal" data-target="#exampleModal"  onClick={() => reportarProblema()}>
-                                    {textoFichaArbol.texto}
-                                    <svg className="inline-block w-3 ml-2" fill="currentColor" viewBox="0 0 12 12">
-                                        <path d="M9.707,5.293l-5-5A1,1,0,0,0,3.293,1.707L7.586,6,3.293,10.293a1,1,0,1,0,1.414,1.414l5-5A1,1,0,0,0,9.707,5.293Z" />
-                                    </svg>
-                                </button>
-                            </div>
+                           <div className="aspect-w-3 aspect-h-2 overflow-hidden rounded-lg sm:col-span-4 lg:col-span-5 mt-4 sm:mt-0 pt-4 lg:max-h-[500px] lg:object-cover">
+    <img src={info.images[0]} alt="Imagen informativa." className="object-cover object-center rounded-lg mt-4 sm:mt-0 max-h-96 lg:h-full w-full h-auto" />
+    <button className="inline-flex items-center font-semibold transition-colors duration-200 text-deep-purple-accent-400 hover:text-deep-purple-800 mt-2  text-center" data-toggle="modal" data-target="#exampleModal"  onClick={() => reportarProblema()}>
+        {textoFichaArbol.texto}
+        <svg className="inline-block w-3 ml-2" fill="currentColor" viewBox="0 0 12 12">
+            <path d="M9.707,5.293l-5-5A1,1,0,0,0,3.293,1.707L7.586,6,3.293,10.293a1,1,0,1,0,1.414,1.414l5-5A1,1,0,0,0,9.707,5.293Z" />
+        </svg>
+    </button>
+</div>
                             <div className="sm:col-span-8 lg:col-span-7">
                                 <h2 className="align-center text-2xl font-bold text-gray-900 sm:pr-12">{info.commonName[0]}</h2>
         

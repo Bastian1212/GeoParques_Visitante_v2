@@ -1,9 +1,16 @@
-import React, { useState } from 'react';
-import { to } from 'react-spring';
+import React, { useState , useEffect} from 'react';
 
+import { useTransition, animated } from 'react-spring';
+import { useTranslation } from 'react-i18next';
 import { configToastMapa } from '../../helpers/ConfigToast';
 import { ToastContainer, toast } from 'react-toastify';
+
 const ModalPruebasDeUsabilidad = () => {
+
+    const { t } = useTranslation();
+
+    const modalPruebas = t('modalPruebas', { returnObjects: true });
+    const [index, setIndex] = useState(0);
     const [showSupport, setShowSupport] = useState(false);
     const [showCopyButton, setShowCopyButton] = useState(false);
 
@@ -17,21 +24,40 @@ const ModalPruebasDeUsabilidad = () => {
       setShowCopyButton(true);
     }
 
+    const transitions = useTransition(modalPruebas.mensajes[index], {
+      from: { opacity: 0, transform: 'translate3d(100%,0,0)' },
+      enter: { opacity: 1, transform: 'translate3d(0%,0,0)' },
+      leave: { opacity: 0, transform: 'translate3d(-50%,0,0)' },
+    });
+
+    useEffect(() => {
+      const interval = setInterval(() => {
+        setIndex((prevIndex) => (prevIndex + 1) % modalPruebas.mensajes.length);
+      }, 6000);
+      return () => clearInterval(interval);
+    }, []);
+
     return (
       <>
        <dialog id="my_modal_5_usabilidad" className="modal modal-bottom sm:modal-middle">
     <div className="modal-box">
-        <h2 className="font-bold text-lg mb-4">{"Aplicación en Periodo de pruebas"}</h2>
-        <div className="h-auto relative overflow-hidden">
+        <h2 className="font-bold text-lg mb-4">{modalPruebas.titulo}</h2>
+        <div className="h-20 relative overflow-hidden">
             {!showSupport ? (
-              <p className="whitespace-pre-wrap text-justify">
-                {"Estimado usuario, la aplicación se encuentra en periodo de pruebas, por favor tenga en cuenta que algunos elementos pueden no funcionar correctamente. Gracias por su comprensión."}
-              </p>
+              <>
+                 {transitions((style, item) => (
+                <animated.div className="absolute top-0 left-0 w-full h-full flex items-center justify-center" style={style}>
+                  <p className="text-justify">
+                    {item}
+                  </p>
+                </animated.div>
+              ))}
+              </>
             ) : (
               <p className="whitespace-pre-wrap text-justify">
-    {"Gracias por querer apoyar en las pruebas, te dejamos un "}
-   <a href="https://docs.google.com/forms/d/e/1FAIpQLSdNPL4f0QcorAkGlrlVvje9uTE3vv-wqucaFWwRTeEPydBV0A/viewform?usp=sf_link" target="_blank" rel="noopener noreferrer" className="text-green-500 underline inline-flex items-center mt-3">
-    {"Link"}
+    {modalPruebas.textoApoyo}
+   <a href="https://docs.google.com/forms/d/e/1FAIpQLSdgltmaNtGYYdbvF9XV5nvCs6Fu18LZ4rOpEWul26MqV5ubbg/viewform?usp=sf_link" target="_blank" rel="noopener noreferrer" className="text-green-500 underline inline-flex items-center mt-3">
+    {modalPruebas.textoLink}
     <svg
         className="w-4 h-4 ml-2"
         viewBox="0 0 24 24"
@@ -44,30 +70,30 @@ const ModalPruebasDeUsabilidad = () => {
     {/* Aquí iría el contenido del SVG */}
     </svg>
 </a>
-    {"para que puedas realizar un formulario de usabilidad y nos ayudes a mejorar la aplicación. Gracias por tu apoyo."}
-    <p className="whitespace-pre-wrap text-justify mt-4">{"Saludos, equipo de GeoParques."}</p>
+    {modalPruebas.textoGracias}
+    <p className="whitespace-pre-wrap text-justify mt-4">{modalPruebas.saludos}</p>
 </p>
 
             )}
         </div>
         <div className="modal-action flex justify-end space-x-2">
             {!showSupport && (
-              <button className="btn" onClick={handleSupportClick}>{"Quiero Apoyar en las pruebas"}</button>
+            <button className="btn" onClick={handleSupportClick}>{modalPruebas.botonApoyo}</button>
 
             )}
             {showCopyButton && (
                 <button 
                     className="btn" 
                     onClick={() => {
-                        navigator.clipboard.writeText('https://docs.google.com/forms/d/e/1FAIpQLSdNPL4f0QcorAkGlrlVvje9uTE3vv-wqucaFWwRTeEPydBV0A/viewform?usp=sf_link');
+                        navigator.clipboard.writeText('https://docs.google.com/forms/d/e/1FAIpQLSdgltmaNtGYYdbvF9XV5nvCs6Fu18LZ4rOpEWul26MqV5ubbg/viewform?usp=sf_link');
                   
-                        toast.success('Link copiado al portapapeles');
+                        toast.success(modalPruebas.toast);
                     }}
                 >
-                    {"Copiar link al portapapeles"}
+                    {modalPruebas.botonCopiar}
                 </button>
             )}
-            <button className="btn bg-green-500 text-white" onClick={() => handleClose('accepted')}>{"Entendido"}</button>
+            <button className="btn bg-green-500 text-white" onClick={handleClose}>{modalPruebas.botonCerrar}</button>
         </div>
     </div>
 </dialog>
