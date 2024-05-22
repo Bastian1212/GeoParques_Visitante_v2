@@ -56,7 +56,7 @@ const ModalPruebasDeUsabilidad = () => {
             ) : (
               <p className="whitespace-pre-wrap text-justify">
     {modalPruebas.textoApoyo}
-   <a href="https://docs.google.com/forms/d/e/1FAIpQLSdgltmaNtGYYdbvF9XV5nvCs6Fu18LZ4rOpEWul26MqV5ubbg/viewform?usp=sf_link" target="_blank" rel="noopener noreferrer" className="text-green-500 underline inline-flex items-center mt-3">
+   <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDzqB6noFrHrkphnUDnOywpeN7nnYrYE5wFwQbrAvd4t4edg/viewform?usp=sf_link" target="_blank" rel="noopener noreferrer" className="text-green-500 underline inline-flex items-center mt-3">
     {modalPruebas.textoLink}
     <svg
         className="w-4 h-4 ml-2"
@@ -85,7 +85,7 @@ const ModalPruebasDeUsabilidad = () => {
                 <button 
                     className="btn" 
                     onClick={() => {
-                        navigator.clipboard.writeText('https://docs.google.com/forms/d/e/1FAIpQLSdgltmaNtGYYdbvF9XV5nvCs6Fu18LZ4rOpEWul26MqV5ubbg/viewform?usp=sf_link');
+                        navigator.clipboard.writeText('https://docs.google.com/forms/d/e/1FAIpQLSfDzqB6noFrHrkphnUDnOywpeN7nnYrYE5wFwQbrAvd4t4edg/viewform?usp=sf_link');
                   
                         toast.success(modalPruebas.toast);
                     }}
