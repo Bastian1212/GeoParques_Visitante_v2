@@ -183,8 +183,8 @@ const PaginaSugerencias = () => {
           </button>
           </form>
          
-          <Link to="/agendar-visita" className="text-green-500 inline-flex items-center mt-3">
-          {sugerencia.textoBoton.botonAgendar}{' '}
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDzqB6noFrHrkphnUDnOywpeN7nnYrYE5wFwQbrAvd4t4edg/viewform?usp=sf_link" target="_blank" rel="noopener noreferrer" className="text-green-500 inline-flex items-center mt-3">
+            {sugerencia.textoBoton.botonAgendar}{' '}
             <svg
               className="w-4 h-4 ml-2"
               viewBox="0 0 24 24"
@@ -194,9 +194,9 @@ const PaginaSugerencias = () => {
               strokeLinecap="round"
               strokeLinejoin="round"
             >
-              
+              {/* Aquí iría el contenido del SVG */}
             </svg>
-          </Link>
+          </a>
         </div>
       </div>
       <ToastContainer />

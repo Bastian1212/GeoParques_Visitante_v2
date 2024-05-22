@@ -83,7 +83,7 @@
 
       "textoPaginaQR" :  {
         "titulo": "Si encuentras un código QR,",
-        "titulo2": "No dudes en",
+        "titulo2": " no dudes en",
         "titulo3": "escanearlo.",
         "descripcion1": "Si al recorrer el parque te topas con un código QR, no dudes en escanearlo, ya que te proporcionará información relevante sobre las diversas especies del parque.",
         "boton": "Escanea un código QR"
@@ -107,7 +107,9 @@
         },
         "textoBoton": {
           "botonEnviar": "Enviar",
-          "botonAgendar": "¿Quieres Agendar una visita?"
+          "botonAgendar": "¿Nos quieres apoyar con una encuesta de usabilidad de geoparques? Pincha aquí."
+
+          
         },
         "check": {
           "checkSi": "Sí",
@@ -214,7 +216,31 @@
         "textoSeleccionar": "Seleccionar",
         "si" : "Sí",
         "no" : "No"
+      },
+
+      "textoMapa" : {
+        "botoRestaurar": "Restablecer mapa"
+
+      },
+
+      "modalPruebas" : {
+        "mensajes": [
+          "¡Hola! Estamos en período de pruebas de la aplicación, por favor ten en cuenta que puedes encontrar errores o fallos en la misma.",
+          "También, esta aplicación es parte de una tesis, por lo que cualquier feedback es bienvenido.",
+          "Todas las imágenes que veas de las especies son sacadas de internet y no son de la autoridad de geoparques, se utilizan solo con fines educativos."
+        ],
+        "titulo": "Aplicación en período de pruebas",
+        "textoApoyo": "Gracias por querer apoyar en las pruebas, te dejamos un",
+        "textoLink": "Link",
+        "textoGracias": "para que puedas realizarlo y nos ayudes a mejorar la aplicación. Gracias por tu apoyo.",
+        "saludos": "Saludos, equipo de GeoParques.",
+        "botonApoyo": "Quiero Apoyar en las pruebas ❤️",
+        "botonCopiar": "Copiar link al portapapeles",
+        "botonCerrar": "Cerrar",
+        "toast": "Link copiado al portapapeles"
       }
+
+
       
       
 

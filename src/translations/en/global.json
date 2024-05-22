@@ -40,7 +40,7 @@
           "texto": "Digitalizing tourist parks"
         }
       ],
-
+ 
       "textoReporte" : {
         "titulos": {
           "tituloH3": "Report Species",
@@ -108,7 +108,7 @@
         },
         "textoBoton": {
           "botonEnviar": "Send",
-          "botonAgendar": "Would you like to schedule a visit?"
+          "botonAgendar": "Do you want to support us with a usability survey of geoparks? Click here."
         },
         "check": {
           "checkSi": "Yes",
@@ -214,7 +214,31 @@
         "si": "Yes",
         "no": "No"
 
-      }
+      }, 
+
+      "textoMapa" : {
+        "botoRestaurar": "Reset Map"
+      }, 
+
+      "modalPruebas" : {
+          "mensajes": [
+            "Hello! We are in the testing period of the application, please keep in mind that you may find errors or failures in it.",
+            "Also, this application is part of a thesis, so any feedback is welcome.",
+            "All the images you see of the species are taken from the internet and are not from the geopark authority, they are used only for educational purposes."
+          ],
+          "titulo": "Application in testing period",
+          "textoApoyo": "Thank you for wanting to support the tests, we leave you a",
+          "textoLink": "Link",
+          "textoGracias": "so you can do it and help us improve the application. Thank you for your support.",
+          "saludos": "Greetings, GeoParks team.",
+          "botonApoyo": "I want to support the tests ❤️",
+          "botonCopiar": "Copy link to clipboard",
+          "botonCerrar": "Close",
+          "toast": "Link copied to clipboard"
+        }
+      
+
+
        
       
       

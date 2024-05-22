@@ -4,7 +4,7 @@ import TarjetaEspecie from '../components/componenteEspecies/TarjetaEspecie'
 import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol'
 import PopupHandler from '../components/Modales/PopupHandler';
 import { useTranslation } from 'react-i18next';
-
+import ModalReporteVisitante from '../components/Modales/ModalReporteVisitante';
 const PaginaTodasEspecies = () => {
 
 const location = useLocation();
@@ -68,9 +68,11 @@ const location = useLocation();
           ))}
         </div>
 
-        <div className="relative z-0">
+        <div className="relative z-10">
         {isModalOpenI && <PopupHandler type={modalType} info={modalInfo} isOpen={ isModalOpenI} closePopup={closeModalI} />}
+        
         </div>
+        <ModalReporteVisitante />
       </main>
       
     </div>

@@ -10,6 +10,7 @@ import CarouselPrueba2 from '../components/carousel/CarouselPrueba2';
 import ImageCarousel from '../components/carousel/ImageCarousel';
 import Eventos from '../components/contenidoPaginaInicial/Eventos';
 import ModalEncuestaInicial from '../components/Modales/ModalEncuestaInicial';
+import ModalPruebasDeUsabilidad from '../components/Modales/ModalPruebasDeUsabilidad';
 import ContenidoInicial2  from '../components/ContenidoInicial2';
 import Footer from '../components/footer/Footer';
 import Cookies from 'js-cookie';
@@ -57,9 +58,17 @@ const PaginaIncial = () => {
       </main>
 
       {encuestaInicialActivateCookie !== 'true' ? <ModalEncuestaInicial/> : null}
+      <ModalPruebasDeUsabilidad/>
+      
+
+      
+      
+      
 
       {/* Pie de página */}
       <Footer/>
+
+
     </div>
   );
 };
