@@ -101,6 +101,8 @@ const PaginaMapa = () => {
   
     // Deshabilita el scroll
     document.body.style.overflow = 'hidden';
+    document.body.style.webkitOverflowScrolling = 'auto'; // Agrega esta línea
+
   
     // Restaura la posición de desplazamiento a la parte superior
     window.scrollTo(0, 0);
@@ -108,6 +110,7 @@ const PaginaMapa = () => {
     // Devuelve la posición de desplazamiento original cuando se salga de la página del mapa
     return () => {
       document.body.style.overflow = 'auto';
+      document.body.style.webkitOverflowScrolling = 'touch'; // Agrega esta línea
       window.scrollTo(0, scrollY);
     };
   };
