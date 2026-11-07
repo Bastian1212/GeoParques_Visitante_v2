@@ -1,0 +1,44 @@
+# Regresión de navegador local
+
+La suite conserva las comprobaciones ejecutadas durante el rediseño: 16 flujos móviles,
+10 regresiones de carga/reportes/GPS y 9 comprobaciones de encuesta, escritorio y PWA.
+Usa datos ficticios, simula GPS/cámara y bloquea solicitudes fuera de localhost.
+No reemplaza las pruebas físicas descritas en `docs/pruebas-telefono.md`.
+
+Desde la raíz del repositorio, iniciar el mock en una terminal:
+
+```sh
+npm run mock-api
+```
+
+Compilar con las dos APIs locales y el mapa sin teselas, e iniciar preview en otra terminal:
+
+```sh
+VITE_BACKEND_URL=http://127.0.0.1:4010 VITE_BACKEND_URL3=http://127.0.0.1:4010 VITE_MAPA_SIN_TESELAS=1 npm run build
+npm run preview -- --host 127.0.0.1 --strictPort
+```
+
+Con el mock en `127.0.0.1:4010` y preview en `127.0.0.1:5005`, ejecutar:
+
+```sh
+npx tsc --project tsconfig.qa.json
+npm run test:browser
+```
+
+El runner ejecuta `smoke.ts`, `regresiones.ts` y `pwa.ts` secuencialmente. La última suite
+necesita el build compilado con su service worker; no usar `npm run dev` para esta prueba.
+Las capturas se guardan en `.qa-results/screens/`. Cada suite cierra el navegador aunque falle.
+
+`GEO_QA_URL` permite cambiar el origen de preview, únicamente a HTTP(S) de `localhost`,
+`127.0.0.1` o `[::1]`, sin ruta ni credenciales. El mock debe seguir disponible con sus
+fixtures y las URLs que se incluyeron al compilar.
+
+`CHROME_PATH` selecciona un ejecutable local. En macOS se usa Google Chrome de
+`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` si está instalado. En los
+demás sistemas, o si no está ese Chrome, se usa Chromium de Playwright. Para instalarlo:
+
+```sh
+npx playwright install chromium
+```
+
+Ejecutar los scripts TypeScript con el mismo entorno Node que usa `npm test`.
