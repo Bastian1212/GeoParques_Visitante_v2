@@ -1,0 +1,329 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import MapaPrincipal from '../components/Mapa/MapaPrincipal';
+import PopupHandler from '../components/Modales/PopupHandler';
+import ModalReporteVisitante from '../components/Modales/ModalReporteVisitante';
+import useArboles from '../hooks/arboles/useArboles';
+import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol';
+import useFichaInformativa from '../hooks/fichaInformativa/useFichaInformativa';
+import useTotem from '../hooks/totem/useTotem';
+import useMirador from '../hooks/mirador/useMirador';
+import useConfiguracion from '../hooks/configuracion/useConfiguracion';
+import useSistemaTrack from '../hooks/sistemaTrack/useSistemaTrack';
+import useGeolocalizacion from '../hooks/geo/useGeolocalizacion';
+import useCercania from '../hooks/geo/useCercania';
+import { CONFIG_GEO } from '../helpers/geo/config';
+import { arbolMasCercanoDeEspecie, avanceRecorrido } from '../helpers/geo/cercania';
+import { minutosCaminando, puntoCardinal, rumboGrados, posicionDeArbol } from '../helpers/geo/distancia';
+import { Boton, CapsulaVidrio, Chip, PinHito, Search, X, LocateFixed, Radio, ArrowUpRight } from '../components/ui';
+import { buscarFichas, crearDestino, distanciaAlDestino, nombreFicha, normalizarBusqueda, validarFichaId } from '../components/Mapa/estadoMapa';
+import type { ArbolMapa, DestinoMapa, FichaMapa, FiltrosMapa, HitoMapa, MarcadorMapa, TipoFichaMapa, TipoHitoMapa } from '../components/Mapa/estadoMapa';
+
+type Modo = 'inactivo' | 'ubicacion' | 'cerca' | 'guiar';
+const TIPOS: [TipoHitoMapa, string][] = [['arbol', 'arboles'], ['info', 'informacion'], ['totem', 'totems'], ['mirador', 'miradores']];
+const ESTADOS_GPS: Record<string, string> = {
+  buscando: 'buscando', 'precision-baja': 'precisionBaja', 'sin-senal': 'sinSenal',
+  'sin-permiso': 'sinPermiso', 'no-disponible': 'noDisponible', error: 'error',
+};
+const SIN_TESELAS = import.meta.env.VITE_MAPA_SIN_TESELAS === '1' || (!import.meta.env.DEV && !import.meta.env.VITE_MAPBOX_TOKEN);
+
+export default function PaginaMapa() {
+  const { t } = useTranslation();
+  const { id } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const especieId = validarFichaId(params.get('especie'));
+  const quiereGuiar = Boolean(especieId && params.get('guiar') === '1');
+  const { treesData, cargandoArboles, errorArboles, reintentarArboles } = useArboles();
+  const { fichaArbolData, getFichaArbolById, cargandoFichas, errorFichas, reintentarFichas } = useFichaArbol();
+  const { fichaInformativaData } = useFichaInformativa();
+  const { totemData } = useTotem();
+  const { viewpointData } = useMirador();
+  const { setDataArbolReporteProblema } = useConfiguracion();
+  const { QRActivate, postTackQR, postTackProximidadMapa } = useSistemaTrack();
+  const [modo, setModo] = useState<Modo>('inactivo');
+  const [destino, setDestino] = useState<DestinoMapa | null>(null);
+  const [llegado, setLlegado] = useState(false);
+  const [intentoGps, setIntentoGps] = useState(0);
+  const [solicitudCentro, setSolicitudCentro] = useState(0);
+  const [consulta, setConsulta] = useState('');
+  const [buscando, setBuscando] = useState(false);
+  const [errorFicha, setErrorFicha] = useState(false);
+  const [cargandoFicha, setCargandoFicha] = useState(false);
+  const [popup, setPopup] = useState<{ info: FichaMapa | HitoMapa; type: TipoFichaMapa } | null>(null);
+  const [filtros, setFiltros] = useState<FiltrosMapa>({ arbol: true, info: true, totem: true, mirador: true });
+  const { estado, posicion } = useGeolocalizacion(modo !== 'inactivo', intentoGps);
+  const arboles = useMemo<ArbolMapa[]>(() => Array.isArray(treesData) ? treesData : [], [treesData]);
+  const fichas = useMemo<FichaMapa[]>(() => Array.isArray(fichaArbolData) ? fichaArbolData : [], [fichaArbolData]);
+  const cercanos = useCercania(arboles, modo === 'cerca' ? posicion : null);
+  const fichaElegida = fichas.find((ficha) => ficha._id === especieId);
+  const solicitudFicha = useRef(0);
+  const funciones = useRef({ getFichaArbolById, setDataArbolReporteProblema, QRActivate, postTackQR });
+  funciones.current = { getFichaArbolById, setDataArbolReporteProblema, QRActivate, postTackQR };
+  const porFicha = useMemo(() => new Map(fichas.map((ficha) => [ficha._id, ficha])), [fichas]);
+  const hitos: MarcadorMapa[] = [
+    ...(fichaInformativaData ?? []).map((info: HitoMapa) => ({ info, tipo: 'info' as const, tipoFicha: 'InfoCard' as const })),
+    ...(totemData ?? []).map((info: HitoMapa) => ({ info, tipo: 'totem' as const, tipoFicha: 'TotemCard' as const })),
+    ...(viewpointData ?? []).map((info: HitoMapa) => ({ info, tipo: 'mirador' as const, tipoFicha: 'ViewpointCard' as const })),
+  ];
+
+  useEffect(() => {
+    if (location.state?.activarCercania !== true) return;
+    setModo('cerca');
+    setSolicitudCentro((actual) => actual + 1);
+    const nuevoState = { ...location.state };
+    delete nuevoState.activarCercania;
+    navigate(location.pathname + location.search, { replace: true, state: nuevoState });
+  }, [location, navigate]);
+
+  useEffect(() => {
+    solicitudFicha.current += 1;
+    setCargandoFicha(false);
+    setPopup(null);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    // La URL puede pedir un recorrido, pero nunca concede permiso GPS por sí misma.
+    if (!quiereGuiar || (destino && destino.fichaId !== especieId)) {
+      setDestino(null);
+      setLlegado(false);
+      setModo((actual) => actual === 'guiar' ? 'inactivo' : actual);
+    }
+  }, [especieId, quiereGuiar, destino]);
+
+  useEffect(() => {
+    if (modo !== 'guiar' || destino || !posicion || !especieId) return;
+    const elegido = crearDestino(posicion, arboles, especieId);
+    if (elegido) setDestino(elegido);
+  }, [modo, destino, posicion, arboles, especieId]);
+
+  const distancia = distanciaAlDestino(posicion, destino);
+  useEffect(() => {
+    if (distancia !== null && distancia < CONFIG_GEO.radioLlegadaM && estado === 'activo') setLlegado(true);
+  }, [distancia, estado]);
+
+  useEffect(() => {
+    if (!id) return;
+    const fichaId = validarFichaId(id);
+    setErrorFicha(!fichaId);
+    if (!fichaId) return;
+    const numeroSolicitud = ++solicitudFicha.current;
+    let vigente = true;
+    setCargandoFicha(true);
+    funciones.current.setDataArbolReporteProblema(null);
+    Promise.resolve(funciones.current.getFichaArbolById(fichaId)).then((info) => {
+      if (!vigente || numeroSolicitud !== solicitudFicha.current) return;
+      if (!info || !validarFichaId(info._id)) {
+        setErrorFicha(true);
+        return;
+      }
+      setPopup({ info, type: 'TreeCard' });
+      if (funciones.current.QRActivate) void funciones.current.postTackQR('Ficha_Arbol', info);
+    }).catch(() => {
+      if (vigente && numeroSolicitud === solicitudFicha.current) setErrorFicha(true);
+    }).finally(() => {
+      if (vigente && numeroSolicitud === solicitudFicha.current) setCargandoFicha(false);
+    });
+    return () => { vigente = false; };
+  }, [id]);
+
+  useEffect(() => () => { solicitudFicha.current += 1; }, []);
+
+  const cercanoElegido = arbolMasCercanoDeEspecie(posicion, arboles, especieId);
+  const destacadoId = destino?.arbol._id ?? cercanoElegido?.arbol._id;
+  const arbolesVisibles = modo === 'cerca' ? cercanos.arboles.map(({ arbol }: { arbol: ArbolMapa }) => arbol) : arboles;
+  const resultados = buscarFichas(fichas, consulta).slice(0, 8);
+  const lugares = consulta.trim() ? hitos.filter(({ info }) => normalizarBusqueda(info.name).includes(normalizarBusqueda(consulta))).slice(0, 4) : [];
+  const mensajeGps = ESTADOS_GPS[estado] ? t(`app.cerca.estados.${ESTADOS_GPS[estado]}`) : '';
+  const errorCatalogos = errorFichas || errorArboles;
+  const cargandoCatalogos = (cargandoFichas && !fichas.length) || (cargandoArboles && !arboles.length);
+  const nombre = nombreFicha(fichaElegida);
+  const rumbo = posicion && destino ? rumboGrados(posicion, destino.punto) : 0;
+  const avance = destino && distancia !== null ? avanceRecorrido(destino.distanciaInicial, distancia) : 0;
+  const tieneArboles = arboles.some((arbol) => arbol.treeCard === especieId && posicionDeArbol(arbol));
+
+  function actualizarConsulta(fichaId: string, guiar = false) {
+    const nuevos = new URLSearchParams(params);
+    if (fichaId) nuevos.set('especie', fichaId);
+    else nuevos.delete('especie');
+    if (guiar) nuevos.set('guiar', '1');
+    else nuevos.delete('guiar');
+    navigate({ pathname: '/mapa', search: nuevos.toString() ? `?${nuevos}` : '' });
+  }
+
+  function elegirEspecie(ficha: FichaMapa) {
+    solicitudFicha.current += 1;
+    setCargandoFicha(false);
+    setModo('inactivo');
+    setDestino(null);
+    setLlegado(false);
+    setConsulta('');
+    setBuscando(false);
+    actualizarConsulta(ficha._id);
+    setFiltros((actual) => ({ ...actual, arbol: true }));
+  }
+
+  function detener() {
+    setModo('inactivo');
+    setDestino(null);
+    setLlegado(false);
+    if (quiereGuiar) actualizarConsulta(especieId);
+  }
+
+  function iniciarUbicacion(modoNuevo: Modo) {
+    setIntentoGps((actual) => actual + 1);
+    setModo(modoNuevo);
+    setSolicitudCentro((actual) => actual + 1);
+    setErrorFicha(false);
+    setFiltros((actual) => ({ ...actual, arbol: true }));
+    if (modoNuevo === 'guiar') {
+      setDestino(null);
+      setLlegado(false);
+      actualizarConsulta(especieId, true);
+    } else if (modoNuevo === 'cerca') {
+      actualizarConsulta('');
+    }
+  }
+
+  async function abrirArbol(arbol: ArbolMapa) {
+    const fichaId = validarFichaId(arbol.treeCard);
+    if (!fichaId) { setErrorFicha(true); return; }
+    const numeroSolicitud = ++solicitudFicha.current;
+    setErrorFicha(false);
+    setCargandoFicha(true);
+    try {
+      const info = porFicha.get(fichaId) ?? await getFichaArbolById(fichaId);
+      if (numeroSolicitud !== solicitudFicha.current) return;
+      if (!info) { setErrorFicha(true); return; }
+      setDataArbolReporteProblema({ _id: arbol._id, geometry: arbol.geometry });
+      setPopup({ info, type: 'TreeCard' });
+      void postTackProximidadMapa('Ficha_Arbol', arbol);
+    } catch {
+      if (numeroSolicitud === solicitudFicha.current) setErrorFicha(true);
+    } finally {
+      if (numeroSolicitud === solicitudFicha.current) setCargandoFicha(false);
+    }
+  }
+
+  function abrirHito(info: HitoMapa, type: TipoFichaMapa) {
+    solicitudFicha.current += 1;
+    setCargandoFicha(false);
+    setDataArbolReporteProblema(null);
+    setPopup({ info, type });
+    const tipo = { InfoCard: 'Ficha_Informativa', TotemCard: 'Totem', ViewpointCard: 'Mirador', TreeCard: 'Ficha_Arbol' }[type];
+    void postTackProximidadMapa(tipo, info);
+    setBuscando(false);
+  }
+
+  function abrirFichaElegida() {
+    if (!fichaElegida) return;
+    solicitudFicha.current += 1;
+    setCargandoFicha(false);
+    setDataArbolReporteProblema(cercanoElegido ? { _id: cercanoElegido.arbol._id, geometry: cercanoElegido.arbol.geometry } : null);
+    setPopup({ info: fichaElegida, type: 'TreeCard' });
+  }
+
+  return (
+    <section className="fixed inset-0 isolate overflow-hidden bg-musgo text-tinta" aria-label={t('app.nav.mapa')}>
+      <div className="absolute inset-0 z-0">
+        <MapaPrincipal
+          arboles={arbolesVisibles} hitos={hitos} filtros={filtros} especieId={especieId}
+          destacadoId={destacadoId} posicion={posicion} cercania={modo === 'cerca'} destino={destino}
+          solicitudCentro={solicitudCentro} onArbol={(arbol) => { void abrirArbol(arbol); }} onHito={abrirHito}
+          textoUbicacion={t('app.mapa.miUbicacion')} nombreArbol={(arbol) => nombreFicha(porFicha.get(arbol.treeCard)) || t('app.mapa.tipos.arboles')}
+        />
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-4 top-[calc(16px+env(safe-area-inset-top))] z-[600] space-y-3">
+        {quiereGuiar ? (
+          <CapsulaVidrio className="pointer-events-auto flex min-h-14 items-center justify-between gap-3 px-5 py-3">
+            <p className="min-w-0 truncate font-bold">{t('app.irAEspecie.rumbo', { nombre })}</p>
+            <button type="button" className="min-h-11 shrink-0 rounded-full px-2 underline focus-visible:outline focus-visible:outline-2" onClick={detener}>{t('app.irAEspecie.terminar')}</button>
+          </CapsulaVidrio>
+        ) : (
+          <>
+            <div className="pointer-events-auto relative">
+              <div className="flex h-14 items-center gap-3 rounded-full bg-white px-4 shadow-flotante">
+                <Search aria-hidden="true" size={22} className="shrink-0 text-bosque-700" />
+                <input
+                  type="search" value={buscando ? consulta : nombre || consulta}
+                  aria-label={t('app.mapa.buscarEtiqueta')} placeholder={t('app.mapa.buscarPlaceholder')}
+                  className="min-w-0 flex-1 bg-transparent py-3 outline-none focus-visible:ring-2 focus-visible:ring-bosque-700"
+                  onFocus={() => setBuscando(true)} onChange={(event) => { setConsulta(event.target.value); setBuscando(true); }}
+                  onKeyDown={(event) => { if (event.key === 'Escape') setBuscando(false); }}
+                />
+                {(especieId || consulta || buscando) && <button type="button" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-bosque-700" aria-label={t(especieId ? 'app.irAEspecie.quitar' : 'app.mapa.limpiarBusqueda')} onClick={() => { actualizarConsulta(''); setConsulta(''); setBuscando(false); }}><X aria-hidden="true" size={20} /></button>}
+              </div>
+              {buscando && (
+                <div className="absolute inset-x-0 top-16 max-h-[45vh] overflow-y-auto rounded-3xl bg-white p-2 shadow-flotante" aria-label={t('app.mapa.resultados')}>
+                  {resultados.map((ficha) => <button type="button" key={ficha._id} className="flex min-h-14 w-full items-center gap-3 rounded-2xl px-3 py-2 text-left hover:bg-musgo focus-visible:ring-2 focus-visible:ring-bosque-700" onClick={() => elegirEspecie(ficha)}><PinHito tipo="arbol" ancho={21} /><span><span className="block font-bold">{nombreFicha(ficha)}</span><i className="block text-sm text-tinta-suave">{ficha.binomialName}</i></span></button>)}
+                  {lugares.map(({ info, tipo, tipoFicha }) => <button type="button" key={info._id} className="flex min-h-14 w-full items-center gap-3 rounded-2xl px-3 text-left hover:bg-musgo" onClick={() => abrirHito(info, tipoFicha)}><PinHito tipo={tipo} ancho={21} />{info.name}</button>)}
+                  {!resultados.length && !lugares.length && !errorCatalogos && !cargandoCatalogos && <p className="p-4 text-sm">{t('app.mapa.sinResultados')}</p>}
+                </div>
+              )}
+            </div>
+            <div className="pointer-events-auto flex gap-2 overflow-x-auto pb-1" role="group" aria-label={t('app.mapa.filtrosGrupo')}>
+              {TIPOS.map(([tipo, clave]) => <Chip key={tipo} activo={filtros[tipo]} onCambio={(activo: boolean) => setFiltros((actual) => ({ ...actual, [tipo]: activo }))}><PinHito tipo={tipo} ancho={17} className={filtros[tipo] ? '' : 'grayscale opacity-50'} />{t(`app.mapa.tipos.${clave}`)}</Chip>)}
+            </div>
+            {modo === 'cerca' && <CapsulaVidrio className="pointer-events-auto flex items-center justify-between gap-3 px-5 py-1"><span className="flex items-center gap-2 font-bold"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-green-400 motion-safe:animate-pulse" />{t('app.cerca.activo')}</span><button type="button" className="min-h-11 rounded-full px-2 underline" onClick={detener}>{t('app.cerca.detener')}</button></CapsulaVidrio>}
+          </>
+        )}
+        {cargandoCatalogos && <p role="status" className="rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave">{t('app.general.cargando')}</p>}
+        {errorCatalogos && <div role="alert" className="pointer-events-auto rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave"><p className="text-copihue">{t('app.general.errorCarga')}</p><button type="button" className="mt-1 min-h-11 rounded-full font-bold text-bosque-700 underline focus-visible:outline focus-visible:outline-2" onClick={() => { if (errorFichas) void reintentarFichas(); if (errorArboles) void reintentarArboles(); }}>{t('app.general.reintentar')}</button></div>}
+        {SIN_TESELAS && <p className="mx-auto max-w-sm rounded-2xl bg-white/95 px-4 py-2 text-center text-xs shadow-suave">{t('app.mapa.sinTeselas')}</p>}
+        {(mensajeGps || errorFicha || cargandoFicha) && <p role={errorFicha ? 'alert' : 'status'} className="rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave">{errorFicha ? t('app.general.errorCarga') : cargandoFicha ? t('app.general.cargando') : mensajeGps}</p>}
+      </div>
+
+      {!quiereGuiar && modo !== 'cerca' && !especieId && (
+        <div className="pointer-events-none absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-[600] flex items-center justify-between gap-3">
+          <Boton icono={Radio} className="pointer-events-auto" onClick={() => iniciarUbicacion('cerca')}>{t('app.mapa.cercaDeMi')}</Boton>
+          <Boton variante="secundario" soloIcono icono={LocateFixed} className="pointer-events-auto bg-white" aria-label={t('app.mapa.miUbicacion')} onClick={() => iniciarUbicacion('ubicacion')} />
+        </div>
+      )}
+
+      {modo === 'cerca' && !quiereGuiar && (
+        <section className="absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-[600] max-h-[36vh] overflow-y-auto rounded-3xl bg-white px-5 py-4 shadow-flotante" aria-labelledby="especies-cercanas">
+          <div className="flex items-center justify-between gap-2"><h1 id="especies-cercanas" className="font-display text-2xl font-bold [font-stretch:75%]" aria-live="polite">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : 'app.cerca.especies', { count: cercanos.especies.length })}</h1><Boton variante="secundario" soloIcono icono={LocateFixed} aria-label={t('app.mapa.centrar')} onClick={() => setSolicitudCentro((actual) => actual + 1)} /></div>
+          <p className="mt-1 text-xs text-tinta-suave">{t('app.cerca.actualiza')}</p>
+          {cercanos.especies.map(({ fichaId, arbol, distancia: metros }: { fichaId: string; arbol: ArbolMapa; distancia: number }) => {
+            const ficha = porFicha.get(fichaId);
+            return <button key={fichaId} type="button" className="flex min-h-16 w-full items-center gap-3 border-b border-borde py-2 text-left focus-visible:ring-2 focus-visible:ring-bosque-700" onClick={() => { void abrirArbol(arbol); }}><PinHito tipo="arbol" ancho={23} /><span className="min-w-0 flex-1"><span className="block font-bold">{nombreFicha(ficha)}</span><i className="block truncate text-sm text-tinta-suave">{ficha?.binomialName}</i></span><span className="shrink-0 text-sm">{t('app.cerca.metros', { metros: Math.round(metros) })}</span></button>;
+          })}
+          {!cercanos.especies.length && estado === 'activo' && !errorCatalogos && !cargandoCatalogos && <p className="py-3 text-sm">{t('app.cerca.vacio', { radio: CONFIG_GEO.radioEntradaM })}</p>}
+          <p className="mt-3 text-xs leading-relaxed text-tinta-suave">{t('app.cerca.aviso')}</p>
+        </section>
+      )}
+
+      {especieId && !quiereGuiar && (
+        <section className="absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-[600] rounded-3xl bg-white p-5 shadow-flotante">
+          <h1 className="font-display text-3xl font-bold [font-stretch:75%]">{nombre}</h1>
+          <i className="text-sm text-tinta-suave">{fichaElegida?.binomialName}</i>
+          <p className="mt-2 text-sm">{errorCatalogos ? t('app.general.errorCarga') : cargandoCatalogos ? t('app.general.cargando') : !tieneArboles ? t('app.irAEspecie.sinArboles') : cercanoElegido ? t('app.irAEspecie.masCercano', { metros: Math.round(cercanoElegido.distancia) }) : t('app.irAEspecie.ubicacionNecesaria')}</p>
+          <div className="mt-4 flex flex-wrap gap-2"><Boton variante="secundario" disabled={!fichaElegida} onClick={abrirFichaElegida}>{t('app.irAEspecie.verFicha')}</Boton><Boton icono={ArrowUpRight} disabled={!tieneArboles} onClick={() => iniciarUbicacion('guiar')}>{t('app.irAEspecie.ir')}</Boton>{tieneArboles && <Boton variante="secundario" soloIcono icono={LocateFixed} aria-label={t('app.mapa.miUbicacion')} onClick={() => iniciarUbicacion('ubicacion')} />}</div>
+        </section>
+      )}
+
+      {quiereGuiar && (
+        <section className="absolute inset-x-4 bottom-[calc(24px+env(safe-area-inset-bottom))] z-[600] rounded-3xl bg-white p-5 shadow-flotante">
+          {destino && distancia !== null ? (
+            <>
+              <p className="text-sm text-tinta-suave">{t('app.irAEspecie.faltan')}</p>
+              <p className="font-display text-6xl font-bold leading-tight [font-stretch:75%]">{t('app.irAEspecie.metros', { metros: Math.round(distancia) })}</p>
+              <p className="text-sm text-tinta-suave">{t('app.irAEspecie.minutos', { count: minutosCaminando(distancia, CONFIG_GEO.velocidadCaminataMs) })} {t('app.irAEspecie.caminando')}</p>
+              <progress className="mt-4 h-2 w-full overflow-hidden rounded-full accent-bosque-700" value={llegado ? 1 : avance} max={1} aria-label={t('app.irAEspecie.avance')} />
+              <div className="mt-3 flex items-center gap-3"><ArrowUpRight aria-hidden="true" size={30} className="shrink-0 text-bosque-700" style={{ transform: `rotate(${rumbo - 45}deg)` }} /><p role="status" className="text-sm">{llegado ? t('app.irAEspecie.llegaste', { nombre, radio: CONFIG_GEO.radioLlegadaM }) : t('app.irAEspecie.direccion', { punto: t(`app.irAEspecie.puntos.${puntoCardinal(rumbo)}`) })}</p></div>
+            </>
+          ) : (
+            <><h1 className="font-display text-3xl font-bold [font-stretch:75%]">{nombre}</h1><p className="mt-2 text-sm">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : tieneArboles ? 'app.irAEspecie.ubicacionNecesaria' : 'app.irAEspecie.sinArboles')}</p><Boton className="mt-4" icono={ArrowUpRight} disabled={!tieneArboles} onClick={() => iniciarUbicacion('guiar')}>{t('app.irAEspecie.iniciar')}</Boton></>
+          )}
+          <p className="mt-4 text-xs leading-relaxed text-tinta-suave">{t('app.irAEspecie.lineaRecta')}</p>
+        </section>
+      )}
+
+      {popup && <PopupHandler type={popup.type} info={popup.info} closePopup={() => { solicitudFicha.current += 1; setCargandoFicha(false); setPopup(null); setDataArbolReporteProblema(null); if (id) navigate('/mapa', { replace: true }); }} />}
+      <ModalReporteVisitante />
+    </section>
+  );
+}

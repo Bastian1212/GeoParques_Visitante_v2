@@ -7,6 +7,7 @@ module.exports = {
     'plugin:react/jsx-runtime',
     'plugin:react-hooks/recommended',
   ],
+  overrides: [{ files: ['**/*.ts', '**/*.tsx'], parser: '@typescript-eslint/parser', rules: { 'react/prop-types': 'off', 'no-undef': 'off', 'no-unused-vars': ['error', { args: 'none', varsIgnorePattern: '^_' }], 'react-refresh/only-export-components': 'off' } }],
   ignorePatterns: ['dist', '.eslintrc.cjs'],
   parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
   settings: { react: { version: '18.2' } },

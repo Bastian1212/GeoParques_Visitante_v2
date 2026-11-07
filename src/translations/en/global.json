@@ -1,430 +1,487 @@
 {
-    "navLinks" : [
-        { "label": "Home", "href": "", "icon": "bx bx-home" },
-        { "label": "Map", "href": "mapa", "icon": "bx bx-map-alt" },
-        { "label": "Species", "href": "especies", "icon": "bx bxs-tree" },
-        {"label": "QR" ,  "href":"qr", "icon": "bx bx-qr bx-flip-horizontal" },
-        { "label": "Suggestions", "href": "sugerencias", "icon": "bx bx-edit" }
-
+  "navLinks": [
+    {
+      "label": "Home",
+      "href": "",
+      "icon": "bx bx-home"
+    },
+    {
+      "label": "Map",
+      "href": "mapa",
+      "icon": "bx bx-map-alt"
+    },
+    {
+      "label": "Species",
+      "href": "especies",
+      "icon": "bx bxs-tree"
+    },
+    {
+      "label": "QR",
+      "href": "qr",
+      "icon": "bx bx-qr bx-flip-horizontal"
+    },
+    {
+      "label": "Suggestions",
+      "href": "sugerencias",
+      "icon": "bx bx-edit"
+    }
+  ],
+  "contenidoFooter": [
+    {
+      "titulo": "Services",
+      "links": [
+        {
+          "nombre": "Home",
+          "url": ""
+        },
+        {
+          "nombre": "Map",
+          "url": "mapa"
+        },
+        {
+          "nombre": "Species",
+          "url": "especies"
+        },
+        {
+          "nombre": "QR",
+          "url": "qr"
+        },
+        {
+          "nombre": "Suggestions",
+          "url": "sugerencias"
+        }
+      ]
+    },
+    {
+      "titulo": "Company",
+      "links": [
+        {
+          "nombre": "About Us",
+          "url": ""
+        },
+        {
+          "nombre": "Contact",
+          "url": ""
+        },
+        {
+          "nombre": "Jobs",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "titulo": "Legal",
+      "links": [
+        {
+          "nombre": "Terms of Use",
+          "url": ""
+        },
+        {
+          "nombre": "Privacy Policy",
+          "url": ""
+        },
+        {
+          "nombre": "Cookie Policy",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "nombreEmpresa": "RobleAustral - GeoParques.",
+      "texto": "Digitalizing tourist parks"
+    }
+  ],
+  "textoReporte": {
+    "titulos": {
+      "tituloH3": "Report Species",
+      "tituloH4": "What is your type of report?"
+    },
+    "tipoReporte": {
+      "arbolPosicion": "Tree is not in the correct position",
+      "errorFicha": "Error in the tree information sheet",
+      "imagenNoCarga": "Image does not load on the sheet",
+      "qrMalEstado": "QR in poor condition",
+      "otros": "Others"
+    },
+    "descripcion": "Description:",
+    "botton": {
+      "enviar": "Send",
+      "cancelar": "Cancel"
+    },
+    "mensajesAviso": {
+      "msgWarningSelect": "Select a report type",
+      "msgWarningDescription": "Enter a description",
+      "msgWarningSend": "Report sent successfully"
+    }
+  },
+  "textoDrawer": {
+    "marcadores": "Markers",
+    "servicios": "Services",
+    "geoProximidad": {
+      "iniciar": "Start GeoProximity",
+      "detener": "Stop GeoProximity"
+    },
+    "escanearQR": "Scan QR"
+  },
+  "textoEspecies": {
+    "titulo": "Our Species",
+    "buscar": "Search..."
+  },
+  "textoPaginaQR": {
+    "titulo": "If you find a QR code,",
+    "titulo2": "Do not hesitate to",
+    "titulo3": "scan it.",
+    "descripcion1": "If, while walking through the park, you come across a QR code, do not hesitate to scan it, as it will provide you with relevant information about the various species in the park.",
+    "boton": "Scan a QR code"
+  },
+  "sugerencia": {
+    "mensajesAviso": {
+      "msgWarningSelect": "Please select an option",
+      "msgWarningDescription": "Please enter a description",
+      "msgWarningSend": "Suggestion sent successfully"
+    },
+    "texto": {
+      "textoH2": "Your opinion matters!",
+      "textoP": "Tell us what you thought about the experience at the UACh botanical garden."
+    },
+    "textoInput": {
+      "textoCorreo": "Your email",
+      "textoExperiencia": "Did you enjoy the GeoParks experience?",
+      "textoParque": "Did you like the park?",
+      "textoComentarios": "Comments"
+    },
+    "textoBoton": {
+      "botonEnviar": "Send",
+      "botonAgendar": "Do you want to support us with a usability survey of geoparks? Click here."
+    },
+    "check": {
+      "checkSi": "Yes",
+      "checkNo": "No"
+    }
+  },
+  "textoConfiguracion": {
+    "titulo": "Settings",
+    "idioma": "Language",
+    "espanol": "Spanish",
+    "ingles": "English",
+    "restaurarDatos": "Restore data",
+    "boton": {
+      "restaurarDatos": "Restore data",
+      "cancelar": "Cancel",
+      "aplicar": "Apply change"
+    }
+  },
+  "modalAdvertencia": {
+    "titulo": "Geolocation Warning",
+    "mensajes": [
+      "By activating the geolocation function, all trees on the map will be hidden.",
+      "Only the trees that are closest to you will be shown.",
+      "Remember that you first have to activate geolocation on the button that appears on the map.",
+      "Please be aware that this function may change the way you interact with the map."
     ],
-
-    "contenidoFooter" : [
-        {
-          "titulo": "Services",
-          "links": [
-            {"nombre": "Home", "url": ""},
-            {"nombre": "Map", "url": "mapa"},
-            {"nombre": "Species", "url": "especies"},
-            {"nombre": "QR", "url": "qr"},
-            {"nombre": "Suggestions", "url": "sugerencias"}
-          ]
-        },
-        {
-          "titulo": "Company",
-          "links": [
-            {"nombre": "About Us", "url": ""},
-            {"nombre": "Contact", "url": ""},
-            {"nombre": "Jobs", "url": ""}
-          ]
-        },
-        {
-          "titulo": "Legal",
-          "links": [
-            {"nombre": "Terms of Use", "url": ""},
-            {"nombre": "Privacy Policy", "url": ""},
-            {"nombre": "Cookie Policy", "url": ""}
-          ]
-        },
-        {
-          "nombreEmpresa": "RobleAustral - GeoParques.",
-          "texto": "Digitalizing tourist parks"
-        }
-      ],
- 
-      "textoReporte" : {
-        "titulos": {
-          "tituloH3": "Report Species",
-          "tituloH4": "What is your type of report?"
-        },
-        "tipoReporte": {
-          "arbolPosicion": "Tree is not in the correct position",
-          "errorFicha": "Error in the tree information sheet",
-          "imagenNoCarga": "Image does not load on the sheet",
-          "qrMalEstado": "QR in poor condition",
-          "otros": "Others"
-        },
-        "descripcion": "Description:",
-      
-        "botton": {
-          "enviar": "Send",
-          "cancelar": "Cancel"
-        },
-        "mensajesAviso" : {
-            "msgWarningSelect" : "Select a report type",
-            "msgWarningDescription" : "Enter a description",
-            "msgWarningSend" : "Report sent successfully"
-        }
+    "botones": {
+      "aceptar": "Understood",
+      "cancelar": "Cancel"
+    }
+  },
+  "textoBuscadorDrawer": {
+    "placeholder": "Species search..."
+  },
+  "textoFichaArbol": {
+    "titulo": "Species",
+    "tituloH3": "Report an issue",
+    "texto": "Do you want to report an issue?",
+    "otherNames": {
+      "texto": "This species is also known as",
+      "texto2": "or"
+    },
+    "taxonomy": {
+      "titulo": "Taxonomy",
+      "kingdom": "Kingdom",
+      "division": "Division",
+      "taxClass": "Class",
+      "order": "Order",
+      "family": "Family",
+      "genus": "Genus",
+      "species": "Species"
+    },
+    "conservation": {
+      "titulo": "Conservation Status"
+    },
+    "extra": {
+      "titulo": "Additional Information",
+      "nativo": "It is a native tree of the region.",
+      "noNativo": "It is not a native tree.",
+      "origen": "Origin",
+      "sector": "Sector",
+      "clasificacion": "Classification"
+    },
+    "annexes": {
+      "titulo": "Annexes and Research"
+    }
+  },
+  "textoEncuesta": {
+    "titulo": "Welcome to the Uach Botanical Garden",
+    "subtitulo": "Please answer the following survey and confirm the terms and conditions to use the application",
+    "idioma": "Select your language",
+    "idiomaSelect": {
+      "es": "Spanish",
+      "en": "English"
+    },
+    "enLugar": "Are you at the Botanical Garden?",
+    "rangoEtario": "Age Range",
+    "genero": "Gender",
+    "generoType": {
+      "masculino": "Male",
+      "femenino": "Female",
+      "otro": "Other",
+      "prefieroNoDecirlo": "Prefer not to say"
+    },
+    "discapacidad": "Do you have any type of disability",
+    "tipoDiscapacidad": {
+      "ninguna": "None",
+      "visual": "Visual",
+      "auditiva": "Hearing",
+      "motriz": "Motor",
+      "otra": "Other",
+      "prefieroNoDecirlo": "Prefer not to say"
+    },
+    "acompanantes": "Number of Companions",
+    "aceptoCookies": "I accept the use of cookies to enhance my experience on the site.",
+    "aceptar": "Accept",
+    "textoSeleccionar": "Select",
+    "si": "Yes",
+    "no": "No"
+  },
+  "textoMapa": {
+    "botoRestaurar": "Reset Map"
+  },
+  "modalPruebas": {
+    "mensajes": [
+      "Hello! We are in the testing period of the application, please keep in mind that you may find errors or failures in it.",
+      "Also, this application is part of a thesis, so any feedback is welcome.",
+      "All the images you see of the species are taken from the internet and are not from the geopark authority, they are used only for educational purposes."
+    ],
+    "titulo": "Application in testing period",
+    "textoApoyo": "Thank you for wanting to support the tests, we leave you a",
+    "textoLink": "Link",
+    "textoGracias": "so you can do it and help us improve the application. Thank you for your support.",
+    "saludos": "Greetings, GeoParks team.",
+    "botonApoyo": "I want to support the tests ❤️",
+    "botonCopiar": "Copy link to clipboard",
+    "botonCerrar": "Close",
+    "toast": "Link copied to clipboard"
+  },
+  "app": {
+    "nav": {
+      "inicio": "Home",
+      "mapa": "Map",
+      "especies": "Species",
+      "escanear": "Scan QR code",
+      "principal": "Main navigation"
+    },
+    "idioma": {
+      "grupo": "Language",
+      "es": "ES",
+      "en": "EN"
+    },
+    "inicio": {
+      "explorarMapa": "Explore the map",
+      "escanearQr": "Scan a QR code",
+      "cercaTitulo": "Which tree is next to you?",
+      "cercaTexto": "Turn on your location and we'll show you the species within {{radio}} meters.",
+      "cercaBoton": "Turn on Near me",
+      "especiesTitulo": "Garden species",
+      "verTodas": "See all",
+      "conoceMas": "Learn more",
+      "eventosTitulo": "Upcoming events",
+      "verTodos": "See all",
+      "sinEventos": "No events scheduled right now.",
+      "sugerenciaTitulo": "How was your visit?",
+      "sugerenciaTexto": "Tell us what to improve, or let us know if you spot an error in a fact sheet.",
+      "sugerenciaBoton": "Leave a suggestion",
+      "pie": "GeoParques, Universidad Austral de Chile",
+      "encuesta": "Visitor survey"
+    },
+    "mapa": {
+      "buscarPlaceholder": "Search species or places",
+      "buscarEtiqueta": "Search species",
+      "filtrosGrupo": "Show on the map",
+      "tipos": {
+        "arboles": "Trees",
+        "informacion": "Information",
+        "totems": "Totems",
+        "miradores": "Viewpoints"
       },
-
-
-      "textoDrawer" : {
-        "marcadores": "Markers",
-        "servicios": "Services",
-        "geoProximidad": {
-          "iniciar": "Start GeoProximity",
-          "detener": "Stop GeoProximity"
-        },
-        "escanearQR": "Scan QR"
-      }, 
-
-      "textoEspecies" : {
-        "titulo": "Our Species",
-        "buscar": "Search..."
-      }, 
-
-      "textoPaginaQR"  : {
-        "titulo": "If you find a QR code,",
-        "titulo2": "Do not hesitate to",
-        "titulo3": "scan it.",
-        "descripcion1": "If, while walking through the park, you come across a QR code, do not hesitate to scan it, as it will provide you with relevant information about the various species in the park.",
-        "boton": "Scan a QR code"
-      }, 
-
-      "sugerencia" : {
-        "mensajesAviso": {
-          "msgWarningSelect": "Please select an option",
-          "msgWarningDescription": "Please enter a description",
-          "msgWarningSend": "Suggestion sent successfully"
-        },
-        "texto": {
-          "textoH2": "Your opinion matters!",
-          "textoP": "Tell us what you thought about the experience at the UACh botanical garden."
-        },
-        "textoInput": {
-          "textoCorreo": "Your email",
-          "textoExperiencia": "Did you enjoy the GeoParks experience?",
-          "textoParque": "Did you like the park?",
-          "textoComentarios": "Comments"
-        },
-        "textoBoton": {
-          "botonEnviar": "Send",
-          "botonAgendar": "Do you want to support us with a usability survey of geoparks? Click here."
-        },
-        "check": {
-          "checkSi": "Yes",
-          "checkNo": "No"
-        }
-      }, 
-
-      "textoConfiguracion" : {
-        "titulo": "Settings",
-        "idioma": "Language",
-        "espanol": "Spanish",
-        "ingles": "English",
-        "restaurarDatos": "Restore data",
-        "boton": {
-          "restaurarDatos": "Restore data",
-          "cancelar": "Cancel",
-          "aplicar": "Apply change"
-        }
-      }, 
-
-      "modalAdvertencia" : {
-        "titulo": "Geolocation Warning",
-        "mensajes": [
-          "By activating the geolocation function, all trees on the map will be hidden.",
-          "Only the trees that are closest to you will be shown.",
-          "Remember that you first have to activate geolocation on the button that appears on the map.",
-          "Please be aware that this function may change the way you interact with the map."
-        ],
-        "botones": {
-          "aceptar": "Understood",
-          "cancelar": "Cancel"
-        }
-      },
-
-      "textoBuscadorDrawer" : {
-        "placeholder": "Species search..."
-      },
-
-      "textoFichaArbol" : {
-        "titulo": "Species",
-        "tituloH3": "Report an issue",
-        "texto": "Do you want to report an issue?",
-        "otherNames": {
-          "texto": "This species is also known as",
-          "texto2": "or"
-        },
-        "taxonomy": {
-          "titulo": "Taxonomy",
-          "kingdom": "Kingdom",
-          "division": "Division",
-          "taxClass": "Class",
-          "order": "Order",
-          "family": "Family",
-          "genus": "Genus",
-          "species": "Species"
-        },
-        "conservation": {
-          "titulo": "Conservation Status"
-        },
-        "extra": {
-          "titulo": "Additional Information",
-          "nativo": "It is a native tree of the region.",
-          "noNativo": "It is not a native tree.",
-          "origen": "Origin",
-          "sector": "Sector",
-          "clasificacion": "Classification"
-        },
-        "annexes": {
-          "titulo": "Annexes and Research"
-        }
-      },
-
-      "textoEncuesta" : {
-        "titulo": "Welcome to the Uach Botanical Garden",
-        "subtitulo": "Please answer the following survey and confirm the terms and conditions to use the application",
-        "idioma": "Select your language",
-        "idiomaSelect": {
-          "es": "Spanish",
-          "en": "English"
-        },
-        "enLugar": "Are you at the Botanical Garden?",
-        "rangoEtario": "Age Range",
-        "genero": "Gender",
-        "generoType": {
-          "masculino": "Male",
-          "femenino": "Female",
-          "otro": "Other",
-          "prefieroNoDecirlo": "Prefer not to say"
-        },
-        "discapacidad": "Do you have any type of disability",
-        "tipoDiscapacidad": {
-          "ninguna": "None",
-          "visual": "Visual",
-          "auditiva": "Hearing",
-          "motriz": "Motor",
-          "otra": "Other",
-          "prefieroNoDecirlo": "Prefer not to say"
-        },
-        "acompanantes": "Number of Companions",
-        "aceptoCookies": "I accept the use of cookies to enhance my experience on the site.",
-        "aceptar": "Accept",
-        "textoSeleccionar": "Select",
-        "si": "Yes",
-        "no": "No"
-
-      }, 
-
-      "textoMapa" : {
-        "botoRestaurar": "Reset Map"
-      }, 
-
-      "modalPruebas" : {
-          "mensajes": [
-            "Hello! We are in the testing period of the application, please keep in mind that you may find errors or failures in it.",
-            "Also, this application is part of a thesis, so any feedback is welcome.",
-            "All the images you see of the species are taken from the internet and are not from the geopark authority, they are used only for educational purposes."
-          ],
-          "titulo": "Application in testing period",
-          "textoApoyo": "Thank you for wanting to support the tests, we leave you a",
-          "textoLink": "Link",
-          "textoGracias": "so you can do it and help us improve the application. Thank you for your support.",
-          "saludos": "Greetings, GeoParks team.",
-          "botonApoyo": "I want to support the tests ❤️",
-          "botonCopiar": "Copy link to clipboard",
-          "botonCerrar": "Close",
-          "toast": "Link copied to clipboard"
-        },
-
-      "app" : {
-        "nav": {
-          "inicio": "Home",
-          "mapa": "Map",
-          "especies": "Species",
-          "escanear": "Scan QR code",
-          "principal": "Main navigation"
-        },
-        "idioma": {
-          "grupo": "Language",
-          "es": "ES",
-          "en": "EN"
-        },
-        "inicio": {
-          "explorarMapa": "Explore the map",
-          "escanearQr": "Scan a QR code",
-          "cercaTitulo": "Which tree is next to you?",
-          "cercaTexto": "Turn on your location and we'll show you the species within {{radio}} meters.",
-          "cercaBoton": "Turn on Near me",
-          "especiesTitulo": "Garden species",
-          "verTodas": "See all",
-          "conoceMas": "Learn more",
-          "eventosTitulo": "Upcoming events",
-          "verTodos": "See all",
-          "sinEventos": "No events scheduled right now.",
-          "sugerenciaTitulo": "How was your visit?",
-          "sugerenciaTexto": "Tell us what to improve, or let us know if you spot an error in a fact sheet.",
-          "sugerenciaBoton": "Leave a suggestion",
-          "pie": "GeoParques, Universidad Austral de Chile"
-        },
-        "mapa": {
-          "buscarPlaceholder": "Search species or places",
-          "buscarEtiqueta": "Search species",
-          "filtrosGrupo": "Show on the map",
-          "tipos": {
-            "arboles": "Trees",
-            "informacion": "Information",
-            "totems": "Totems",
-            "miradores": "Viewpoints"
-          },
-          "cercaDeMi": "Near me",
-          "miUbicacion": "Show my location",
-          "centrar": "Center on my location"
-        },
-        "cerca": {
-          "activo": "Near me",
-          "detener": "Stop",
-          "especies_one": "{{count}} species near you",
-          "especies_other": "{{count}} species near you",
-          "actualiza": "The list updates as you walk.",
-          "aviso": "GPS loses accuracy under the trees. If a species doesn't show up, look for its QR code.",
-          "metros": "{{metros}} m",
-          "vacio": "No species within {{radio}} m. Keep walking or look for a QR code.",
-          "estados": {
-            "buscando": "Finding your location…",
-            "precisionBaja": "The GPS signal is weak here.",
-            "sinSenal": "No GPS signal. Try a more open area.",
-            "sinPermiso": "GeoParques doesn't have permission to use your location. Turn it on in your browser settings.",
-            "noDisponible": "Your browser can't share your location.",
-            "error": "We couldn't get your location."
-          }
-        },
-        "ficha": {
-          "cerrar": "Close fact sheet",
-          "nativa": "Native species",
-          "introducida": "Introduced species",
-          "tambienConocida": "Also known as {{nombres}}.",
-          "y": "and",
-          "familia": "Family",
-          "conservacion": "Conservation",
-          "origen": "Origin",
-          "sector": "Sector",
-          "taxonomia": "Taxonomic classification",
-          "rangos": {
-            "reino": "Kingdom",
-            "division": "Division",
-            "clase": "Class",
-            "orden": "Order",
-            "familia": "Family",
-            "genero": "Genus",
-            "especie": "Species"
-          },
-          "paraSaberMas": "Read more on {{sitio}}",
-          "verEnMapa": "View on the map",
-          "reportar": "Report a problem with this fact sheet",
-          "foto": "Photo of {{nombre}}",
-          "sinFoto": "This species doesn't have a photo yet."
-        },
-        "conservacion": {
-          "LC": "Least Concern",
-          "NT": "Near Threatened",
-          "VU": "Vulnerable",
-          "EN": "Endangered",
-          "CR": "Critically Endangered",
-          "EW": "Extinct in the Wild",
-          "EX": "Extinct",
-          "DD": "Data Deficient",
-          "NE": "Not Evaluated"
-        },
-        "especies": {
-          "titulo": "Garden species",
-          "subtitulo": "Get to know the trees you'll find along your walk.",
-          "buscarPlaceholder": "Common or scientific name",
-          "buscarEtiqueta": "Search by common or scientific name",
-          "origenGrupo": "Filter by origin",
-          "todas": "All",
-          "nativas": "Native",
-          "introducidas": "Introduced",
-          "contador_one": "{{count}} species",
-          "contador_other": "{{count}} species",
-          "filtros": "Filters",
-          "vistaGrupo": "Species layout",
-          "verTarjetas": "View as cards",
-          "verLista": "View as list",
-          "introducida": "Introduced",
-          "verEnMapa": "View {{nombre}} on the map",
-          "sinResultados": "No species match that search. Try another name or remove some filters."
-        },
-        "filtros": {
-          "titulo": "Advanced filters",
-          "subtitulo": "Search by taxonomy, origin or conservation status.",
-          "cerrar": "Close filters",
-          "activos_one": "{{count}} active filter",
-          "activos_other": "{{count}} active filters",
-          "familia": "Family",
-          "genero": "Genus",
-          "conservacion": "Conservation status",
-          "origen": "Origin",
-          "sector": "Garden sector",
-          "todosSectores": "All sectors",
-          "follaje": "Foliage",
-          "limpiar": "Clear",
-          "mostrar": "Show results"
-        },
-        "irAEspecie": {
-          "quitar": "Remove the selected species",
-          "masCercano": "{{metros}} m away, the nearest one",
-          "verFicha": "View fact sheet",
-          "ir": "Go to species",
-          "rumbo": "Heading to {{nombre}}",
-          "terminar": "End",
-          "faltan": "Remaining",
-          "metros": "{{metros}} m",
-          "minutos_one": "{{count}} min",
-          "minutos_other": "{{count}} min",
-          "caminando": "on foot",
-          "direccion": "Head {{punto}}. We'll let you know when you arrive.",
-          "puntos": {
-            "norte": "north",
-            "noreste": "northeast",
-            "este": "east",
-            "sureste": "southeast",
-            "sur": "south",
-            "suroeste": "southwest",
-            "oeste": "west",
-            "noroeste": "northwest"
-          },
-          "avance": "Route progress",
-          "avanceTexto": "You've walked {{recorrido}} of {{total}} meters",
-          "llegaste": "You've arrived. {{nombre}} is within {{radio}} m.",
-          "sinArboles": "No trees of this species have been placed on the map yet."
-        },
-        "escanear": {
-          "titulo": "Point at the QR code",
-          "texto": "You'll find it on the signs of some trees. Your phone's camera works too.",
-          "linterna": "Turn on flashlight",
-          "sinCamara": "Camera not opening?",
-          "permitir": "Allow camera",
-          "qrInvalido": "This QR code isn't from GeoParques.",
-          "camaraBloqueada": "GeoParques doesn't have permission to use the camera. Turn it on in your browser settings.",
-          "camaraNoDisponible": "We couldn't find a camera on this device."
-        },
-        "general": {
-          "errorCarga": "We couldn't load the information. Check your connection and try again.",
-          "reintentar": "Try again",
-          "cargando": "Loading…"
-        }
+      "cercaDeMi": "Near me",
+      "miUbicacion": "Show my location",
+      "centrar": "Center on my location",
+      "sinTeselas": "The base map is unavailable. You can still explore species and their locations.",
+      "resultados": "Search results",
+      "limpiarBusqueda": "Clear search",
+      "sinResultados": "No species or places match that name."
+    },
+    "cerca": {
+      "activo": "Near me",
+      "detener": "Stop",
+      "especies_one": "{{count}} species near you",
+      "especies_other": "{{count}} species near you",
+      "actualiza": "The list updates as you walk.",
+      "aviso": "GPS loses accuracy under the trees. If a species doesn't show up, look for its QR code.",
+      "metros": "{{metros}} m",
+      "vacio": "No species within {{radio}} m. Keep walking or look for a QR code.",
+      "estados": {
+        "buscando": "Finding your location…",
+        "precisionBaja": "The GPS signal is weak here.",
+        "sinSenal": "No GPS signal. Try a more open area.",
+        "sinPermiso": "GeoParques doesn't have permission to use your location. Turn it on in your browser settings.",
+        "noDisponible": "Your browser can't share your location.",
+        "error": "We couldn't get your location."
       }
-      
-
-
-       
-      
-      
-      
-      
-            
+    },
+    "ficha": {
+      "cerrar": "Close fact sheet",
+      "nativa": "Native species",
+      "introducida": "Introduced species",
+      "tambienConocida": "Also known as {{nombres}}.",
+      "y": "and",
+      "familia": "Family",
+      "conservacion": "Conservation",
+      "origen": "Origin",
+      "sector": "Sector",
+      "taxonomia": "Taxonomic classification",
+      "rangos": {
+        "reino": "Kingdom",
+        "division": "Division",
+        "clase": "Class",
+        "orden": "Order",
+        "familia": "Family",
+        "genero": "Genus",
+        "especie": "Species"
+      },
+      "paraSaberMas": "Read more on {{sitio}}",
+      "verEnMapa": "View on the map",
+      "reportar": "Report a problem with this fact sheet",
+      "foto": "Photo of {{nombre}}",
+      "sinFoto": "This species doesn't have a photo yet."
+    },
+    "conservacion": {
+      "LC": "Least Concern",
+      "NT": "Near Threatened",
+      "VU": "Vulnerable",
+      "EN": "Endangered",
+      "CR": "Critically Endangered",
+      "EW": "Extinct in the Wild",
+      "EX": "Extinct",
+      "DD": "Data Deficient",
+      "NE": "Not Evaluated"
+    },
+    "especies": {
+      "titulo": "Garden species",
+      "subtitulo": "Get to know the trees you'll find along your walk.",
+      "buscarPlaceholder": "Common or scientific name",
+      "buscarEtiqueta": "Search by common or scientific name",
+      "origenGrupo": "Filter by origin",
+      "todas": "All",
+      "nativas": "Native",
+      "introducidas": "Introduced",
+      "contador_one": "{{count}} species",
+      "contador_other": "{{count}} species",
+      "filtros": "Filters",
+      "vistaGrupo": "Species layout",
+      "verTarjetas": "View as cards",
+      "verLista": "View as list",
+      "introducida": "Introduced",
+      "verEnMapa": "View {{nombre}} on the map",
+      "sinResultados": "No species match that search. Try another name or remove some filters.",
+      "abrirFicha": "View {{nombre}} details"
+    },
+    "filtros": {
+      "titulo": "Advanced filters",
+      "subtitulo": "Search by taxonomy, origin or conservation status.",
+      "cerrar": "Close filters",
+      "activos_one": "{{count}} active filter",
+      "activos_other": "{{count}} active filters",
+      "familia": "Family",
+      "genero": "Genus",
+      "conservacion": "Conservation status",
+      "origen": "Origin",
+      "sector": "Garden sector",
+      "todosSectores": "All sectors",
+      "follaje": "Foliage",
+      "limpiar": "Clear",
+      "mostrar": "Show results"
+    },
+    "irAEspecie": {
+      "quitar": "Remove the selected species",
+      "masCercano": "{{metros}} m away, the nearest one",
+      "verFicha": "View fact sheet",
+      "ir": "Go to species",
+      "rumbo": "Heading to {{nombre}}",
+      "terminar": "End",
+      "faltan": "Remaining",
+      "metros": "{{metros}} m",
+      "minutos_one": "{{count}} min",
+      "minutos_other": "{{count}} min",
+      "caminando": "on foot",
+      "direccion": "Head {{punto}}. We'll let you know when you arrive.",
+      "puntos": {
+        "norte": "north",
+        "noreste": "northeast",
+        "este": "east",
+        "sureste": "southeast",
+        "sur": "south",
+        "suroeste": "southwest",
+        "oeste": "west",
+        "noroeste": "northwest"
+      },
+      "avance": "Route progress",
+      "avanceTexto": "You've walked {{recorrido}} of {{total}} meters",
+      "llegaste": "You've arrived. {{nombre}} is within {{radio}} m.",
+      "sinArboles": "No trees of this species have been placed on the map yet.",
+      "iniciar": "Start walking",
+      "lineaRecta": "Straight-line guidance. Follow the garden paths.",
+      "ubicacionNecesaria": "Enable your location to find the nearest tree."
+    },
+    "escanear": {
+      "titulo": "Point at the QR code",
+      "texto": "You'll find it on the signs of some trees. Your phone's camera works too.",
+      "linterna": "Turn on flashlight",
+      "sinCamara": "Camera not opening?",
+      "permitir": "Allow camera",
+      "qrInvalido": "This QR code isn't from GeoParques.",
+      "camaraBloqueada": "GeoParques doesn't have permission to use the camera. Turn it on in your browser settings.",
+      "camaraNoDisponible": "We couldn't find a camera on this device.",
+      "apagarLinterna": "Turn flashlight off",
+      "camaraError": "We could not start the camera. Close other apps using it and try again.",
+      "conexionSegura": "Open GeoParques over HTTPS to use the camera.",
+      "linternaError": "We could not change the flashlight."
+    },
+    "general": {
+      "errorCarga": "We couldn't load the information. Check your connection and try again.",
+      "reintentar": "Try again",
+      "cargando": "Loading…",
+      "imagenes": "Images"
+    },
+    "hito": {
+      "informacion": "Garden information",
+      "totem": "Totem",
+      "mirador": "Viewpoint",
+      "sendero": "Trail",
+      "dificultad": "Difficulty",
+      "distancia": "Distance",
+      "duracion": "Duration",
+      "historia": "History"
+    },
+    "reporte": {
+      "enviando": "Sending…",
+      "error": "We could not send your report. Your message is preserved so you can try again.",
+      "enviado": "Report sent. Thank you for helping us."
+    },
+    "sugerencias": {
+      "completar": "Enter your email, both answers and your comment.",
+      "error": "We could not send your suggestion. Please try again.",
+      "enviado": "Suggestion sent. Thank you for sharing."
+    }
+  }
 }
-
-
-

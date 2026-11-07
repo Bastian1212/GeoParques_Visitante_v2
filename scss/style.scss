@@ -3,7 +3,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Las fuentes se importan desde src/main.jsx (paquetes @fontsource); no se cargan de Google Fonts. */
+/* Las fuentes se importan desde src/main.tsx (paquetes @fontsource); no se cargan de Google Fonts. */
 
 * {
     margin: 0;

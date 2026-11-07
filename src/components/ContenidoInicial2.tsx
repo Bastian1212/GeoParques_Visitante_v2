@@ -1,0 +1,57 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import jardin2 from '../assets/jardin2.jpg';
+const logo = '/splash_screens/icon.png';
+import useConfiguracion from '../hooks/configuracion/useConfiguracion';
+import useContenidoInicio from './contenidoPaginaInicial/useContenidoInicio';
+import { Boton, CapsulaVidrio } from './ui/index.ts';
+import { Map, ScanLine } from './ui/iconos.ts';
+
+export default function ContenidoInicial2({ videoSrc }: { videoSrc?: string }) {
+  const { t } = useTranslation();
+  const { idioma, selectIdiomaI18neEncuesta } = useConfiguracion();
+  const { contenido, cargando, error, reintentar } = useContenidoInicio('/info-vista-inicial/portada-inicial/', idioma);
+  // La foto es el estado inicial: jamás arranca video antes de conocer la preferencia.
+  const [permiteMovimiento, setPermiteMovimiento] = useState(false);
+  useEffect(() => {
+    const preferencia = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const actualizar = () => setPermiteMovimiento(!preferencia.matches);
+    actualizar();
+    preferencia.addEventListener('change', actualizar);
+    return () => preferencia.removeEventListener('change', actualizar);
+  }, []);
+
+  return (
+    <section className="relative isolate flex min-h-screen min-h-[100svh] flex-col overflow-hidden bg-bosque-900 text-white">
+      <img src={jardin2} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      {videoSrc && permiteMovimiento && (
+        <video src={videoSrc} poster={jardin2} autoPlay muted loop playsInline aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      )}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/40 via-black/25 to-bosque-900/90" />
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-5 pt-[calc(24px+env(safe-area-inset-top))] sm:px-8">
+        <Link to="/" className="flex items-center gap-2 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+          <span className="grid h-11 w-11 place-items-center rounded-full bg-white p-2"><img src={logo} alt="" /></span>
+          <span className="text-xl font-bold tracking-tight">GeoParques</span>
+        </Link>
+        <CapsulaVidrio as="div" role="group" aria-label={t('app.idioma.grupo')} className="flex p-1">
+          {['es', 'en'].map((valor) => (
+            <button key={valor} type="button" lang={valor} aria-pressed={idioma === valor} onClick={() => selectIdiomaI18neEncuesta(valor)} className={`min-h-11 min-w-11 rounded-full px-3 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${idioma === valor ? 'bg-white text-bosque-900' : 'text-white'}`}>
+              {t(`app.idioma.${valor}`)}
+            </button>
+          ))}
+        </CapsulaVidrio>
+      </header>
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-6 pb-44 pt-24 sm:px-8 sm:pb-48">
+        {cargando && <p role="status">{t('app.general.cargando')}</p>}
+        <h1 className="max-w-xl font-display text-[58px] font-bold leading-[0.98] tracking-[-0.035em] [font-stretch:75%] sm:text-7xl">{contenido?.titulo || (error ? t('app.nav.inicio') : '')}</h1>
+        {contenido?.contenido && <p className="mt-5 max-w-md text-lg leading-relaxed text-white/90">{contenido.contenido}</p>}
+        {error && <div role="alert" className="mt-4 max-w-md"><p>{t('app.general.errorCarga')}</p><button type="button" onClick={reintentar} className="mt-2 min-h-11 underline underline-offset-4">{t('app.general.reintentar')}</button></div>}
+        <div className="mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
+          <Boton as={Link} to="/mapa" variante="secundario" icono={Map} className="!bg-white !text-bosque-900">{t('app.inicio.explorarMapa')}</Boton>
+          <Boton as={Link} to="/qr" variante="vidrio" icono={ScanLine} className="vidrio-oscuro">{t('app.inicio.escanearQr')}</Boton>
+        </div>
+      </div>
+    </section>
+  );
+}

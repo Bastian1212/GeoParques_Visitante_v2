@@ -1,10 +1,8 @@
 /* eslint-env node */
 /** @type {import('tailwindcss').Config} */
 export default {
-  // `.js` se agrega porque los componentes nuevos (src/components/ui, Iconos) también viven en
-  // archivos .js; sin él Tailwind no genera las clases que aparezcan solo ahí.
-  content: ["index.html","./src/**/*.{js,jsx}", "path-to-your-node_modules/@material-tailwind/react/components/**/*.{js,ts,jsx,tsx}",
-  "path-to-your-node_modules/@material-tailwind/react/theme/components/**/*.{js,ts,jsx,tsx}" , 'node_modules/flowbite-react/**/*.{js,jsx,ts,tsx}'],
+  // La aplicación y los componentes compartidos usan TypeScript/TSX.
+  content: ["index.html", "./src/**/*.{ts,tsx}"],
 
   theme: {
     extend: {
@@ -21,7 +19,7 @@ export default {
       },
       fontFamily: {
         // Nombres exactos de los @font-face de @fontsource-variable/bricolage-grotesque y
-        // @fontsource/atkinson-hyperlegible (importados en src/main.jsx).
+        // @fontsource/atkinson-hyperlegible (importados en src/main.tsx).
         display: ['"Bricolage Grotesque Variable"', 'system-ui', 'sans-serif'],
         sans: ['"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'],
       },
@@ -48,8 +46,5 @@ export default {
     },
   },
 
-  plugins: [require('flowbite/plugin'), require("daisyui")],
-  daisyui: {
-    themes: ["light"],
-  },
+  plugins: [],
 }
