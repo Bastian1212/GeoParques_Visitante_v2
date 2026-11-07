@@ -41,13 +41,14 @@ de la imagen Docker (`.dockerignore`).
 - Los POST (seguimiento, sugerencias, encuesta, reportes) validan que el cuerpo sea JSON de
   máximo 100 KB, responden `201` y lo descartan: no se guarda ni se escribe en la consola.
 
-## Lo que sigue saliendo a internet
+## Recursos externos y permisos
 
-La API de prueba no cubre recursos que el front pide directamente: Boxicons en `unpkg.com`
-(desde `index.html`), teselas de Mapbox (mapa), la foto del autor en el Geo-Blog
-(`geoparques.robleaustral.cl`) y el mapa embebido de Google en Sugerencias. Para verificar
-sin producción, evita Geo-Blog y bloquea las solicitudes externas en el navegador de prueba.
+`npm run dev:mock` desactiva las teselas externas, además de forzar ambas APIs locales.
+La app ya no carga Boxicons por CDN, avatares de producción ni Google Maps automáticamente.
+Los enlaces externos de artículos, anexos y formularios solo se abren por acción del visitante.
+El mapa base usa Mapbox cuando se habilitan teselas y se configura su token; durante QA
+se usó el modo sin teselas y se bloquearon todos los hosts externos en el navegador.
 
-El seguimiento heredado solicita ubicación al montar Inicio. Para revisar la Fase 0 sin
-compartir una ubicación real, deniega ese permiso en el navegador; las peticiones al mock
-se descartan y no se guardan.
+La ubicación se pide únicamente desde Mi ubicación, Cerca de mí o Iniciar recorrido.
+El seguimiento lee la última posición consentida vigente o envía null, sin pedir GPS adicional.
+La cámara se usa únicamente en el escáner y se libera al salir u ocultar la pestaña.
