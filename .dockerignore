@@ -1,2 +1,6 @@
 node_modules/ 
 # package-lock.json/
+
+# Solo desarrollo: la API de prueba y la configuración local nunca deben entrar a la imagen.
+dev/
+.env*.local

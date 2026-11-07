@@ -1,0 +1,10 @@
+[
+  {
+    "_id": "6650d20000000000000000d2",
+    "name": "Sendero de ejemplo: Circuito del bosque",
+    "difficulty": "Baja",
+    "distance": { "value": 850, "unit": "m" },
+    "duration": { "value": 20, "unit": "min" },
+    "description": "Historia de ejemplo del sendero. Este texto es ficticio y solo sirve para probar la interfaz."
+  }
+]

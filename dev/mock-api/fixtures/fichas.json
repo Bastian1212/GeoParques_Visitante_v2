@@ -1,0 +1,128 @@
+[
+  {
+    "_id": "6650a10000000000000000a1",
+    "binomialName": "Nothofagus obliqua",
+    "commonName": ["Roble", "Pellín", "Hualle"],
+    "images": ["http://127.0.0.1:4010/imagenes/jardin1.jpg", "http://127.0.0.1:4010/imagenes/jardin2.jpg"],
+    "taxonomy": {
+      "kingdom": "Plantae",
+      "division": "Magnoliophyta",
+      "class": "Magnoliopsida",
+      "order": "Fagales",
+      "family": "Nothofagaceae",
+      "genus": "Nothofagus",
+      "species": "Nothofagus obliqua"
+    },
+    "conservationStatus": { "acronym": "LC", "description": "Preocupación menor" },
+    "isNative": true,
+    "origin": ["Chile", "Argentina"],
+    "sector": ["Sector de ejemplo A"],
+    "classification": ["Árbol caducifolio"],
+    "annexes": ["https://es.wikipedia.org/wiki/Nothofagus_obliqua"]
+  },
+  {
+    "_id": "6650a10000000000000000a2",
+    "binomialName": "Nothofagus dombeyi",
+    "commonName": ["Coigüe", "Coihue"],
+    "images": ["http://127.0.0.1:4010/imagenes/jardin2.jpg"],
+    "taxonomy": {
+      "kingdom": "Plantae",
+      "division": "Magnoliophyta",
+      "class": "Magnoliopsida",
+      "order": "Fagales",
+      "family": "Nothofagaceae",
+      "genus": "Nothofagus",
+      "species": "Nothofagus dombeyi"
+    },
+    "conservationStatus": { "acronym": "NE", "description": "No evaluada" },
+    "isNative": true,
+    "origin": ["Chile", "Argentina"],
+    "sector": ["Sector de ejemplo A"],
+    "classification": ["Árbol siempreverde"],
+    "annexes": ["https://es.wikipedia.org/wiki/Nothofagus_dombeyi"]
+  },
+  {
+    "_id": "6650a10000000000000000a3",
+    "binomialName": "Drimys winteri",
+    "commonName": ["Canelo", "Foye"],
+    "images": ["http://127.0.0.1:4010/imagenes/jardin1.jpg"],
+    "taxonomy": {
+      "kingdom": "Plantae",
+      "division": "Magnoliophyta",
+      "class": "Magnoliopsida",
+      "order": "Canellales",
+      "family": "Winteraceae",
+      "genus": "Drimys",
+      "species": "Drimys winteri"
+    },
+    "conservationStatus": { "acronym": "NE", "description": "No evaluada" },
+    "isNative": true,
+    "origin": ["Chile", "Argentina"],
+    "sector": ["Sector de ejemplo B"],
+    "classification": ["Árbol siempreverde"],
+    "annexes": ["https://es.wikipedia.org/wiki/Drimys_winteri"]
+  },
+  {
+    "_id": "6650a10000000000000000a4",
+    "binomialName": "Eucryphia cordifolia",
+    "commonName": ["Ulmo", "Muermo"],
+    "images": ["http://127.0.0.1:4010/imagenes/jardin2.jpg"],
+    "taxonomy": {
+      "kingdom": "Plantae",
+      "division": "Magnoliophyta",
+      "class": "Magnoliopsida",
+      "order": "Oxalidales",
+      "family": "Cunoniaceae",
+      "genus": "Eucryphia",
+      "species": "Eucryphia cordifolia"
+    },
+    "conservationStatus": { "acronym": "NE", "description": "No evaluada" },
+    "isNative": true,
+    "origin": ["Chile"],
+    "sector": ["Sector de ejemplo B"],
+    "classification": ["Árbol siempreverde"],
+    "annexes": ["https://es.wikipedia.org/wiki/Eucryphia_cordifolia"]
+  },
+  {
+    "_id": "6650a10000000000000000a5",
+    "binomialName": "Luma apiculata",
+    "commonName": ["Arrayán", "Quetri", "Palo colorado"],
+    "images": ["http://127.0.0.1:4010/imagenes/jardin1.jpg"],
+    "taxonomy": {
+      "kingdom": "Plantae",
+      "division": "Magnoliophyta",
+      "class": "Magnoliopsida",
+      "order": "Myrtales",
+      "family": "Myrtaceae",
+      "genus": "Luma",
+      "species": "Luma apiculata"
+    },
+    "conservationStatus": { "acronym": "NE", "description": "No evaluada" },
+    "isNative": true,
+    "origin": ["Chile", "Argentina"],
+    "sector": ["Sector de ejemplo C"],
+    "classification": ["Árbol siempreverde"],
+    "annexes": ["https://es.wikipedia.org/wiki/Luma_apiculata"]
+  },
+  {
+    "_id": "6650a10000000000000000a6",
+    "binomialName": "Liquidambar styraciflua",
+    "commonName": ["Liquidámbar"],
+    "images": ["http://127.0.0.1:4010/imagenes/jardin2.jpg"],
+    "taxonomy": {
+      "kingdom": "Plantae",
+      "division": "Magnoliophyta",
+      "class": "Magnoliopsida",
+      "order": "Saxifragales",
+      "family": "Altingiaceae",
+      "genus": "Liquidambar",
+      "species": "Liquidambar styraciflua"
+    },
+    "conservationStatus": { "acronym": "NE", "description": "No evaluada" },
+    "isNative": false,
+    "origin": ["Norteamérica"],
+    "sector": ["Sector de ejemplo C"],
+    "classification": ["Árbol caducifolio", "Especie introducida"],
+    "annexes": ["https://es.wikipedia.org/wiki/Liquidambar_styraciflua"]
+  }
+]

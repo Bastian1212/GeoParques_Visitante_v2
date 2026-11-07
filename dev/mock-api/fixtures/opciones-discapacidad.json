@@ -1,0 +1,8 @@
+[
+  { "_id": "6650f40000000000000000d1", "tipo": { "nombre": "Ninguna" } },
+  { "_id": "6650f40000000000000000d2", "tipo": { "nombre": "Visual" } },
+  { "_id": "6650f40000000000000000d3", "tipo": { "nombre": "Auditiva" } },
+  { "_id": "6650f40000000000000000d4", "tipo": { "nombre": "Motriz" } },
+  { "_id": "6650f40000000000000000d5", "tipo": { "nombre": "Otra" } },
+  { "_id": "6650f40000000000000000d6", "tipo": { "nombre": "Prefiero no decirlo" } }
+]

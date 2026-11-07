@@ -1,0 +1,16 @@
+[
+  {
+    "_id": "6650f30000000000000000e1",
+    "nombreEvento": "Evento de ejemplo: Recorrido guiado de flora nativa",
+    "descripcion": "Descripción de ejemplo. En la aplicación real los eventos los publica el administrador.",
+    "personaCreadorEvento": "Equipo de ejemplo",
+    "fechaHoraEvento": { "fechaInicio": "2026-11-21T13:00:00.000Z" }
+  },
+  {
+    "_id": "6650f30000000000000000e2",
+    "nombreEvento": "Evento de ejemplo: Taller de reconocimiento de especies",
+    "descripcion": "Descripción de ejemplo de un segundo evento futuro.",
+    "personaCreadorEvento": "Equipo de ejemplo",
+    "fechaHoraEvento": { "fechaInicio": "2026-12-05T14:00:00.000Z" }
+  }
+]

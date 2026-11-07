@@ -235,7 +235,186 @@
           "botonCopiar": "Copy link to clipboard",
           "botonCerrar": "Close",
           "toast": "Link copied to clipboard"
+        },
+
+      "app" : {
+        "nav": {
+          "inicio": "Home",
+          "mapa": "Map",
+          "especies": "Species",
+          "escanear": "Scan QR code",
+          "principal": "Main navigation"
+        },
+        "idioma": {
+          "grupo": "Language",
+          "es": "ES",
+          "en": "EN"
+        },
+        "inicio": {
+          "explorarMapa": "Explore the map",
+          "escanearQr": "Scan a QR code",
+          "cercaTitulo": "Which tree is next to you?",
+          "cercaTexto": "Turn on your location and we'll show you the species within {{radio}} meters.",
+          "cercaBoton": "Turn on Near me",
+          "especiesTitulo": "Garden species",
+          "verTodas": "See all",
+          "conoceMas": "Learn more",
+          "eventosTitulo": "Upcoming events",
+          "verTodos": "See all",
+          "sinEventos": "No events scheduled right now.",
+          "sugerenciaTitulo": "How was your visit?",
+          "sugerenciaTexto": "Tell us what to improve, or let us know if you spot an error in a fact sheet.",
+          "sugerenciaBoton": "Leave a suggestion",
+          "pie": "GeoParques, Universidad Austral de Chile"
+        },
+        "mapa": {
+          "buscarPlaceholder": "Search species or places",
+          "buscarEtiqueta": "Search species",
+          "filtrosGrupo": "Show on the map",
+          "tipos": {
+            "arboles": "Trees",
+            "informacion": "Information",
+            "totems": "Totems",
+            "miradores": "Viewpoints"
+          },
+          "cercaDeMi": "Near me",
+          "miUbicacion": "Show my location",
+          "centrar": "Center on my location"
+        },
+        "cerca": {
+          "activo": "Near me",
+          "detener": "Stop",
+          "especies_one": "{{count}} species near you",
+          "especies_other": "{{count}} species near you",
+          "actualiza": "The list updates as you walk.",
+          "aviso": "GPS loses accuracy under the trees. If a species doesn't show up, look for its QR code.",
+          "metros": "{{metros}} m",
+          "vacio": "No species within {{radio}} m. Keep walking or look for a QR code.",
+          "estados": {
+            "buscando": "Finding your location…",
+            "precisionBaja": "The GPS signal is weak here.",
+            "sinSenal": "No GPS signal. Try a more open area.",
+            "sinPermiso": "GeoParques doesn't have permission to use your location. Turn it on in your browser settings.",
+            "noDisponible": "Your browser can't share your location.",
+            "error": "We couldn't get your location."
+          }
+        },
+        "ficha": {
+          "cerrar": "Close fact sheet",
+          "nativa": "Native species",
+          "introducida": "Introduced species",
+          "tambienConocida": "Also known as {{nombres}}.",
+          "y": "and",
+          "familia": "Family",
+          "conservacion": "Conservation",
+          "origen": "Origin",
+          "sector": "Sector",
+          "taxonomia": "Taxonomic classification",
+          "rangos": {
+            "reino": "Kingdom",
+            "division": "Division",
+            "clase": "Class",
+            "orden": "Order",
+            "familia": "Family",
+            "genero": "Genus",
+            "especie": "Species"
+          },
+          "paraSaberMas": "Read more on {{sitio}}",
+          "verEnMapa": "View on the map",
+          "reportar": "Report a problem with this fact sheet",
+          "foto": "Photo of {{nombre}}",
+          "sinFoto": "This species doesn't have a photo yet."
+        },
+        "conservacion": {
+          "LC": "Least Concern",
+          "NT": "Near Threatened",
+          "VU": "Vulnerable",
+          "EN": "Endangered",
+          "CR": "Critically Endangered",
+          "EW": "Extinct in the Wild",
+          "EX": "Extinct",
+          "DD": "Data Deficient",
+          "NE": "Not Evaluated"
+        },
+        "especies": {
+          "titulo": "Garden species",
+          "subtitulo": "Get to know the trees you'll find along your walk.",
+          "buscarPlaceholder": "Common or scientific name",
+          "buscarEtiqueta": "Search by common or scientific name",
+          "origenGrupo": "Filter by origin",
+          "todas": "All",
+          "nativas": "Native",
+          "introducidas": "Introduced",
+          "contador_one": "{{count}} species",
+          "contador_other": "{{count}} species",
+          "filtros": "Filters",
+          "vistaGrupo": "Species layout",
+          "verTarjetas": "View as cards",
+          "verLista": "View as list",
+          "introducida": "Introduced",
+          "verEnMapa": "View {{nombre}} on the map",
+          "sinResultados": "No species match that search. Try another name or remove some filters."
+        },
+        "filtros": {
+          "titulo": "Advanced filters",
+          "subtitulo": "Search by taxonomy, origin or conservation status.",
+          "cerrar": "Close filters",
+          "activos_one": "{{count}} active filter",
+          "activos_other": "{{count}} active filters",
+          "familia": "Family",
+          "genero": "Genus",
+          "conservacion": "Conservation status",
+          "origen": "Origin",
+          "sector": "Garden sector",
+          "todosSectores": "All sectors",
+          "follaje": "Foliage",
+          "limpiar": "Clear",
+          "mostrar": "Show results"
+        },
+        "irAEspecie": {
+          "quitar": "Remove the selected species",
+          "masCercano": "{{metros}} m away, the nearest one",
+          "verFicha": "View fact sheet",
+          "ir": "Go to species",
+          "rumbo": "Heading to {{nombre}}",
+          "terminar": "End",
+          "faltan": "Remaining",
+          "metros": "{{metros}} m",
+          "minutos_one": "{{count}} min",
+          "minutos_other": "{{count}} min",
+          "caminando": "on foot",
+          "direccion": "Head {{punto}}. We'll let you know when you arrive.",
+          "puntos": {
+            "norte": "north",
+            "noreste": "northeast",
+            "este": "east",
+            "sureste": "southeast",
+            "sur": "south",
+            "suroeste": "southwest",
+            "oeste": "west",
+            "noroeste": "northwest"
+          },
+          "avance": "Route progress",
+          "avanceTexto": "You've walked {{recorrido}} of {{total}} meters",
+          "llegaste": "You've arrived. {{nombre}} is within {{radio}} m.",
+          "sinArboles": "No trees of this species have been placed on the map yet."
+        },
+        "escanear": {
+          "titulo": "Point at the QR code",
+          "texto": "You'll find it on the signs of some trees. Your phone's camera works too.",
+          "linterna": "Turn on flashlight",
+          "sinCamara": "Camera not opening?",
+          "permitir": "Allow camera",
+          "qrInvalido": "This QR code isn't from GeoParques.",
+          "camaraBloqueada": "GeoParques doesn't have permission to use the camera. Turn it on in your browser settings.",
+          "camaraNoDisponible": "We couldn't find a camera on this device."
+        },
+        "general": {
+          "errorCarga": "We couldn't load the information. Check your connection and try again.",
+          "reintentar": "Try again",
+          "cargando": "Loading…"
         }
+      }
       
 
 

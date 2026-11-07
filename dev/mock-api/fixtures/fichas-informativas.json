@@ -1,0 +1,16 @@
+[
+  {
+    "_id": "6650c10000000000000000c1",
+    "name": "Ficha informativa de ejemplo: Bosque nativo",
+    "description": "Texto de ejemplo. En la aplicación real este contenido lo redacta el equipo del jardín desde el panel de administración.",
+    "images": ["http://127.0.0.1:4010/imagenes/jardin1.jpg"],
+    "geometry": { "type": "Point", "coordinates": [-73.25100, -39.80400] }
+  },
+  {
+    "_id": "6650c10000000000000000c2",
+    "name": "Ficha informativa de ejemplo: Especies introducidas",
+    "description": "Texto de ejemplo para probar la tarjeta informativa. No corresponde a información oficial del jardín.",
+    "images": ["http://127.0.0.1:4010/imagenes/jardin2.jpg"],
+    "geometry": { "type": "Point", "coordinates": [-73.24900, -39.80500] }
+  }
+]

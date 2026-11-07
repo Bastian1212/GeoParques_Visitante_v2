@@ -238,6 +238,189 @@
         "botonCopiar": "Copiar link al portapapeles",
         "botonCerrar": "Cerrar",
         "toast": "Link copiado al portapapeles"
+      },
+
+      "app" : {
+        "nav": {
+          "inicio": "Inicio",
+          "mapa": "Mapa",
+          "especies": "Especies",
+          "escanear": "Escanear código QR",
+          "principal": "Navegación principal"
+        },
+        "idioma": {
+          "grupo": "Idioma",
+          "es": "ES",
+          "en": "EN"
+        },
+        "inicio": {
+          "explorarMapa": "Explorar el mapa",
+          "escanearQr": "Escanear un código QR",
+          "cercaTitulo": "¿Qué árbol tienes al lado?",
+          "cercaTexto": "Activa tu ubicación y te mostramos las especies que están a menos de {{radio}} metros.",
+          "cercaBoton": "Activar Cerca de mí",
+          "especiesTitulo": "Especies del jardín",
+          "verTodas": "Ver todas",
+          "conoceMas": "Conoce más",
+          "eventosTitulo": "Próximos eventos",
+          "verTodos": "Ver todos",
+          "sinEventos": "No hay eventos programados por ahora.",
+          "sugerenciaTitulo": "¿Cómo estuvo tu visita?",
+          "sugerenciaTexto": "Cuéntanos qué mejorar o avísanos si encuentras un error en una ficha.",
+          "sugerenciaBoton": "Dejar una sugerencia",
+          "pie": "GeoParques, Universidad Austral de Chile"
+        },
+        "mapa": {
+          "buscarPlaceholder": "Buscar especie o lugar",
+          "buscarEtiqueta": "Buscar especie",
+          "filtrosGrupo": "Mostrar en el mapa",
+          "tipos": {
+            "arboles": "Árboles",
+            "informacion": "Información",
+            "totems": "Tótems",
+            "miradores": "Miradores"
+          },
+          "cercaDeMi": "Cerca de mí",
+          "miUbicacion": "Mostrar mi ubicación",
+          "centrar": "Centrar en mi ubicación"
+        },
+        "cerca": {
+          "activo": "Cerca de mí",
+          "detener": "Detener",
+          "especies_one": "{{count}} especie cerca de ti",
+          "especies_many": "{{count}} especies cerca de ti",
+          "especies_other": "{{count}} especies cerca de ti",
+          "actualiza": "La lista se actualiza mientras caminas.",
+          "aviso": "Bajo los árboles el GPS pierde precisión. Si no ves una especie, busca su código QR.",
+          "metros": "{{metros}} m",
+          "vacio": "No hay especies a menos de {{radio}} m. Sigue caminando o busca un código QR.",
+          "estados": {
+            "buscando": "Buscando tu ubicación…",
+            "precisionBaja": "La señal del GPS es débil aquí.",
+            "sinSenal": "No llega la señal del GPS. Prueba en un lugar más despejado.",
+            "sinPermiso": "GeoParques no tiene permiso para usar tu ubicación. Actívalo en los ajustes del navegador.",
+            "noDisponible": "Tu navegador no permite usar la ubicación.",
+            "error": "No pudimos obtener tu ubicación."
+          }
+        },
+        "ficha": {
+          "cerrar": "Cerrar ficha",
+          "nativa": "Especie nativa",
+          "introducida": "Especie introducida",
+          "tambienConocida": "También se le conoce como {{nombres}}.",
+          "y": "y",
+          "familia": "Familia",
+          "conservacion": "Conservación",
+          "origen": "Origen",
+          "sector": "Sector",
+          "taxonomia": "Clasificación taxonómica",
+          "rangos": {
+            "reino": "Reino",
+            "division": "División",
+            "clase": "Clase",
+            "orden": "Orden",
+            "familia": "Familia",
+            "genero": "Género",
+            "especie": "Especie"
+          },
+          "paraSaberMas": "Para saber más en {{sitio}}",
+          "verEnMapa": "Ver en el mapa",
+          "reportar": "Reportar un problema con esta ficha",
+          "foto": "Foto de {{nombre}}",
+          "sinFoto": "Esta especie todavía no tiene foto."
+        },
+        "conservacion": {
+          "LC": "Preocupación menor",
+          "NT": "Casi amenazada",
+          "VU": "Vulnerable",
+          "EN": "En peligro",
+          "CR": "En peligro crítico",
+          "EW": "Extinta en estado silvestre",
+          "EX": "Extinta",
+          "DD": "Datos insuficientes",
+          "NE": "No evaluada"
+        },
+        "especies": {
+          "titulo": "Especies del jardín",
+          "subtitulo": "Conoce los árboles que puedes encontrar en tu recorrido.",
+          "buscarPlaceholder": "Nombre común o científico",
+          "buscarEtiqueta": "Buscar por nombre común o científico",
+          "origenGrupo": "Filtrar por origen",
+          "todas": "Todas",
+          "nativas": "Nativas",
+          "introducidas": "Introducidas",
+          "contador_one": "{{count}} especie",
+          "contador_many": "{{count}} especies",
+          "contador_other": "{{count}} especies",
+          "filtros": "Filtros",
+          "vistaGrupo": "Forma de ver las especies",
+          "verTarjetas": "Ver como tarjetas",
+          "verLista": "Ver como lista",
+          "introducida": "Introducida",
+          "verEnMapa": "Ver {{nombre}} en el mapa",
+          "sinResultados": "No encontramos especies con esa búsqueda. Prueba con otro nombre o quita filtros."
+        },
+        "filtros": {
+          "titulo": "Filtros avanzados",
+          "subtitulo": "Busca por taxonomía, origen o estado de conservación.",
+          "cerrar": "Cerrar filtros",
+          "activos_one": "{{count}} filtro activo",
+          "activos_many": "{{count}} filtros activos",
+          "activos_other": "{{count}} filtros activos",
+          "familia": "Familia",
+          "genero": "Género",
+          "conservacion": "Estado de conservación",
+          "origen": "Origen",
+          "sector": "Sector del jardín",
+          "todosSectores": "Todos los sectores",
+          "follaje": "Follaje",
+          "limpiar": "Limpiar",
+          "mostrar": "Mostrar resultados"
+        },
+        "irAEspecie": {
+          "quitar": "Quitar la especie elegida",
+          "masCercano": "a {{metros}} m, el más cercano",
+          "verFicha": "Ver ficha",
+          "ir": "Ir a la especie",
+          "rumbo": "Rumbo a {{nombre}}",
+          "terminar": "Terminar",
+          "faltan": "Faltan",
+          "metros": "{{metros}} m",
+          "minutos_one": "{{count}} min",
+          "minutos_many": "{{count}} min",
+          "minutos_other": "{{count}} min",
+          "caminando": "caminando",
+          "direccion": "Hacia el {{punto}}. Te avisamos al llegar.",
+          "puntos": {
+            "norte": "norte",
+            "noreste": "noreste",
+            "este": "este",
+            "sureste": "sureste",
+            "sur": "sur",
+            "suroeste": "suroeste",
+            "oeste": "oeste",
+            "noroeste": "noroeste"
+          },
+          "avance": "Avance del recorrido",
+          "avanceTexto": "Recorriste {{recorrido}} de {{total}} metros",
+          "llegaste": "Llegaste. {{nombre}} está a menos de {{radio}} m.",
+          "sinArboles": "Esta especie todavía no tiene árboles ubicados en el mapa."
+        },
+        "escanear": {
+          "titulo": "Apunta al código QR",
+          "texto": "Está en el letrero de algunos árboles. También funciona con la cámara de tu teléfono.",
+          "linterna": "Encender linterna",
+          "sinCamara": "¿No se abre la cámara?",
+          "permitir": "Permitir cámara",
+          "qrInvalido": "Este código QR no es de GeoParques.",
+          "camaraBloqueada": "GeoParques no tiene permiso para usar la cámara. Actívalo en los ajustes del navegador.",
+          "camaraNoDisponible": "No encontramos una cámara en este dispositivo."
+        },
+        "general": {
+          "errorCarga": "No pudimos cargar la información. Revisa tu conexión e inténtalo de nuevo.",
+          "reintentar": "Reintentar",
+          "cargando": "Cargando…"
+        }
       }
 
 

@@ -1,0 +1,18 @@
+{
+  "es": [
+    {
+      "_id": "6650f10000000000000000f1",
+      "titulo": "Portada de ejemplo: Jardín Botánico",
+      "contenido": "Texto de ejemplo de la portada. En la aplicación real lo edita el administrador.",
+      "textoBoton": "Ir al mapa"
+    }
+  ],
+  "en": [
+    {
+      "_id": "6650f10000000000000000f2",
+      "titulo": "Sample cover: Botanical Garden",
+      "contenido": "Sample cover text. In the real app this is edited by the administrator.",
+      "textoBoton": "Go to map"
+    }
+  ]
+}

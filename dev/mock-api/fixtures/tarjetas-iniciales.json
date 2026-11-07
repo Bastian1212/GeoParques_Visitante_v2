@@ -1,0 +1,38 @@
+{
+  "A-es": {
+    "_id": "6650f20000000000000000a1",
+    "titulo": "Artículo de ejemplo A",
+    "contenido": "Contenido de ejemplo del artículo A. Este texto es ficticio y sirve para probar la tarjeta de la página inicial y la vista del Geo-Blog sin conectarse a ningún servidor real.",
+    "textoSuperior": "EJEMPLO",
+    "botonLeerMas": "Leer más",
+    "autorTarjeta": "Autor de ejemplo",
+    "urlImagen": "http://127.0.0.1:4010/imagenes/jardin1.jpg"
+  },
+  "A-en": {
+    "_id": "6650f20000000000000000a2",
+    "titulo": "Sample article A",
+    "contenido": "Sample content for article A. This text is fictitious and is only meant to test the home card and the Geo-Blog view without contacting any real server.",
+    "textoSuperior": "SAMPLE",
+    "botonLeerMas": "Read more",
+    "autorTarjeta": "Sample author",
+    "urlImagen": "http://127.0.0.1:4010/imagenes/jardin1.jpg"
+  },
+  "B-es": {
+    "_id": "6650f20000000000000000b1",
+    "titulo": "Artículo de ejemplo B",
+    "contenido": "Contenido de ejemplo del artículo B. Texto ficticio para probar la segunda tarjeta de la página inicial.",
+    "textoSuperior": "EJEMPLO",
+    "botonLeerMas": "Leer más",
+    "autorTarjeta": "Autor de ejemplo",
+    "urlImagen": "http://127.0.0.1:4010/imagenes/jardin2.jpg"
+  },
+  "B-en": {
+    "_id": "6650f20000000000000000b2",
+    "titulo": "Sample article B",
+    "contenido": "Sample content for article B. Fictitious text to test the second home card.",
+    "textoSuperior": "SAMPLE",
+    "botonLeerMas": "Read more",
+    "autorTarjeta": "Sample author",
+    "urlImagen": "http://127.0.0.1:4010/imagenes/jardin2.jpg"
+  }
+}

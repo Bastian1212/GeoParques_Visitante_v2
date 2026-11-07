@@ -1,0 +1,9 @@
+[
+  {
+    "_id": "6650e10000000000000000e1",
+    "name": "Mirador de ejemplo: Río Calle-Calle",
+    "description": "Primer párrafo de ejemplo del mirador.\nSegundo párrafo de ejemplo: el componente separa la descripción por saltos de línea.",
+    "images": ["http://127.0.0.1:4010/imagenes/jardin1.jpg", "http://127.0.0.1:4010/imagenes/jardin2.jpg"],
+    "geometry": { "type": "Point", "coordinates": [-73.24820, -39.80300] }
+  }
+]

@@ -5,11 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "mock-api": "node dev/mock-api/server.js",
+    "dev:mock": "VITE_APP_HOST=127.0.0.1 VITE_APP_PORT=5173 VITE_BACKEND_URL=http://127.0.0.1:4010 VITE_BACKEND_URL3=http://127.0.0.1:4010 vite",
     "build": "vite build",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "test": "node --test \"src/**/*.test.js\"",
     "preview": "vite preview --port 5005"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
     "@heroicons/react": "^1.0.6",
     "@material-tailwind/react": "^2.1.4",
     "@yudiel/react-qr-scanner": "^2.0.0-beta.3",
@@ -26,6 +31,7 @@
     "js-cookie": "^3.0.5",
     "leaflet": "^1.9.4",
     "leaflet.locatecontrol": "^0.79.0",
+    "lucide-react": "^1.61.0",
     "qrcode": "^1.5.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
