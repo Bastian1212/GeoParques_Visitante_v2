@@ -22,21 +22,21 @@ export default defineConfig(({ mode }) => {
       display: "standalone",
       dir : "ltr", 
       background_color: "#ffffff",
-      theme_color: "#000000",
+      theme_color: "#163A2A",
       icons: [
         {
-          src: "./public/logo.png",
+          src: "/logo.png",
           sizes: "192x192",
           type: "image/png"
         },
 
         {
-                      "src": "./public/android-chrome-192x192.png",
+                      "src": "/android-chrome-192x192.png",
                       "sizes": "192x192",
                       "type": "image/png"
                   },
                   {
-                      "src": "./pubic/android-chrome-512x512.png",
+                      "src": "/android-chrome-512x512.png",
                       "sizes": "512x512",
                       "type": "image/png"
                   }
@@ -47,7 +47,7 @@ export default defineConfig(({ mode }) => {
     },
     workbox: {
       // woff2 se agrega para que las fuentes empaquetadas también funcionen sin conexión.
-      globPatterns: ['**/*.{js,css,html,woff2}'],
+      globPatterns: ['**/*.{js,css,html,woff2}', 'assets/jardin*.jpg', 'splash_screens/icon.png'],
       clientsClaim: true,
       skipWaiting: true
     }, 
