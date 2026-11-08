@@ -30,8 +30,8 @@ export default {
       },
       keyframes: {
         'hoja-subir': {
-          from: { transform: 'translateY(100%)' },
-          to: { transform: 'translateY(0)' },
+          from: { translate: '0 100%' },
+          to: { translate: '0 0' },
         },
         'velo-aparecer': {
           from: { opacity: '0' },
@@ -40,8 +40,8 @@ export default {
       },
       animation: {
         // Se usan siempre con el prefijo `motion-safe:` para respetar prefers-reduced-motion.
-        'hoja-subir': 'hoja-subir 280ms cubic-bezier(0.32, 0.72, 0, 1)',
-        'velo-aparecer': 'velo-aparecer 200ms ease-out',
+        'hoja-subir': 'hoja-subir var(--mov-duracion-hoja) var(--mov-curva-hoja)',
+        'velo-aparecer': 'velo-aparecer var(--mov-duracion-hoja) var(--mov-curva-hoja)',
       },
     },
   },

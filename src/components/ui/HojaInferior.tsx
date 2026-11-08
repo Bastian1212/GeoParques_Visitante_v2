@@ -115,7 +115,7 @@ export default function HojaInferior({
         <div
           aria-hidden="true"
           style={{ zIndex: 1200 + nivel * 100 }}
-          className="fixed inset-0 z-[1200] bg-[rgba(8,18,13,0.45)] motion-safe:animate-velo-aparecer"
+          className="mov-velo fixed inset-0 z-[1200] bg-[rgba(8,18,13,0.45)] motion-safe:animate-velo-aparecer"
           onClick={onCerrar}
         />
       )}
@@ -126,7 +126,7 @@ export default function HojaInferior({
         aria-modal={modal ? 'true' : undefined}
         aria-labelledby={idTitulo}
         tabIndex={-1}
-        className={'fixed inset-x-0 bottom-0 z-[1200] flex max-h-[85vh] flex-col rounded-t-3xl bg-white text-tinta '
+        className={'mov-hoja fixed inset-x-0 bottom-0 z-[1200] flex max-h-[85vh] flex-col rounded-t-3xl bg-white text-tinta '
           + 'shadow-flotante focus:outline-none motion-safe:animate-hoja-subir ' + className}
       >
         <div aria-hidden="true" className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-borde" />

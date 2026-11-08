@@ -12,14 +12,14 @@ const ITEMS: Array<{ clave: 'inicio' | 'mapa' | 'especies' | 'qr'; ruta: string;
   { clave: 'qr', ruta: '/qr', Icono: ScanLine },
 ];
 
-const CLASE_ITEM = 'flex h-full w-full items-center justify-center rounded-full transition-colors '
+const CLASE_ITEM = 'mov-control flex h-full w-full items-center justify-center rounded-full transition-colors '
   + 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white';
 
 /**
  * Barra de navegación principal: cápsula de vidrio flotante sobre el borde inferior.
  * Cada destino es solo ícono, así que su nombre accesible sale de `textos`; NavLink marca el
  * destino actual con `aria-current="page"`.
- * No se integra al layout en esta fase.
+ * Se mantiene montada al cambiar de ruta para conservar el foco y el contexto espacial.
  *
  * @param {object} props
  * @param {{ inicio: string, mapa: string, especies: string, qr: string }} props.textos Nombres

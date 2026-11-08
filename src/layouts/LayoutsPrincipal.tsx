@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import BarraNavegacion from '../components/ui/BarraNavegacion.tsx';
+import TransicionPagina from '../components/movimiento/TransicionPagina';
 
 export default function LayoutPrincipal() {
   const { t } = useTranslation();
@@ -14,7 +15,7 @@ export default function LayoutPrincipal() {
   return (
     <div className="min-h-screen bg-liquen text-tinta">
       <main className={pantallaCompleta ? '' : 'pb-[calc(108px+env(safe-area-inset-bottom))]'}>
-        <Outlet />
+        <TransicionPagina ruta={pathname}><Outlet /></TransicionPagina>
       </main>
       {!guiando && (
         <BarraNavegacion

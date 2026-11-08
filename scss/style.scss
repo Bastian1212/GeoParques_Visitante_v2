@@ -257,3 +257,99 @@ ul {
 .Toastify__toast-container--top-right {
     margin-top: 60px;
   }
+/* Movimiento del visitante: una entrada editorial y respuesta breve a cada acción. */
+:root {
+    --mov-curva-salida: cubic-bezier(0.23, 1, 0.32, 1);
+    --mov-curva-hoja: cubic-bezier(0.32, 0.72, 0, 1);
+    --mov-duracion-pagina: 200ms;
+    --mov-duracion-ui: 240ms;
+    --mov-duracion-hoja: 280ms;
+    --mov-duracion-respuesta: 160ms;
+}
+
+@keyframes mov-aparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes mov-entrada-hero {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes mov-foto-bosque {
+    from { opacity: 0.6; transform: scale(1.04); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes mov-entrada-dialogo {
+    from { opacity: 0; scale: 0.97; }
+    to { opacity: 1; scale: 1; }
+}
+
+.mov-control,
+.mov-enlace,
+.mov-tarjeta,
+.mov-feedback {
+    transition-property: scale, translate, color, background-color, border-color, opacity;
+    transition-duration: var(--mov-duracion-respuesta);
+    transition-timing-function: var(--mov-curva-salida);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mov-hero-foto {
+        animation: mov-foto-bosque 800ms var(--mov-curva-salida) backwards;
+    }
+
+    .mov-hero-paso {
+        animation: mov-entrada-hero 280ms var(--mov-curva-salida) backwards;
+    }
+
+    /* Opacidad sola permite usarlos sobre superficies con posicionamiento fixed. */
+    .mov-panel {
+        animation: mov-aparecer var(--mov-duracion-ui) var(--mov-curva-salida) backwards;
+    }
+
+    dialog.mov-dialogo[open] {
+        animation: mov-entrada-dialogo 250ms var(--mov-curva-salida);
+    }
+
+    dialog.mov-dialogo[open]::backdrop {
+        animation: mov-aparecer 250ms var(--mov-curva-salida);
+    }
+
+    .mov-revelar[data-revelar='pendiente'] {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    :root:not([data-interaccion='teclado']) .mov-control:active:not(:disabled),
+    :root:not([data-interaccion='teclado']) .mov-enlace:active {
+        scale: 0.97;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        :root:not([data-interaccion='teclado']) .mov-tarjeta:hover {
+            translate: 0 -2px;
+        }
+
+        :root:not([data-interaccion='teclado']) .mov-enlace:hover {
+            translate: 2px 0;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mov-control,
+    .mov-enlace,
+    .mov-tarjeta,
+    .mov-feedback {
+        transition-property: color, background-color, border-color;
+        transition-duration: 100ms;
+    }
+
+    .mov-revelar[data-revelar='pendiente'] {
+        opacity: 1;
+        transform: none;
+    }
+}

@@ -4,7 +4,7 @@ export interface BotonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  variante?: 'primario' | 'secundario' | 'peligro-suave' | 'vidrio'; tamano?: 'md' | 'lg'; forma?: 'capsula' | 'redondeada'; as?: ElementType; icono?: ElementType; soloIcono?: boolean; to?: string; href?: string; target?: string; rel?: string;
 }
 
-const BASE = 'inline-flex shrink-0 select-none items-center justify-center gap-2 font-bold transition-colors '
+const BASE = 'mov-control inline-flex shrink-0 select-none items-center justify-center gap-2 font-bold transition-colors '
   + 'focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50';
 
 // Cada variante fija su anillo de foco: sobre fondos claros, bosque con separación blanca;
