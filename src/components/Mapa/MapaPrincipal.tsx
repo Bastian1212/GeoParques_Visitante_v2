@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import { crearIconoHito } from '../Iconos/pinesHito';
 import { CONFIG_GEO } from '../../helpers/geo/config';
 import { posicionDeArbol } from '../../helpers/geo/distancia';
+import { protegerDesmontajeMapa } from './protegerDesmontaje';
 
 import type { ArbolMapa, DestinoMapa, FiltrosMapa, HitoMapa, MarcadorMapa, PosicionMapa, TipoFichaMapa, TipoHitoMapa } from './estadoMapa';
 
@@ -26,6 +27,9 @@ function CentrarMapa({ posicion, solicitudCentro, destino }: Pick<Props, 'posici
   const mapa = useMap();
   const ultimaSolicitud = useRef(-1);
   const ultimoDestino = useRef<string | null>(null);
+  useEffect(() => {
+    protegerDesmontajeMapa(mapa);
+  }, [mapa]);
   useEffect(() => {
     if (!posicion || solicitudCentro === ultimaSolicitud.current) return;
     ultimaSolicitud.current = solicitudCentro;
