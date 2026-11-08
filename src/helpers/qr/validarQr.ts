@@ -37,6 +37,31 @@ export function clasificarErrorCamara(error: unknown): ErrorCamara {
   return 'error';
 }
 
+// @yudiel/react-qr-scanner 2.x estable informa el tipo de falla en `kind` en vez de entregar el
+// DOMException; se traduce al nombre que ya clasifica clasificarErrorCamara.
+const NOMBRE_POR_TIPO_ESCANER: Readonly<Record<string, string>> = {
+  'permission-denied': 'NotAllowedError',
+  'insecure-context': 'SecurityError',
+  security: 'SecurityError',
+  'no-camera': 'NotFoundError',
+  overconstrained: 'OverconstrainedError',
+};
+
+export interface ErrorEscaner {
+  kind: string;
+  message: string;
+  cause?: unknown;
+}
+
+/** Convierte el error del lector en un Error con el nombre de DOMException equivalente. */
+export function errorDeEscaner(error: ErrorEscaner): Error {
+  const causa = error.cause;
+  const nombreCausa = causa && typeof causa === 'object' && 'name' in causa && typeof causa.name === 'string' ? causa.name : '';
+  const resultado = new Error(error.message);
+  resultado.name = Object.hasOwn(NOMBRE_POR_TIPO_ESCANER, error.kind) ? NOMBRE_POR_TIPO_ESCANER[error.kind] : (nombreCausa || 'Error');
+  return resultado;
+}
+
 export function esErrorLectura(error: unknown): boolean {
   if (!error || typeof error !== 'object') return false;
   let nombre: unknown = 'name' in error ? error.name : '';
