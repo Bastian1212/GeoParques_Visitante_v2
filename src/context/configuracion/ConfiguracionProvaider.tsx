@@ -109,7 +109,7 @@ function useConfiguracionValue() {
             });
             return data.status;
             
-        } catch (error) {
+        } catch {
             return false;
         }
         
@@ -190,7 +190,7 @@ function useConfiguracionValue() {
             setCantidadAcompanantes(0);
             return data.status;
             
-        } catch (error) {
+        } catch {
             return false;
         }
         

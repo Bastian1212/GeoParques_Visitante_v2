@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types -- las props se documentan con JSDoc; el proyecto no depende de prop-types. */
 import { createElement, type SVGProps } from 'react';
 import type { TipoHito } from '../Iconos/svgPinHito';
 interface Props { tipo: TipoHito; ancho?: number; etiqueta?: string; className?: string }
