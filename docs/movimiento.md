@@ -23,7 +23,7 @@ Se consultó la guía; no se instaló globalmente ni se añadieron dependencias.
 
 ## Ajustar sin cambiar las pantallas
 
-Los tiempos y curvas comunes están en las variables `--mov-*` de `scss/style.scss`.
+Los tiempos y curvas comunes están en las variables `--mov-*` de `src/estilos.css`.
 `TransicionPagina.tsx` aplica la entrada compartida sin usar una clave que remonte rutas;
 solo anima opacidad para conservar los elementos `fixed` del mapa.
 `Revelar.tsx` usa IntersectionObserver y Web Animations para las secciones editoriales;

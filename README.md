@@ -8,7 +8,8 @@ con commits locales, sin remotos ni push.
 ## Implementación
 
 Todo el código de aplicación en `src/` usa TypeScript/TSX con `strict: true`.
-React 18, Tailwind 3, Leaflet e i18next conservan los contratos de las APIs existentes.
+React 19, Vite 8, Tailwind 4, Leaflet (react-leaflet 5) e i18next conservan los contratos de las
+APIs existentes. Ver `docs/adr/0002-actualizacion-react19-vite8-tailwind4.md`.
 
 - Inicio con portada API, foto local y soporte opcional de video, idioma ES/EN y contenido dinámico.
 - Navegación flotante, mapa con pines/chips, Cercanía y ubicación mediante acción explícita.
