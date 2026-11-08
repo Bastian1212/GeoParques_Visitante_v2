@@ -16,7 +16,7 @@ const PaginaRegistro = () => {
         className="absolute inset-0 h-full w-full object-cover opacity-80"
       />
 
-      <div className="hidden lg:relative lg:block lg:p-12">
+      <div className="mov-panel hidden lg:relative lg:block lg:p-12">
         <a className="block text-white" href="/">
           <span className="sr-only">Home</span>
           <svg
@@ -47,7 +47,7 @@ const PaginaRegistro = () => {
       className="flex items-center justify-center px-8 py-8 sm:px-12 lg:col-span-7 lg:px-16 lg:py-12 xl:col-span-6"
     >
       <div className="max-w-xl lg:max-w-3xl">
-        <div className="relative -mt-16 block lg:hidden">
+        <div className="mov-panel relative -mt-16 block lg:hidden">
           <a
             className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-white text-blue-600 sm:h-20 sm:w-20"
             href="/"
@@ -72,7 +72,7 @@ const PaginaRegistro = () => {
           </p>
         </div>
 
-        <form onSubmit={evento => evento.preventDefault()} className="mt-8 grid grid-cols-6 gap-6">
+        <form onSubmit={evento => evento.preventDefault()} className="mov-panel mt-8 grid grid-cols-6 gap-6">
           <div className="col-span-6 sm:col-span-3">
             <label htmlFor="FirstName" className="block text-sm font-medium text-gray-700">
               Nombre
@@ -82,7 +82,7 @@ const PaginaRegistro = () => {
               type="text"
               id="FirstName"
               name="first_name"
-              className="mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
+              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
             />
           </div>
 
@@ -95,7 +95,7 @@ const PaginaRegistro = () => {
               type="text"
               id="LastName"
               name="last_name"
-              className="mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
+              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
             />
           </div>
           
@@ -107,7 +107,7 @@ const PaginaRegistro = () => {
               type="email"
               id="Email"
               name="email"
-              className="mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
+              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
             />
           </div>
 
@@ -139,7 +139,7 @@ const PaginaRegistro = () => {
               type="password"
               id="Password"
               name="password"
-              className="mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
+              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
             />
           </div>
 
@@ -152,7 +152,7 @@ const PaginaRegistro = () => {
               type="password"
               id="PasswordConfirmation"
               name="password_confirmation"
-              className="mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
+              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
             />
           </div>
 
@@ -174,15 +174,15 @@ const PaginaRegistro = () => {
           <div className="col-span-6">
             <p className="text-sm text-gray-500">
                 Al crear una cuenta, aceptas nuestros
-              <a href="#" className="text-gray-700 underline"> términos y condiciones </a>
+              <a href="#" className="mov-enlace text-gray-700 underline"> términos y condiciones </a>
               y la
-              <a href="#" className="text-gray-700 underline"> política de privacidad.</a>.
+              <a href="#" className="mov-enlace text-gray-700 underline"> política de privacidad.</a>.
             </p>
           </div>
 
           <div className="col-span-6 sm:flex sm:items-center sm:gap-4">
             <button
-                className="inline-block shrink-0 rounded-md border border-green-500 bg-green-500 px-12 py-3 text-sm font-medium text-white transition hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-green-500"
+                className="mov-enlace inline-block shrink-0 rounded-md border border-green-500 bg-green-500 px-12 py-3 text-sm font-medium text-white transition hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-green-500"
             >
                 Registrarse
             </button>
@@ -190,7 +190,7 @@ const PaginaRegistro = () => {
             <p className="mt-4 text-sm text-gray-500 sm:mt-0">
             ¿Ya tienes una cuenta?
           
-              <Link to="/inicio-de-sesion" className="text-green-500 inline-flex items-center mt-5"> Inicia Sesión</Link>
+              <Link to="/inicio-de-sesion" className="mov-enlace text-green-500 inline-flex items-center mt-5"> Inicia Sesión</Link>
             </p>
           </div>
         </form>

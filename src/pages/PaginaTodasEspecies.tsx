@@ -19,7 +19,7 @@ export default function PaginaTodasEspecies() {
   const opciones = useMemo(() => opcionesFiltros(fichaArbolData), [fichaArbolData]);
   const resultado = useMemo(() => filtrarEspecies(fichaArbolData, { busqueda, origen, filtros }), [fichaArbolData, busqueda, origen, filtros]);
   return <div className="min-h-screen bg-liquen pb-32 text-tinta">
-    <header className="relative h-72 overflow-hidden bg-bosque-900 text-white">
+    <header className="mov-panel relative h-72 overflow-hidden bg-bosque-900 text-white">
       <img src={jardin} alt="" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-bosque-900/90 to-bosque-900/20" />
       <div className="relative mx-auto flex h-full max-w-5xl flex-col justify-end px-5 pb-14">
@@ -27,16 +27,16 @@ export default function PaginaTodasEspecies() {
       </div>
     </header>
     <div className="relative mx-auto -mt-7 max-w-5xl px-4">
-      <label className="flex h-14 items-center gap-3 rounded-full bg-white px-5 shadow-suave">
+      <label className="mov-panel mov-feedback flex h-14 items-center gap-3 rounded-full bg-white px-5 shadow-suave">
         <Search size={21} aria-hidden="true" className="shrink-0 text-bosque-700" />
         <input type="search" aria-label={t('app.especies.buscarEtiqueta')} placeholder={t('app.especies.buscarPlaceholder')} value={busqueda} onChange={evento => setBusqueda(evento.target.value)} className="min-w-0 flex-1 bg-transparent text-base outline-none" />
       </label>
       <div role="group" aria-label={t('app.especies.origenGrupo')} className="mt-6 flex gap-2 overflow-x-auto pb-1">{['todas', 'nativas', 'introducidas'].map(valor => <Chip key={valor} activo={origen === valor} onCambio={() => setOrigen(valor)}>{t(`app.especies.${valor}`)}</Chip>)}</div>
-      <div className="my-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="mov-panel my-5 flex flex-wrap items-center justify-between gap-3">
         <p aria-live="polite" className="text-sm text-tinta-suave">{!errorFichas && !cargandoFichas && t('app.especies.contador', { count: resultado.length })}</p>
         <div className="flex items-center gap-2">
           <Boton variante="secundario" icono={SlidersHorizontal} className="h-10 px-3 text-sm" onClick={() => setMostrarFiltros(true)}>{t('app.especies.filtros')}{contarFiltros(filtros) > 0 && <span className="rounded-full bg-bosque-700 px-2 text-white">{contarFiltros(filtros)}</span>}</Boton>
-          <div role="group" aria-label={t('app.especies.vistaGrupo')} className="flex rounded-full bg-white p-1">{([['tarjetas', LayoutGrid, 'verTarjetas'], ['lista', List, 'verLista']] as const).map(([valor, Icono, clave]) => <button type="button" key={valor} onClick={() => setVista(valor)} aria-pressed={vista === valor} aria-label={t(`app.especies.${clave}`)} className={`flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-bosque-700 ${vista === valor ? 'bg-bosque-700 text-white' : 'text-tinta-suave'}`}><Icono size={19} aria-hidden="true" /></button>)}</div>
+          <div role="group" aria-label={t('app.especies.vistaGrupo')} className="flex rounded-full bg-white p-1">{([['tarjetas', LayoutGrid, 'verTarjetas'], ['lista', List, 'verLista']] as const).map(([valor, Icono, clave]) => <button type="button" key={valor} onClick={() => setVista(valor)} aria-pressed={vista === valor} aria-label={t(`app.especies.${clave}`)} className={`mov-enlace flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-bosque-700 ${vista === valor ? 'bg-bosque-700 text-white' : 'text-tinta-suave'}`}><Icono size={19} aria-hidden="true" /></button>)}</div>
         </div>
       </div>
       {cargandoFichas && <p role="status" className="mb-4 rounded-3xl bg-white p-5 text-tinta-suave">{t('app.general.cargando')}</p>}

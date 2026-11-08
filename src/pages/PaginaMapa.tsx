@@ -236,11 +236,11 @@ export default function PaginaMapa() {
         />
       </div>
 
-      <div className="pointer-events-none absolute inset-x-4 top-[calc(16px+env(safe-area-inset-top))] z-[600] space-y-3">
+      <div className="mov-panel pointer-events-none absolute inset-x-4 top-[calc(16px+env(safe-area-inset-top))] z-[600] space-y-3">
         {quiereGuiar ? (
           <CapsulaVidrio className="pointer-events-auto flex min-h-14 items-center justify-between gap-3 px-5 py-3">
             <p className="min-w-0 truncate font-bold">{t('app.irAEspecie.rumbo', { nombre })}</p>
-            <button type="button" className="min-h-11 shrink-0 rounded-full px-2 underline focus-visible:outline focus-visible:outline-2" onClick={detener}>{t('app.irAEspecie.terminar')}</button>
+            <button type="button" className="mov-enlace min-h-11 shrink-0 rounded-full px-2 underline focus-visible:outline focus-visible:outline-2" onClick={detener}>{t('app.irAEspecie.terminar')}</button>
           </CapsulaVidrio>
         ) : (
           <>
@@ -254,12 +254,12 @@ export default function PaginaMapa() {
                   onFocus={() => setBuscando(true)} onChange={(event) => { setConsulta(event.target.value); setBuscando(true); }}
                   onKeyDown={(event) => { if (event.key === 'Escape') setBuscando(false); }}
                 />
-                {(especieId || consulta || buscando) && <button type="button" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-bosque-700" aria-label={t(especieId ? 'app.irAEspecie.quitar' : 'app.mapa.limpiarBusqueda')} onClick={() => { actualizarConsulta(''); setConsulta(''); setBuscando(false); }}><X aria-hidden="true" size={20} /></button>}
+                {(especieId || consulta || buscando) && <button type="button" className="mov-enlace flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-bosque-700" aria-label={t(especieId ? 'app.irAEspecie.quitar' : 'app.mapa.limpiarBusqueda')} onClick={() => { actualizarConsulta(''); setConsulta(''); setBuscando(false); }}><X aria-hidden="true" size={20} /></button>}
               </div>
               {buscando && (
                 <div className="absolute inset-x-0 top-16 max-h-[45vh] overflow-y-auto rounded-3xl bg-white p-2 shadow-flotante" aria-label={t('app.mapa.resultados')}>
-                  {resultados.map((ficha) => <button type="button" key={ficha._id} className="flex min-h-14 w-full items-center gap-3 rounded-2xl px-3 py-2 text-left hover:bg-musgo focus-visible:ring-2 focus-visible:ring-bosque-700" onClick={() => elegirEspecie(ficha)}><PinHito tipo="arbol" ancho={21} /><span><span className="block font-bold">{nombreFicha(ficha)}</span><i className="block text-sm text-tinta-suave">{ficha.binomialName}</i></span></button>)}
-                  {lugares.map(({ info, tipo, tipoFicha }) => <button type="button" key={info._id} className="flex min-h-14 w-full items-center gap-3 rounded-2xl px-3 text-left hover:bg-musgo" onClick={() => abrirHito(info, tipoFicha)}><PinHito tipo={tipo} ancho={21} />{info.name}</button>)}
+                  {resultados.map((ficha) => <button type="button" key={ficha._id} className="mov-enlace flex min-h-14 w-full items-center gap-3 rounded-2xl px-3 py-2 text-left hover:bg-musgo focus-visible:ring-2 focus-visible:ring-bosque-700" onClick={() => elegirEspecie(ficha)}><PinHito tipo="arbol" ancho={21} /><span><span className="block font-bold">{nombreFicha(ficha)}</span><i className="block text-sm text-tinta-suave">{ficha.binomialName}</i></span></button>)}
+                  {lugares.map(({ info, tipo, tipoFicha }) => <button type="button" key={info._id} className="mov-enlace flex min-h-14 w-full items-center gap-3 rounded-2xl px-3 text-left hover:bg-musgo" onClick={() => abrirHito(info, tipoFicha)}><PinHito tipo={tipo} ancho={21} />{info.name}</button>)}
                   {!resultados.length && !lugares.length && !errorCatalogos && !cargandoCatalogos && <p className="p-4 text-sm">{t('app.mapa.sinResultados')}</p>}
                 </div>
               )}
@@ -267,29 +267,29 @@ export default function PaginaMapa() {
             <div className="pointer-events-auto flex gap-2 overflow-x-auto pb-1" role="group" aria-label={t('app.mapa.filtrosGrupo')}>
               {TIPOS.map(([tipo, clave]) => <Chip key={tipo} activo={filtros[tipo]} onCambio={(activo: boolean) => setFiltros((actual) => ({ ...actual, [tipo]: activo }))}><PinHito tipo={tipo} ancho={17} className={filtros[tipo] ? '' : 'grayscale opacity-50'} />{t(`app.mapa.tipos.${clave}`)}</Chip>)}
             </div>
-            {modo === 'cerca' && <CapsulaVidrio className="pointer-events-auto flex items-center justify-between gap-3 px-5 py-1"><span className="flex items-center gap-2 font-bold"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-green-400 motion-safe:animate-pulse" />{t('app.cerca.activo')}</span><button type="button" className="min-h-11 rounded-full px-2 underline" onClick={detener}>{t('app.cerca.detener')}</button></CapsulaVidrio>}
+            {modo === 'cerca' && <CapsulaVidrio className="pointer-events-auto flex items-center justify-between gap-3 px-5 py-1"><span className="flex items-center gap-2 font-bold"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-green-400 motion-safe:animate-pulse" />{t('app.cerca.activo')}</span><button type="button" className="mov-enlace min-h-11 rounded-full px-2 underline" onClick={detener}>{t('app.cerca.detener')}</button></CapsulaVidrio>}
           </>
         )}
         {cargandoCatalogos && <p role="status" className="rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave">{t('app.general.cargando')}</p>}
-        {errorCatalogos && <div role="alert" className="pointer-events-auto rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave"><p className="text-copihue">{t('app.general.errorCarga')}</p><button type="button" className="mt-1 min-h-11 rounded-full font-bold text-bosque-700 underline focus-visible:outline focus-visible:outline-2" onClick={() => { if (errorFichas) void reintentarFichas(); if (errorArboles) void reintentarArboles(); }}>{t('app.general.reintentar')}</button></div>}
+        {errorCatalogos && <div role="alert" className="pointer-events-auto rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave"><p className="text-copihue">{t('app.general.errorCarga')}</p><button type="button" className="mov-enlace mt-1 min-h-11 rounded-full font-bold text-bosque-700 underline focus-visible:outline focus-visible:outline-2" onClick={() => { if (errorFichas) void reintentarFichas(); if (errorArboles) void reintentarArboles(); }}>{t('app.general.reintentar')}</button></div>}
         {SIN_TESELAS && <p className="mx-auto max-w-sm rounded-2xl bg-white/95 px-4 py-2 text-center text-xs shadow-suave">{t('app.mapa.sinTeselas')}</p>}
         {(mensajeGps || errorFicha || cargandoFicha) && <p role={errorFicha ? 'alert' : 'status'} className="rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave">{errorFicha ? t('app.general.errorCarga') : cargandoFicha ? t('app.general.cargando') : mensajeGps}</p>}
       </div>
 
       {!quiereGuiar && modo !== 'cerca' && !especieId && (
-        <div className="pointer-events-none absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-[600] flex items-center justify-between gap-3">
+        <div className="mov-panel pointer-events-none absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-[600] flex items-center justify-between gap-3">
           <Boton icono={Radio} className="pointer-events-auto" onClick={() => iniciarUbicacion('cerca')}>{t('app.mapa.cercaDeMi')}</Boton>
           <Boton variante="secundario" soloIcono icono={LocateFixed} className="pointer-events-auto bg-white" aria-label={t('app.mapa.miUbicacion')} onClick={() => iniciarUbicacion('ubicacion')} />
         </div>
       )}
 
       {modo === 'cerca' && !quiereGuiar && (
-        <section className="absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-[600] max-h-[36vh] overflow-y-auto rounded-3xl bg-white px-5 py-4 shadow-flotante" aria-labelledby="especies-cercanas">
+        <section className="mov-panel absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-[600] max-h-[36vh] overflow-y-auto rounded-3xl bg-white px-5 py-4 shadow-flotante" aria-labelledby="especies-cercanas">
           <div className="flex items-center justify-between gap-2"><h1 id="especies-cercanas" className="font-display text-2xl font-bold [font-stretch:75%]" aria-live="polite">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : 'app.cerca.especies', { count: cercanos.especies.length })}</h1><Boton variante="secundario" soloIcono icono={LocateFixed} aria-label={t('app.mapa.centrar')} onClick={() => setSolicitudCentro((actual) => actual + 1)} /></div>
           <p className="mt-1 text-xs text-tinta-suave">{t('app.cerca.actualiza')}</p>
           {cercanos.especies.map(({ fichaId, arbol, distancia: metros }: { fichaId: string; arbol: ArbolMapa; distancia: number }) => {
             const ficha = porFicha.get(fichaId);
-            return <button key={fichaId} type="button" className="flex min-h-16 w-full items-center gap-3 border-b border-borde py-2 text-left focus-visible:ring-2 focus-visible:ring-bosque-700" onClick={() => { void abrirArbol(arbol); }}><PinHito tipo="arbol" ancho={23} /><span className="min-w-0 flex-1"><span className="block font-bold">{nombreFicha(ficha)}</span><i className="block truncate text-sm text-tinta-suave">{ficha?.binomialName}</i></span><span className="shrink-0 text-sm">{t('app.cerca.metros', { metros: Math.round(metros) })}</span></button>;
+            return <button key={fichaId} type="button" className="mov-enlace flex min-h-16 w-full items-center gap-3 border-b border-borde py-2 text-left focus-visible:ring-2 focus-visible:ring-bosque-700" onClick={() => { void abrirArbol(arbol); }}><PinHito tipo="arbol" ancho={23} /><span className="min-w-0 flex-1"><span className="block font-bold">{nombreFicha(ficha)}</span><i className="block truncate text-sm text-tinta-suave">{ficha?.binomialName}</i></span><span className="shrink-0 text-sm">{t('app.cerca.metros', { metros: Math.round(metros) })}</span></button>;
           })}
           {!cercanos.especies.length && estado === 'activo' && !errorCatalogos && !cargandoCatalogos && <p className="py-3 text-sm">{t('app.cerca.vacio', { radio: CONFIG_GEO.radioEntradaM })}</p>}
           <p className="mt-3 text-xs leading-relaxed text-tinta-suave">{t('app.cerca.aviso')}</p>
@@ -297,7 +297,7 @@ export default function PaginaMapa() {
       )}
 
       {especieId && !quiereGuiar && (
-        <section className="absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-[600] rounded-3xl bg-white p-5 shadow-flotante">
+        <section className="mov-panel absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-[600] rounded-3xl bg-white p-5 shadow-flotante">
           <h1 className="font-display text-3xl font-bold [font-stretch:75%]">{nombre}</h1>
           <i className="text-sm text-tinta-suave">{fichaElegida?.binomialName}</i>
           <p className="mt-2 text-sm">{errorCatalogos ? t('app.general.errorCarga') : cargandoCatalogos ? t('app.general.cargando') : !tieneArboles ? t('app.irAEspecie.sinArboles') : cercanoElegido ? t('app.irAEspecie.masCercano', { metros: Math.round(cercanoElegido.distancia) }) : t('app.irAEspecie.ubicacionNecesaria')}</p>
@@ -306,7 +306,7 @@ export default function PaginaMapa() {
       )}
 
       {quiereGuiar && (
-        <section className="absolute inset-x-4 bottom-[calc(24px+env(safe-area-inset-bottom))] z-[600] rounded-3xl bg-white p-5 shadow-flotante">
+        <section className="mov-panel absolute inset-x-4 bottom-[calc(24px+env(safe-area-inset-bottom))] z-[600] rounded-3xl bg-white p-5 shadow-flotante">
           {destino && distancia !== null ? (
             <>
               <p className="text-sm text-tinta-suave">{t('app.irAEspecie.faltan')}</p>

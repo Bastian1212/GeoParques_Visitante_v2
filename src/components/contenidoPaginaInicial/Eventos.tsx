@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useEventos from '../../hooks/eventos/useEventos';
 import { fechaEvento } from './contenidoInicio';
+import Revelar from '../movimiento/Revelar';
 
 interface EventoInicio {
   _id: string;
@@ -18,7 +19,7 @@ export default function Eventos() {
   const idioma = i18n.resolvedLanguage === 'en' ? 'en' : 'es';
 
   return (
-    <section aria-labelledby="eventos-inicio">
+    <Revelar as="section" aria-labelledby="eventos-inicio">
       <h2 id="eventos-inicio" className="font-display text-[32px] font-bold leading-tight [font-stretch:75%]">{t('app.inicio.eventosTitulo')}</h2>
       {eventos.length === 0 && <p className="mt-4 text-tinta-suave">{t('app.inicio.sinEventos')}</p>}
       <div className="mt-4 divide-y divide-borde">
@@ -32,7 +33,7 @@ export default function Eventos() {
           );
         })}
       </div>
-      {!mostrarTodos && eventos.length > 3 && <button type="button" onClick={() => setMostrarTodos(true)} className="min-h-11 font-bold text-bosque-700 underline underline-offset-4">{t('app.inicio.verTodos')}</button>}
-    </section>
+      {!mostrarTodos && eventos.length > 3 && <button type="button" onClick={() => setMostrarTodos(true)} className="mov-enlace min-h-11 font-bold text-bosque-700 underline underline-offset-4">{t('app.inicio.verTodos')}</button>}
+    </Revelar>
   );
 }

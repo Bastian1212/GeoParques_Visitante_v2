@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
-import { Boton, ExternalLink, Flag, MapPin } from '../ui';
+import { Boton, ExternalLink, Flag, MapPin, ChevronDown } from '../ui';
 import { enlaceSeguro, idEspecieValido, listaTextos, nombreEspecie, type SpeciesCard } from '../../helpers/especies/filtros';
 export default function PopupTreeCard({ info, closePopup }: { info: SpeciesCard; closePopup?: () => void }) {
   const { t } = useTranslation();
@@ -33,8 +33,8 @@ export default function PopupTreeCard({ info, closePopup }: { info: SpeciesCard;
       </div>
       {nombres.length > 0 && <p className="mt-5 text-tinta-suave">{t('app.ficha.tambienConocida', { nombres: nombres.join(', ') })}</p>}
       <dl className="my-6 grid grid-cols-2 gap-3">{datos.map(([etiqueta, valor]) => <div key={etiqueta} className="rounded-2xl bg-liquen p-4"><dt className="text-sm text-tinta-suave">{etiqueta}</dt><dd className="mt-1 break-words font-bold">{valor || '—'}</dd></div>)}</dl>
-      <details className="border-y border-borde py-4"><summary className="cursor-pointer font-bold">{t('app.ficha.taxonomia')}</summary><dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">{rangos.filter(([campo]) => taxonomia[campo]).map(([campo, etiqueta]) => <div key={campo}><dt className="text-tinta-suave">{t(`app.ficha.rangos.${etiqueta}`)}</dt><dd className={['genus', 'species'].includes(campo) ? 'italic' : ''}>{taxonomia[campo]}</dd></div>)}</dl></details>
-      <div className="my-5 space-y-3">{listaTextos(info.annexes).map(enlaceSeguro).filter(enlace => enlace !== null).map(enlace => <a key={enlace.href} href={enlace.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 break-all text-bosque-700 underline underline-offset-4">{t('app.ficha.paraSaberMas', { sitio: enlace.dominio })}<ExternalLink size={16} aria-hidden="true" className="shrink-0" /></a>)}</div>
+      <details className="group border-y border-borde py-4"><summary className="mov-enlace flex cursor-pointer list-none items-center justify-between gap-3 font-bold [&::-webkit-details-marker]:hidden">{t('app.ficha.taxonomia')}<ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" /></summary><dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">{rangos.filter(([campo]) => taxonomia[campo]).map(([campo, etiqueta]) => <div key={campo}><dt className="text-tinta-suave">{t(`app.ficha.rangos.${etiqueta}`)}</dt><dd className={['genus', 'species'].includes(campo) ? 'italic' : ''}>{taxonomia[campo]}</dd></div>)}</dl></details>
+      <div className="my-5 space-y-3">{listaTextos(info.annexes).map(enlaceSeguro).filter(enlace => enlace !== null).map(enlace => <a key={enlace.href} href={enlace.href} target="_blank" rel="noopener noreferrer" className="mov-enlace flex items-center gap-2 break-all text-bosque-700 underline underline-offset-4">{t('app.ficha.paraSaberMas', { sitio: enlace.dominio })}<ExternalLink size={16} aria-hidden="true" className="shrink-0" /></a>)}</div>
       <div className="sticky bottom-0 flex gap-3 bg-white py-4">
         {idEspecieValido(info._id) && <Boton as={Link} to={`/mapa?especie=${info._id}`} icono={MapPin} className="flex-1" onClick={closePopup}>{t('app.ficha.verEnMapa')}</Boton>}
         <Boton variante="peligro-suave" soloIcono icono={Flag} aria-label={t('app.ficha.reportar')} onClick={reportar} />

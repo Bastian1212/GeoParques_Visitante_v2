@@ -18,7 +18,7 @@ export default function FiltrosEspecies({ filtros, opciones, onAplicar, onCerrar
       </Chip>)}</div>
     </fieldset>)}
     <label className="mt-6 block font-bold" htmlFor="sector-especies">{t('app.filtros.sector')}</label>
-    <select id="sector-especies" value={borrador.sector} onChange={evento => setBorrador(actual => ({ ...actual, sector: evento.target.value }))} className="mt-3 h-12 w-full rounded-2xl border border-borde bg-liquen px-4">
+    <select id="sector-especies" value={borrador.sector} onChange={evento => setBorrador(actual => ({ ...actual, sector: evento.target.value }))} className="mov-feedback mt-3 h-12 w-full rounded-2xl border border-borde bg-liquen px-4">
       <option value="">{t('app.filtros.todosSectores')}</option>
       {opciones.sector.map(sector => <option key={sector}>{sector}</option>)}
     </select>

@@ -13,7 +13,7 @@ const PaginaLogin = () => {
 
 <section className="relative flex flex-wrap lg:h-screen lg:items-center bg-white">
   <div className="w-full px-4 py-12 sm:px-6 sm:py-16 lg:w-1/2 lg:px-8 lg:py-24">
-    <div className="mx-auto max-w-lg text-center">
+    <div className="mov-panel mx-auto max-w-lg text-center">
       <h1 className="text-2xl font-bold sm:text-3xl">¡Inicia sesión en GeoParques!</h1>
 
       <p className="mt-4 text-gray-500">
@@ -22,14 +22,14 @@ const PaginaLogin = () => {
       </p>
     </div>
 
-    <form onSubmit={evento => evento.preventDefault()} className="mx-auto mb-0 mt-8 max-w-md space-y-4">
+    <form onSubmit={evento => evento.preventDefault()} className="mov-panel mx-auto mb-0 mt-8 max-w-md space-y-4">
       <div>
         <label htmlFor="email" className="sr-only">Email</label>
 
         <div className="relative">
           <input
             type="email"
-            className="w-full rounded-lg border-gray-200 p-4 pe-12 text-sm shadow-sm"
+            className="mov-feedback w-full rounded-lg border-gray-200 p-4 pe-12 text-sm shadow-sm"
             placeholder="Enter email"
           />
 
@@ -58,7 +58,7 @@ const PaginaLogin = () => {
         <div className="relative">
           <input
             type="password"
-            className="w-full rounded-lg border-gray-200 p-4 pe-12 text-sm shadow-sm"
+            className="mov-feedback w-full rounded-lg border-gray-200 p-4 pe-12 text-sm shadow-sm"
             placeholder="Enter password"
           />
 
@@ -91,12 +91,12 @@ const PaginaLogin = () => {
         <p className="text-sm text-gray-500 ">
         ¿No tienes cuenta?     
           
-          <Link to="/registro" className="text-green-500 inline-flex items-center mt-5"> Regístrate</Link>
+          <Link to="/registro" className="mov-enlace text-green-500 inline-flex items-center mt-5"> Regístrate</Link>
         </p>
 
         <button
           type="submit"
-          className="inline-block shrink-0 rounded-md border border-green-500 bg-green-500 px-12 py-3 text-sm font-medium text-white transition hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-green-500"
+          className="mov-enlace inline-block shrink-0 rounded-md border border-green-500 bg-green-500 px-12 py-3 text-sm font-medium text-white transition hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-green-500"
         >
             Iniciar sesión
         </button>
