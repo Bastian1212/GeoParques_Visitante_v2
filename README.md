@@ -3,7 +3,7 @@
 Rediseño de la PWA del visitante del Jardín Botánico UACh, implementado con varios agentes
 en cuatro worktrees independientes y revisado por agentes de seguridad y código.
 El repositorio original `FrontEnd_G02` permanece intacto; esta copia conserva su historial
-con cinco commits locales, sin remotos ni push.
+con commits locales, sin remotos ni push.
 
 ## Implementación
 
@@ -17,6 +17,7 @@ React 18, Tailwind 3, Leaflet e i18next conservan los contratos de las APIs exis
 - Escáner único con validación estricta del QR, estados de cámara y liberación al salir.
 - Carga, error y reintento de catálogos; reportes con bloqueo compartido y conservación en error.
 - Recursos locales, carga de pantallas por demanda y precache de la PWA generado por Vite.
+- Portada, entradas de página, secciones al hacer scroll y controles animados con soporte de movimiento reducido.
 
 La ruta impresa `/mapa/ficha-arbol/:id` se conserva. `/pruebaqr` redirige a `/qr`.
 Las APIs y los datos de ubicación del backend no se migraron ni se modificaron.
@@ -68,6 +69,7 @@ para uso sin conexión; no se promete catálogo o mapa completos offline.
 ## Entrega y contexto
 
 - [Estado final, verificaciones y commits locales](docs/entrega-rediseno-typescript.md).
+- [Animaciones: guía utilizada, tiempos y verificación](docs/movimiento.md).
 - [Pruebas pendientes en teléfono real](docs/pruebas-telefono.md).
 - [API de prueba](dev/mock-api/README.md).
 - [ADR del rediseño](docs/adr/0001-rediseno-app-visitante.md).

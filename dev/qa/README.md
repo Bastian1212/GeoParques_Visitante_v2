@@ -1,7 +1,8 @@
 # Regresión de navegador local
 
 La suite conserva las comprobaciones ejecutadas durante el rediseño: 16 flujos móviles,
-10 regresiones de carga/reportes/GPS y 9 comprobaciones de encuesta, escritorio y PWA.
+10 regresiones de carga/reportes/GPS, 9 comprobaciones de encuesta, escritorio y PWA,
+y una suite de movimiento en las nueve rutas principales.
 Usa datos ficticios, simula GPS/cámara y bloquea solicitudes fuera de localhost.
 No reemplaza las pruebas físicas descritas en `docs/pruebas-telefono.md`.
 
@@ -25,9 +26,13 @@ npx tsc --project tsconfig.qa.json
 npm run test:browser
 ```
 
-El runner ejecuta `smoke.ts`, `regresiones.ts` y `pwa.ts` secuencialmente. La última suite
-necesita el build compilado con su service worker; no usar `npm run dev` para esta prueba.
+El runner ejecuta `smoke.ts`, `regresiones.ts`, `pwa.ts` y `movimiento.ts` secuencialmente.
+La suite PWA necesita el build compilado con su service worker; no usar `npm run dev` para esta prueba.
 Las capturas se guardan en `.qa-results/screens/`. Cada suite cierra el navegador aunque falle.
+
+Movimiento comprueba entradas reales, enlaces durante la animación, mapa fijo y GPS al cambiar
+la consulta, revelado único al hacer scroll, visibilidad de las nueve rutas, paneles y foco,
+y movimiento reducido tanto inicial como activado durante una animación.
 
 `GEO_QA_URL` permite cambiar el origen de preview, únicamente a HTTP(S) de `localhost`,
 `127.0.0.1` o `[::1]`, sin ruta ni credenciales. El mock debe seguir disponible con sus
