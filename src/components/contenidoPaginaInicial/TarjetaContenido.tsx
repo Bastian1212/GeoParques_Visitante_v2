@@ -19,7 +19,7 @@ export default function TarjetaContenido({ tipo }: { tipo: 'A' | 'B' }) {
         {imagen && <img src={imagen} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" onError={(evento) => { evento.currentTarget.hidden = true; }} />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-display text-2xl font-bold leading-tight [font-stretch:75%]">{contenido.titulo}</span>
+        <span className="block font-display text-2xl font-bold leading-tight font-stretch-75%">{contenido.titulo}</span>
         <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-tinta-suave">{contenido.contenido}</span>
         {contenido.botonLeerMas && <span className="mt-1 block text-sm font-bold text-bosque-700">{contenido.botonLeerMas}</span>}
       </span>
@@ -27,6 +27,6 @@ export default function TarjetaContenido({ tipo }: { tipo: 'A' | 'B' }) {
     </>
   );
   return idValido ? (
-    <Link to={`/geo-blog/${contenido._id}`} className="mov-tarjeta flex items-center gap-4 rounded-2xl py-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-bosque-700">{cuerpo}</Link>
+    <Link to={`/geo-blog/${contenido._id}`} className="mov-tarjeta flex items-center gap-4 rounded-2xl py-5 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-bosque-700">{cuerpo}</Link>
   ) : <article className="flex items-center gap-4 py-5">{cuerpo}</article>;
 }

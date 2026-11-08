@@ -24,7 +24,7 @@ export default function PaginaSugerencias() {
     finally { bloqueo.current = false; setEnviando(false); }
   }
   return <section className="min-h-screen bg-liquen px-5 pb-32 pt-10 text-tinta"><div className="mov-panel mx-auto max-w-xl rounded-3xl bg-white p-6 shadow-suave">
-    <h1 className="font-display text-4xl font-bold [font-stretch:75%]">{t('sugerencia.texto.textoH2')}</h1><p className="my-5 text-tinta-suave">{t('sugerencia.texto.textoP')}</p>
+    <h1 className="font-display text-4xl font-bold font-stretch-75%">{t('sugerencia.texto.textoH2')}</h1><p className="my-5 text-tinta-suave">{t('sugerencia.texto.textoP')}</p>
     <form onSubmit={enviar}>
       <fieldset disabled={enviando} className="space-y-6">
         <label className="block"><span className="mb-2 block font-bold">{t('sugerencia.textoInput.textoCorreo')}</span><input type="email" required maxLength={254} autoComplete="email" value={correoPersona} onChange={evento => setCorreoPersona(evento.target.value)} className="mov-feedback h-12 w-full rounded-2xl border border-borde bg-liquen px-4 focus:outline-bosque-700" /></label>

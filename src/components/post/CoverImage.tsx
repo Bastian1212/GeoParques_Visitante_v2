@@ -6,7 +6,7 @@ const CoverImage = ({ title, src, slug }: { title: string; src?: string; slug?: 
         <img
           src={src}
           alt={`Cover Image for ${title}`}
-          className={`shadow-sm w-full rounded-md ${slug ? 'hover:shadow-lg transition-shadow duration-200' : ''}`}
+          className={`shadow-xs w-full rounded-md ${slug ? 'hover:shadow-lg transition-shadow duration-200' : ''}`}
           width={1300}
           height={630}
         />

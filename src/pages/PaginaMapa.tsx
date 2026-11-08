@@ -236,11 +236,11 @@ export default function PaginaMapa() {
         />
       </div>
 
-      <div className="mov-panel pointer-events-none absolute inset-x-4 top-[calc(16px+env(safe-area-inset-top))] z-[600] space-y-3">
+      <div className="mov-panel pointer-events-none absolute inset-x-4 top-[calc(16px+env(safe-area-inset-top))] z-600 space-y-3">
         {quiereGuiar ? (
           <CapsulaVidrio className="pointer-events-auto flex min-h-14 items-center justify-between gap-3 px-5 py-3">
             <p className="min-w-0 truncate font-bold">{t('app.irAEspecie.rumbo', { nombre })}</p>
-            <button type="button" className="mov-enlace min-h-11 shrink-0 rounded-full px-2 underline focus-visible:outline focus-visible:outline-2" onClick={detener}>{t('app.irAEspecie.terminar')}</button>
+            <button type="button" className="mov-enlace min-h-11 shrink-0 rounded-full px-2 underline focus-visible:outline-solid focus-visible:outline-2" onClick={detener}>{t('app.irAEspecie.terminar')}</button>
           </CapsulaVidrio>
         ) : (
           <>
@@ -250,7 +250,7 @@ export default function PaginaMapa() {
                 <input
                   type="search" value={buscando ? consulta : nombre || consulta}
                   aria-label={t('app.mapa.buscarEtiqueta')} placeholder={t('app.mapa.buscarPlaceholder')}
-                  className="min-w-0 flex-1 bg-transparent py-3 outline-none focus-visible:ring-2 focus-visible:ring-bosque-700"
+                  className="min-w-0 flex-1 bg-transparent py-3 outline-hidden focus-visible:ring-2 focus-visible:ring-bosque-700"
                   onFocus={() => setBuscando(true)} onChange={(event) => { setConsulta(event.target.value); setBuscando(true); }}
                   onKeyDown={(event) => { if (event.key === 'Escape') setBuscando(false); }}
                 />
@@ -271,21 +271,21 @@ export default function PaginaMapa() {
           </>
         )}
         {cargandoCatalogos && <p role="status" className="rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave">{t('app.general.cargando')}</p>}
-        {errorCatalogos && <div role="alert" className="pointer-events-auto rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave"><p className="text-copihue">{t('app.general.errorCarga')}</p><button type="button" className="mov-enlace mt-1 min-h-11 rounded-full font-bold text-bosque-700 underline focus-visible:outline focus-visible:outline-2" onClick={() => { if (errorFichas) void reintentarFichas(); if (errorArboles) void reintentarArboles(); }}>{t('app.general.reintentar')}</button></div>}
+        {errorCatalogos && <div role="alert" className="pointer-events-auto rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave"><p className="text-copihue">{t('app.general.errorCarga')}</p><button type="button" className="mov-enlace mt-1 min-h-11 rounded-full font-bold text-bosque-700 underline focus-visible:outline-solid focus-visible:outline-2" onClick={() => { if (errorFichas) void reintentarFichas(); if (errorArboles) void reintentarArboles(); }}>{t('app.general.reintentar')}</button></div>}
         {SIN_TESELAS && <p className="mx-auto max-w-sm rounded-2xl bg-white/95 px-4 py-2 text-center text-xs shadow-suave">{t('app.mapa.sinTeselas')}</p>}
         {(mensajeGps || errorFicha || cargandoFicha) && <p role={errorFicha ? 'alert' : 'status'} className="rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave">{errorFicha ? t('app.general.errorCarga') : cargandoFicha ? t('app.general.cargando') : mensajeGps}</p>}
       </div>
 
       {!quiereGuiar && modo !== 'cerca' && !especieId && (
-        <div className="mov-panel pointer-events-none absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-[600] flex items-center justify-between gap-3">
+        <div className="mov-panel pointer-events-none absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-600 flex items-center justify-between gap-3">
           <Boton icono={Radio} className="pointer-events-auto" onClick={() => iniciarUbicacion('cerca')}>{t('app.mapa.cercaDeMi')}</Boton>
           <Boton variante="secundario" soloIcono icono={LocateFixed} className="pointer-events-auto bg-white" aria-label={t('app.mapa.miUbicacion')} onClick={() => iniciarUbicacion('ubicacion')} />
         </div>
       )}
 
       {modo === 'cerca' && !quiereGuiar && (
-        <section className="mov-panel absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-[600] max-h-[36vh] overflow-y-auto rounded-3xl bg-white px-5 py-4 shadow-flotante" aria-labelledby="especies-cercanas">
-          <div className="flex items-center justify-between gap-2"><h1 id="especies-cercanas" className="font-display text-2xl font-bold [font-stretch:75%]" aria-live="polite">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : 'app.cerca.especies', { count: cercanos.especies.length })}</h1><Boton variante="secundario" soloIcono icono={LocateFixed} aria-label={t('app.mapa.centrar')} onClick={() => setSolicitudCentro((actual) => actual + 1)} /></div>
+        <section className="mov-panel absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-600 max-h-[36vh] overflow-y-auto rounded-3xl bg-white px-5 py-4 shadow-flotante" aria-labelledby="especies-cercanas">
+          <div className="flex items-center justify-between gap-2"><h1 id="especies-cercanas" className="font-display text-2xl font-bold font-stretch-75%" aria-live="polite">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : 'app.cerca.especies', { count: cercanos.especies.length })}</h1><Boton variante="secundario" soloIcono icono={LocateFixed} aria-label={t('app.mapa.centrar')} onClick={() => setSolicitudCentro((actual) => actual + 1)} /></div>
           <p className="mt-1 text-xs text-tinta-suave">{t('app.cerca.actualiza')}</p>
           {cercanos.especies.map(({ fichaId, arbol, distancia: metros }: { fichaId: string; arbol: ArbolMapa; distancia: number }) => {
             const ficha = porFicha.get(fichaId);
@@ -297,8 +297,8 @@ export default function PaginaMapa() {
       )}
 
       {especieId && !quiereGuiar && (
-        <section className="mov-panel absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-[600] rounded-3xl bg-white p-5 shadow-flotante">
-          <h1 className="font-display text-3xl font-bold [font-stretch:75%]">{nombre}</h1>
+        <section className="mov-panel absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-600 rounded-3xl bg-white p-5 shadow-flotante">
+          <h1 className="font-display text-3xl font-bold font-stretch-75%">{nombre}</h1>
           <i className="text-sm text-tinta-suave">{fichaElegida?.binomialName}</i>
           <p className="mt-2 text-sm">{errorCatalogos ? t('app.general.errorCarga') : cargandoCatalogos ? t('app.general.cargando') : !tieneArboles ? t('app.irAEspecie.sinArboles') : cercanoElegido ? t('app.irAEspecie.masCercano', { metros: Math.round(cercanoElegido.distancia) }) : t('app.irAEspecie.ubicacionNecesaria')}</p>
           <div className="mt-4 flex flex-wrap gap-2"><Boton variante="secundario" disabled={!fichaElegida} onClick={abrirFichaElegida}>{t('app.irAEspecie.verFicha')}</Boton><Boton icono={ArrowUpRight} disabled={!tieneArboles} onClick={() => iniciarUbicacion('guiar')}>{t('app.irAEspecie.ir')}</Boton>{tieneArboles && <Boton variante="secundario" soloIcono icono={LocateFixed} aria-label={t('app.mapa.miUbicacion')} onClick={() => iniciarUbicacion('ubicacion')} />}</div>
@@ -306,17 +306,17 @@ export default function PaginaMapa() {
       )}
 
       {quiereGuiar && (
-        <section className="mov-panel absolute inset-x-4 bottom-[calc(24px+env(safe-area-inset-bottom))] z-[600] rounded-3xl bg-white p-5 shadow-flotante">
+        <section className="mov-panel absolute inset-x-4 bottom-[calc(24px+env(safe-area-inset-bottom))] z-600 rounded-3xl bg-white p-5 shadow-flotante">
           {destino && distancia !== null ? (
             <>
               <p className="text-sm text-tinta-suave">{t('app.irAEspecie.faltan')}</p>
-              <p className="font-display text-6xl font-bold leading-tight [font-stretch:75%]">{t('app.irAEspecie.metros', { metros: Math.round(distancia) })}</p>
+              <p className="font-display text-6xl font-bold leading-tight font-stretch-75%">{t('app.irAEspecie.metros', { metros: Math.round(distancia) })}</p>
               <p className="text-sm text-tinta-suave">{t('app.irAEspecie.minutos', { count: minutosCaminando(distancia, CONFIG_GEO.velocidadCaminataMs) })} {t('app.irAEspecie.caminando')}</p>
               <progress className="mt-4 h-2 w-full overflow-hidden rounded-full accent-bosque-700" value={llegado ? 1 : avance} max={1} aria-label={t('app.irAEspecie.avance')} />
               <div className="mt-3 flex items-center gap-3"><ArrowUpRight aria-hidden="true" size={30} className="shrink-0 text-bosque-700" style={{ transform: `rotate(${rumbo - 45}deg)` }} /><p role="status" className="text-sm">{llegado ? t('app.irAEspecie.llegaste', { nombre, radio: CONFIG_GEO.radioLlegadaM }) : t('app.irAEspecie.direccion', { punto: t(`app.irAEspecie.puntos.${puntoCardinal(rumbo)}`) })}</p></div>
             </>
           ) : (
-            <><h1 className="font-display text-3xl font-bold [font-stretch:75%]">{nombre}</h1><p className="mt-2 text-sm">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : tieneArboles ? 'app.irAEspecie.ubicacionNecesaria' : 'app.irAEspecie.sinArboles')}</p><Boton className="mt-4" icono={ArrowUpRight} disabled={!tieneArboles} onClick={() => iniciarUbicacion('guiar')}>{t('app.irAEspecie.iniciar')}</Boton></>
+            <><h1 className="font-display text-3xl font-bold font-stretch-75%">{nombre}</h1><p className="mt-2 text-sm">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : tieneArboles ? 'app.irAEspecie.ubicacionNecesaria' : 'app.irAEspecie.sinArboles')}</p><Boton className="mt-4" icono={ArrowUpRight} disabled={!tieneArboles} onClick={() => iniciarUbicacion('guiar')}>{t('app.irAEspecie.iniciar')}</Boton></>
           )}
           <p className="mt-4 text-xs leading-relaxed text-tinta-suave">{t('app.irAEspecie.lineaRecta')}</p>
         </section>

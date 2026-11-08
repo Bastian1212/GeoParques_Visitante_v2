@@ -40,8 +40,8 @@ export default function ModalReporteVisitante() {
     finally { bloqueo.current = false; setEnviando(false); }
   }
   return <>
-    {enviado && <p role="status" className="mov-feedback fixed inset-x-5 top-5 z-[1300] rounded-2xl bg-bosque-900 p-4 text-center text-white shadow-flotante" onClick={() => setEnviado(false)}>{t('app.reporte.enviado')}</p>}
-    <HojaInferior abierta={reporteProblemaActivate} onCerrar={cerrar} titulo={t('textoReporte.titulos.tituloH3')} etiquetaCerrar={t('textoReporte.botton.cancelar')} className="z-[1250] md:inset-x-auto md:left-1/2 md:w-full md:max-w-xl md:-translate-x-1/2">
+    {enviado && <p role="status" className="mov-feedback fixed inset-x-5 top-5 z-1300 rounded-2xl bg-bosque-900 p-4 text-center text-white shadow-flotante" onClick={() => setEnviado(false)}>{t('app.reporte.enviado')}</p>}
+    <HojaInferior abierta={reporteProblemaActivate} onCerrar={cerrar} titulo={t('textoReporte.titulos.tituloH3')} etiquetaCerrar={t('textoReporte.botton.cancelar')} className="z-1250 md:inset-x-auto md:left-1/2 md:w-full md:max-w-xl md:-translate-x-1/2">
       <p className="mb-5 text-tinta-suave">{t('textoReporte.titulos.tituloH4')}</p>
       <form onSubmit={enviar}>
         <fieldset disabled={enviando || enviandoReporte} className="space-y-4">{OPCIONES.map(([clave, valor]) => <label key={clave} className="flex cursor-pointer items-start gap-3"><input type="checkbox" value={valor} checked={seleccionReporte.includes(valor)} onChange={evento => setSeleccionReporte((actual: string[]) => evento.target.checked ? [...actual, valor] : actual.filter(item => item !== valor))} className="mt-0.5 h-5 w-5 shrink-0 accent-bosque-700" /><span>{t(`textoReporte.tipoReporte.${clave}`)}</span></label>)}

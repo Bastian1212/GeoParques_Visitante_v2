@@ -134,9 +134,9 @@ export default function PaginaQR() {
   const textoEstado = claveEstado[estado];
 
   return (
-    <section className="relative isolate flex min-h-screen min-h-[100svh] flex-col items-center overflow-hidden bg-bosque-900 px-5 pb-[calc(116px+env(safe-area-inset-bottom))] pt-[calc(24px+env(safe-area-inset-top))] text-white" aria-labelledby="titulo-escaner">
+    <section className="relative isolate flex min-h-screen min-h-svh flex-col items-center overflow-hidden bg-bosque-900 px-5 pb-[calc(116px+env(safe-area-inset-bottom))] pt-[calc(24px+env(safe-area-inset-top))] text-white" aria-labelledby="titulo-escaner">
       {camaraMontada && <LectorCamara key={intento} alResultado={alResultado} alError={alError} alEstarLista={alEstarLista} />}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/60 via-transparent to-black/80" />
       <div className="absolute right-5 top-[calc(24px+env(safe-area-inset-top))] z-20">
         {puedeLinterna && estado === 'activa' && <Boton variante="vidrio" soloIcono icono={Flashlight} aria-label={t(linterna ? 'app.escanear.apagarLinterna' : 'app.escanear.linterna')} aria-pressed={linterna} disabled={cambiandoLinterna} onClick={cambiarLinterna} className="vidrio-oscuro" />}
       </div>
@@ -145,7 +145,7 @@ export default function PaginaQR() {
           <span className="absolute left-0 top-0 h-10 w-10 rounded-tl-[28px] border-l-4 border-t-4 border-white" /><span className="absolute right-0 top-0 h-10 w-10 rounded-tr-[28px] border-r-4 border-t-4 border-white" /><span className="absolute bottom-0 left-0 h-10 w-10 rounded-bl-[28px] border-b-4 border-l-4 border-white" /><span className="absolute bottom-0 right-0 h-10 w-10 rounded-br-[28px] border-b-4 border-r-4 border-white" />
           {estado !== 'activa' && <Camera size={48} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white/70" />}
         </div>
-        <h1 id="titulo-escaner" className="mov-panel relative mt-8 max-w-xs text-center font-display text-[42px] font-bold leading-none [font-stretch:75%]">{t('app.escanear.titulo')}</h1>
+        <h1 id="titulo-escaner" className="mov-panel relative mt-8 max-w-xs text-center font-display text-[42px] font-bold leading-none font-stretch-75%">{t('app.escanear.titulo')}</h1>
         <p className="mov-panel relative mt-3 max-w-xs text-center text-sm leading-relaxed text-white/90">{t('app.escanear.texto')}</p>
         <div className="mov-feedback relative mt-4 w-full text-center text-sm leading-relaxed" aria-live="polite" aria-atomic="true">
           {textoEstado && <p role={estado === 'buscando' ? 'status' : 'alert'}>{t(textoEstado)}</p>}
@@ -155,7 +155,7 @@ export default function PaginaQR() {
       </div>
       <CapsulaVidrio className="mov-panel relative z-10 flex w-full max-w-md flex-wrap items-center justify-center gap-2 px-4 py-3">
         <p className="text-sm">{t('app.escanear.sinCamara')}</p>
-        <Boton variante="secundario" onClick={reintentar} disabled={estado === 'buscando'} className="!bg-white !text-bosque-900">{t('app.escanear.permitir')}</Boton>
+        <Boton variante="secundario" onClick={reintentar} disabled={estado === 'buscando'} className="bg-white! text-bosque-900!">{t('app.escanear.permitir')}</Boton>
       </CapsulaVidrio>
     </section>
   );

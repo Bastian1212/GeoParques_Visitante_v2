@@ -1,5 +1,4 @@
 interface Props { textos: Record<'inicio' | 'mapa' | 'especies' | 'qr', string>; etiqueta: string; className?: string }
-/* eslint-disable react/prop-types -- las props se documentan con JSDoc; el proyecto no depende de prop-types. */
 import { NavLink } from 'react-router-dom';
 import CapsulaVidrio from './CapsulaVidrio.tsx';
 import { Home, Leaf, Map as IconoMapa, ScanLine } from './iconos.ts';
@@ -13,7 +12,7 @@ const ITEMS: Array<{ clave: 'inicio' | 'mapa' | 'especies' | 'qr'; ruta: string;
 ];
 
 const CLASE_ITEM = 'mov-control flex h-full w-full items-center justify-center rounded-full transition-colors '
-  + 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white';
+  + 'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white';
 
 /**
  * Barra de navegación principal: cápsula de vidrio flotante sobre el borde inferior.
@@ -37,7 +36,7 @@ export default function BarraNavegacion({ textos, etiqueta, className = '' }: Pr
   return (
     <nav
       aria-label={etiqueta}
-      className={`fixed inset-x-4 bottom-[calc(20px+env(safe-area-inset-bottom))] z-[1100] ${className}`}
+      className={`fixed inset-x-4 bottom-[calc(20px+env(safe-area-inset-bottom))] z-1100 ${className}`}
     >
       <CapsulaVidrio as="ul" className="grid h-[68px] grid-cols-4 gap-1 p-1.5">
         {ITEMS.map(({ clave, ruta, Icono, fin }) => (

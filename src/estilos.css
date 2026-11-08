@@ -1,68 +1,131 @@
 /* Estilos CSS generales */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-/* Las fuentes se importan desde src/main.tsx (paquetes @fontsource); no se cargan de Google Fonts. */
+@theme {
+  --color-bosque-500: #3c7d5c;
+  --color-bosque-700: #245c42;
+  --color-bosque-900: #163a2a;
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  --color-musgo: #e6f0e7;
+  --color-liquen: #f4f6f2;
+
+  --color-tinta: #17221c;
+  --color-tinta-suave: #4b5b52;
+
+  --color-borde: #d7e0d8;
+
+  --color-copihue: #9c1f35;
+  --color-copihue-suave: #fbeaed;
+
+  --color-hito-arbol: #245c42;
+  --color-hito-info: #1f6fa8;
+  --color-hito-totem: #a8640a;
+  --color-hito-mirador: #7b4ba8;
+
+  --color-ubicacion: #1a73e8;
+
+  --color-ambar-suave: #f6ebdd;
+  --color-ambar-texto: #6e4206;
+
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --shadow-vidrio:
+    0 12px 32px rgba(8, 18, 13, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-flotante: 0 10px 30px rgba(22, 58, 42, 0.16);
+  --shadow-suave: 0 4px 20px rgba(22, 58, 42, 0.14);
+
+  --animate-hoja-subir: hoja-subir var(--mov-duracion-hoja)
+    var(--mov-curva-hoja);
+  --animate-velo-aparecer: velo-aparecer var(--mov-duracion-hoja)
+    var(--mov-curva-hoja);
+
+  @keyframes hoja-subir {
+    from {
+      translate: 0 100%;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+  @keyframes velo-aparecer {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
-body {
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Las fuentes se importan desde src/main.tsx (paquetes @fontsource); no se cargan de Google Fonts.
+     El reset de margin/padding/box-sizing, img y ul ya lo trae el preflight de Tailwind. Repetirlo
+     fuera de @layer base anulaba utilidades con :where() como space-y-* (pierden por orden). */
+  body {
     min-height: 100vh;
     width: 100%;
 
     @apply font-sans bg-liquen;
+  }
 }
 
 /* Vidrio de las cápsulas flotantes (CapsulaVidrio). Primero el fondo sólido y, solo si el
    navegador soporta backdrop-filter (con o sin prefijo -webkit-, que Safari < 18 aún necesita),
    el fondo translúcido con desenfoque; así el texto blanco nunca queda sobre un fondo casi
    transparente sin desenfocar. */
-@layer components {
-    .vidrio-oscuro {
-        background-color: rgba(18, 34, 26, 0.94);
-    }
+@utility vidrio-oscuro {
+  background-color: rgba(18, 34, 26, 0.94);
 
-    .vidrio-claro {
-        background-color: rgba(255, 255, 255, 0.96);
-    }
-
-    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-        /* 0.72 y no 0.6: con 0.6 los íconos blancos sobre fondo claro quedaban en 3.9:1;
+  @supports (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    /* 0.72 y no 0.6: con 0.6 los íconos blancos sobre fondo claro quedaban en 3.9:1;
            con 0.72 llegan a 4.5:1 sin perder el efecto de vidrio. */
-        .vidrio-oscuro {
-            background-color: rgba(18, 34, 26, 0.72);
-            -webkit-backdrop-filter: blur(24px) saturate(1.5);
-            backdrop-filter: blur(24px) saturate(1.5);
-        }
+    background-color: rgba(18, 34, 26, 0.72);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    backdrop-filter: blur(24px) saturate(1.5);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgba(18, 34, 26, 0.94);
+  }
+}
 
-        .vidrio-claro {
-            background-color: rgba(255, 255, 255, 0.72);
-            -webkit-backdrop-filter: blur(24px) saturate(1.5);
-            backdrop-filter: blur(24px) saturate(1.5);
-        }
-    }
+@utility vidrio-claro {
+  background-color: rgba(255, 255, 255, 0.96);
 
-    /* Quien pide menos transparencia en el sistema recibe el fondo sólido. */
-    @media (prefers-reduced-transparency: reduce) {
-        .vidrio-oscuro,
-        .vidrio-claro {
-            -webkit-backdrop-filter: none;
-            backdrop-filter: none;
-        }
+  @supports (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    background-color: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    backdrop-filter: blur(24px) saturate(1.5);
+  }
 
-        .vidrio-oscuro {
-            background-color: rgba(18, 34, 26, 0.94);
-        }
-
-        .vidrio-claro {
-            background-color: rgba(255, 255, 255, 0.96);
-        }
-    }
+  /* Quien pide menos transparencia en el sistema recibe el fondo sólido. */
+  @media (prefers-reduced-transparency: reduce) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgba(255, 255, 255, 0.96);
+  }
 }
 
 /* Marcadores de hitos (crearIconoHito): reemplaza a .leaflet-div-icon, que pinta fondo y borde. */
@@ -73,134 +136,6 @@ body {
     & svg {
         display: block;
         filter: drop-shadow(0 2px 3px rgba(8, 18, 13, 0.35));
-    }
-}
-
-img {
-    max-width: 100%;
-}
-
-ul {
-    list-style: none;
-}
-
-/* Estilos para el encabezado */
-.header {
-    width: 100%;
-    z-index: 50;    
-    position: fixed;
-   
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 75px;
-    background-color: #fff;
-
-
-
-
-    &__icon {
-        font-size: 2rem;
-        padding-right: 10px;
-        color: #069a1a;
-    }
-
-    &__logo {
-        width: 200px;
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 10px;
-        padding-left: 10px;
-
-        & img {
-            width: 60px;
-        }
-
-        & h1 {
-            font-size: 1.25rem;
-        }
-    }
-
-    &__nav {
-        position: absolute;
-        bottom: 75px;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        justify-items: stretch;
-        width: 100%;
-        padding: 20px 10px;
-        background-color: #fff;
-
-        & .nav-item {
-            padding: 10px 5px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #205227;
-            border-radius: 10px;
-            text-align: center;
-
-            & i {
-                font-size: 1.25rem;
-            }
-
-            &:hover {
-                background-color: rgb(43, 110, 73);
-                cursor: pointer;
-                color: #fff;
-            }
-        }
-    }
-
-    @media (min-width: 458px) {
-        &__nav {
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        
-
-
-    }
-
-
-    
-
-    @media (min-width: 1024px) {
-        
-        & {
-            top: 0;
-
-            &__icon {
-                display: none;
-            }
-
-            &__nav {
-                clip-path: none !important;
-                max-width: 768px;
-                grid-template-columns: repeat(6, 1fr);
-                position: relative;
-                bottom: 0;
-                justify-content: flex-end;
-                gap: 0;
-
-                & .nav-item {
-                    padding: 0;
-                    border: none;
-                    flex-direction: row;
-                    gap: 5px;
-
-                    &:hover {
-                        background-color: transparent;
-                        color: rgb(43, 110, 73);
-                        cursor: pointer;
-                    }
-                }
-            }
-        }
     }
 }
 

@@ -29,11 +29,11 @@ const PaginaLogin = () => {
         <div className="relative">
           <input
             type="email"
-            className="mov-feedback w-full rounded-lg border-gray-200 p-4 pe-12 text-sm shadow-sm"
+            className="mov-feedback w-full rounded-lg border-gray-200 p-4 pe-12 text-sm shadow-xs"
             placeholder="Enter email"
           />
 
-          <span className="absolute inset-y-0 end-0 grid place-content-center px-4">
+          <span className="absolute inset-y-0 inset-e-0 grid place-content-center px-4">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="h-4 w-4 text-gray-400"
@@ -58,11 +58,11 @@ const PaginaLogin = () => {
         <div className="relative">
           <input
             type="password"
-            className="mov-feedback w-full rounded-lg border-gray-200 p-4 pe-12 text-sm shadow-sm"
+            className="mov-feedback w-full rounded-lg border-gray-200 p-4 pe-12 text-sm shadow-xs"
             placeholder="Enter password"
           />
 
-          <span className="absolute inset-y-0 end-0 grid place-content-center px-4">
+          <span className="absolute inset-y-0 inset-e-0 grid place-content-center px-4">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="h-4 w-4 text-gray-400"
@@ -96,7 +96,7 @@ const PaginaLogin = () => {
 
         <button
           type="submit"
-          className="mov-enlace inline-block shrink-0 rounded-md border border-green-500 bg-green-500 px-12 py-3 text-sm font-medium text-white transition hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-green-500"
+          className="mov-enlace inline-block shrink-0 rounded-md border border-green-500 bg-green-500 px-12 py-3 text-sm font-medium text-white transition hover:bg-transparent hover:text-green-600 focus:outline-hidden focus:ring-3 active:text-green-500"
         >
             Iniciar sesión
         </button>
