@@ -86,6 +86,10 @@ export async function ejecutarPwa(): Promise<void> {
     await p.getByRole('heading', { name: 'Inicio', exact: true }).waitFor();
     assert.ok(await p.locator('img').first().evaluate((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0));
     await p.getByRole('navigation').getByRole('link', { name: 'Especies', exact: true }).click();
+    // React Router 7 navega dentro de startTransition: el Inicio (que también tiene una sección
+    // "Especies del jardín") sigue visible hasta que carga la ruta diferida. Se espera un control
+    // exclusivo de la pantalla de especies antes de comprobar su estado de error.
+    await p.getByRole('searchbox', { name: 'Buscar por nombre común o científico' }).waitFor();
     await p.getByRole('heading', { name: 'Especies del jardín' }).waitFor();
     await p.getByRole('button', { name: 'Reintentar', exact: true }).waitFor();
     assert.equal(await p.getByText('0 especies', { exact: true }).count(), 0);

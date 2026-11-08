@@ -159,7 +159,12 @@ export async function ejecutarMovimiento(): Promise<void> {
 
     const rutas = ['/', '/mapa', '/especies', '/qr', '/sugerencias', '/agendar-visita', '/inicio-de-sesion', '/registro', '/geo-blog/6650f20000000000000000a1'];
     for (const ruta of rutas) {
-      if (new URL(page.url()).pathname === ruta) await navegar(page, '/especies');
+      if (new URL(page.url()).pathname === ruta) {
+        await navegar(page, '/especies');
+        // React Router 7 navega en una transición: si se vuelve antes de que la ruta diferida se
+        // muestre, la navegación intermedia se descarta y no hay entrada que medir.
+        await page.getByRole('searchbox', { name: 'Buscar por nombre común o científico' }).waitFor();
+      }
       const anteriores = await page.evaluate(() => window.__movimiento.animaciones.filter((animacion) => animacion.objetivo === 'pagina').length);
       await navegar(page, ruta);
       if (ruta === '/mapa') await page.getByRole('button', { name: 'Cerca de mí', exact: true }).waitFor();
