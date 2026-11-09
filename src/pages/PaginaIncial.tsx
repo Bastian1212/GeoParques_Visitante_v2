@@ -6,14 +6,14 @@ import ContenidoInicial2 from '../components/ContenidoInicial2';
 import TarjetaA from '../components/contenidoPaginaInicial/TarjetaA';
 import TarjetaB from '../components/contenidoPaginaInicial/TarjetaB';
 import Eventos from '../components/contenidoPaginaInicial/Eventos';
+import BloqueCercania from '../components/contenidoPaginaInicial/BloqueCercania';
 import Footer from '../components/footer/Footer';
 import Revelar from '../components/movimiento/Revelar';
 import ModalEncuestaInicial from '../components/Modales/ModalEncuestaInicial';
 import ModalPruebasDeUsabilidad from '../components/Modales/ModalPruebasDeUsabilidad';
 import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol';
 import { Boton } from '../components/ui/index.ts';
-import { ChevronRight, Leaf, MessageSquare, Radio } from '../components/ui/iconos.ts';
-import { CONFIG_GEO } from '../helpers/geo/config.ts';
+import { ChevronRight, Leaf, MessageSquare } from '../components/ui/iconos.ts';
 
 interface EspecieInicio {
   _id: string;
@@ -41,23 +41,10 @@ export default function PaginaIncial() {
       <ContenidoInicial2 />
       <div className="relative z-10 -mt-7 rounded-t-[28px] bg-liquen pt-7">
         <div className="mx-auto max-w-6xl space-y-10 px-6 sm:px-8 lg:max-w-[1296px] lg:space-y-[72px] lg:px-12 lg:pt-6">
-          {/* En computador (lg) el texto queda a la izquierda y el radar ocupa la columna derecha. */}
-          <section className="relative isolate overflow-hidden rounded-3xl bg-musgo p-6 sm:p-8 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:items-center lg:gap-x-10 lg:p-12" aria-labelledby="cerca-inicio">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-16 -z-10 h-64 w-64 rounded-full border border-bosque-700/15 p-7 lg:hidden"><div className="h-full w-full rounded-full border border-bosque-700/15 p-7"><div className="h-full w-full rounded-full border border-bosque-700/15" /></div></div>
-            <div aria-hidden="true" className="relative hidden h-[220px] w-[280px] lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:block">
-              <span className="absolute left-5 top-[-10px] h-60 w-60 rounded-full border-[1.5px] border-bosque-700/15" />
-              <span className="absolute left-[65px] top-[35px] h-[150px] w-[150px] rounded-full border-[1.5px] border-bosque-700/25" />
-              <span className="absolute left-[105px] top-[75px] h-[70px] w-[70px] rounded-full border-[1.5px] border-bosque-700/35 bg-bosque-700/10" />
-              <span className="absolute left-[131px] top-[101px] h-[18px] w-[18px] rounded-full border-[3px] border-white bg-ubicacion" />
-              <span className="absolute left-[72px] top-[132px] h-[22px] w-[22px] rounded-full border-[2.5px] border-white bg-bosque-700" />
-              <span className="absolute left-[186px] top-[54px] h-[22px] w-[22px] rounded-full border-[2.5px] border-white bg-bosque-700" />
-              <span className="absolute left-[204px] top-[168px] h-[22px] w-[22px] rounded-full border-[2.5px] border-white bg-bosque-700" />
-            </div>
-            <Radio aria-hidden="true" size={26} className="mb-4 text-bosque-700 lg:col-start-1" />
-            <h2 id="cerca-inicio" className="max-w-xs font-display text-4xl font-bold leading-[1.02] text-bosque-900 font-stretch-75% lg:col-start-1 lg:max-w-none lg:text-[52px]">{t('app.inicio.cercaTitulo')}</h2>
-            <p className="mb-5 mt-3 max-w-md leading-relaxed text-tinta-suave lg:col-start-1 lg:text-lg">{t('app.inicio.cercaTexto', { radio: CONFIG_GEO.radioEntradaM })}</p>
-            <Boton icono={Radio} onClick={() => navigate('/mapa', { state: { activarCercania: true } })} className="mov-enlace h-auto min-h-12 py-3 text-left lg:col-start-1 lg:justify-self-start">{t('app.inicio.cercaBoton')}</Boton>
-          </section>
+          <BloqueCercania
+            nombres={especies.map((especie) => especie.commonName?.[0] || '').filter(Boolean).slice(0, 3)}
+            onActivar={() => navigate('/mapa', { state: { activarCercania: true } })}
+          />
           <Revelar as="section" aria-labelledby="especies-inicio">
             <div className="flex items-center justify-between gap-3"><h2 id="especies-inicio" className="font-display text-[32px] font-bold leading-tight font-stretch-75%">{t('app.inicio.especiesTitulo')}</h2><Link to="/especies" className="mov-enlace inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-bold text-bosque-700">{t('app.inicio.verTodas')}<ChevronRight size={16} aria-hidden="true" /></Link></div>
             {/* En teléfono es un carrusel horizontal; en computador, una fila de cinco. */}
