@@ -52,7 +52,9 @@ export default function ContenidoInicial2({ video }: { video?: VideoPortada }) {
       <div aria-hidden="true" className="absolute inset-y-0 left-0 -z-10 hidden w-3/4 bg-linear-to-r from-black/55 to-transparent lg:block" />
       <header className="mov-hero-paso mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-5 pt-[calc(24px+env(safe-area-inset-top))] sm:px-8 lg:max-w-[1296px] lg:px-12">
         <Link to="/" className="mov-enlace flex items-center gap-2 rounded-full focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-white">
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-white p-2"><img src={logo} alt="" /></span>
+          {/* El dibujo ocupa solo el 83 % del PNG (el resto es blanco). Sin relleno y al 110 %
+              llena ~91 % del círculo: el blanco queda como un borde fino sin cortar el pin. */}
+          <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-white lg:h-12 lg:w-12"><img src={logo} alt="" className="h-full w-full scale-110 object-contain" /></span>
           <span className="text-xl font-bold tracking-tight">GeoParques</span>
         </Link>
         <CapsulaVidrio as="div" role="group" aria-label={t('app.idioma.grupo')} className="flex p-1">
