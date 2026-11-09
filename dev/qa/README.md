@@ -1,7 +1,8 @@
 # Regresión de navegador local
 
 La suite conserva las comprobaciones ejecutadas durante el rediseño: 16 flujos móviles,
-10 regresiones de carga/reportes/GPS, 9 comprobaciones de encuesta, escritorio y PWA,
+10 regresiones de carga/reportes/GPS, 9 comprobaciones de escritorio, PWA y seguimiento
+anónimo (la encuesta de visita se retiró y la suite comprueba que no vuelva),
 y una suite de movimiento en las nueve rutas principales.
 Usa datos ficticios, simula GPS/cámara y bloquea solicitudes fuera de localhost.
 No reemplaza las pruebas físicas descritas en `docs/pruebas-telefono.md`.

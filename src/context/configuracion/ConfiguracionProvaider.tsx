@@ -50,20 +50,9 @@ function useConfiguracionValue() {
     const [seleccionReporte, setSeleccionReporte] = useState<string[]>([]);
 
 
-    //-----------------------------Encuesta inicial ----------------------------------------------
-    const [encuestaInicialActivate, setEncuestaInicialActivate] = useState(true);
-    const [discapacidad, setDiscapacidad] = useState<string[]>([]);
-    const [rangoEtario, setRangoEtario] = useState("");
-    const [genero, setGenero] = useState("");
-    const [cantidadAcompanantes, setCantidadAcompanantes] = useState(0);
-    const [aceptoCookies, setAceptoCookies] = useState(() => Cookies.get('userId') !== undefined && Cookies.get('userId') !== 'Anonimo');
-    
-
+    // La encuesta de visita se retiró: sin ella no hay consentimiento de cookies y el seguimiento
+    // usa siempre 'Anonimo' (ver getOrCreateUserId en SistemaTrackProvaider).
     const {usuario ,getOrCreateUserId} = useSistemaTrack();
-
-
-
-    const [sistemaDiscapasidades, setSistemaDiscapacidades] = useState<Array<{ _id: string; nombre?: string; opcion?: string }>>([]);
 
     const { i18n } = useTranslation();
     const [idioma, setIdioma] = useState(() => Cookies.get('idioma') === 'en' ? 'en' : 'es');
@@ -159,55 +148,6 @@ function useConfiguracionValue() {
         await getOrCreateUserId();
     }
 
-    const postEncuestaInicial = async () => {
-        let idUsuario = null;
-
-        await getOrCreateUserId(aceptoCookies).then((id) => {
-            idUsuario = id;
-        })
-
-
-
-        
-       
-        try {
-         
-            const {data} = await clienteAxiosBackVisitante.post("/encuesta-inicial", {
-                idUsuario: idUsuario,
-                rangoEtario: rangoEtario,
-                discapacidad: discapacidad,
-                genero: genero,
-                cantidadAcompañantes: cantidadAcompanantes,
-                idiomaPersona: idioma,
-                
-                validador: {
-                    aceptoCookies : aceptoCookies,
-                }
-            })
-            setDiscapacidad([]);
-            setRangoEtario("");
-            setGenero("");
-            setCantidadAcompanantes(0);
-            return data.status;
-            
-        } catch {
-            return false;
-        }
-        
-    }
-
-
-    //Sistema para texto de discapasidades
-    const getDiscapacidades = async () => {
-        try {
-            const {data} =  await  clienteAxiosBackVisitante.get("/sistema-encuesta-inicial-opciones-dis");
-            setSistemaDiscapacidades(data.data)
-            
-
-        }
-        catch { /* Se conserva el estado para poder reintentar. */ }
-    }
-
     return {
             configuracion,
             setConfiguracion,
@@ -241,22 +181,6 @@ function useConfiguracionValue() {
             setDataArbolReporteProblema, 
             postReporteProblema,
             enviandoReporte,
-            encuestaInicialActivate,
-            setEncuestaInicialActivate,
-            discapacidad,
-            setDiscapacidad,
-            rangoEtario,
-            setRangoEtario,
-            genero,
-            setGenero,
-            cantidadAcompanantes,
-            setCantidadAcompanantes,
-            aceptoCookies,
-            setAceptoCookies,
-            postEncuestaInicial, 
-            getDiscapacidades,
-            sistemaDiscapasidades,
-            setSistemaDiscapacidades, 
             idioma,
             setIdioma,
             selectIdiomaI18neEncuesta,

@@ -221,57 +221,8 @@
       "titulo": "Anexos e Investigaciones"
     }
   },
-  "textoEncuesta": {
-    "titulo": "Bienvenido al Jardín Botánico Uach",
-    "subtitulo": "Por favor contestar la siguiente encuesta y confirmar los términos y condiciones para utilizar la aplicación",
-    "idioma": "Selecciona tu idioma",
-    "idiomaSelect": {
-      "es": "Español",
-      "en": "Inglés"
-    },
-    "enLugar": "¿Te encuentras en el Jardín Botánico?",
-    "rangoEtario": "Rango Etario",
-    "genero": "Género",
-    "generoType": {
-      "masculino": "Masculino",
-      "femenino": "Femenino",
-      "otro": "Otro",
-      "prefieroNoDecirlo": "Prefiero no decirlo"
-    },
-    "discapacidad": "Presenta algún tipo de discapacidad",
-    "tipoDiscapacidad": {
-      "ninguna": "Ninguna",
-      "visual": "Visual",
-      "auditiva": "Auditiva",
-      "motriz": "Motriz",
-      "otra": "Otra",
-      "prefieroNoDecirlo": "Prefiero no decirlo"
-    },
-    "acompanantes": "Cantidad de Acompañantes",
-    "aceptoCookies": "Acepto el uso de cookies para mejorar mi experiencia en el sitio.",
-    "aceptar": "Aceptar",
-    "textoSeleccionar": "Seleccionar",
-    "si": "Sí",
-    "no": "No"
-  },
   "textoMapa": {
     "botoRestaurar": "Restablecer mapa"
-  },
-  "modalPruebas": {
-    "mensajes": [
-      "¡Hola! Estamos en período de pruebas de la aplicación, por favor ten en cuenta que puedes encontrar errores o fallos en la misma.",
-      "También, esta aplicación es parte de una tesis, por lo que cualquier feedback es bienvenido.",
-      "Todas las imágenes que veas de las especies son sacadas de internet y no son de la autoridad de geoparques, se utilizan solo con fines educativos."
-    ],
-    "titulo": "Aplicación en período de pruebas",
-    "textoApoyo": "Gracias por querer apoyar en las pruebas, te dejamos un",
-    "textoLink": "Link",
-    "textoGracias": "para que puedas realizarlo y nos ayudes a mejorar la aplicación. Gracias por tu apoyo.",
-    "saludos": "Saludos, equipo de GeoParques.",
-    "botonApoyo": "Quiero Apoyar en las pruebas ❤️",
-    "botonCopiar": "Copiar link al portapapeles",
-    "botonCerrar": "Cerrar",
-    "toast": "Link copiado al portapapeles"
   },
   "app": {
     "nav": {
@@ -300,9 +251,9 @@
       "sinEventos": "No hay eventos programados por ahora.",
       "sugerenciaTitulo": "¿Cómo estuvo tu visita?",
       "sugerenciaTexto": "Cuéntanos qué mejorar o avísanos si encuentras un error en una ficha.",
-      "sugerenciaBoton": "Dejar una sugerencia",
-      "pie": "GeoParques, Jardín Botánico UACh",
-      "encuesta": "Encuesta de visita"
+      "sugerenciaBoton": "Escribir una sugerencia",
+      "sugerenciaPara": "Para: Jardín Botánico UACh",
+      "pie": "GeoParques, Jardín Botánico UACh"
     },
     "mapa": {
       "buscarPlaceholder": "Buscar especie o lugar",

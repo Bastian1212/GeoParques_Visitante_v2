@@ -109,6 +109,19 @@
   }
 }
 
+/* Borde dentado de la estampilla (postal de Inicio). La capa sólida cubre el contenido; la de
+   círculos, centrados sobre el borde cada 3 radios, recorta los dientes dentro del relleno. */
+@utility estampilla {
+  --diente: 3px;
+  padding: calc(var(--diente) * 2);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(var(--diente), #0000 98%, #000) calc(var(--diente) * -1.5) calc(var(--diente) * -1.5) / calc(var(--diente) * 3) calc(var(--diente) * 3) round;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(var(--diente), #0000 98%, #000) calc(var(--diente) * -1.5) calc(var(--diente) * -1.5) / calc(var(--diente) * 3) calc(var(--diente) * 3) round;
+}
+
 @utility vidrio-claro {
   background-color: rgba(255, 255, 255, 0.96);
 

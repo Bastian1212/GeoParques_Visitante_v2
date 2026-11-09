@@ -1,7 +1,5 @@
-import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import Cookies from 'js-cookie';
 import ContenidoInicial2 from '../components/ContenidoInicial2';
 import TarjetaA from '../components/contenidoPaginaInicial/TarjetaA';
 import TarjetaB from '../components/contenidoPaginaInicial/TarjetaB';
@@ -9,16 +7,16 @@ import Eventos from '../components/contenidoPaginaInicial/Eventos';
 import BloqueCercania from '../components/contenidoPaginaInicial/BloqueCercania';
 import Footer from '../components/footer/Footer';
 import Revelar from '../components/movimiento/Revelar';
-import ModalEncuestaInicial from '../components/Modales/ModalEncuestaInicial';
-import ModalPruebasDeUsabilidad from '../components/Modales/ModalPruebasDeUsabilidad';
 import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol';
 import { Boton } from '../components/ui/index.ts';
-import { ChevronRight, Leaf, MessageSquare } from '../components/ui/iconos.ts';
+import { ChevronRight, Leaf, PenLine } from '../components/ui/iconos.ts';
+import jardin1 from '../assets/jardin1.jpg';
 // Sin audio, 24 fps y con faststart. No entran al precache de la PWA (ver vite.config.js).
 import videoPortadaHorizontal from '../assets/video/portada-otono-horizontal.mp4';
 import videoPortadaVertical from '../assets/video/portada-otono-vertical.mp4';
 
 const videoPortada = { horizontal: videoPortadaHorizontal, vertical: videoPortadaVertical };
+const LOGO = '/splash_screens/icon.png';
 
 interface EspecieInicio {
   _id: string;
@@ -32,14 +30,6 @@ export default function PaginaIncial() {
   const navigate = useNavigate();
   const { fichaArbolData } = useFichaArbol();
   const especies: EspecieInicio[] = Array.isArray(fichaArbolData) ? fichaArbolData : [];
-  const [encuestaSolicitada, setEncuestaSolicitada] = useState(false);
-  const encuestaPendiente = Cookies.get('encuestaInicialActivate') !== 'true';
-
-  function abrirEncuesta() {
-    setEncuestaSolicitada(true);
-    const dialogo = document.getElementById('my_modal_4');
-    if (dialogo instanceof HTMLDialogElement && !dialogo.open) dialogo.showModal();
-  }
 
   return (
     <div className="overflow-x-clip bg-liquen">
@@ -73,17 +63,36 @@ export default function PaginaIncial() {
             <Revelar as="section" aria-labelledby="conoce-inicio"><h2 id="conoce-inicio" className="font-display text-[32px] font-bold font-stretch-75%">{t('app.inicio.conoceMas')}</h2><div className="mt-2 divide-y divide-borde"><TarjetaA /><TarjetaB /></div></Revelar>
             <Eventos />
           </div>
-          <Revelar as="section" className="rounded-3xl bg-bosque-900 p-6 text-white sm:p-8 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-x-8 lg:px-12 lg:py-10" aria-labelledby="sugerencia-inicio">
-            <MessageSquare aria-hidden="true" size={26} className="mb-5 text-musgo lg:hidden" />
-            <h2 id="sugerencia-inicio" data-escalon className="max-w-sm font-display text-4xl font-bold leading-tight font-stretch-75% lg:col-start-1 lg:max-w-none">{t('app.inicio.sugerenciaTitulo')}</h2>
-            <p data-escalon className="mb-6 mt-3 max-w-md leading-relaxed text-white/85 lg:col-start-1 lg:mb-0">{t('app.inicio.sugerenciaTexto')}</p>
-            <Boton as={Link} to="/sugerencias" variante="secundario" icono={MessageSquare} className="mov-enlace lg:col-start-2 lg:row-span-2 lg:row-start-1">{t('app.inicio.sugerenciaBoton')}</Boton>
-            {encuestaPendiente && <button type="button" onClick={abrirEncuesta} className="mov-enlace mt-4 block min-h-11 text-sm underline underline-offset-4 lg:col-start-2 lg:mt-1 lg:justify-self-center">{t('app.inicio.encuesta')}</button>}
+          {/* Postal desde el jardín: el frente es una foto y el reverso lleva el mensaje, la
+              estampilla y el destinatario. Las líneas del destinatario dicen quién lee la sugerencia. */}
+          <Revelar as="section" aria-labelledby="sugerencia-inicio" className="overflow-hidden rounded-2xl border border-borde bg-white lg:grid lg:min-h-[340px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            {/* En computador la foto llena su columna sin fijar la altura: la marca el reverso. */}
+            <div className="relative aspect-video lg:aspect-auto"><img src={jardin1} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" /></div>
+            <div className="p-6 sm:p-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:grid-rows-[auto_auto_1fr] lg:gap-x-10 lg:p-10">
+              <div className="flex items-start justify-between gap-4 lg:col-start-1">
+                <h2 id="sugerencia-inicio" data-escalon className="font-display text-4xl font-bold leading-[1.05] font-stretch-75% lg:text-[44px]">{t('app.inicio.sugerenciaTitulo')}</h2>
+                <Estampilla className="grid lg:hidden" />
+              </div>
+              <p data-escalon className="mt-3 max-w-sm leading-relaxed text-tinta-suave lg:col-start-1">{t('app.inicio.sugerenciaTexto')}</p>
+              <div data-escalon className="mt-6 flex flex-col lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:border-l lg:border-borde lg:pl-10">
+                <Estampilla className="mb-6 hidden self-end lg:grid" />
+                <p className="lg:mt-auto"><span className="block border-b border-borde pb-2">{t('app.inicio.sugerenciaPara')}</span><span className="block border-b border-borde pb-2 pt-4">Valdivia, Chile</span></p>
+              </div>
+              <Boton as={Link} to="/sugerencias" icono={PenLine} className="mov-enlace mt-8 w-full sm:w-auto lg:col-start-1 lg:row-start-3 lg:self-end lg:justify-self-start">{t('app.inicio.sugerenciaBoton')}</Boton>
+            </div>
           </Revelar>
         </div>
         <Footer />
       </div>
-      {encuestaSolicitada && <><ModalEncuestaInicial /><ModalPruebasDeUsabilidad /></>}
     </div>
+  );
+}
+
+/** Estampilla de la postal: el logo sobre papel verde con borde dentado (utilidad `estampilla`). */
+function Estampilla({ className }: { className: string }) {
+  return (
+    <span aria-hidden="true" className={`estampilla h-[76px] w-16 shrink-0 place-items-center bg-bosque-700 ${className}`}>
+      <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-white"><img src={LOGO} alt="" className="h-full w-full scale-110 object-contain" /></span>
+    </span>
   );
 }

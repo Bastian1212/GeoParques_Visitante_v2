@@ -24,6 +24,7 @@ export {
   Flashlight,
   Camera,
   MessageSquare,
+  PenLine,
   ExternalLink,
   Check,
   Plus,

@@ -20,8 +20,8 @@ Se consultó la guía; no se instaló globalmente ni se añadieron dependencias.
 - Botones, chips, tarjetas y enlaces: al presionar se hunden en 80 ms (controles al 96 %,
   tarjetas-enlace al 98 %) y vuelven en 160 ms. Con puntero preciso, las tarjetas suben 4 px
   y su foto se amplía al 105 %; la taxonomía rota su indicador al desplegarse.
-- Diálogos de encuesta y configuración: opacidad y escala breve, conservando controles,
-  cierre nativo y nombres accesibles.
+- Diálogo de configuración: opacidad y escala breve, conservando controles, cierre nativo y
+  nombres accesibles. (La encuesta de visita se retiró en noviembre de 2026.)
 
 ## Ajustar sin cambiar las pantallas
 
