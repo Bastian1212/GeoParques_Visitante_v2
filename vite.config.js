@@ -48,8 +48,8 @@ export default defineConfig(({ mode }) => {
     },
     workbox: {
       // woff2 y wasm se agregan para que las fuentes y el decodificador del escáner QR
-      // también funcionen sin conexión.
-      globPatterns: ['**/*.{js,css,html,woff2,wasm}', 'assets/jardin*.jpg', 'splash_screens/icon.png'],
+      // también funcionen sin conexión; la silueta del logo es la del pie de Inicio.
+      globPatterns: ['**/*.{js,css,html,woff2,wasm}', 'assets/jardin*.jpg', 'splash_screens/icon.png', 'safari-pinned-tab.svg'],
       clientsClaim: true,
       skipWaiting: true
     }, 
