@@ -14,6 +14,11 @@ import ModalPruebasDeUsabilidad from '../components/Modales/ModalPruebasDeUsabil
 import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol';
 import { Boton } from '../components/ui/index.ts';
 import { ChevronRight, Leaf, MessageSquare } from '../components/ui/iconos.ts';
+// Sin audio, 24 fps y con faststart. No entran al precache de la PWA (ver vite.config.js).
+import videoPortadaHorizontal from '../assets/video/portada-otono-horizontal.mp4';
+import videoPortadaVertical from '../assets/video/portada-otono-vertical.mp4';
+
+const videoPortada = { horizontal: videoPortadaHorizontal, vertical: videoPortadaVertical };
 
 interface EspecieInicio {
   _id: string;
@@ -38,7 +43,7 @@ export default function PaginaIncial() {
 
   return (
     <div className="overflow-x-clip bg-liquen">
-      <ContenidoInicial2 />
+      <ContenidoInicial2 video={videoPortada} />
       <div className="relative z-10 -mt-7 rounded-t-[28px] bg-liquen pt-7">
         <div className="mx-auto max-w-6xl space-y-10 px-6 sm:px-8 lg:max-w-[1296px] lg:space-y-[72px] lg:px-12 lg:pt-6">
           <BloqueCercania

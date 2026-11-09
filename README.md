@@ -11,7 +11,9 @@ Todo el código de aplicación en `src/` usa TypeScript/TSX con `strict: true`.
 React 19, Vite 8, Tailwind 4, Leaflet (react-leaflet 5) e i18next conservan los contratos de las
 APIs existentes. Ver `docs/adr/0002-actualizacion-react19-vite8-tailwind4.md`.
 
-- Inicio con portada API, foto local y soporte opcional de video, idioma ES/EN y contenido dinámico.
+- Inicio con portada API, idioma ES/EN y contenido dinámico. De fondo, video del jardín en otoño
+  (vertical en teléfono, horizontal en computador); con movimiento reducido o ahorro de datos
+  queda la foto local.
 - Navegación flotante, mapa con pines/chips, Cercanía y ubicación mediante acción explícita.
 - Especies con búsqueda, tarjetas/lista y filtros avanzados; ficha compartida y reporte accesible.
 - Selección y guiado en línea recta, destino fijo, progreso y llegada a menos de 10 m.
@@ -64,7 +66,8 @@ locales y sirve exclusivamente para QA. Para desplegar, define las URLs pública
 Mapbox de tu propio entorno antes de compilar. No se desplegó ni se accedió a producción.
 El Dockerfile usa Node 22 y recibe esas variables como argumentos de build; no se verificó Docker.
 
-La PWA precachea la interfaz, los chunks, las fotos locales de portada y las fuentes WOFF2. Las APIs y teselas no se guardan
+La PWA precachea la interfaz, los chunks, las fotos locales de portada y las fuentes WOFF2; el video
+de portada (2,8 MB en teléfono, 6,5 MB en computador) no se precachea. Las APIs y teselas no se guardan
 para uso sin conexión; no se promete catálogo o mapa completos offline.
 
 ## Entrega y contexto
