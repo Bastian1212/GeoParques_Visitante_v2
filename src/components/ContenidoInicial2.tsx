@@ -29,7 +29,9 @@ export default function ContenidoInicial2({ videoSrc }: { videoSrc?: string }) {
         <video src={videoSrc} poster={jardin2} autoPlay muted loop playsInline aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
       )}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-black/40 via-black/25 to-bosque-900/90" />
-      <header className="mov-hero-paso mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-5 pt-[calc(24px+env(safe-area-inset-top))] sm:px-8">
+      {/* En computador el texto queda a la izquierda sobre una foto ancha: se oscurece ese lado. */}
+      <div aria-hidden="true" className="absolute inset-y-0 left-0 -z-10 hidden w-3/4 bg-linear-to-r from-black/55 to-transparent lg:block" />
+      <header className="mov-hero-paso mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-5 pt-[calc(24px+env(safe-area-inset-top))] sm:px-8 lg:max-w-[1296px] lg:px-12">
         <Link to="/" className="mov-enlace flex items-center gap-2 rounded-full focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-white">
           <span className="grid h-11 w-11 place-items-center rounded-full bg-white p-2"><img src={logo} alt="" /></span>
           <span className="text-xl font-bold tracking-tight">GeoParques</span>
@@ -42,9 +44,9 @@ export default function ContenidoInicial2({ videoSrc }: { videoSrc?: string }) {
           ))}
         </CapsulaVidrio>
       </header>
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-6 pb-44 pt-24 sm:px-8 sm:pb-48">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-6 pb-44 pt-24 sm:px-8 sm:pb-48 lg:max-w-[1296px] lg:px-12 lg:pb-32">
         {cargando && <p role="status">{t('app.general.cargando')}</p>}
-        <h1 className={`${contenido?.titulo ? 'mov-hero-paso ' : ''}max-w-xl font-display text-[58px] font-bold leading-[0.98] tracking-[-0.035em] font-stretch-75% sm:text-7xl`} style={contenido?.titulo ? { animationDelay: '50ms' } : undefined}>{contenido?.titulo || (error ? t('app.nav.inicio') : '')}</h1>
+        <h1 className={`${contenido?.titulo ? 'mov-hero-paso ' : ''}max-w-xl font-display text-[58px] font-bold leading-[0.98] tracking-[-0.035em] font-stretch-75% sm:text-7xl lg:max-w-3xl lg:text-[92px]`} style={contenido?.titulo ? { animationDelay: '50ms' } : undefined}>{contenido?.titulo || (error ? t('app.nav.inicio') : '')}</h1>
         {contenido?.contenido && <p className="mov-hero-paso mt-5 max-w-md text-lg leading-relaxed text-white/90" style={{ animationDelay: '100ms' }}>{contenido.contenido}</p>}
         {error && <div role="alert" className="mt-4 max-w-md"><p>{t('app.general.errorCarga')}</p><button type="button" onClick={reintentar} className="mov-enlace mt-2 min-h-11 underline underline-offset-4">{t('app.general.reintentar')}</button></div>}
         <div className="mov-hero-paso mt-8 flex max-w-md flex-col gap-3 sm:flex-row" style={{ animationDelay: '150ms' }}>
