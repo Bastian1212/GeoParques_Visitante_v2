@@ -22,7 +22,7 @@ const PaginaConstruccion = () => {
                 </p>
 
                
-                <Link to="/mapa" className="mt-6 inline-block rounded bg-green-500 px-5 py-3 text-sm font-medium text-white hover:text-green-600 focus:outline-none focus:ring">
+                <Link to="/mapa" className="mt-6 inline-block rounded-sm bg-green-500 px-5 py-3 text-sm font-medium text-white hover:text-green-600 focus:outline-hidden focus:ring-3">
                     Mapa
                 </Link>
                 </div>

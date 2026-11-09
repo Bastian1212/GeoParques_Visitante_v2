@@ -1,11 +1,10 @@
-/* eslint-disable react/prop-types -- las props se documentan con JSDoc; el proyecto no depende de prop-types. */
 import { forwardRef, type ButtonHTMLAttributes, type ElementType } from 'react';
 export interface BotonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  variante?: 'primario' | 'secundario' | 'peligro-suave' | 'vidrio'; tamano?: 'md' | 'lg'; forma?: 'capsula' | 'redondeada'; as?: ElementType; icono?: ElementType; soloIcono?: boolean; to?: string; href?: string; target?: string; rel?: string;
 }
 
 const BASE = 'mov-control inline-flex shrink-0 select-none items-center justify-center gap-2 font-bold transition-colors '
-  + 'focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50';
+  + 'focus-visible:outline-hidden focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50';
 
 // Cada variante fija su anillo de foco: sobre fondos claros, bosque con separación blanca;
 // sobre vidrio (fondos oscuros), blanco sin separación.
@@ -13,7 +12,7 @@ const VARIANTES = {
   primario: 'bg-bosque-700 text-white shadow-suave hover:bg-bosque-900 focus-visible:ring-bosque-700 focus-visible:ring-offset-2',
   secundario: 'bg-[#F0F3EF] text-tinta hover:bg-musgo focus-visible:ring-bosque-700 focus-visible:ring-offset-2',
   'peligro-suave': 'bg-copihue-suave text-copihue hover:bg-[#F7DDE2] focus-visible:ring-copihue focus-visible:ring-offset-2',
-  vidrio: 'bg-white/[0.16] text-white hover:bg-white/25 focus-visible:ring-white',
+  vidrio: 'bg-white/16 text-white hover:bg-white/25 focus-visible:ring-white',
 };
 
 const TAMANOS = {

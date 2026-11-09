@@ -1,6 +1,7 @@
 /* eslint-env node */
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vitejs.dev/config/
@@ -11,7 +12,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
   return {
-  plugins: [react(),
+  plugins: [react(), tailwindcss(),
     VitePWA({
 
      manifest : {
@@ -46,8 +47,9 @@ export default defineConfig(({ mode }) => {
 
     },
     workbox: {
-      // woff2 se agrega para que las fuentes empaquetadas también funcionen sin conexión.
-      globPatterns: ['**/*.{js,css,html,woff2}', 'assets/jardin*.jpg', 'splash_screens/icon.png'],
+      // woff2 y wasm se agregan para que las fuentes y el decodificador del escáner QR
+      // también funcionen sin conexión; la silueta del logo es la del pie de Inicio.
+      globPatterns: ['**/*.{js,css,html,woff2,wasm}', 'assets/jardin*.jpg', 'splash_screens/icon.png', 'safari-pinned-tab.svg'],
       clientsClaim: true,
       skipWaiting: true
     }, 

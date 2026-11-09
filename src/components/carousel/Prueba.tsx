@@ -7,7 +7,7 @@ const Prueba = () => {
     <div className="container px-5 py-24 mx-auto ">
         <div className="flex flex-wrap -m-12">
         <div className="p-12 md:w-1/2 flex flex-col items-start bg-white rounded-lg shadow-md">
-            <span className="inline-block py-1 px-2 rounded bg-green-50 text-green-500 text-xs font-medium tracking-widest">CATEGORY</span>
+            <span className="inline-block py-1 px-2 rounded-sm bg-green-50 text-green-500 text-xs font-medium tracking-widest">CATEGORY</span>
             <h2 className="sm:text-3xl text-2xl title-font font-medium text-gray-900 mt-4 mb-4">Roof party normcore before they sold out, cornhole vape</h2>
             <p className="leading-relaxed mb-8">Live-edge letterpress cliche, salvia fanny pack humblebrag narwhal portland. VHS man braid palo santo hoodie brunch trust fund. Bitters hashtag waistcoat fashion axe chia unicorn. Plaid fixie chambray 90&apos;s, slow-carb etsy tumeric. Cray pug you probably haven&apos;t heard of them hexagon kickstarter craft beer pork chic.</p>
             <div className="flex items-center flex-wrap pb-4 mb-4 border-b-2 border-gray-100 mt-auto w-full">
@@ -30,15 +30,15 @@ const Prueba = () => {
             </span>
             </div>
             <a className="inline-flex items-center">
-            {/* <img alt="blog" src="https://dummyimage.com/104x104" className="w-12 h-12 rounded-full flex-shrink-0 object-cover object-center"> */}
-            <span className="flex-grow flex flex-col pl-4">
+            {/* <img alt="blog" src="https://dummyimage.com/104x104" className="w-12 h-12 rounded-full shrink-0 object-cover object-center"> */}
+            <span className="grow flex flex-col pl-4">
                 <span className="title-font font-medium text-gray-900">Holden Caulfield</span>
                 <span className="text-gray-400 text-xs tracking-widest mt-0.5">UI DEVELOPER</span>
             </span>
             </a>
         </div>
         <div className="p-12 md:w-1/2 flex flex-col items-start bg-white rounded-lg shadow-md  ">
-            <span className="inline-block py-1 px-2 rounded bg-green-50 text-green-500 text-xs font-medium tracking-widest">CATEGORY</span>
+            <span className="inline-block py-1 px-2 rounded-sm bg-green-50 text-green-500 text-xs font-medium tracking-widest">CATEGORY</span>
             <h2 className="sm:text-3xl text-2xl title-font font-medium text-gray-900 mt-4 mb-4">Pinterest DIY dreamcatcher gentrify single-origin coffee</h2>
             <p className="leading-relaxed mb-8">Live-edge letterpress cliche, salvia fanny pack humblebrag narwhal portland. VHS man braid palo santo hoodie brunch trust fund. Bitters hashtag waistcoat fashion axe chia unicorn. Plaid fixie chambray 90&apos;s, slow-carb etsy tumeric.</p>
             <div className="flex items-center flex-wrap pb-4 mb-4 border-b-2 border-gray-100 mt-auto w-full">
@@ -61,8 +61,8 @@ const Prueba = () => {
             </span>
             </div>
             <a className="inline-flex items-center">
-            {/* <img alt="blog" src="https://dummyimage.com/103x103" className="w-12 h-12 rounded-full flex-shrink-0 object-cover object-center"> */}
-            <span className="flex-grow flex flex-col pl-4">
+            {/* <img alt="blog" src="https://dummyimage.com/103x103" className="w-12 h-12 rounded-full shrink-0 object-cover object-center"> */}
+            <span className="grow flex flex-col pl-4">
                 <span className="title-font font-medium text-gray-900">Alper Kamu</span>
                 <span className="text-gray-400 text-xs tracking-widest mt-0.5">DESIGNER</span>
             </span>

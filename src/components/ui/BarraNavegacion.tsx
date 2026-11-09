@@ -1,5 +1,4 @@
 interface Props { textos: Record<'inicio' | 'mapa' | 'especies' | 'qr', string>; etiqueta: string; className?: string }
-/* eslint-disable react/prop-types -- las props se documentan con JSDoc; el proyecto no depende de prop-types. */
 import { NavLink } from 'react-router-dom';
 import CapsulaVidrio from './CapsulaVidrio.tsx';
 import { Home, Leaf, Map as IconoMapa, ScanLine } from './iconos.ts';
@@ -13,12 +12,14 @@ const ITEMS: Array<{ clave: 'inicio' | 'mapa' | 'especies' | 'qr'; ruta: string;
 ];
 
 const CLASE_ITEM = 'mov-control flex h-full w-full items-center justify-center rounded-full transition-colors '
-  + 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white';
+  + 'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white '
+  + 'lg:w-auto lg:gap-2 lg:px-[18px] lg:text-[15px] lg:font-bold';
 
 /**
  * Barra de navegación principal: cápsula de vidrio flotante sobre el borde inferior.
- * Cada destino es solo ícono, así que su nombre accesible sale de `textos`; NavLink marca el
- * destino actual con `aria-current="page"`.
+ * Desde 1024 px (lg) sube al borde superior, centrada, y muestra el nombre de cada destino.
+ * En teléfono cada destino es solo ícono, así que su nombre accesible sale de `textos`; NavLink
+ * marca el destino actual con `aria-current="page"`.
  * Se mantiene montada al cambiar de ruta para conservar el foco y el contexto espacial.
  *
  * @param {object} props
@@ -37,9 +38,12 @@ export default function BarraNavegacion({ textos, etiqueta, className = '' }: Pr
   return (
     <nav
       aria-label={etiqueta}
-      className={`fixed inset-x-4 bottom-[calc(20px+env(safe-area-inset-bottom))] z-[1100] ${className}`}
+      className={'fixed inset-x-4 bottom-[calc(20px+env(safe-area-inset-bottom))] z-1100 '
+        // En lg el `left` lo decide quien la usa (centro de la página o del área libre del mapa).
+        + 'lg:inset-x-auto lg:bottom-auto lg:top-5 lg:w-max lg:max-w-none lg:-translate-x-1/2 '
+        + className}
     >
-      <CapsulaVidrio as="ul" className="grid h-[68px] grid-cols-4 gap-1 p-1.5">
+      <CapsulaVidrio as="ul" className="grid h-[68px] grid-cols-4 gap-1 p-1.5 lg:flex lg:h-14">
         {ITEMS.map(({ clave, ruta, Icono, fin }) => (
           <li key={clave} className="h-full">
             <NavLink
@@ -49,7 +53,10 @@ export default function BarraNavegacion({ textos, etiqueta, className = '' }: Pr
               className={({ isActive }) => `${CLASE_ITEM} ${isActive ? 'bg-white/20 text-white' : 'text-white/90 hover:bg-white/10'}`}
             >
               {({ isActive }) => (
-                <Icono aria-hidden="true" focusable="false" size={24} strokeWidth={isActive ? 2.6 : 2} />
+                <>
+                  <Icono aria-hidden="true" focusable="false" size={24} strokeWidth={isActive ? 2.6 : 2} className="lg:size-5" />
+                  <span aria-hidden="true" className="hidden lg:inline">{textos[clave]}</span>
+                </>
               )}
             </NavLink>
           </li>

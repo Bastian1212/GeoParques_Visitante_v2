@@ -9,7 +9,7 @@ import '@fontsource/atkinson-hyperlegible/400.css'
 import '@fontsource/atkinson-hyperlegible/400-italic.css'
 import '@fontsource/atkinson-hyperlegible/700.css'
 import '@fontsource/atkinson-hyperlegible/700-italic.css'
-import '../scss/style.scss'
+import './estilos.css'
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Falta el elemento root');

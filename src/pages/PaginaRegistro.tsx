@@ -82,7 +82,7 @@ const PaginaRegistro = () => {
               type="text"
               id="FirstName"
               name="first_name"
-              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
+              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-xs"
             />
           </div>
 
@@ -95,7 +95,7 @@ const PaginaRegistro = () => {
               type="text"
               id="LastName"
               name="last_name"
-              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
+              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-xs"
             />
           </div>
           
@@ -107,7 +107,7 @@ const PaginaRegistro = () => {
               type="email"
               id="Email"
               name="email"
-              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
+              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-xs"
             />
           </div>
 
@@ -117,7 +117,7 @@ const PaginaRegistro = () => {
             <label htmlFor="sexo" className="block text-sm font-medium text-gray-700">
                 Sexo
             </label>
-            <select id="sexo" name="sexo" className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            <select id="sexo" name="sexo" className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-xs focus:outline-hidden focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                 <option>Seleccionar</option>
                 <option>Masculino</option>
                 <option>Femenino</option>
@@ -129,7 +129,7 @@ const PaginaRegistro = () => {
             <label htmlFor="fechaNacimiento" className="block text-sm font-medium text-gray-700">
                 Fecha de nacimiento
             </label>
-            <input type="date" id="fechaNacimiento" name="fechaNacimiento" className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" />
+            <input type="date" id="fechaNacimiento" name="fechaNacimiento" className="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-xs focus:outline-hidden focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" />
         </div>
 
           <div className="col-span-6 sm:col-span-3">
@@ -139,7 +139,7 @@ const PaginaRegistro = () => {
               type="password"
               id="Password"
               name="password"
-              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
+              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-xs"
             />
           </div>
 
@@ -152,7 +152,7 @@ const PaginaRegistro = () => {
               type="password"
               id="PasswordConfirmation"
               name="password_confirmation"
-              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-sm"
+              className="mov-feedback mt-1 w-full rounded-md border-gray-200 bg-white text-sm text-gray-700 shadow-xs"
             />
           </div>
 
@@ -162,7 +162,7 @@ const PaginaRegistro = () => {
                 type="checkbox"
                 id="MarketingAccept"
                 name="marketing_accept"
-                className="h-5 w-5 rounded-md border-gray-200 bg-white shadow-sm"
+                className="h-5 w-5 rounded-md border-gray-200 bg-white shadow-xs"
               />
 
               <span className="text-sm text-gray-700">
@@ -182,7 +182,7 @@ const PaginaRegistro = () => {
 
           <div className="col-span-6 sm:flex sm:items-center sm:gap-4">
             <button
-                className="mov-enlace inline-block shrink-0 rounded-md border border-green-500 bg-green-500 px-12 py-3 text-sm font-medium text-white transition hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-green-500"
+                className="mov-enlace inline-block shrink-0 rounded-md border border-green-500 bg-green-500 px-12 py-3 text-sm font-medium text-white transition hover:bg-transparent hover:text-green-600 focus:outline-hidden focus:ring-3 active:text-green-500"
             >
                 Registrarse
             </button>

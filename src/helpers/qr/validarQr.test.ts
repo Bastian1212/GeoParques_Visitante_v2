@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { obtenerRutaQr, clasificarErrorCamara, esErrorLectura } from './validarQr.ts';
+import { obtenerRutaQr, clasificarErrorCamara, esErrorLectura, errorDeEscaner } from './validarQr.ts';
 import { protegerSesionVideo } from './sesionVideo.ts';
 
 const ruta = '/mapa/ficha-arbol/6650a10000000000000000a1';
@@ -36,6 +36,19 @@ test('errores de cámara diferencian permiso, dispositivo y fallas de lectura no
   assert.equal(clasificarErrorCamara(null), 'error');
   assert.equal(esErrorLectura({ name: 'NotFoundException' }), true);
   assert.equal(esErrorLectura({ name: 'NotAllowedError' }), false);
+});
+
+test('los errores del lector 2.x se clasifican igual que los DOMException de la cámara', () => {
+  const clasificar = (kind: string, cause?: unknown) => clasificarErrorCamara(errorDeEscaner({ kind, message: kind, cause }));
+  assert.equal(clasificar('permission-denied'), 'sin-permiso');
+  assert.equal(clasificar('insecure-context'), 'sin-permiso');
+  assert.equal(clasificar('security'), 'sin-permiso');
+  assert.equal(clasificar('no-camera'), 'no-disponible');
+  assert.equal(clasificar('overconstrained'), 'no-disponible');
+  assert.equal(clasificar('in-use'), 'error');
+  assert.equal(clasificar('unknown', { name: 'NotAllowedError' }), 'sin-permiso');
+  assert.equal(clasificar('constructor'), 'error');
+  assert.equal(errorDeEscaner({ kind: 'unknown', message: 'x' }).name, 'Error');
 });
 
 test('la sesión libera tracks al salir y también si el permiso llega tarde', () => {

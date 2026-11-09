@@ -9,7 +9,7 @@ export default function FiltrosEspecies({ filtros, opciones, onAplicar, onCerrar
   function alternar(campo: Exclude<keyof SpeciesFilters, 'sector'>, valor: string) {
     setBorrador(actual => ({ ...actual, [campo]: actual[campo].includes(valor) ? actual[campo].filter(item => item !== valor) : [...actual[campo], valor] }));
   }
-  return <HojaInferior abierta onCerrar={onCerrar} titulo={t('app.filtros.titulo')} etiquetaCerrar={t('app.filtros.cerrar')} className="md:inset-x-auto md:left-1/2 md:w-full md:max-w-2xl md:-translate-x-1/2">
+  return <HojaInferior abierta onCerrar={onCerrar} titulo={t('app.filtros.titulo')} etiquetaCerrar={t('app.filtros.cerrar')} className="md:inset-x-auto md:left-1/2 md:w-full md:max-w-2xl md:-translate-x-1/2 lg:left-auto lg:right-4 lg:top-4 lg:bottom-4 lg:w-[440px] lg:max-w-none lg:max-h-none lg:translate-x-0 lg:rounded-3xl">
     <p className="text-tinta-suave">{t('app.filtros.activos', { count: contarFiltros(borrador) })}</p>
     {(['familia', 'genero', 'conservacion', 'origen', 'follaje'] as const).map(campo => <fieldset key={campo} className="mt-6">
       <legend className="mb-3 font-bold">{t(`app.filtros.${campo}`)}</legend>

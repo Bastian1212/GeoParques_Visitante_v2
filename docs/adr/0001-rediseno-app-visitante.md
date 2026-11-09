@@ -12,7 +12,7 @@ El rediseño visual está aprobado en el lienzo "GeoParques Visitante — Redise
 
 ## Decisiones
 
-1. **Se mantiene la base**: React 18, Vite, Tailwind 3.4, Leaflet 1.9 con react-leaflet 4, react-router 6, react-i18next y vite-plugin-pwa. React 19 obligaría a react-leaflet 5; Tailwind 4 exige Safari 16.4 o más nuevo y los visitantes usan teléfonos variados. Actualizar Vite 4 es un paso aparte.
+1. *(Reemplazada por el ADR 0002: el proyecto pasó a React 19, Vite 8 y Tailwind 4.)* **Se mantiene la base**: React 18, Vite, Tailwind 3.4, Leaflet 1.9 con react-leaflet 4, react-router 6, react-i18next y vite-plugin-pwa. React 19 obligaría a react-leaflet 5; Tailwind 4 exige Safari 16.4 o más nuevo y los visitantes usan teléfonos variados. Actualizar Vite 4 es un paso aparte.
 2. **Una sola capa de UI propia** en `src/components/ui/` (presentacional, sin llamadas a la API), sobre los tokens de `tailwind.config.js`. DaisyUI, Flowbite y Material Tailwind se retiran cuando ninguna pantalla los use.
 3. **Íconos**: `lucide-react` para la interfaz y SVG propios para los pines de hitos (`src/components/Iconos/pinesHito.ts`). Los pines se anclan en la punta (`iconAnchor [14, 34]` normal y `[18, 43]` destacado), calculada desde la geometría SVG.
 4. **Tipografía servida desde la app** (Bricolage Grotesque y Atkinson Hyperlegible vía Fontsource). Sin Google Fonts ni CDN externos.

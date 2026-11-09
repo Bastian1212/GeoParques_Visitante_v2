@@ -16,7 +16,7 @@ const SugerenciasPaginaIncial = () => {
 <section className="bg-gray-50">
   <div className="mx-auto max-w-[1340px] px-4 py-12 sm:px-6 lg:me-0 lg:py-16 lg:pe-0 lg:ps-8 xl:py-24">
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:items-center lg:gap-16">
-      <div className="max-w-xl text-center ltr:sm:text-left rtl:sm:text-right">
+      <div className="max-w-xl text-center sm:ltr:text-left sm:rtl:text-right">
         <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
           Don&apos;t just take our word for it...
         </h2>
@@ -75,7 +75,7 @@ const SugerenciasPaginaIncial = () => {
         <div id="keen-slider" ref={slider} className="flex snap-x snap-mandatory gap-4 overflow-x-auto">
           <div className="w-full shrink-0 snap-center lg:w-2/3">
             <blockquote
-              className="flex h-full flex-col justify-between bg-white p-6 shadow-sm sm:p-8 lg:p-12"
+              className="flex h-full flex-col justify-between bg-white p-6 shadow-xs sm:p-8 lg:p-12"
             >
               <div>
                 <div className="flex gap-0.5 text-green-500">
@@ -154,7 +154,7 @@ const SugerenciasPaginaIncial = () => {
 
           <div className="w-full shrink-0 snap-center lg:w-2/3">
             <blockquote
-              className="flex h-full flex-col justify-between bg-white p-6 shadow-sm sm:p-8 lg:p-12"
+              className="flex h-full flex-col justify-between bg-white p-6 shadow-xs sm:p-8 lg:p-12"
             >
               <div>
                 <div className="flex gap-0.5 text-green-500">
@@ -233,7 +233,7 @@ const SugerenciasPaginaIncial = () => {
 
           <div className="w-full shrink-0 snap-center lg:w-2/3">
             <blockquote
-              className="flex h-full flex-col justify-between bg-white p-6 shadow-sm sm:p-8 lg:p-12"
+              className="flex h-full flex-col justify-between bg-white p-6 shadow-xs sm:p-8 lg:p-12"
             >
               <div>
                 <div className="flex gap-0.5 text-green-500">

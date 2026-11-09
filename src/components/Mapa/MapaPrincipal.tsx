@@ -1,9 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { DomEvent } from 'leaflet';
 import { Circle, CircleMarker, MapContainer, Marker, Polyline, TileLayer, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import { LocateFixed, Minus, Plus } from '../ui/iconos';
 import { crearIconoHito } from '../Iconos/pinesHito';
 import { CONFIG_GEO } from '../../helpers/geo/config';
 import { posicionDeArbol } from '../../helpers/geo/distancia';
+import { protegerDesmontajeMapa } from './protegerDesmontaje';
 
 import type { ArbolMapa, DestinoMapa, FiltrosMapa, HitoMapa, MarcadorMapa, PosicionMapa, TipoFichaMapa, TipoHitoMapa } from './estadoMapa';
 
@@ -12,6 +15,47 @@ interface Props {
   destacadoId?: string; posicion: PosicionMapa | null; cercania: boolean; destino: DestinoMapa | null;
   solicitudCentro: number; onArbol: (arbol: ArbolMapa) => void;
   onHito: (info: HitoMapa, tipo: TipoFichaMapa) => void; textoUbicacion: string; nombreArbol: (arbol: ArbolMapa) => string;
+  /** Desde 1024 px un panel de 400 px tapa el borde izquierdo: se centra en el área libre y se
+   *  muestran los controles de zoom y ubicación abajo a la derecha. */
+  escritorio?: ControlesEscritorioProps | null;
+}
+
+export interface ControlesEscritorioProps {
+  onUbicacion: () => void; ubicacionActiva: boolean;
+  textos: { grupo: string; acercar: string; alejar: string; ubicacion: string };
+}
+
+// Ancho del panel izquierdo (400 px) + su margen (16 px) + aire (16 px).
+const ANCHO_PANEL_PX = 432;
+
+const CLASE_CONTROL = 'mov-control flex h-12 w-12 items-center justify-center text-bosque-900 hover:bg-liquen '
+  + 'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bosque-700';
+
+function ControlesEscritorio({ onUbicacion, ubicacionActiva, textos }: ControlesEscritorioProps) {
+  const mapa = useMap();
+  const contenedor = useRef<HTMLDivElement>(null);
+  // Sin esto, un clic o la rueda sobre los botones también moverían o acercarían el mapa.
+  useEffect(() => {
+    if (!contenedor.current) return;
+    DomEvent.disableClickPropagation(contenedor.current);
+    DomEvent.disableScrollPropagation(contenedor.current);
+  }, []);
+  return (
+    <div ref={contenedor} role="group" aria-label={textos.grupo} className="absolute bottom-6 right-6 z-1000 flex flex-col items-center gap-3">
+      <div className="flex w-12 flex-col overflow-hidden rounded-2xl bg-white shadow-suave">
+        <button type="button" className={CLASE_CONTROL} aria-label={textos.acercar} onClick={() => mapa.zoomIn()}><Plus aria-hidden="true" size={20} /></button>
+        <span aria-hidden="true" className="mx-2.5 h-px bg-borde" />
+        <button type="button" className={CLASE_CONTROL} aria-label={textos.alejar} onClick={() => mapa.zoomOut()}><Minus aria-hidden="true" size={20} /></button>
+      </div>
+      <button
+        type="button" aria-label={textos.ubicacion} aria-pressed={ubicacionActiva} onClick={onUbicacion}
+        className={'mov-control flex h-14 w-14 items-center justify-center rounded-full shadow-suave focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ubicacion '
+          + (ubicacionActiva ? 'bg-ubicacion text-white' : 'bg-white text-ubicacion hover:bg-liquen')}
+      >
+        <LocateFixed aria-hidden="true" size={24} />
+      </button>
+    </div>
+  );
 }
 
 const CENTRO_JARDIN: [number, number] = [-39.804092305408524, -73.25013058088139];
@@ -22,15 +66,25 @@ const SIN_TESELAS = import.meta.env.VITE_MAPA_SIN_TESELAS === '1' || !TOKEN_MAPA
 const ICONOS = Object.fromEntries((['arbol', 'info', 'totem', 'mirador'] as TipoHitoMapa[]).map((tipo) => [tipo, crearIconoHito(tipo)]));
 const ICONO_DESTINO = crearIconoHito('arbol', { destacado: true });
 
-function CentrarMapa({ posicion, solicitudCentro, destino }: Pick<Props, 'posicion' | 'solicitudCentro' | 'destino'>) {
+function CentrarMapa({ posicion, solicitudCentro, destino, conPanel }: Pick<Props, 'posicion' | 'solicitudCentro' | 'destino'> & { conPanel: boolean }) {
   const mapa = useMap();
   const ultimaSolicitud = useRef(-1);
   const ultimoDestino = useRef<string | null>(null);
   useEffect(() => {
+    protegerDesmontajeMapa(mapa);
+  }, [mapa]);
+  // La vista inicial se centra en el jardín; con el panel izquierdo, el jardín se corre al área libre.
+  useEffect(() => {
+    if (conPanel) mapa.panBy([-ANCHO_PANEL_PX / 2, 0], { animate: false });
+  }, [mapa, conPanel]);
+  useEffect(() => {
     if (!posicion || solicitudCentro === ultimaSolicitud.current) return;
     ultimaSolicitud.current = solicitudCentro;
-    mapa.setView([posicion.lat, posicion.lng], 18);
-  }, [mapa, posicion, solicitudCentro]);
+    const punto: [number, number] = [posicion.lat, posicion.lng];
+    // Con el panel izquierdo el centro visible está corrido a la derecha la mitad de su ancho:
+    // se centra en un punto que queda esa distancia a la izquierda del visitante.
+    mapa.setView(conPanel ? mapa.unproject(mapa.project(punto, 18).subtract([ANCHO_PANEL_PX / 2, 0]), 18) : punto, 18);
+  }, [mapa, posicion, solicitudCentro, conPanel]);
   useEffect(() => {
     if (!destino) {
       ultimoDestino.current = null;
@@ -38,16 +92,16 @@ function CentrarMapa({ posicion, solicitudCentro, destino }: Pick<Props, 'posici
     }
     if (!posicion || ultimoDestino.current === destino.arbol._id) return;
     ultimoDestino.current = destino.arbol._id;
-    mapa.fitBounds([[posicion.lat, posicion.lng], [destino.punto.lat, destino.punto.lng]], {
-      paddingTopLeft: [36, 140], paddingBottomRight: [36, 280], maxZoom: 18,
-    });
-  }, [mapa, posicion, destino]);
+    mapa.fitBounds([[posicion.lat, posicion.lng], [destino.punto.lat, destino.punto.lng]], conPanel
+      ? { paddingTopLeft: [ANCHO_PANEL_PX + 36, 100], paddingBottomRight: [100, 60], maxZoom: 18 }
+      : { paddingTopLeft: [36, 140], paddingBottomRight: [36, 280], maxZoom: 18 });
+  }, [mapa, posicion, destino, conPanel]);
   return null;
 }
 
 export default function MapaPrincipal({
   arboles, hitos, filtros, especieId, destacadoId, posicion, cercania, destino,
-  solicitudCentro, onArbol, onHito, textoUbicacion, nombreArbol,
+  solicitudCentro, onArbol, onHito, textoUbicacion, nombreArbol, escritorio = null,
 }: Props) {
   const visibles = destino ? [destino.arbol] : arboles;
   return (
@@ -68,7 +122,8 @@ export default function MapaPrincipal({
           zoomOffset={-1}
         />
       )}
-      <CentrarMapa posicion={posicion} solicitudCentro={solicitudCentro} destino={destino} />
+      <CentrarMapa posicion={posicion} solicitudCentro={solicitudCentro} destino={destino} conPanel={Boolean(escritorio)} />
+      {escritorio && <ControlesEscritorio {...escritorio} />}
       {posicion && (
         <>
           {cercania && <Circle center={posicion} radius={CONFIG_GEO.radioEntradaM} pathOptions={{ color: '#1A73E8', weight: 1, fillOpacity: 0.08 }} />}

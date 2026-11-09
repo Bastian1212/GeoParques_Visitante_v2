@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types -- las props se documentan con JSDoc; el proyecto no depende de prop-types. */
 import { forwardRef, type HTMLAttributes, type ElementType } from 'react';
 interface Props extends HTMLAttributes<HTMLElement> { tono?: 'oscuro' | 'claro'; forma?: 'capsula' | 'tarjeta'; as?: ElementType }
 

@@ -220,57 +220,8 @@
       "titulo": "Annexes and Research"
     }
   },
-  "textoEncuesta": {
-    "titulo": "Welcome to the Uach Botanical Garden",
-    "subtitulo": "Please answer the following survey and confirm the terms and conditions to use the application",
-    "idioma": "Select your language",
-    "idiomaSelect": {
-      "es": "Spanish",
-      "en": "English"
-    },
-    "enLugar": "Are you at the Botanical Garden?",
-    "rangoEtario": "Age Range",
-    "genero": "Gender",
-    "generoType": {
-      "masculino": "Male",
-      "femenino": "Female",
-      "otro": "Other",
-      "prefieroNoDecirlo": "Prefer not to say"
-    },
-    "discapacidad": "Do you have any type of disability",
-    "tipoDiscapacidad": {
-      "ninguna": "None",
-      "visual": "Visual",
-      "auditiva": "Hearing",
-      "motriz": "Motor",
-      "otra": "Other",
-      "prefieroNoDecirlo": "Prefer not to say"
-    },
-    "acompanantes": "Number of Companions",
-    "aceptoCookies": "I accept the use of cookies to enhance my experience on the site.",
-    "aceptar": "Accept",
-    "textoSeleccionar": "Select",
-    "si": "Yes",
-    "no": "No"
-  },
   "textoMapa": {
     "botoRestaurar": "Reset Map"
-  },
-  "modalPruebas": {
-    "mensajes": [
-      "Hello! We are in the testing period of the application, please keep in mind that you may find errors or failures in it.",
-      "Also, this application is part of a thesis, so any feedback is welcome.",
-      "All the images you see of the species are taken from the internet and are not from the geopark authority, they are used only for educational purposes."
-    ],
-    "titulo": "Application in testing period",
-    "textoApoyo": "Thank you for wanting to support the tests, we leave you a",
-    "textoLink": "Link",
-    "textoGracias": "so you can do it and help us improve the application. Thank you for your support.",
-    "saludos": "Greetings, GeoParks team.",
-    "botonApoyo": "I want to support the tests ❤️",
-    "botonCopiar": "Copy link to clipboard",
-    "botonCerrar": "Close",
-    "toast": "Link copied to clipboard"
   },
   "app": {
     "nav": {
@@ -299,9 +250,9 @@
       "sinEventos": "No events scheduled right now.",
       "sugerenciaTitulo": "How was your visit?",
       "sugerenciaTexto": "Tell us what to improve, or let us know if you spot an error in a fact sheet.",
-      "sugerenciaBoton": "Leave a suggestion",
-      "pie": "GeoParques, Universidad Austral de Chile",
-      "encuesta": "Visitor survey"
+      "sugerenciaBoton": "Write a suggestion",
+      "sugerenciaPara": "To: UACh Botanical Garden",
+      "pie": "GeoParques, UACh Botanical Garden"
     },
     "mapa": {
       "buscarPlaceholder": "Search species or places",
@@ -316,6 +267,10 @@
       "cercaDeMi": "Near me",
       "miUbicacion": "Show my location",
       "centrar": "Center on my location",
+      "acercar": "Zoom in",
+      "alejar": "Zoom out",
+      "controles": "Map controls",
+      "panel": "Map panel",
       "sinTeselas": "The base map is unavailable. You can still explore species and their locations.",
       "resultados": "Search results",
       "limpiarBusqueda": "Clear search",

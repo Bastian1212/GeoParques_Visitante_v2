@@ -1,3 +1,6 @@
+/* Tailwind 4 procesa cada módulo CSS por separado: @reference trae el tema sin duplicar estilos. */
+@reference "../../estilos.css";
+
 .markdown {
     @apply text-lg leading-relaxed;
   }

@@ -1,70 +1,45 @@
 import assert from 'node:assert/strict';
+import type { Page } from 'playwright';
 import { abrirNavegador, base, captura, esRegistro, protegerRed } from './config.ts';
 
-interface EncuestaEnviada { idUsuario: string; validador: { aceptoCookies: boolean } }
-function leerEncuesta(body: unknown): EncuestaEnviada {
-  assert.ok(esRegistro(body) && typeof body.idUsuario === 'string' && esRegistro(body.validador));
-  assert.equal(typeof body.validador.aceptoCookies, 'boolean');
-  return { idUsuario: body.idUsuario, validador: { aceptoCookies: body.validador.aceptoCookies === true } };
+/** Espera el próximo POST de ingreso y comprueba que vaya como visitante anónimo. */
+async function ingresoAnonimo(pagina: Page, accion: () => Promise<unknown>): Promise<void> {
+  const respuesta = pagina.waitForResponse((response) => new URL(response.url()).pathname === '/api-geo-info/seguimiento-ingreso' && response.request().method() === 'POST');
+  await accion();
+  const cuerpo: unknown = (await respuesta).request().postDataJSON();
+  assert.ok(esRegistro(cuerpo));
+  assert.equal(cuerpo.idUsuario, 'Anonimo');
 }
 
 export async function ejecutarPwa(): Promise<void> {
   const browser = await abrirNavegador();
   try {
     const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, serviceWorkers: 'block' });
-    const registrado: { encuesta?: EncuestaEnviada } = {};
     const externas: string[] = [];
+    const solicitudesEncuesta: string[] = [];
     await protegerRed(ctx, externas, async (route) => {
-      if (new URL(route.request().url()).pathname === '/api-geo-info/encuesta-inicial') {
-        const body: unknown = route.request().postDataJSON();
-        registrado.encuesta = leerEncuesta(body);
-      }
+      const ruta = new URL(route.request().url()).pathname;
+      if (ruta.includes('encuesta')) solicitudesEncuesta.push(ruta);
       await route.continue();
     });
     const page = await ctx.newPage();
-    await page.goto(base);
+    await ingresoAnonimo(page, () => page.goto(base));
     await page.getByRole('heading', { name: 'Portada de ejemplo: Jardín Botánico' }).waitFor();
-    await page.getByRole('button', { name: 'Encuesta de visita', exact: true }).click();
-    const survey = page.locator('#my_modal_4');
-    await survey.waitFor({ state: 'visible' });
-    assert.equal(await survey.getAttribute('aria-labelledby'), 'titulo-encuesta');
-    await survey.getByRole('button', { name: 'Cancelar', exact: true }).click();
-    assert.equal(await survey.isVisible(), false);
-    await page.getByRole('button', { name: 'Encuesta de visita', exact: true }).click();
-    await survey.getByRole('combobox').nth(1).selectOption('18-25');
-    await survey.getByRole('combobox').nth(2).selectOption('Prefiero no decirlo');
-    await survey.getByRole('checkbox', { name: 'Ninguna', exact: true }).check();
-    await survey.getByRole('checkbox', { name: 'Acepto el uso de cookies para mejorar mi experiencia en el sitio.' }).check();
-    await survey.getByRole('button', { name: 'Aceptar', exact: true }).click();
-    await page.waitForFunction(() => !document.querySelector<HTMLDialogElement>('#my_modal_4')?.open);
-    assert.ok(registrado.encuesta && registrado.encuesta.idUsuario !== 'Anonimo');
-    assert.match(registrado.encuesta.idUsuario, /^[0-9a-f-]{36}$/);
-    assert.equal(registrado.encuesta.validador.aceptoCookies, true);
+    // La encuesta de visita se retiró: la postal solo lleva a Sugerencias y no hay diálogo ni
+    // solicitudes a los endpoints de la encuesta.
+    const postal = page.locator('section[aria-labelledby="sugerencia-inicio"]');
+    await postal.getByRole('heading', { name: '¿Cómo estuvo tu visita?' }).scrollIntoViewIfNeeded();
+    assert.equal(await postal.getByRole('link', { name: 'Escribir una sugerencia' }).getAttribute('href'), '/sugerencias');
+    assert.equal(await page.getByRole('button', { name: 'Encuesta de visita' }).count(), 0);
+    assert.equal(await page.locator('#my_modal_4').count(), 0);
+    // Sin encuesta no hay consentimiento: el ingreso sigue anónimo al recargar y no se guarda userId.
+    await ingresoAnonimo(page, () => page.reload());
+    assert.equal((await ctx.cookies(base)).some((cookie) => cookie.name === 'userId'), false);
+    assert.deepEqual(solicitudesEncuesta, []);
     await page.setViewportSize({ width: 1440, height: 900 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: captura('escritorio.png') });
     await ctx.close();
-
-    const anonimo = await browser.newContext({ viewport: { width: 375, height: 812 }, serviceWorkers: 'block' });
-    await protegerRed(anonimo, externas);
-    const visitaAnonima = await anonimo.newPage();
-    await visitaAnonima.goto(base);
-    await visitaAnonima.getByRole('heading', { name: 'Portada de ejemplo: Jardín Botánico' }).waitFor();
-    await visitaAnonima.getByRole('button', { name: 'Encuesta de visita', exact: true }).click();
-    const encuestaAnonima = visitaAnonima.locator('#my_modal_4');
-    await encuestaAnonima.waitFor({ state: 'visible' });
-    assert.equal(await encuestaAnonima.getByRole('checkbox', { name: 'Acepto el uso de cookies para mejorar mi experiencia en el sitio.' }).isChecked(), false);
-    await encuestaAnonima.getByRole('button', { name: 'Aceptar', exact: true }).click();
-    await visitaAnonima.waitForFunction(() => !document.querySelector<HTMLDialogElement>('#my_modal_4')?.open);
-    assert.equal((await anonimo.cookies(base)).find((cookie) => cookie.name === 'userId')?.value, 'Anonimo');
-    const ingresoTrasRecargar = visitaAnonima.waitForResponse((response) => new URL(response.url()).pathname === '/api-geo-info/seguimiento-ingreso' && response.request().method() === 'POST');
-    await visitaAnonima.reload();
-    const ingreso = await ingresoTrasRecargar;
-    const cuerpoIngreso: unknown = ingreso.request().postDataJSON();
-    assert.ok(esRegistro(cuerpoIngreso));
-    assert.equal(cuerpoIngreso.idUsuario, 'Anonimo');
-    assert.equal((await anonimo.cookies(base)).find((cookie) => cookie.name === 'userId')?.value, 'Anonimo');
-    await anonimo.close();
 
     const offline = await browser.newContext({ viewport: { width: 375, height: 812 } });
     // También se aplica antes de navegar en el contexto que instala el service worker.
@@ -86,11 +61,15 @@ export async function ejecutarPwa(): Promise<void> {
     await p.getByRole('heading', { name: 'Inicio', exact: true }).waitFor();
     assert.ok(await p.locator('img').first().evaluate((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0));
     await p.getByRole('navigation').getByRole('link', { name: 'Especies', exact: true }).click();
+    // React Router 7 navega dentro de startTransition: el Inicio (que también tiene una sección
+    // "Especies del jardín") sigue visible hasta que carga la ruta diferida. Se espera un control
+    // exclusivo de la pantalla de especies antes de comprobar su estado de error.
+    await p.getByRole('searchbox', { name: 'Buscar por nombre común o científico' }).waitFor();
     await p.getByRole('heading', { name: 'Especies del jardín' }).waitFor();
     await p.getByRole('button', { name: 'Reintentar', exact: true }).waitFor();
     assert.equal(await p.getByText('0 especies', { exact: true }).count(), 0);
     assert.deepEqual(externas, []);
-    console.log(JSON.stringify({ suite: 'pwa', status: 'PASS', build: 'production-local', flows: ['encuesta cancelar/reabrir', 'consentimiento explícito primer UUID', 'rechazo cookies conserva Anonimo al recargar', 'desktop1440 sin desborde', 'SW controla documento', 'precache mapa/QR/fuentes', 'inicio y foto offline', 'ruta diferida offline', 'error API offline sin vacío engañoso'], cache: cachesInfo }, null, 2));
+    console.log(JSON.stringify({ suite: 'pwa', status: 'PASS', build: 'production-local', flows: ['sin encuesta ni diálogo', 'postal enlaza a Sugerencias', 'ingreso anónimo sin userId al recargar', 'desktop1440 sin desborde', 'SW controla documento', 'precache mapa/QR/fuentes', 'inicio y foto offline', 'ruta diferida offline', 'error API offline sin vacío engañoso'], cache: cachesInfo }, null, 2));
   } finally {
     await browser.close();
   }
