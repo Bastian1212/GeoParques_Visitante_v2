@@ -58,9 +58,9 @@ export default function PaginaIncial() {
                 const nombre = especie.commonName?.[0] || especie.binomialName || '';
                 const imagen = especie.images?.[0];
                 return (
-                  <li key={especie._id} className={`w-[156px] shrink-0 snap-start lg:w-auto ${indice >= 5 ? 'lg:hidden' : ''}`}>
+                  <li key={especie._id} data-escalon className={`w-[156px] shrink-0 snap-start lg:w-auto ${indice >= 5 ? 'lg:hidden' : ''}`}>
                     <Link to={`/mapa/ficha-arbol/${especie._id}`} className="mov-tarjeta block rounded-2xl focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-bosque-700">
-                      <span className="relative grid h-40 place-items-center overflow-hidden rounded-2xl bg-musgo text-bosque-700 lg:h-60"><Leaf size={32} aria-hidden="true" />{imagen && <img src={imagen} alt={t('app.ficha.foto', { nombre })} loading="lazy" className="absolute inset-0 h-full w-full object-cover" onError={(evento) => { evento.currentTarget.hidden = true; }} />}</span>
+                      <span className="relative grid h-40 place-items-center overflow-hidden rounded-2xl bg-musgo text-bosque-700 lg:h-60"><Leaf size={32} aria-hidden="true" />{imagen && <img src={imagen} alt={t('app.ficha.foto', { nombre })} loading="lazy" className="mov-foto absolute inset-0 h-full w-full object-cover" onError={(evento) => { evento.currentTarget.hidden = true; }} />}</span>
                       <h3 className="mt-3 font-display text-xl font-bold leading-tight font-stretch-75%">{nombre}</h3><p className="mt-1 text-sm italic leading-snug text-tinta-suave">{especie.binomialName}</p>
                     </Link>
                   </li>
@@ -75,8 +75,8 @@ export default function PaginaIncial() {
           </div>
           <Revelar as="section" className="rounded-3xl bg-bosque-900 p-6 text-white sm:p-8 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-x-8 lg:px-12 lg:py-10" aria-labelledby="sugerencia-inicio">
             <MessageSquare aria-hidden="true" size={26} className="mb-5 text-musgo lg:hidden" />
-            <h2 id="sugerencia-inicio" className="max-w-sm font-display text-4xl font-bold leading-tight font-stretch-75% lg:col-start-1 lg:max-w-none">{t('app.inicio.sugerenciaTitulo')}</h2>
-            <p className="mb-6 mt-3 max-w-md leading-relaxed text-white/85 lg:col-start-1 lg:mb-0">{t('app.inicio.sugerenciaTexto')}</p>
+            <h2 id="sugerencia-inicio" data-escalon className="max-w-sm font-display text-4xl font-bold leading-tight font-stretch-75% lg:col-start-1 lg:max-w-none">{t('app.inicio.sugerenciaTitulo')}</h2>
+            <p data-escalon className="mb-6 mt-3 max-w-md leading-relaxed text-white/85 lg:col-start-1 lg:mb-0">{t('app.inicio.sugerenciaTexto')}</p>
             <Boton as={Link} to="/sugerencias" variante="secundario" icono={MessageSquare} className="mov-enlace lg:col-start-2 lg:row-span-2 lg:row-start-1">{t('app.inicio.sugerenciaBoton')}</Boton>
             {encuestaPendiente && <button type="button" onClick={abrirEncuesta} className="mov-enlace mt-4 block min-h-11 text-sm underline underline-offset-4 lg:col-start-2 lg:mt-1 lg:justify-self-center">{t('app.inicio.encuesta')}</button>}
           </Revelar>

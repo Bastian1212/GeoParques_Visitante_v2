@@ -1,5 +1,22 @@
 import assert from 'node:assert/strict';
+import type { Page } from 'playwright';
 import { abrirNavegador, base, captura, esRegistro, protegerRed } from './config.ts';
+
+/**
+ * El bloque de sugerencias entra con movimiento al hacer scroll. Mientras está pendiente es
+ * invisible y queda 28 px más abajo, así que tocarlo antes de que aparezca hace que el clic caiga
+ * bajo el botón. Se toca recién cuando apareció y se quedó quieto, como lo haría una persona.
+ */
+async function tocarEncuesta(pagina: Page): Promise<void> {
+  const boton = pagina.getByRole('button', { name: 'Encuesta de visita', exact: true });
+  await boton.scrollIntoViewIfNeeded();
+  await pagina.waitForFunction(() => {
+    const bloque = document.querySelector('[aria-labelledby="sugerencia-inicio"]');
+    return bloque?.getAttribute('data-revelar') === 'visible'
+      && bloque.getAnimations({ subtree: true }).every((animacion) => animacion.playState !== 'running' && !animacion.pending);
+  });
+  await boton.click();
+}
 
 interface EncuestaEnviada { idUsuario: string; validador: { aceptoCookies: boolean } }
 function leerEncuesta(body: unknown): EncuestaEnviada {
@@ -24,7 +41,7 @@ export async function ejecutarPwa(): Promise<void> {
     const page = await ctx.newPage();
     await page.goto(base);
     await page.getByRole('heading', { name: 'Portada de ejemplo: Jardín Botánico' }).waitFor();
-    await page.getByRole('button', { name: 'Encuesta de visita', exact: true }).click();
+    await tocarEncuesta(page);
     const survey = page.locator('#my_modal_4');
     await survey.waitFor({ state: 'visible' });
     assert.equal(await survey.getAttribute('aria-labelledby'), 'titulo-encuesta');
@@ -50,7 +67,7 @@ export async function ejecutarPwa(): Promise<void> {
     const visitaAnonima = await anonimo.newPage();
     await visitaAnonima.goto(base);
     await visitaAnonima.getByRole('heading', { name: 'Portada de ejemplo: Jardín Botánico' }).waitFor();
-    await visitaAnonima.getByRole('button', { name: 'Encuesta de visita', exact: true }).click();
+    await tocarEncuesta(visitaAnonima);
     const encuestaAnonima = visitaAnonima.locator('#my_modal_4');
     await encuestaAnonima.waitFor({ state: 'visible' });
     assert.equal(await encuestaAnonima.getByRole('checkbox', { name: 'Acepto el uso de cookies para mejorar mi experiencia en el sitio.' }).isChecked(), false);

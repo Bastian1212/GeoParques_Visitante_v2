@@ -200,6 +200,11 @@
     --mov-duracion-ui: 240ms;
     --mov-duracion-hoja: 280ms;
     --mov-duracion-respuesta: 160ms;
+    /* Entradas al hacer scroll (Revelar): más recorrido y duración que la UI porque son
+       editoriales y ocurren una sola vez. Los hijos con data-escalon entran en cascada. */
+    --mov-duracion-revelar: 560ms;
+    --mov-distancia-revelar: 28px;
+    --mov-escalon: 60ms;
 }
 
 @keyframes mov-aparecer {
@@ -286,7 +291,7 @@
 
     .mov-revelar[data-revelar='pendiente'] {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(var(--mov-distancia-revelar));
     }
 
     /* Único movimiento continuo de la app: comunica que la búsqueda de árboles está viva.
@@ -316,14 +321,32 @@
         animation-delay: 0.25s;
     }
 
+    /* Al presionar se hunde en 80 ms y al soltar vuelve con la duración normal: así un toque
+       breve en el teléfono alcanza a notarse. */
     :root:not([data-interaccion='teclado']) .mov-control:active:not(:disabled),
     :root:not([data-interaccion='teclado']) .mov-enlace:active {
-        scale: 0.97;
+        scale: 0.96;
+        transition-duration: 80ms;
+    }
+
+    /* Solo tarjetas que son el enlace en sí. En una tarjeta con botones dentro (Especies), el
+       :active del botón también activa la tarjeta y se sumarían las dos escalas. */
+    :root:not([data-interaccion='teclado']) a.mov-tarjeta:active {
+        scale: 0.98;
+        transition-duration: 80ms;
+    }
+
+    .mov-foto {
+        transition: scale 500ms var(--mov-curva-salida);
     }
 
     @media (hover: hover) and (pointer: fine) {
         :root:not([data-interaccion='teclado']) .mov-tarjeta:hover {
-            translate: 0 -2px;
+            translate: 0 -4px;
+        }
+
+        :root:not([data-interaccion='teclado']) .mov-tarjeta:hover .mov-foto {
+            scale: 1.05;
         }
 
         :root:not([data-interaccion='teclado']) .mov-enlace:hover {
