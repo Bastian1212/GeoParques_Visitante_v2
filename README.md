@@ -66,6 +66,21 @@ locales y sirve exclusivamente para QA. Para desplegar, define las URLs pública
 Mapbox de tu propio entorno antes de compilar. No se desplegó ni se accedió a producción.
 El Dockerfile usa Node 22 y recibe esas variables como argumentos de build; no se verificó Docker.
 
+### Build contra los backends reales
+
+`npm run build` (modo producción) lee `.env.production.local`, que git y Docker ignoran. Define
+ahí `VITE_BACKEND_URL` (GeoApi, `…/geo-recursos`), `VITE_BACKEND_URL3` (back del visitante,
+`…/geo-visitante`) y, para el mapa base, `VITE_MAPBOX_TOKEN`. `npm run dev` no lo usa: sigue con
+la API ficticia, así las pruebas locales no escriben seguimiento ni reportes en la base real.
+Ojo: abrir ese build con `npm run preview` sí envía seguimiento a producción.
+
+Para la imagen, las mismas variables van como argumentos:
+
+```sh
+docker build --build-arg VITE_BACKEND_URL=<url GeoApi> --build-arg VITE_BACKEND_URL3=<url back visitante> \
+  --build-arg VITE_MAPBOX_TOKEN=<token público restringido> -t geoparques-visitante .
+```
+
 La PWA precachea la interfaz, los chunks, las fotos locales de portada y las fuentes WOFF2; el video
 de portada (2,8 MB en teléfono, 6,5 MB en computador) no se precachea. Las APIs y teselas no se guardan
 para uso sin conexión; no se promete catálogo o mapa completos offline.

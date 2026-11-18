@@ -63,6 +63,8 @@ export default defineConfig(({ mode }) => {
     // },
     host: env.VITE_APP_HOST,
     port: Number(env.VITE_APP_PORT) || undefined,
+    // Permite túneles ngrok (el subdominio cambia en cada sesión).
+    allowedHosts: ['.ngrok-free.app', '.ngrok.app', '.ngrok.io'],
   },
   };
 })

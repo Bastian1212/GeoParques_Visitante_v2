@@ -2,19 +2,7 @@ import { createContext, useCallback, useEffect, useRef, useState, type PropsWith
 import type { ApiResponse, Tree } from '../../types';
 import clientAxios from '../../config/ClienteAxios';
 import { distanciaMetros, posicionDeArbol } from '../../helpers/geo/distancia';
-
-const ID_ARBOL = /^[a-f\d]{24}$/i;
-function esArbol(valor: unknown): valor is Tree {
-  if (!valor || typeof valor !== 'object') return false;
-  const arbol = valor as Record<string, unknown>;
-  if (typeof arbol._id !== 'string' || !ID_ARBOL.test(arbol._id) || typeof arbol.treeCard !== 'string' || !ID_ARBOL.test(arbol.treeCard)) return false;
-  const geometria = arbol.geometry;
-  if (!geometria || typeof geometria !== 'object' || !('type' in geometria) || geometria.type !== 'Point' || !('coordinates' in geometria)) return false;
-  const coordenadas = geometria.coordinates;
-  return Array.isArray(coordenadas) && coordenadas.length >= 2
-    && coordenadas.every((coordenada) => typeof coordenada === 'number' && Number.isFinite(coordenada))
-    && Math.abs(coordenadas[0]) <= 180 && Math.abs(coordenadas[1]) <= 90;
-}
+import { ID_ARBOL, separarArbolesValidos } from '../../helpers/arboles/validarArboles';
 
 function useArbolesProviderValue() {
   const [treesData, setTreesData] = useState<Tree[]>([]);
@@ -26,6 +14,8 @@ function useArbolesProviderValue() {
   const montado = useRef(true);
   const peticion = useRef<AbortController | null>(null);
   const peticionFiltro = useRef<AbortController | null>(null);
+  // La lista se vuelve a pedir cada 15 s: el aviso de árboles omitidos sale solo cuando cambia.
+  const ultimosDescartados = useRef(0);
 
   const reintentarArboles = useCallback(async () => {
     if (!montado.current) return;
@@ -36,8 +26,15 @@ function useArbolesProviderValue() {
     setErrorArboles(false);
     try {
       const { data } = await clientAxios.get<ApiResponse<Tree[]>>('/arboles-habilitados', { signal: controlador.signal });
-      if (!Array.isArray(data.data) || !data.data.every(esArbol) || data.status === false) throw new Error('invalid-trees');
-      if (montado.current && !controlador.signal.aborted) setTreesData(data.data);
+      if (!Array.isArray(data.data) || data.status === false) throw new Error('invalid-trees');
+      const { validos, descartados } = separarArbolesValidos(data.data);
+      // Si ningún árbol sirve, se muestra el error en vez de un mapa vacío engañoso.
+      if (validos.length === 0 && descartados > 0) throw new Error('invalid-trees');
+      if (descartados !== ultimosDescartados.current) {
+        ultimosDescartados.current = descartados;
+        if (descartados > 0) console.warn(`Árboles: se omitieron ${descartados} con datos inválidos (p. ej. coordenadas fuera de rango).`);
+      }
+      if (montado.current && !controlador.signal.aborted) setTreesData(validos);
     } catch {
       if (montado.current && !controlador.signal.aborted) setErrorArboles(true);
     } finally {
@@ -65,10 +62,11 @@ function useArbolesProviderValue() {
     peticionFiltro.current = controlador;
     try {
       const { data } = await clientAxios.get<ApiResponse<Tree[]>>(`/arboles-filter-ficha/${id}`, { signal: controlador.signal });
-      if (!Array.isArray(data.data) || !data.data.every(esArbol) || data.status === false) return undefined;
+      if (!Array.isArray(data.data) || data.status === false) return undefined;
+      const { validos } = separarArbolesValidos(data.data);
       if (!montado.current || controlador.signal.aborted) return undefined;
-      setdataTreeFiltroArbol(data.data);
-      return data.data;
+      setdataTreeFiltroArbol(validos);
+      return validos;
     } catch { return undefined; }
   }, []);
 
