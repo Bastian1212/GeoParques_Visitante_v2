@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:oficial": "vite --mode production --host 127.0.0.1 --port 5173 --strictPort",
     "mock-api": "node dev/mock-api/server.js",
     "dev:mock": "VITE_APP_HOST=127.0.0.1 VITE_APP_PORT=5173 VITE_BACKEND_URL=http://127.0.0.1:4010 VITE_BACKEND_URL3=http://127.0.0.1:4010 VITE_MAPA_SIN_TESELAS=1 vite",
     "build": "tsc --noEmit && vite build",
-    "lint": "eslint src dev/qa --max-warnings 0",
-    "test": "node --test \"src/**/*.test.ts\"",
+    "lint": "eslint src dev/qa dev/proxyOficial.ts --max-warnings 0",
+    "test": "node --test \"src/**/*.test.ts\" \"dev/qa/*.test.ts\"",
     "preview": "vite preview --port 5005",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.qa.json",
     "test:browser": "tsc --noEmit -p tsconfig.qa.json && node dev/qa/run.ts"

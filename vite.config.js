@@ -3,15 +3,18 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { configurarProxyOficial } from './dev/proxyOficial.ts'
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode, isPreview }) => {
   // loadEnv respeta la prioridad de Vite (.env.[modo].local > .env.[modo] > .env.local > .env).
   // Antes se usaba dotenv.config(), que copiaba .env a process.env y le ganaba a
   // .env.development.local: así `npm run dev` seguía apuntando a los servidores remotos.
   const env = loadEnv(mode, process.cwd(), '');
+  const conexion = configurarProxyOficial(env, command === 'serve' && !isPreview && mode === 'production');
 
   return {
+  define: conexion.define,
   plugins: [react(), tailwindcss(),
     VitePWA({
 
@@ -56,6 +59,7 @@ export default defineConfig(({ mode }) => {
     })
   ],
   server :{
+    proxy: conexion.proxy,
     // Para HTTPS local, importar `fs` y descomentar:
     // https: {
     //   key: fs.readFileSync('/Users/basti/certificado/10.147.18.100-key.pem'),
