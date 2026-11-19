@@ -13,7 +13,8 @@
     "test": "node --test \"src/**/*.test.ts\" \"dev/qa/*.test.ts\"",
     "preview": "vite preview --port 5005",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.qa.json",
-    "test:browser": "tsc --noEmit -p tsconfig.qa.json && node dev/qa/run.ts"
+    "test:browser": "tsc --noEmit -p tsconfig.qa.json && node dev/qa/run.ts",
+    "test:docker": "tsc --noEmit -p tsconfig.qa.json && node dev/qa/docker.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",

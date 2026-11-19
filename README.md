@@ -104,7 +104,16 @@ VITE_BACKEND_URL=http://127.0.0.1:4010 VITE_BACKEND_URL3=http://127.0.0.1:4010 V
 El build comprueba tipos antes de generar la aplicación. El ejemplo anterior contiene URLs
 locales y sirve exclusivamente para QA. Para desplegar, define las URLs públicas y el token
 Mapbox de tu propio entorno antes de compilar. No se desplegó ni se accedió a producción.
-El Dockerfile usa Node 22 y recibe esas variables como argumentos de build; no se verificó Docker.
+Para producción, [Docker Compose](docs/produccion-docker.md) compila con Node 22 y sirve con
+Nginx en `5005:5005`, conservando el nombre del frontend anterior. Reutiliza
+`.env.production.local` para el token público de Mapbox:
+
+```sh
+docker compose --env-file .env.production.local up -d --build
+```
+
+En Docker las dos APIs usan rutas del mismo origen y el Nginx interno las reenvía al servidor
+oficial. La configuración del Nginx exterior puede seguir apuntando al puerto 5005.
 
 La PWA precachea la interfaz, los chunks, las fotos locales de portada y las fuentes WOFF2; el video
 de portada (2,8 MB en teléfono, 6,5 MB en computador) no se precachea. Las APIs y teselas no se guardan

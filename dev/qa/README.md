@@ -56,3 +56,20 @@ npx playwright install chromium
 ```
 
 Ejecutar los scripts TypeScript con el mismo entorno Node que usa `npm test`.
+
+## Imagen Docker de producción
+
+Después de construir la imagen según [la guía de producción](../../docs/produccion-docker.md),
+puedes probarla en un puerto local separado:
+
+```sh
+docker run --rm -d --name geoparques-v2-qa -p 127.0.0.1:15005:5005 frontend_g02-fontvisitante:v2
+npm run test:docker
+docker stop geoparques-v2-qa
+```
+
+`GEO_DOCKER_QA_URL` cambia el origen de prueba (por defecto `http://127.0.0.1:15005`),
+únicamente a HTTP(S) de localhost. La suite comprueba healthcheck, recarga SPA, caché,
+404 de assets, service worker, MIME del WASM y lecturas parciales del video. También lee
+las APIs oficiales a través del proxy del contenedor; usa solo GET y no envía seguimiento,
+formularios, GPS ni reportes. No sustituye las pruebas físicas de cámara/ubicación.

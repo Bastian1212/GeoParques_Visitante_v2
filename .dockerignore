@@ -1,10 +1,13 @@
-node_modules/ 
-# package-lock.json/
-
-# Solo desarrollo: la API de prueba y la configuración local nunca deben entrar a la imagen.
-dev/
-.env*.local
-
-# Configuración privada: pasar las URLs públicas mediante argumentos de build.
-.env*
+node_modules/
 dist/
+.git/
+.qa-results/
+.DS_Store
+*.log
+
+# Vite importa dev/proxyOficial.ts; los mocks y las pruebas no entran al build.
+dev/mock-api/
+dev/qa/
+
+# Compose proporciona los argumentos públicos; no se copian archivos de entorno.
+.env*

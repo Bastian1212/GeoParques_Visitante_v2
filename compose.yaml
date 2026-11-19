@@ -1,0 +1,18 @@
+name: frontend_g02
+
+services:
+  fontvisitante:
+    image: frontend_g02-fontvisitante:v2
+    build:
+      context: .
+      dockerfile: dockerfile
+      args:
+        VITE_BACKEND_URL: /geo-recursos
+        VITE_BACKEND_URL3: /geo-visitante
+        VITE_MAPBOX_TOKEN: ${VITE_MAPBOX_TOKEN:?Define VITE_MAPBOX_TOKEN en .env.production.local}
+        VITE_QR_ALLOWED_HOSTS: ${VITE_QR_ALLOWED_HOSTS:-geoparques.robleaustral.cl}
+        VITE_GEO_RADIO_M: ${VITE_GEO_RADIO_M:-50}
+        VITE_MAPA_SIN_TESELAS: "0"
+    ports:
+      - "5005:5005"
+    restart: unless-stopped
