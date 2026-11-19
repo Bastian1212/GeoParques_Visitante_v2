@@ -67,7 +67,7 @@ export default function ContenidoInicial2({ video }: { video?: VideoPortada }) {
       </header>
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-6 pb-44 pt-24 sm:px-8 sm:pb-48 lg:max-w-[1296px] lg:px-12 lg:pb-32">
         {cargando && <p role="status">{t('app.general.cargando')}</p>}
-        <h1 className={`${contenido?.titulo ? 'mov-hero-paso ' : ''}max-w-xl font-display text-[58px] font-bold leading-[0.98] tracking-[-0.035em] font-stretch-75% text-shadow-[0_2px_16px_rgb(0_0_0/0.35)] sm:text-7xl lg:max-w-3xl lg:text-[92px]`} style={contenido?.titulo ? { animationDelay: '50ms' } : undefined}>{contenido?.titulo || (error ? t('app.nav.inicio') : '')}</h1>
+        <h1 className={`${contenido?.titulo ? 'mov-hero-paso ' : ''}max-w-xl font-display text-[44px] font-bold leading-[0.98] tracking-[-0.035em] font-stretch-75% text-shadow-[0_2px_16px_rgb(0_0_0/0.35)] sm:text-[56px] lg:max-w-3xl lg:text-[64px]`} style={contenido?.titulo ? { animationDelay: '50ms' } : undefined}>{contenido?.titulo || (error ? t('app.nav.inicio') : '')}</h1>
         {contenido?.contenido && <p className="mov-hero-paso mt-5 max-w-md text-lg leading-relaxed text-white text-shadow-[0_1px_10px_rgb(0_0_0/0.45)] lg:text-white/90" style={{ animationDelay: '100ms' }}>{contenido.contenido}</p>}
         {error && <div role="alert" className="mt-4 max-w-md"><p>{t('app.general.errorCarga')}</p><button type="button" onClick={reintentar} className="mov-enlace mt-2 min-h-11 underline underline-offset-4">{t('app.general.reintentar')}</button></div>}
         <div className="mov-hero-paso mt-8 flex max-w-md flex-col gap-3 sm:flex-row" style={{ animationDelay: '150ms' }}>
