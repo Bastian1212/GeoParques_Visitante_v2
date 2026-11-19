@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-interface Props { abierta: boolean; onCerrar: () => void; titulo: ReactNode; etiquetaCerrar: string; modal?: boolean; className?: string; children?: ReactNode }
+interface Props { abierta: boolean; onCerrar: () => void; titulo: ReactNode; etiquetaCerrar: string; modal?: boolean; className?: string; veloClassName?: string; children?: ReactNode }
 const hojasAbiertas: symbol[] = [];
 let modalesAbiertos = 0;
 let overflowAnterior = '';
@@ -63,6 +63,7 @@ export default function HojaInferior({
   etiquetaCerrar,
   modal = true,
   className = '',
+  veloClassName = 'bg-[rgba(8,18,13,0.45)]',
   children,
 }: Props) {
   const idTitulo = useId();
@@ -114,7 +115,7 @@ export default function HojaInferior({
         <div
           aria-hidden="true"
           style={{ zIndex: 1200 + nivel * 100 }}
-          className="mov-velo fixed inset-0 z-1200 bg-[rgba(8,18,13,0.45)] motion-safe:animate-velo-aparecer"
+          className={`mov-velo fixed inset-0 z-1200 motion-safe:animate-velo-aparecer ${veloClassName}`}
           onClick={onCerrar}
         />
       )}

@@ -49,7 +49,7 @@ export default function PaginaTodasEspecies() {
       {!resultado.length && !cargandoFichas && !errorFichas && <p role="status" className="rounded-3xl bg-white p-8 text-center text-tinta-suave">{t('app.especies.sinResultados')}</p>}
     </div>
     {mostrarFiltros && <FiltrosEspecies filtros={filtros} opciones={opciones} onCerrar={() => setMostrarFiltros(false)} onAplicar={nuevos => { setFiltros(nuevos); setMostrarFiltros(false); }} />}
-    {isModalOpenI && <PopupHandler type={modalType ?? 'TreeCard'} info={modalInfo} closePopup={closeModalI} />}
+    {isModalOpenI && <PopupHandler lateral modal type={modalType ?? 'TreeCard'} info={modalInfo} closePopup={closeModalI} />}
     <ModalReporteVisitante />
   </div>;
 }
