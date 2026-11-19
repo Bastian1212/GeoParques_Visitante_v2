@@ -50,6 +50,46 @@ y usa `npm run dev`. El mapa base acepta `VITE_MAPBOX_TOKEN`; para habilitarlo c
 (separados por coma, host exacto y puerto cuando corresponda). El host actual siempre se admite.
 `VITE_GEO_RADIO_M` configura el radio de Cercanía; el valor por defecto es 50 m.
 
+## Arrancar con las APIs oficiales
+
+```sh
+npm run dev:oficial
+```
+
+Abre `http://localhost:5173`. Este comando lee `.env.production.local`, donde las APIs son
+`https://geoparques.robleaustral.cl/geo-recursos` y
+`https://geoparques.robleaustral.cl/geo-visitante`. El navegador consulta las rutas locales
+`/__api/recursos` y `/__api/visitante`; el [proxy de Vite](https://vite.dev/config/server-options#server-proxy) las reenvía a esas APIs para evitar el bloqueo
+CORS del servidor oficial durante el desarrollo. El archivo local también puede definir
+`VITE_MAPBOX_TOKEN` para las teselas. Los envíos de esta sesión llegan al backend real.
+
+Detén el servidor anterior del puerto 5173 antes de arrancar otro. `npm run dev:mock`
+mantiene los datos ficticios. El proxy solo existe en desarrollo oficial: `npm run build`
+y `npm run preview` usan las URLs de su configuración de entorno, sin ese proxy.
+
+Verificado en navegador el 18 de noviembre de 2026: 91 fichas, portada del backend visitante
+y marcadores del mapa sin errores CORS. De los 35 árboles recibidos, uno tiene coordenadas
+inválidas: el catálogo conserva los árboles válidos en lugar de fallar por ese registro.
+La comprobación bloqueó POST y no envió seguimiento, sugerencias ni reportes de prueba.
+
+El acceso directo desde otro origen al servidor oficial sigue necesitando que Nginx devuelva
+las cabeceras CORS correspondientes. El proxy local no modifica
+`/etc/nginx/sites-available/mi-sitio`; para ajustar ese archivo hay que revisar sus bloques
+actuales y validar la configuración con `nginx -t` antes de recargar el servicio.
+
+## Localizar y elegir un árbol
+
+El pin de una especie y la selección en el buscador del mapa solicitan
+`GET /api/arboles-filter-ficha/:id`, igual que el repositorio original. Se muestran todos
+los ejemplares válidos de esa ficha, con su cantidad y un encuadre que los incluye.
+La selección no depende del catálogo general de árboles habilitados ni inicia GPS.
+
+Para caminar hasta un ejemplar, pulsa su pin y luego **Ir a este árbol** en la ficha.
+También puedes cerrar la ficha y usar el botón del panel: conserva el ejemplar seleccionado.
+La especie por sí sola no elige un destino. El recorrido identifica tanto `especie` como
+`arbol` en la URL y mantiene ese árbol aunque otro quede más cerca con nuevas lecturas GPS.
+**Terminar** libera el seguimiento y permite elegir otro pin.
+
 ## Verificación
 
 ```sh
