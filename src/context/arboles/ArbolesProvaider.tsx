@@ -2,19 +2,9 @@ import { createContext, useCallback, useEffect, useRef, useState, type PropsWith
 import type { ApiResponse, Tree } from '../../types';
 import clientAxios from '../../config/ClienteAxios';
 import { distanciaMetros, posicionDeArbol } from '../../helpers/geo/distancia';
+import { validarArboles } from '../../helpers/arboles/validarArboles';
 
 const ID_ARBOL = /^[a-f\d]{24}$/i;
-function esArbol(valor: unknown): valor is Tree {
-  if (!valor || typeof valor !== 'object') return false;
-  const arbol = valor as Record<string, unknown>;
-  if (typeof arbol._id !== 'string' || !ID_ARBOL.test(arbol._id) || typeof arbol.treeCard !== 'string' || !ID_ARBOL.test(arbol.treeCard)) return false;
-  const geometria = arbol.geometry;
-  if (!geometria || typeof geometria !== 'object' || !('type' in geometria) || geometria.type !== 'Point' || !('coordinates' in geometria)) return false;
-  const coordenadas = geometria.coordinates;
-  return Array.isArray(coordenadas) && coordenadas.length >= 2
-    && coordenadas.every((coordenada) => typeof coordenada === 'number' && Number.isFinite(coordenada))
-    && Math.abs(coordenadas[0]) <= 180 && Math.abs(coordenadas[1]) <= 90;
-}
 
 function useArbolesProviderValue() {
   const [treesData, setTreesData] = useState<Tree[]>([]);
@@ -36,8 +26,9 @@ function useArbolesProviderValue() {
     setErrorArboles(false);
     try {
       const { data } = await clientAxios.get<ApiResponse<Tree[]>>('/arboles-habilitados', { signal: controlador.signal });
-      if (!Array.isArray(data.data) || !data.data.every(esArbol) || data.status === false) throw new Error('invalid-trees');
-      if (montado.current && !controlador.signal.aborted) setTreesData(data.data);
+      if (data.status === false) throw new Error('invalid-trees');
+      const arboles = validarArboles(data.data);
+      if (montado.current && !controlador.signal.aborted) setTreesData(arboles);
     } catch {
       if (montado.current && !controlador.signal.aborted) setErrorArboles(true);
     } finally {
@@ -65,10 +56,11 @@ function useArbolesProviderValue() {
     peticionFiltro.current = controlador;
     try {
       const { data } = await clientAxios.get<ApiResponse<Tree[]>>(`/arboles-filter-ficha/${id}`, { signal: controlador.signal });
-      if (!Array.isArray(data.data) || !data.data.every(esArbol) || data.status === false) return undefined;
+      if (data.status === false) return undefined;
+      const arboles = validarArboles(data.data);
       if (!montado.current || controlador.signal.aborted) return undefined;
-      setdataTreeFiltroArbol(data.data);
-      return data.data;
+      setdataTreeFiltroArbol(arboles);
+      return arboles;
     } catch { return undefined; }
   }, []);
 
