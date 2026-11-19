@@ -64,7 +64,7 @@ export async function ejecutarSmoke(): Promise<void> {
     await page.evaluate(() => { window.__gps.denied = false; });
     await page.getByRole('button', { name: 'Mostrar mi ubicación', exact: true }).click();
     await page.waitForFunction(() => window.__gps.active === 1);
-    await page.goto(`${base}/mapa?especie=6650a10000000000000000a1&guiar=1`);
+    await page.goto(`${base}/mapa?especie=6650a10000000000000000a1&arbol=6650b10000000000000000b1&guiar=1`);
     await page.getByRole('button', { name: 'Iniciar recorrido', exact: true }).waitFor();
     assert.equal(await page.getByRole('navigation').count(), 0);
     assert.equal(await page.evaluate(() => window.__gps.calls), 0);
