@@ -1,5 +1,4 @@
-import { arbolMasCercanoDeEspecie } from '../../helpers/geo/cercania.ts';
-import { distanciaMetros } from '../../helpers/geo/distancia.ts';
+import { distanciaMetros, esCoordenadaValida, posicionDeArbol } from '../../helpers/geo/distancia.ts';
 
 import type { Position, GPSPosition, Tree, TreeCard, InformationalCard } from '../../types.ts';
 
@@ -32,11 +31,16 @@ export function buscarFichas(fichas: FichaMapa[], consulta: string): FichaMapa[]
   ].join(' ')).includes(busqueda));
 }
 
-// El destino se captura una sola vez: una nueva lectura GPS no debe cambiar el árbol elegido.
-export function crearDestino(posicion: PosicionMapa | null, arboles: ArbolMapa[], fichaId: string): DestinoMapa | null {
-  const cercano = arbolMasCercanoDeEspecie(posicion, arboles, fichaId);
-  if (!cercano) return null;
-  return { ...cercano, fichaId, distanciaInicial: cercano.distancia };
+// Solo el árbol elegido por el visitante puede convertirse en destino, sin reemplazos automáticos.
+export function crearDestino(posicion: PosicionMapa | null, arboles: ArbolMapa[], fichaId: string, arbolId: string): DestinoMapa | null {
+  if (!posicion || !esCoordenadaValida(posicion.lat, posicion.lng) || !fichaId || !arbolId) return null;
+  const arbol = arboles.find((candidato) => candidato._id === arbolId && candidato.treeCard === fichaId);
+  if (!arbol) return null;
+  const punto = posicionDeArbol(arbol);
+  if (!punto) return null;
+  const distancia = distanciaMetros(posicion, punto);
+  const total = arboles.filter((candidato) => candidato.treeCard === fichaId && posicionDeArbol(candidato)).length;
+  return { arbol, punto, distancia, total, fichaId, distanciaInicial: distancia };
 }
 
 export function distanciaAlDestino(posicion: PosicionMapa | null, destino: DestinoMapa | null): number | null {

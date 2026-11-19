@@ -13,6 +13,7 @@ export default function LayoutPrincipal() {
   const parametros = new URLSearchParams(search);
   const guiando = /^\/mapa(?:\/|$)/.test(pathname)
     && /^[0-9a-f]{24}$/i.test(parametros.get('especie') || '')
+    && /^[0-9a-f]{24}$/i.test(parametros.get('arbol') || '')
     && parametros.get('guiar') === '1';
   const enMapa = pathname.startsWith('/mapa');
   const pantallaCompleta = enMapa || pathname === '/qr';

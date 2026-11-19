@@ -11,7 +11,7 @@ import { protegerDesmontajeMapa } from './protegerDesmontaje';
 import type { ArbolMapa, DestinoMapa, FiltrosMapa, HitoMapa, MarcadorMapa, PosicionMapa, TipoFichaMapa, TipoHitoMapa } from './estadoMapa';
 
 interface Props {
-  arboles: ArbolMapa[]; hitos: MarcadorMapa[]; filtros: FiltrosMapa; especieId: string;
+  arboles: ArbolMapa[]; hitos: MarcadorMapa[]; filtros: FiltrosMapa; especieId: string; encuadrarEspecie: boolean;
   destacadoId?: string; posicion: PosicionMapa | null; cercania: boolean; destino: DestinoMapa | null;
   solicitudCentro: number; onArbol: (arbol: ArbolMapa) => void;
   onHito: (info: HitoMapa, tipo: TipoFichaMapa) => void; textoUbicacion: string; nombreArbol: (arbol: ArbolMapa) => string;
@@ -66,10 +66,11 @@ const SIN_TESELAS = import.meta.env.VITE_MAPA_SIN_TESELAS === '1' || !TOKEN_MAPA
 const ICONOS = Object.fromEntries((['arbol', 'info', 'totem', 'mirador'] as TipoHitoMapa[]).map((tipo) => [tipo, crearIconoHito(tipo)]));
 const ICONO_DESTINO = crearIconoHito('arbol', { destacado: true });
 
-function CentrarMapa({ posicion, solicitudCentro, destino, conPanel }: Pick<Props, 'posicion' | 'solicitudCentro' | 'destino'> & { conPanel: boolean }) {
+function CentrarMapa({ posicion, solicitudCentro, destino, arboles, especieId, destacadoId, encuadrarEspecie, conPanel }: Pick<Props, 'posicion' | 'solicitudCentro' | 'destino' | 'arboles' | 'especieId' | 'destacadoId' | 'encuadrarEspecie'> & { conPanel: boolean }) {
   const mapa = useMap();
   const ultimaSolicitud = useRef(-1);
   const ultimoDestino = useRef<string | null>(null);
+  const ultimoEncuadre = useRef<{ id: string; arboles: ArbolMapa[]; conPanel: boolean; inferior: number } | null>(null);
   useEffect(() => {
     protegerDesmontajeMapa(mapa);
   }, [mapa]);
@@ -78,12 +79,30 @@ function CentrarMapa({ posicion, solicitudCentro, destino, conPanel }: Pick<Prop
     if (conPanel) mapa.panBy([-ANCHO_PANEL_PX / 2, 0], { animate: false });
   }, [mapa, conPanel]);
   useEffect(() => {
+    if (!especieId || !encuadrarEspecie) { ultimoEncuadre.current = null; return; }
+    if (destino || !arboles.length) return;
+    const panel = document.querySelector('[data-panel-especie]')?.getBoundingClientRect();
+    const inferior = !conPanel && panel ? mapa.getContainer().getBoundingClientRect().bottom - panel.top + 36 : 320;
+    const anterior = ultimoEncuadre.current;
+    if (anterior?.id === especieId && anterior.arboles === arboles && anterior.conPanel === conPanel && anterior.inferior === inferior) return;
+    const puntos = arboles.flatMap(arbol => {
+      const punto = posicionDeArbol(arbol);
+      return punto ? [[punto.lat, punto.lng] as [number, number]] : [];
+    });
+    if (!puntos.length) return;
+    ultimoEncuadre.current = { id: especieId, arboles, conPanel, inferior };
+    mapa.stop();
+    mapa.fitBounds(puntos, conPanel
+      ? { paddingTopLeft: [ANCHO_PANEL_PX + 36, 100], paddingBottomRight: [100, 60], maxZoom: 18, animate: false }
+      : { paddingTopLeft: [36, 170], paddingBottomRight: [36, inferior], maxZoom: 18, animate: false });
+  }, [mapa, arboles, especieId, destacadoId, encuadrarEspecie, destino, conPanel]);
+  useEffect(() => {
     if (!posicion || solicitudCentro === ultimaSolicitud.current) return;
     ultimaSolicitud.current = solicitudCentro;
     const punto: [number, number] = [posicion.lat, posicion.lng];
     // Con el panel izquierdo el centro visible está corrido a la derecha la mitad de su ancho:
     // se centra en un punto que queda esa distancia a la izquierda del visitante.
-    mapa.setView(conPanel ? mapa.unproject(mapa.project(punto, 18).subtract([ANCHO_PANEL_PX / 2, 0]), 18) : punto, 18);
+    mapa.setView(conPanel ? mapa.unproject(mapa.project(punto, 18).subtract([ANCHO_PANEL_PX / 2, 0]), 18) : punto, 18, { animate: false });
   }, [mapa, posicion, solicitudCentro, conPanel]);
   useEffect(() => {
     if (!destino) {
@@ -93,15 +112,15 @@ function CentrarMapa({ posicion, solicitudCentro, destino, conPanel }: Pick<Prop
     if (!posicion || ultimoDestino.current === destino.arbol._id) return;
     ultimoDestino.current = destino.arbol._id;
     mapa.fitBounds([[posicion.lat, posicion.lng], [destino.punto.lat, destino.punto.lng]], conPanel
-      ? { paddingTopLeft: [ANCHO_PANEL_PX + 36, 100], paddingBottomRight: [100, 60], maxZoom: 18 }
-      : { paddingTopLeft: [36, 140], paddingBottomRight: [36, 280], maxZoom: 18 });
+      ? { paddingTopLeft: [ANCHO_PANEL_PX + 36, 100], paddingBottomRight: [100, 60], maxZoom: 18, animate: false }
+      : { paddingTopLeft: [36, 140], paddingBottomRight: [36, 280], maxZoom: 18, animate: false });
   }, [mapa, posicion, destino, conPanel]);
   return null;
 }
 
 export default function MapaPrincipal({
   arboles, hitos, filtros, especieId, destacadoId, posicion, cercania, destino,
-  solicitudCentro, onArbol, onHito, textoUbicacion, nombreArbol, escritorio = null,
+  solicitudCentro, onArbol, onHito, textoUbicacion, nombreArbol, encuadrarEspecie, escritorio = null,
 }: Props) {
   const visibles = destino ? [destino.arbol] : arboles;
   return (
@@ -122,7 +141,7 @@ export default function MapaPrincipal({
           zoomOffset={-1}
         />
       )}
-      <CentrarMapa posicion={posicion} solicitudCentro={solicitudCentro} destino={destino} conPanel={Boolean(escritorio)} />
+      <CentrarMapa posicion={posicion} solicitudCentro={solicitudCentro} destino={destino} arboles={arboles} especieId={especieId} destacadoId={destacadoId} encuadrarEspecie={encuadrarEspecie} conPanel={Boolean(escritorio)} />
       {escritorio && <ControlesEscritorio {...escritorio} />}
       {posicion && (
         <>

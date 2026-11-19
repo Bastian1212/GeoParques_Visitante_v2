@@ -5,6 +5,7 @@ import MapaPrincipal from '../components/Mapa/MapaPrincipal';
 import PopupHandler from '../components/Modales/PopupHandler';
 import ModalReporteVisitante from '../components/Modales/ModalReporteVisitante';
 import useArboles from '../hooks/arboles/useArboles';
+import useArbolesDeEspecie from '../hooks/arboles/useArbolesDeEspecie';
 import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol';
 import useFichaInformativa from '../hooks/fichaInformativa/useFichaInformativa';
 import useTotem from '../hooks/totem/useTotem';
@@ -15,8 +16,8 @@ import useGeolocalizacion from '../hooks/geo/useGeolocalizacion';
 import useCercania from '../hooks/geo/useCercania';
 import useEsEscritorio from '../hooks/useEsEscritorio';
 import { CONFIG_GEO } from '../helpers/geo/config';
-import { arbolMasCercanoDeEspecie, avanceRecorrido } from '../helpers/geo/cercania';
-import { minutosCaminando, puntoCardinal, rumboGrados, posicionDeArbol } from '../helpers/geo/distancia';
+import { avanceRecorrido } from '../helpers/geo/cercania';
+import { distanciaMetros, minutosCaminando, puntoCardinal, rumboGrados, posicionDeArbol } from '../helpers/geo/distancia';
 import { Boton, CapsulaVidrio, Chip, PinHito, Search, X, LocateFixed, Radio, ArrowUpRight } from '../components/ui';
 import { buscarFichas, crearDestino, distanciaAlDestino, nombreFicha, normalizarBusqueda, validarFichaId } from '../components/Mapa/estadoMapa';
 import type { ArbolMapa, DestinoMapa, FichaMapa, FiltrosMapa, HitoMapa, MarcadorMapa, TipoFichaMapa, TipoHitoMapa } from '../components/Mapa/estadoMapa';
@@ -41,8 +42,10 @@ export default function PaginaMapa() {
   const esEscritorio = useEsEscritorio();
   const [params] = useSearchParams();
   const especieId = validarFichaId(params.get('especie'));
-  const quiereGuiar = Boolean(especieId && params.get('guiar') === '1');
-  const { treesData, cargandoArboles, errorArboles, reintentarArboles } = useArboles();
+  const arbolId = validarFichaId(params.get('arbol'));
+  const quiereGuiar = Boolean(especieId && arbolId && params.get('guiar') === '1');
+  const { treesData, cargandoArboles, errorArboles, reintentarArboles, getTreeByFilterFicha } = useArboles();
+  const seleccion = useArbolesDeEspecie(especieId, getTreeByFilterFicha);
   const { fichaArbolData, getFichaArbolById, cargandoFichas, errorFichas, reintentarFichas } = useFichaArbol();
   const { fichaInformativaData } = useFichaInformativa();
   const { totemData } = useTotem();
@@ -58,10 +61,14 @@ export default function PaginaMapa() {
   const [buscando, setBuscando] = useState(false);
   const [errorFicha, setErrorFicha] = useState(false);
   const [cargandoFicha, setCargandoFicha] = useState(false);
-  const [popup, setPopup] = useState<{ info: FichaMapa | HitoMapa; type: TipoFichaMapa } | null>(null);
+  const [popup, setPopup] = useState<{ info: FichaMapa | HitoMapa; type: TipoFichaMapa; arbol?: ArbolMapa } | null>(null);
+  const [arbolSeleccionado, setArbolSeleccionado] = useState<ArbolMapa | null>(null);
   const [filtros, setFiltros] = useState<FiltrosMapa>({ arbol: true, info: true, totem: true, mirador: true });
   const { estado, posicion } = useGeolocalizacion(modo !== 'inactivo', intentoGps);
-  const arboles = useMemo<ArbolMapa[]>(() => Array.isArray(treesData) ? treesData : [], [treesData]);
+  const arbolesGenerales = useMemo<ArbolMapa[]>(() => Array.isArray(treesData) ? treesData : [], [treesData]);
+  const arboles = especieId ? seleccion.arboles : arbolesGenerales;
+  const idElegido = !quiereGuiar && arbolSeleccionado && (!especieId || arbolSeleccionado.treeCard === especieId) ? arbolSeleccionado._id : arbolId;
+  const arbolElegido = arboles.find(arbol => arbol._id === idElegido && (!especieId || arbol.treeCard === especieId)) ?? null;
   const fichas = useMemo<FichaMapa[]>(() => Array.isArray(fichaArbolData) ? fichaArbolData : [], [fichaArbolData]);
   const cercanos = useCercania(arboles, modo === 'cerca' ? posicion : null);
   const fichaElegida = fichas.find((ficha) => ficha._id === especieId);
@@ -74,6 +81,11 @@ export default function PaginaMapa() {
     ...(totemData ?? []).map((info: HitoMapa) => ({ info, tipo: 'totem' as const, tipoFicha: 'TotemCard' as const })),
     ...(viewpointData ?? []).map((info: HitoMapa) => ({ info, tipo: 'mirador' as const, tipoFicha: 'ViewpointCard' as const })),
   ];
+
+  useEffect(() => {
+    setArbolSeleccionado(null);
+    if (especieId) setFiltros(actual => ({ ...actual, arbol: true }));
+  }, [especieId]);
 
   useEffect(() => {
     if (location.state?.activarCercania !== true) return;
@@ -92,18 +104,18 @@ export default function PaginaMapa() {
 
   useEffect(() => {
     // La URL puede pedir un recorrido, pero nunca concede permiso GPS por sí misma.
-    if (!quiereGuiar || (destino && destino.fichaId !== especieId)) {
+    if (!quiereGuiar || (destino && (destino.fichaId !== especieId || destino.arbol._id !== arbolId))) {
       setDestino(null);
       setLlegado(false);
       setModo((actual) => actual === 'guiar' ? 'inactivo' : actual);
     }
-  }, [especieId, quiereGuiar, destino]);
+  }, [especieId, arbolId, quiereGuiar, destino]);
 
   useEffect(() => {
     if (modo !== 'guiar' || destino || !posicion || !especieId) return;
-    const elegido = crearDestino(posicion, arboles, especieId);
+    const elegido = crearDestino(posicion, arboles, especieId, arbolId);
     if (elegido) setDestino(elegido);
-  }, [modo, destino, posicion, arboles, especieId]);
+  }, [modo, destino, posicion, arboles, especieId, arbolId]);
 
   const distancia = distanciaAlDestino(posicion, destino);
   useEffect(() => {
@@ -137,25 +149,29 @@ export default function PaginaMapa() {
 
   useEffect(() => () => { solicitudFicha.current += 1; }, []);
 
-  const cercanoElegido = arbolMasCercanoDeEspecie(posicion, arboles, especieId);
-  const destacadoId = destino?.arbol._id ?? cercanoElegido?.arbol._id;
+  const puntoElegido = arbolElegido ? posicionDeArbol(arbolElegido) : null;
+  const distanciaElegido = posicion && puntoElegido ? distanciaMetros(posicion, puntoElegido) : null;
+  const destacadoId = destino?.arbol._id ?? arbolElegido?._id;
+  const arbolDePopup = popup?.arbol;
   const arbolesVisibles = modo === 'cerca' ? cercanos.arboles.map(({ arbol }: { arbol: ArbolMapa }) => arbol) : arboles;
   const resultados = buscarFichas(fichas, consulta).slice(0, 8);
   const lugares = consulta.trim() ? hitos.filter(({ info }) => normalizarBusqueda(info.name).includes(normalizarBusqueda(consulta))).slice(0, 4) : [];
   const mensajeGps = ESTADOS_GPS[estado] ? t(`app.cerca.estados.${ESTADOS_GPS[estado]}`) : '';
-  const errorCatalogos = errorFichas || errorArboles;
-  const cargandoCatalogos = (cargandoFichas && !fichas.length) || (cargandoArboles && !arboles.length);
+  const errorCatalogos = errorFichas || (especieId ? seleccion.error : errorArboles);
+  const cargandoCatalogos = (cargandoFichas && !fichas.length) || (especieId ? seleccion.cargando : cargandoArboles && !arboles.length);
   const nombre = nombreFicha(fichaElegida);
   const rumbo = posicion && destino ? rumboGrados(posicion, destino.punto) : 0;
   const avance = destino && distancia !== null ? avanceRecorrido(destino.distanciaInicial, distancia) : 0;
   const tieneArboles = arboles.some((arbol) => arbol.treeCard === especieId && posicionDeArbol(arbol));
 
-  function actualizarConsulta(fichaId: string, guiar = false) {
+  function actualizarConsulta(fichaId: string, guiar = false, objetivoId = '') {
     const nuevos = new URLSearchParams(params);
     if (fichaId) nuevos.set('especie', fichaId);
     else nuevos.delete('especie');
     if (guiar) nuevos.set('guiar', '1');
     else nuevos.delete('guiar');
+    if (objetivoId) nuevos.set('arbol', objetivoId);
+    else nuevos.delete('arbol');
     navigate({ pathname: '/mapa', search: nuevos.toString() ? `?${nuevos}` : '' });
   }
 
@@ -164,6 +180,7 @@ export default function PaginaMapa() {
     setCargandoFicha(false);
     setModo('inactivo');
     setDestino(null);
+    setArbolSeleccionado(null);
     setLlegado(false);
     setConsulta('');
     setBuscando(false);
@@ -178,16 +195,18 @@ export default function PaginaMapa() {
     if (quiereGuiar) actualizarConsulta(especieId);
   }
 
-  function iniciarUbicacion(modoNuevo: Modo, fichaId = especieId) {
+  function iniciarUbicacion(modoNuevo: Modo, objetivo = arbolElegido) {
+    if (modoNuevo === 'guiar' && (!objetivo || !validarFichaId(objetivo._id) || !validarFichaId(objetivo.treeCard) || !posicionDeArbol(objetivo))) return;
     setIntentoGps((actual) => actual + 1);
     setModo(modoNuevo);
     setSolicitudCentro((actual) => actual + 1);
     setErrorFicha(false);
     setFiltros((actual) => ({ ...actual, arbol: true }));
-    if (modoNuevo === 'guiar') {
+    if (modoNuevo === 'guiar' && objetivo) {
       setDestino(null);
       setLlegado(false);
-      actualizarConsulta(fichaId, true);
+      setArbolSeleccionado(objetivo);
+      actualizarConsulta(objetivo.treeCard, true, objetivo._id);
     } else if (modoNuevo === 'cerca') {
       actualizarConsulta('');
     }
@@ -203,8 +222,9 @@ export default function PaginaMapa() {
       const info = porFicha.get(fichaId) ?? await getFichaArbolById(fichaId);
       if (numeroSolicitud !== solicitudFicha.current) return;
       if (!info) { setErrorFicha(true); return; }
+      setArbolSeleccionado(arbol);
       setDataArbolReporteProblema({ _id: arbol._id, geometry: arbol.geometry });
-      setPopup({ info, type: 'TreeCard' });
+      setPopup({ info, type: 'TreeCard', arbol });
       void postTackProximidadMapa('Ficha_Arbol', arbol);
     } catch {
       if (numeroSolicitud === solicitudFicha.current) setErrorFicha(true);
@@ -223,15 +243,12 @@ export default function PaginaMapa() {
     setBuscando(false);
   }
 
-  // En computador la ficha ya se ve junto al árbol, así que su botón principal guía directo.
-  function guiarDesdeFicha(fichaId: string) {
-    const valido = validarFichaId(fichaId);
-    if (!valido) return;
+  function guiarDesdeArbol(arbol: ArbolMapa) {
     solicitudFicha.current += 1;
     setCargandoFicha(false);
     setPopup(null);
     setDataArbolReporteProblema(null);
-    iniciarUbicacion('guiar', valido);
+    iniciarUbicacion('guiar', arbol);
   }
 
   // Botón de ubicación del mapa en computador: la primera vez pide el GPS; después solo centra.
@@ -244,15 +261,15 @@ export default function PaginaMapa() {
     if (!fichaElegida) return;
     solicitudFicha.current += 1;
     setCargandoFicha(false);
-    setDataArbolReporteProblema(cercanoElegido ? { _id: cercanoElegido.arbol._id, geometry: cercanoElegido.arbol.geometry } : null);
-    setPopup({ info: fichaElegida, type: 'TreeCard' });
+    setDataArbolReporteProblema(arbolElegido ? { _id: arbolElegido._id, geometry: arbolElegido.geometry } : null);
+    setPopup({ info: fichaElegida, type: 'TreeCard', arbol: arbolElegido ?? undefined });
   }
 
   return (
     <section className="fixed inset-0 isolate overflow-hidden bg-musgo text-tinta" aria-label={t('app.nav.mapa')}>
       <div className="absolute inset-0 z-0">
         <MapaPrincipal
-          arboles={arbolesVisibles} hitos={hitos} filtros={filtros} especieId={especieId}
+          arboles={arbolesVisibles} hitos={hitos} filtros={filtros} especieId={especieId} encuadrarEspecie={!quiereGuiar}
           destacadoId={destacadoId} posicion={posicion} cercania={modo === 'cerca'} destino={destino}
           solicitudCentro={solicitudCentro} onArbol={(arbol) => { void abrirArbol(arbol); }} onHito={abrirHito}
           textoUbicacion={t('app.mapa.miUbicacion')} nombreArbol={(arbol) => nombreFicha(porFicha.get(arbol.treeCard)) || t('app.mapa.tipos.arboles')}
@@ -305,7 +322,7 @@ export default function PaginaMapa() {
           </>
         )}
         {cargandoCatalogos && <p role="status" className="rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave">{t('app.general.cargando')}</p>}
-        {errorCatalogos && <div role="alert" className="pointer-events-auto rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave"><p className="text-copihue">{t('app.general.errorCarga')}</p><button type="button" className="mov-enlace mt-1 min-h-11 rounded-full font-bold text-bosque-700 underline focus-visible:outline-solid focus-visible:outline-2" onClick={() => { if (errorFichas) void reintentarFichas(); if (errorArboles) void reintentarArboles(); }}>{t('app.general.reintentar')}</button></div>}
+        {errorCatalogos && <div role="alert" className="pointer-events-auto rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave"><p className="text-copihue">{t('app.general.errorCarga')}</p><button type="button" className="mov-enlace mt-1 min-h-11 rounded-full font-bold text-bosque-700 underline focus-visible:outline-solid focus-visible:outline-2" onClick={() => { if (errorFichas) void reintentarFichas(); if (especieId) { if (seleccion.error) seleccion.reintentar(); } else if (errorArboles) void reintentarArboles(); }}>{t('app.general.reintentar')}</button></div>}
         {SIN_TESELAS && <p className="mx-auto max-w-sm rounded-2xl bg-white/95 px-4 py-2 text-center text-xs shadow-suave">{t('app.mapa.sinTeselas')}</p>}
         {(mensajeGps || errorFicha || cargandoFicha) && <p role={errorFicha ? 'alert' : 'status'} className="rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave">{errorFicha ? t('app.general.errorCarga') : cargandoFicha ? t('app.general.cargando') : mensajeGps}</p>}
       </div>
@@ -331,11 +348,13 @@ export default function PaginaMapa() {
       )}
 
       {especieId && !quiereGuiar && (
-        <section className={`mov-panel absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-600 rounded-3xl bg-white p-5 shadow-flotante ${EN_PANEL}`}>
+        <section data-panel-especie className={`mov-panel absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-600 rounded-3xl bg-white p-5 shadow-flotante ${EN_PANEL}`}>
           <h1 className="font-display text-3xl font-bold font-stretch-75%">{nombre}</h1>
           <i className="text-sm text-tinta-suave">{fichaElegida?.binomialName}</i>
-          <p className="mt-2 text-sm">{errorCatalogos ? t('app.general.errorCarga') : cargandoCatalogos ? t('app.general.cargando') : !tieneArboles ? t('app.irAEspecie.sinArboles') : cercanoElegido ? t('app.irAEspecie.masCercano', { metros: Math.round(cercanoElegido.distancia) }) : t('app.irAEspecie.ubicacionNecesaria')}</p>
-          <div className="mt-4 flex flex-wrap gap-2"><Boton variante="secundario" disabled={!fichaElegida} onClick={abrirFichaElegida}>{t('app.irAEspecie.verFicha')}</Boton><Boton icono={ArrowUpRight} disabled={!tieneArboles} onClick={() => iniciarUbicacion('guiar')}>{t('app.irAEspecie.ir')}</Boton>{tieneArboles && <Boton variante="secundario" soloIcono icono={LocateFixed} className="lg:hidden" aria-label={t('app.mapa.miUbicacion')} onClick={() => iniciarUbicacion('ubicacion')} />}</div>
+          {!seleccion.cargando && !seleccion.error && <p role="status" className="mt-2 text-sm font-bold text-bosque-700">{t('app.irAEspecie.ejemplares', { count: arboles.length })}</p>}
+          {arbolElegido && <p className="mt-2 text-sm font-bold text-bosque-700">{t('app.irAEspecie.arbolSeleccionado')}</p>}
+          <p className="mt-2 text-sm">{errorCatalogos ? t('app.general.errorCarga') : cargandoCatalogos ? t('app.general.cargando') : !tieneArboles ? t('app.irAEspecie.sinArboles') : !arbolElegido ? t('app.irAEspecie.elegirArbol') : distanciaElegido !== null ? t('app.irAEspecie.distanciaArbol', { metros: Math.round(distanciaElegido) }) : t('app.irAEspecie.ubicacionArbol')}</p>
+          <div className="mt-4 flex flex-wrap gap-2"><Boton variante="secundario" disabled={!fichaElegida} onClick={abrirFichaElegida}>{t('app.irAEspecie.verFicha')}</Boton><Boton icono={ArrowUpRight} disabled={!arbolElegido || cargandoCatalogos || errorCatalogos} onClick={() => iniciarUbicacion('guiar')}>{t('app.irAEspecie.irArbol')}</Boton>{tieneArboles && <Boton variante="secundario" soloIcono icono={LocateFixed} className="lg:hidden" aria-label={t('app.mapa.miUbicacion')} onClick={() => iniciarUbicacion('ubicacion')} />}</div>
         </section>
       )}
 
@@ -350,14 +369,14 @@ export default function PaginaMapa() {
               <div className="mt-3 flex items-center gap-3"><ArrowUpRight aria-hidden="true" size={30} className="shrink-0 text-bosque-700" style={{ transform: `rotate(${rumbo - 45}deg)` }} /><p role="status" className="text-sm">{llegado ? t('app.irAEspecie.llegaste', { nombre, radio: CONFIG_GEO.radioLlegadaM }) : t('app.irAEspecie.direccion', { punto: t(`app.irAEspecie.puntos.${puntoCardinal(rumbo)}`) })}</p></div>
             </>
           ) : (
-            <><h1 className="font-display text-3xl font-bold font-stretch-75%">{nombre}</h1><p className="mt-2 text-sm">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : tieneArboles ? 'app.irAEspecie.ubicacionNecesaria' : 'app.irAEspecie.sinArboles')}</p><Boton className="mt-4" icono={ArrowUpRight} disabled={!tieneArboles} onClick={() => iniciarUbicacion('guiar')}>{t('app.irAEspecie.iniciar')}</Boton></>
+            <><h1 className="font-display text-3xl font-bold font-stretch-75%">{nombre}</h1><p className="mt-2 text-sm">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : arbolElegido ? 'app.irAEspecie.ubicacionArbol' : 'app.irAEspecie.arbolNoDisponible')}</p><Boton className="mt-4" icono={ArrowUpRight} disabled={!arbolElegido || cargandoCatalogos || errorCatalogos} onClick={() => iniciarUbicacion('guiar')}>{t('app.irAEspecie.iniciar')}</Boton></>
           )}
           <p className="mt-4 text-xs leading-relaxed text-tinta-suave">{t('app.irAEspecie.lineaRecta')}</p>
         </section>
       )}
       </div>
 
-      {popup && <PopupHandler lateral onIrAEspecie={guiarDesdeFicha} type={popup.type} info={popup.info} closePopup={() => { solicitudFicha.current += 1; setCargandoFicha(false); setPopup(null); setDataArbolReporteProblema(null); if (id) navigate('/mapa', { replace: true }); }} />}
+      {popup && <PopupHandler lateral onIrAArbol={arbolDePopup ? () => guiarDesdeArbol(arbolDePopup) : undefined} type={popup.type} info={popup.info} closePopup={() => { solicitudFicha.current += 1; setCargandoFicha(false); setPopup(null); setDataArbolReporteProblema(null); if (id) navigate('/mapa', { replace: true }); }} />}
       <ModalReporteVisitante />
     </section>
   );

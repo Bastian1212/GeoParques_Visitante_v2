@@ -17,26 +17,65 @@ describe('estado del mapa', () => {
     assert.equal(buscarFichas(fichas, 'inexistente').length, 0);
   });
 
-  it('mantiene fijo el destino aunque otro árbol pase a estar más cerca', () => {
+  it('elige el árbol explícito aunque otro esté más cerca y cuenta solo geometrías válidas de la especie', () => {
+    const inicio = { lat: -39.804, lng: -73.25 };
+    const arboles = [
+      { _id: 'cercano', treeCard: 'ficha', geometry: { type: 'Point', coordinates: [-73.25, -39.8041] } },
+      { _id: 'elegido', treeCard: 'ficha', geometry: { type: 'Point', coordinates: [-73.25, -39.8048] } },
+      { _id: 'otra-especie', treeCard: 'otra', geometry: { type: 'Point', coordinates: [-73.25, -39.804] } },
+      { _id: 'invalido', treeCard: 'ficha', geometry: { type: 'Point', coordinates: [Number.NaN, -39.804] } },
+    ];
+    const destino = crearDestino(inicio, arboles, 'ficha', 'elegido');
+    assert.ok(destino);
+    assert.equal(destino.arbol, arboles[1]);
+    assert.deepEqual(destino.punto, { lat: -39.8048, lng: -73.25 });
+    assert.ok(destino.distancia > 80);
+    assert.equal(destino.distanciaInicial, destino.distancia);
+    assert.equal(destino.fichaId, 'ficha');
+    assert.equal(destino.total, 2);
+  });
+
+  it('conserva el destino capturado al actualizar GPS y nunca cambia al árbol más próximo', () => {
     const inicio = { lat: -39.804, lng: -73.25 };
     const arboles = [
       { _id: 'a', treeCard: 'ficha', geometry: { type: 'Point', coordinates: [-73.25, -39.8041] } },
       { _id: 'b', treeCard: 'ficha', geometry: { type: 'Point', coordinates: [-73.25, -39.8048] } },
     ];
-    const destino = crearDestino(inicio, arboles, 'ficha');
+    const destino = crearDestino(inicio, arboles, 'ficha', 'b');
     assert.ok(destino);
-    assert.equal(destino.arbol._id, 'a');
-    const nuevaPosicion = { lat: -39.8048, lng: -73.25 };
-    assert.equal(crearDestino(nuevaPosicion, arboles, 'ficha')?.arbol._id, 'b');
+    const snapshot = structuredClone(destino);
+    const nuevaPosicion = { lat: -39.8041, lng: -73.25 };
+    assert.equal(crearDestino(nuevaPosicion, arboles, 'ficha', 'b')?.arbol._id, 'b');
     const distancia = distanciaAlDestino(nuevaPosicion, destino);
-    assert.ok(distancia !== null && distancia > 70);
-    assert.equal(destino.arbol._id, 'a');
-    assert.ok(destino.distanciaInicial > 0);
+    assert.ok(distancia !== null && distancia > 70 && distancia < destino.distanciaInicial);
+    assert.deepEqual(destino, snapshot);
+    assert.equal(distanciaAlDestino(destino.punto, destino), 0);
   });
 
-  it('no propone un recorrido sin posición o sin árboles de la especie', () => {
-    assert.equal(crearDestino(null, [], 'ficha'), null);
-    assert.equal(crearDestino({ lat: 0, lng: 0 }, [], 'ficha'), null);
+  it('rechaza IDs ausentes, inexistentes o de otra especie sin elegir un sustituto', () => {
+    const posicion = { lat: -39.804, lng: -73.25 };
+    const arboles = [
+      { _id: 'a', treeCard: 'ficha', geometry: { type: 'Point', coordinates: [-73.25, -39.8041] } },
+      { _id: 'b', treeCard: 'otra', geometry: { type: 'Point', coordinates: [-73.25, -39.8048] } },
+    ];
+    assert.equal(crearDestino(posicion, arboles, 'ficha', ''), null);
+    assert.equal(crearDestino(posicion, arboles, '', 'a'), null);
+    assert.equal(crearDestino(posicion, arboles, 'ficha', 'inexistente'), null);
+    assert.equal(crearDestino(posicion, arboles, 'ficha', 'b'), null);
+    assert.equal(crearDestino(posicion, [], 'ficha', 'a'), null);
+    // Cubre también consumidores JavaScript que todavía omitan el cuarto argumento obligatorio.
+    assert.equal(Reflect.apply(crearDestino, undefined, [posicion, arboles, 'ficha']), null);
+  });
+
+  it('rechaza posiciones GPS y geometrías inválidas', () => {
+    const arboles = [{ _id: 'a', treeCard: 'ficha', geometry: { type: 'Point', coordinates: [-73.25, -39.8041] } }];
+    for (const posicion of [null, { lat: Number.NaN, lng: 0 }, { lat: 0, lng: Number.POSITIVE_INFINITY }, { lat: 91, lng: 0 }, { lat: 0, lng: 181 }]) {
+      assert.equal(crearDestino(posicion, arboles, 'ficha', 'a'), null);
+    }
+    for (const coordinates of [[], [0], [181, 0], [0, 91], [Number.NaN, 0], [0, Number.POSITIVE_INFINITY]]) {
+      const invalidos = [{ _id: 'invalido', treeCard: 'ficha', geometry: { type: 'Point', coordinates } }, ...arboles];
+      assert.equal(crearDestino({ lat: 0, lng: 0 }, invalidos, 'ficha', 'invalido'), null);
+    }
     assert.equal(distanciaAlDestino(null, null), null);
   });
 });
