@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { obtenerRutaQr, clasificarErrorCamara, esErrorLectura, errorDeEscaner } from './validarQr.ts';
+import { obtenerRutaQr, clasificarErrorCamara, esErrorLectura, errorDeEscaner, esEntradaDirectaAFicha } from './validarQr.ts';
 import { protegerSesionVideo } from './sesionVideo.ts';
 
 const ruta = '/mapa/ficha-arbol/6650a10000000000000000a1';
@@ -82,4 +82,15 @@ test('los errores minificados recuperables del lector conservan getKind', () => 
   assert.equal(esErrorLectura({ name: 'e', getKind: () => 'ChecksumException' }), true);
   assert.equal(esErrorLectura({ name: 'e', getKind: () => 'FormatException' }), true);
   assert.equal(esErrorLectura({ name: 'e', getKind: () => 'CameraError' }), false);
+});
+
+test('una carga inicial en la ficha de un árbol cuenta como escaneo QR desde la cámara del teléfono', () => {
+  assert.equal(esEntradaDirectaAFicha('/mapa/ficha-arbol/64ecbf2caf059ee883b59c65'), true);
+  assert.equal(esEntradaDirectaAFicha('/mapa/ficha-arbol/64ECBF2CAF059EE883B59C65'), true);
+  assert.equal(esEntradaDirectaAFicha('/'), false);
+  assert.equal(esEntradaDirectaAFicha('/mapa'), false);
+  assert.equal(esEntradaDirectaAFicha('/especies'), false);
+  assert.equal(esEntradaDirectaAFicha('/mapa/ficha-arbol/no-es-un-id'), false);
+  assert.equal(esEntradaDirectaAFicha('/mapa/ficha-arbol/64ecbf2caf059ee883b59c65/extra'), false);
+  assert.equal(esEntradaDirectaAFicha(undefined), false);
 });

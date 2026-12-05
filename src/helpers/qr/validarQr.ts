@@ -28,7 +28,16 @@ export function obtenerRutaQr(texto: unknown, hostActual: string, hostsAdicional
   }
 }
 
-export type ErrorCamara = 'sin-permiso' | 'no-disponible' | 'error';
+/**
+ * Los QR impresos abren la ficha directamente desde la cámara del teléfono, sin pasar por el
+ * escáner de la app. Por eso una carga inicial en la ficha cuenta como escaneo QR (un enlace
+ * compartido a la ficha también contará; se aceptó ese costo para no reimprimir los QR).
+ */
+export function esEntradaDirectaAFicha(pathname: unknown): boolean {
+  return typeof pathname === 'string' && /^\/mapa\/ficha-arbol\/[0-9a-f]{24}$/i.test(pathname);
+}
+
+export type ErrorCamara ='sin-permiso' | 'no-disponible' | 'error';
 
 export function clasificarErrorCamara(error: unknown): ErrorCamara {
   const nombre = error && typeof error === 'object' && 'name' in error ? error.name : '';

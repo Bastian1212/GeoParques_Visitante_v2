@@ -4,9 +4,11 @@ import Geoposicion from '../../helpers/GeoPosicion';
 import Cookies from 'js-cookie';
 import { v4 as uuidv4 } from 'uuid';
 import TrackInfoDisAndNav from '../../helpers/TrackInfoDisAndNav';
+import { esEntradaDirectaAFicha } from '../../helpers/qr/validarQr';
 
 function useSistemaTrackValue() {
-  const [QRActivate, setQRActivate] = useState(false);
+  // Se evalúa solo en la carga inicial; postTackQR lo apaga tras registrar, así navegar dentro de la app no suma escaneos.
+  const [QRActivate, setQRActivate] = useState(() => esEntradaDirectaAFicha(window.location.pathname));
   const [usuario, setUsuario] = useState('Anonimo');
   const getOrCreateUserId = useCallback(async (consentimientoExplicito = false) => {
     const anterior = Cookies.get('userId');
