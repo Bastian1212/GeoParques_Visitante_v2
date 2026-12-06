@@ -1,17 +1,21 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
+import AyudaRango, { ExplicacionRango } from './AyudaRango';
 import { Boton, ArrowUpRight, ExternalLink, Flag, MapPin, ChevronDown } from '../ui';
 import { enlaceSeguro, idEspecieValido, listaTextos, nombreEspecie, type SpeciesCard } from '../../helpers/especies/filtros';
 /** El mapa captura el ejemplar elegido; la ficha solo ofrece iniciar ese recorrido. */
 export default function PopupTreeCard({ info, closePopup, onIrAArbol }: { info: SpeciesCard; closePopup?: () => void; onIrAArbol?: () => void }) {
   const { t } = useTranslation();
   const { setReporteProblemaActivate, setDataFichaReporteProblema } = useConfiguracion();
+  const [rangoAbierto, setRangoAbierto] = useState<string | null>(null);
   const nombre = nombreEspecie(info);
   const foto = listaTextos(info.images)[0];
   const nombres = listaTextos(info.commonName).slice(1);
   const taxonomia = info.taxonomy || {};
   const rangos: Array<[keyof typeof taxonomia, string]> = [['kingdom', 'reino'], ['division', 'division'], ['class', 'clase'], ['order', 'orden'], ['family', 'familia'], ['genus', 'genero'], ['species', 'especie']];
+  const rangosVisibles = rangos.filter(([campo]) => taxonomia[campo]);
   const conservacion = info.conservationStatus;
   const datos = [
     [t('app.ficha.familia'), taxonomia.family],
@@ -34,7 +38,37 @@ export default function PopupTreeCard({ info, closePopup, onIrAArbol }: { info: 
       </div>
       {nombres.length > 0 && <p className="mt-5 text-tinta-suave">{t('app.ficha.tambienConocida', { nombres: nombres.join(', ') })}</p>}
       <dl className="my-6 grid grid-cols-2 gap-3">{datos.map(([etiqueta, valor]) => <div key={etiqueta} className="rounded-2xl bg-liquen p-4"><dt className="text-sm text-tinta-suave">{etiqueta}</dt><dd className="mt-1 wrap-break-word font-bold">{valor || '—'}</dd></div>)}</dl>
-      <details className="group border-y border-borde py-4"><summary className="mov-enlace flex cursor-pointer list-none items-center justify-between gap-3 font-bold [&::-webkit-details-marker]:hidden">{t('app.ficha.taxonomia')}<ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" /></summary><dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">{rangos.filter(([campo]) => taxonomia[campo]).map(([campo, etiqueta]) => <div key={campo}><dt className="text-tinta-suave">{t(`app.ficha.rangos.${etiqueta}`)}</dt><dd className={['genus', 'species'].includes(campo) ? 'italic' : ''}>{taxonomia[campo]}</dd></div>)}</dl></details>
+      <details className="group border-y border-borde py-4"><summary className="mov-enlace flex cursor-pointer list-none items-center justify-between gap-3 font-bold [&::-webkit-details-marker]:hidden">{t('app.ficha.taxonomia')}<ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" /></summary>
+        {/* Escalera de una columna: una línea une los rangos de lo general (reino) a lo específico
+            (especie, el punto lleno). El nombre de cada rango se puede tocar y explica en lenguaje
+            simple qué es, con el valor de esta especie como ejemplo; una burbuja a la vez. */}
+        <p className="mt-2 text-xs text-tinta-suave">{t('app.ficha.taxonomiaPista')}</p>
+        {/* Puntos y línea son pseudo-elementos (un <dl> solo admite filas con <dt>/<dd>): cada fila
+            dibuja su punto y el tramo de línea hasta el punto de la siguiente, así la línea
+            termina en la especie aunque haya una explicación abierta. */}
+        <dl className="mt-3 text-sm">
+          {rangosVisibles.map(([campo, etiqueta], indice) => {
+            const esEspecie = indice === rangosVisibles.length - 1;
+            return <div key={campo} className={`relative grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-x-3 py-1.5 pl-5 before:absolute before:rounded-full before:content-[''] ${esEspecie ? 'before:left-0 before:top-[12.5px] before:h-[7px] before:w-[7px] before:bg-bosque-700' : "before:left-px before:top-[13.5px] before:h-[5px] before:w-[5px] before:bg-borde after:absolute after:-bottom-3 after:left-[3px] after:top-[18.5px] after:w-px after:bg-borde after:content-['']"}`}>
+              <dt>
+                <AyudaRango
+                  etiqueta={t(`app.ficha.rangos.${etiqueta}`)}
+                  pregunta={t(`app.ficha.rangosAyuda.${etiqueta}.pregunta`)}
+                  abierta={rangoAbierto === campo}
+                  onCambiar={(abierta) => setRangoAbierto(abierta ? campo : null)}
+                  idExplicacion={`ayuda-rango-${campo}`}
+                />
+              </dt>
+              <dd className={`wrap-break-word ${['genus', 'species'].includes(campo) ? 'italic' : ''} ${esEspecie ? 'font-bold text-bosque-900' : ''}`}>{taxonomia[campo]}</dd>
+              <ExplicacionRango
+                id={`ayuda-rango-${campo}`}
+                pregunta={t(`app.ficha.rangosAyuda.${etiqueta}.pregunta`)}
+                texto={t(`app.ficha.rangosAyuda.${etiqueta}.texto`, { valor: taxonomia[campo] })}
+                abierta={rangoAbierto === campo}
+              />
+            </div>;
+          })}
+        </dl></details>
       <div className="my-5 space-y-3">{listaTextos(info.annexes).map(enlaceSeguro).filter(enlace => enlace !== null).map(enlace => <a key={enlace.href} href={enlace.href} target="_blank" rel="noopener noreferrer" className="mov-enlace flex items-center gap-2 break-all text-bosque-700 underline underline-offset-4">{t('app.ficha.paraSaberMas', { sitio: enlace.dominio })}<ExternalLink size={16} aria-hidden="true" className="shrink-0" /></a>)}</div>
       <div className="sticky bottom-0 flex gap-3 bg-white py-4">
         {onIrAArbol

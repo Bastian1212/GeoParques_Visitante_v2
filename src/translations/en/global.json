@@ -314,6 +314,16 @@
         "genero": "Genus",
         "especie": "Species"
       },
+      "taxonomiaPista": "Tap a name to see what it means.",
+      "rangosAyuda": {
+        "reino": { "pregunta": "What is a kingdom?", "texto": "It is the largest group used to sort living things. There is one kingdom for plants, another for animals and another for fungi. This tree belongs to the kingdom {{valor}}." },
+        "division": { "pregunta": "What is a division?", "texto": "Within the kingdom, it splits plants into large groups by very basic traits, such as whether they have flowers or seeds. For animals it is called a \"phylum\". This tree is in the division {{valor}}." },
+        "clase": { "pregunta": "What is a class?", "texto": "It splits each division into smaller groups of plants that look alike, for example in their seeds or leaves. This tree belongs to the class {{valor}}." },
+        "orden": { "pregunta": "What is an order?", "texto": "It brings together several related plant families, like distant cousins. Its name almost always ends in ‑ales. This tree belongs to the order {{valor}}." },
+        "familia": { "pregunta": "What is a family?", "texto": "It groups fairly similar plants, especially in their flowers and fruits, like a shared surname. Its name almost always ends in ‑aceae. This tree belongs to the family {{valor}}." },
+        "genero": { "pregunta": "What is a genus?", "texto": "It is a group of very similar species, like sisters. It is the first word of the scientific name and starts with a capital letter. This tree belongs to the genus {{valor}}." },
+        "especie": { "pregunta": "What is a species?", "texto": "It is the exact kind of plant: trees of the same species can breed with each other and have offspring. Its scientific name has two words, the genus and the species: {{valor}}." }
+      },
       "paraSaberMas": "Read more on {{sitio}}",
       "verEnMapa": "View on the map",
       "reportar": "Report a problem with this fact sheet",
