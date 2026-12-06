@@ -26,3 +26,6 @@ dist-ssr
 *.env
 # Evidencias locales de las regresiones de navegador.
 .qa-results/
+
+# Inventario y rescate de fotos: reportes locales, no se versionan.
+dev/fotos/salida/
