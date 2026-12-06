@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import ContenidoInicial2 from '../components/ContenidoInicial2';
@@ -30,6 +31,12 @@ export default function PaginaIncial() {
   const navigate = useNavigate();
   const { fichaArbolData } = useFichaArbol();
   const especies: EspecieInicio[] = Array.isArray(fichaArbolData) ? fichaArbolData : [];
+  // Fotos que fallaron al cargar (ya no existen en su sitio de origen). Inicio muestra solo
+  // especies con foto: si una falla, sale de la fila y entra la siguiente con foto.
+  const [fotosRotas, setFotosRotas] = useState<ReadonlySet<string>>(() => new Set());
+  const conFoto = especies
+    .filter((especie) => /^[0-9a-f]{24}$/i.test(especie._id) && especie.images?.[0] && !fotosRotas.has(especie.images[0]))
+    .slice(0, 8);
 
   return (
     <div className="overflow-x-clip bg-liquen">
@@ -43,20 +50,21 @@ export default function PaginaIncial() {
           <Revelar as="section" aria-labelledby="especies-inicio">
             <div className="flex items-center justify-between gap-3"><h2 id="especies-inicio" className="font-display text-[32px] font-bold leading-tight font-stretch-75%">{t('app.inicio.especiesTitulo')}</h2><Link to="/especies" className="mov-enlace inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-bold text-bosque-700">{t('app.inicio.verTodas')}<ChevronRight size={16} aria-hidden="true" /></Link></div>
             {/* En teléfono es un carrusel horizontal; en computador, una fila de cinco. */}
-            <ul className="-mx-6 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-3 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
-              {especies.filter((especie) => /^[0-9a-f]{24}$/i.test(especie._id)).slice(0, 8).map((especie, indice) => {
+            {conFoto.length > 0 && <ul className="-mx-6 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-3 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
+              {conFoto.map((especie, indice) => {
                 const nombre = especie.commonName?.[0] || especie.binomialName || '';
-                const imagen = especie.images?.[0];
+                const imagen = especie.images?.[0] ?? '';
                 return (
                   <li key={especie._id} data-escalon className={`w-[156px] shrink-0 snap-start lg:w-auto ${indice >= 5 ? 'lg:hidden' : ''}`}>
                     <Link to={`/mapa/ficha-arbol/${especie._id}`} className="mov-tarjeta block rounded-2xl focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-bosque-700">
-                      <span className="relative grid h-40 place-items-center overflow-hidden rounded-2xl bg-musgo text-bosque-700 lg:h-60"><Leaf size={32} aria-hidden="true" />{imagen && <img src={imagen} alt={t('app.ficha.foto', { nombre })} loading="lazy" className="mov-foto absolute inset-0 h-full w-full object-cover" onError={(evento) => { evento.currentTarget.hidden = true; }} />}</span>
+                      {/* Las cinco primeras cargan de inmediato para descartar pronto las rotas. */}
+                      <span className="relative grid h-40 place-items-center overflow-hidden rounded-2xl bg-musgo text-bosque-700 lg:h-60"><Leaf size={32} aria-hidden="true" /><img src={imagen} alt={t('app.ficha.foto', { nombre })} loading={indice < 5 ? 'eager' : 'lazy'} className="mov-foto absolute inset-0 h-full w-full object-cover" onError={() => setFotosRotas((actuales) => new Set(actuales).add(imagen))} /></span>
                       <h3 className="mt-3 font-display text-xl font-bold leading-tight font-stretch-75%">{nombre}</h3><p className="mt-1 text-sm italic leading-snug text-tinta-suave">{especie.binomialName}</p>
                     </Link>
                   </li>
                 );
               })}
-            </ul>
+            </ul>}
           </Revelar>
           {/* «Conoce más» y los eventos van uno bajo el otro en teléfono y lado a lado en computador. */}
           <div className="space-y-10 lg:grid lg:grid-cols-2 lg:gap-16 lg:space-y-0">
