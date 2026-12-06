@@ -330,7 +330,8 @@
       "verEnMapa": "Ver en el mapa",
       "reportar": "Reportar un problema con esta ficha",
       "foto": "Foto de {{nombre}}",
-      "sinFoto": "Esta especie todavía no tiene foto."
+      "sinFoto": "Esta especie todavía no tiene foto.",
+      "fotoNoDisponible": "La foto de esta especie no está disponible por ahora."
     },
     "conservacion": {
       "LC": "Preocupación menor",

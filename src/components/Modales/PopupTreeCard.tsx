@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import AyudaRango, { ExplicacionRango } from './AyudaRango';
+import FotoEspecie from '../componenteEspecies/FotoEspecie';
 import { Boton, ArrowUpRight, ExternalLink, Flag, MapPin, ChevronDown } from '../ui';
 import { enlaceSeguro, idEspecieValido, listaTextos, nombreEspecie, type SpeciesCard } from '../../helpers/especies/filtros';
 /** El mapa captura el ejemplar elegido; la ficha solo ofrece iniciar ese recorrido. */
@@ -28,7 +29,7 @@ export default function PopupTreeCard({ info, closePopup, onIrAArbol }: { info: 
     setReporteProblemaActivate(true);
   }
   return <>
-    {foto ? <img src={foto} alt={t('app.ficha.foto', { nombre })} className="h-[248px] w-full object-cover" /> : <div className="flex h-[248px] items-center justify-center bg-musgo p-6 text-tinta-suave">{t('app.ficha.sinFoto')}</div>}
+    <FotoEspecie src={foto} alt={t('app.ficha.foto', { nombre })} cargaDiferida={false} tamanoIcono={36} className="h-[248px] w-full" textoRespaldo={t(foto ? 'app.ficha.fotoNoDisponible' : 'app.ficha.sinFoto')} />
     <div className="px-5 pt-6">
       <h2 className="font-display text-[44px] font-bold leading-none font-stretch-75%">{nombre}</h2>
       <p className="mt-2 text-lg italic text-tinta-suave">{info.binomialName}</p>

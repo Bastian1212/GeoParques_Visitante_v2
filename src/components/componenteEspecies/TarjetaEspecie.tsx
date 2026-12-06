@@ -4,6 +4,7 @@ import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol';
 import useConfiguracion from '../../hooks/configuracion/useConfiguracion';
 import useSistemaTrack from '../../hooks/sistemaTrack/useSistemaTrack';
 import { MapPin } from '../ui';
+import FotoEspecie from './FotoEspecie';
 import { idEspecieValido, listaTextos, nombreEspecie, type SpeciesCard } from '../../helpers/especies/filtros';
 export default function TarjetaEspecie({ especieData, vista = 'tarjetas' }: { especieData: SpeciesCard; vista?: string }) {
   const { t } = useTranslation();
@@ -20,7 +21,7 @@ export default function TarjetaEspecie({ especieData, vista = 'tarjetas' }: { es
   }
   return <article className={`mov-tarjeta relative overflow-hidden rounded-3xl border border-borde bg-white ${lista ? 'flex items-center gap-3 p-3' : ''}`}>
     <button type="button" onClick={abrir} aria-label={t('app.especies.abrirFicha', { nombre })} className={`mov-enlace block overflow-hidden bg-musgo focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-bosque-700 ${lista ? 'h-20 w-20 shrink-0 rounded-2xl' : 'h-44 w-full'}`}>
-      {imagen ? <img src={imagen} alt={t('app.ficha.foto', { nombre })} loading="lazy" className="h-full w-full object-cover" /> : <span className="p-3 text-sm">{t('app.ficha.sinFoto')}</span>}
+      <FotoEspecie src={imagen} alt={t('app.ficha.foto', { nombre })} className="h-full w-full" tamanoIcono={lista ? 22 : 32} />
     </button>
     <button type="button" onClick={abrir} className={`mov-enlace min-w-0 text-left focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-bosque-700 ${lista ? 'flex-1 py-1 pr-10' : 'block w-full p-4'}`}>
       <h2 className="font-display text-xl font-bold leading-tight font-stretch-75%">{nombre}</h2>

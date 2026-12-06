@@ -328,7 +328,8 @@
       "verEnMapa": "View on the map",
       "reportar": "Report a problem with this fact sheet",
       "foto": "Photo of {{nombre}}",
-      "sinFoto": "This species doesn't have a photo yet."
+      "sinFoto": "This species doesn't have a photo yet.",
+      "fotoNoDisponible": "This species' photo isn't available right now."
     },
     "conservacion": {
       "LC": "Least Concern",
