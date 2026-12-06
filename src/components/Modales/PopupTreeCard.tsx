@@ -6,9 +6,12 @@ import AyudaRango, { ExplicacionRango } from './AyudaRango';
 import FotoEspecie from '../componenteEspecies/FotoEspecie';
 import { Boton, ArrowUpRight, ExternalLink, Flag, MapPin, ChevronDown } from '../ui';
 import { enlaceSeguro, idEspecieValido, listaTextos, nombreEspecie, type SpeciesCard } from '../../helpers/especies/filtros';
+import { explicarTaxon, mismoTaxon } from '../../helpers/especies/glosarioTaxones';
+import useFichaArbol from '../../hooks/useFichaArboles/useFichaArbol';
 /** El mapa captura el ejemplar elegido; la ficha solo ofrece iniciar ese recorrido. */
 export default function PopupTreeCard({ info, closePopup, onIrAArbol }: { info: SpeciesCard; closePopup?: () => void; onIrAArbol?: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { fichaArbolData } = useFichaArbol();
   const { setReporteProblemaActivate, setDataFichaReporteProblema } = useConfiguracion();
   const [rangoAbierto, setRangoAbierto] = useState<string | null>(null);
   const nombre = nombreEspecie(info);
@@ -17,6 +20,18 @@ export default function PopupTreeCard({ info, closePopup, onIrAArbol }: { info: 
   const taxonomia = info.taxonomy || {};
   const rangos: Array<[keyof typeof taxonomia, string]> = [['kingdom', 'reino'], ['division', 'division'], ['class', 'clase'], ['order', 'orden'], ['family', 'familia'], ['genus', 'genero'], ['species', 'especie']];
   const rangosVisibles = rangos.filter(([campo]) => taxonomia[campo]);
+  // Explicación del grupo (Plantae, Fagaceae…) y otras especies del jardín del mismo grupo.
+  const explicacionGrupo = (campo: keyof typeof taxonomia) => explicarTaxon(taxonomia[campo], i18n.resolvedLanguage ?? 'es');
+  function textoGrupo(campo: keyof typeof taxonomia): string {
+    // Solo en orden y familia: en reino, división o clase la lista sería casi todo el jardín.
+    const conEjemplos = campo === 'order' || campo === 'family';
+    const otras = (conEjemplos && Array.isArray(fichaArbolData) ? fichaArbolData as SpeciesCard[] : [])
+      .filter((ficha) => ficha._id !== info._id && mismoTaxon(ficha.taxonomy?.[campo], taxonomia[campo]))
+      .map((ficha) => nombreEspecie(ficha))
+      .filter(Boolean);
+    const ejemplos = otras.length > 4 ? t('app.ficha.enElJardinMas', { nombres: otras.slice(0, 4).join(', '), count: otras.length - 4 }) : otras.join(', ');
+    return [explicacionGrupo(campo), otras.length ? t('app.ficha.enElJardin', { nombres: ejemplos }) : ''].filter(Boolean).join(' ');
+  }
   const conservacion = info.conservationStatus;
   const datos = [
     [t('app.ficha.familia'), taxonomia.family],
@@ -60,12 +75,25 @@ export default function PopupTreeCard({ info, closePopup, onIrAArbol }: { info: 
                   idExplicacion={`ayuda-rango-${campo}`}
                 />
               </dt>
-              <dd className={`wrap-break-word ${['genus', 'species'].includes(campo) ? 'italic' : ''} ${esEspecie ? 'font-bold text-bosque-900' : ''}`}>{taxonomia[campo]}</dd>
+              <dd className={`wrap-break-word ${['genus', 'species'].includes(campo) ? 'italic' : ''} ${esEspecie ? 'font-bold text-bosque-900' : ''}`}>
+                {/* El grupo (Plantae, Fagaceae…) también se puede tocar si tiene explicación en el glosario. */}
+                {explicacionGrupo(campo)
+                  ? <AyudaRango
+                    tono="valor"
+                    etiqueta={taxonomia[campo] ?? ''}
+                    pregunta={t('app.ficha.queEsGrupo', { grupo: taxonomia[campo] })}
+                    abierta={rangoAbierto === `${campo}:grupo`}
+                    onCambiar={(abierta) => setRangoAbierto(abierta ? `${campo}:grupo` : null)}
+                    idExplicacion={`ayuda-rango-${campo}`}
+                  />
+                  : taxonomia[campo]}
+              </dd>
               <ExplicacionRango
                 id={`ayuda-rango-${campo}`}
-                pregunta={t(`app.ficha.rangosAyuda.${etiqueta}.pregunta`)}
-                texto={t(`app.ficha.rangosAyuda.${etiqueta}.texto`, { valor: taxonomia[campo] })}
-                abierta={rangoAbierto === campo}
+                {...(rangoAbierto === `${campo}:grupo`
+                  ? { pregunta: taxonomia[campo] ?? '', texto: textoGrupo(campo) }
+                  : { pregunta: t(`app.ficha.rangosAyuda.${etiqueta}.pregunta`), texto: t(`app.ficha.rangosAyuda.${etiqueta}.texto`, { valor: taxonomia[campo] }) })}
+                abierta={rangoAbierto === campo || rangoAbierto === `${campo}:grupo`}
               />
             </div>;
           })}

@@ -315,6 +315,10 @@
         "especie": "Species"
       },
       "taxonomiaPista": "Tap a name to see what it means.",
+      "queEsGrupo": "What is {{grupo}}?",
+      "enElJardin": "Also in the garden: {{nombres}}.",
+      "enElJardinMas_one": "{{nombres}} and {{count}} more",
+      "enElJardinMas_other": "{{nombres}} and {{count}} more",
       "rangosAyuda": {
         "reino": { "pregunta": "What is a kingdom?", "texto": "It is the largest group used to sort living things. There is one kingdom for plants, another for animals and another for fungi. This tree belongs to the kingdom {{valor}}." },
         "division": { "pregunta": "What is a division?", "texto": "Within the kingdom, it splits plants into large groups by very basic traits, such as whether they have flowers or seeds. For animals it is called a \"phylum\". This tree is in the division {{valor}}." },

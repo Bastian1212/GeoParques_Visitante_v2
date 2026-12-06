@@ -317,6 +317,10 @@
         "especie": "Especie"
       },
       "taxonomiaPista": "Toca un nombre para saber qué significa.",
+      "queEsGrupo": "¿Qué es {{grupo}}?",
+      "enElJardin": "En el jardín también: {{nombres}}.",
+      "enElJardinMas_one": "{{nombres}} y {{count}} más",
+      "enElJardinMas_other": "{{nombres}} y {{count}} más",
       "rangosAyuda": {
         "reino": { "pregunta": "¿Qué es el reino?", "texto": "Es el grupo más grande en que se ordenan los seres vivos. Hay un reino para las plantas, otro para los animales y otro para los hongos. Este árbol pertenece al reino {{valor}}." },
         "division": { "pregunta": "¿Qué es la división?", "texto": "Dentro del reino, separa a las plantas en grandes grupos según rasgos muy básicos, como si tienen flores o semillas. En los animales se le llama «filo». Este árbol está en la división {{valor}}." },

@@ -9,6 +9,9 @@ interface PropsBoton {
   onCambiar: (abierta: boolean) => void;
   /** id de la `ExplicacionRango` que controla este botón. */
   idExplicacion: string;
+  /** «etiqueta»: nombre del rango, en gris. «valor»: el grupo de esta especie, en el color del texto. */
+  tono?: 'etiqueta' | 'valor';
+  className?: string;
 }
 
 /**
@@ -17,7 +20,8 @@ interface PropsBoton {
  * Se abre al tocar o con Enter/Espacio y se cierra con Escape, al tocar fuera o con el mismo
  * botón. Solo una abierta a la vez: el estado lo lleva quien la usa.
  */
-export default function AyudaRango({ etiqueta, pregunta, abierta, onCambiar, idExplicacion }: PropsBoton) {
+export default function AyudaRango({ etiqueta, pregunta, abierta, onCambiar, idExplicacion, tono = 'etiqueta', className = '' }: PropsBoton) {
+  const colorCerrada = tono === 'valor' ? 'text-tinta decoration-tinta-suave/40 hover:text-bosque-900' : 'text-tinta-suave decoration-tinta-suave/40 hover:text-bosque-900';
   const boton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -53,7 +57,7 @@ export default function AyudaRango({ etiqueta, pregunta, abierta, onCambiar, idE
       // El ::after amplía el área táctil hacia arriba y abajo sin cambiar el diseño.
       className={'mov-control relative rounded-sm text-left underline decoration-dotted decoration-1 underline-offset-4 '
         + 'after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[""] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bosque-700 '
-        + (abierta ? 'text-bosque-900 decoration-bosque-700' : 'text-tinta-suave decoration-tinta-suave/40 hover:text-bosque-900')}
+        + (abierta ? 'text-bosque-900 decoration-bosque-700 ' : `${colorCerrada} `) + className}
     >
       {etiqueta}
     </button>
