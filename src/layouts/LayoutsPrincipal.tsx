@@ -20,10 +20,17 @@ export default function LayoutPrincipal() {
   // Inicio y Especies abren con una portada que queda bajo la barra; el resto necesita espacio
   // arriba cuando la barra sube al borde superior (lg).
   const conPortada = pathname === '/' || pathname === '/especies';
-  const espacioBarra = pantallaCompleta ? '' : `pb-[calc(108px+env(safe-area-inset-bottom))] lg:pb-0 ${conPortada ? '' : 'lg:pt-24'}`;
+  // En iPhone las pantallas sin portada bajan su contenido para no quedar bajo la hora y la isla.
+  const espacioBarra = pantallaCompleta ? '' : `pb-[calc(108px+env(safe-area-inset-bottom))] lg:pb-0 ${conPortada ? '' : 'pt-[env(safe-area-inset-top)] lg:pt-24'}`;
 
   return (
     <div className="min-h-screen bg-liquen text-tinta">
+      {/* La app instalada en iPhone muestra la hora en blanco sobre el contenido: este degradado la
+          hace legible sobre el mapa o una pantalla clara sin tapar lo que hay detrás. Donde no hay
+          zona segura (Android, computador) mide 0 y no se ve.
+          Solo existe con la app instalada: en una pestaña de Safari, un elemento fijo en el borde
+          superior decide el color de la franja de la hora, y este (transparente) la dejaba blanca. */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-1260 hidden h-[calc(env(safe-area-inset-top)*1.6)] bg-linear-to-b from-black/60 via-black/35 to-transparent [@media(display-mode:standalone)]:block" />
       <main className={espacioBarra}>
         <TransicionPagina ruta={pathname}><Outlet /></TransicionPagina>
       </main>

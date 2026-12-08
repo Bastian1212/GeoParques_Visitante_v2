@@ -292,8 +292,11 @@ export default function PaginaMapa() {
     setPopup({ info: fichaElegida, type: 'TreeCard', arbol: arbolElegido ?? undefined });
   }
 
+  // Safari (iOS 26+, sin instalar) ignora theme-color y pinta la franja de la hora con el fondo del
+  // elemento fijo que toca el borde superior: la <section> de abajo. El mapa la tapa por completo
+  // (tiene su propio fondo), así que su verde oscuro solo se ve en esa franja de Safari.
   return (
-    <section className="fixed inset-0 isolate overflow-hidden bg-musgo text-tinta" aria-label={t('app.nav.mapa')}>
+    <section className="fixed inset-0 isolate overflow-hidden bg-bosque-900 text-tinta" aria-label={t('app.nav.mapa')}>
       <div className="absolute inset-0 z-0">
         <MapaPrincipal
           arboles={arbolesVisibles} hitos={hitos} filtros={filtros} especieId={especieId} encuadrarEspecie={!quiereGuiar}

@@ -17,11 +17,15 @@
 
 
     
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- viewport-fit=cover: la app usa toda la pantalla del iPhone (bajo la hora y la isla) y
+         activa env(safe-area-inset-*), que sin esto siempre vale 0. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     
     <meta name="apple-mobile-web-app-title" content="GeoParques">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <!-- Con la app instalada, la página se dibuja detrás de la hora (texto blanco). iOS guarda este
+         valor al instalar: quien ya la tenía debe quitarla y agregarla de nuevo para verlo. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" sizes="180x180" href="public/apple-touch-icon.png">
     <link rel="apple-touch-icon" sizes="192x192" href="public/android-chrome-192x192.png">
     <link rel="apple-touch-icon" sizes="512x512" href="public/splash_screens/icon.png">

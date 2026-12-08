@@ -119,6 +119,17 @@ Si la flecha apunta mal, calibrar la brújula del teléfono (mover el teléfono 
 y alejarse de autos o estructuras metálicas. En Android la precisión baja si el teléfono se
 sostiene muy vertical.
 
+### Pantalla completa en iPhone
+
+| Paso | Acción | Resultado esperado |
+| --- | --- | --- |
+| P1 | Quitar GeoParques de la pantalla de inicio si ya estaba. En Safari: Compartir → «Agregar a pantalla de inicio». Abrir desde el ícono. | La app abre sin barra de Safari. |
+| P2 | Abrir el mapa. | El mapa se ve detrás de la hora y la Dynamic Island, con un degradado oscuro suave; la hora se lee bien. |
+| P3 | Abrir Inicio y Especies, y bajar en Especies. | La foto de portada llena la zona de la hora. Al bajar, la hora sigue legible sobre el contenido. |
+| P4 | Abrir Sugerencias y enviar un reporte desde una ficha. | El contenido y el aviso «enviado» quedan bajo la isla, no detrás de ella. |
+
+iOS guarda el estilo de la barra al instalar: sin reinstalar (P1) se sigue viendo la franja anterior.
+
 ### Denegar, recuperar y perder señal
 
 1. Restablecer el permiso del sitio. Tocar «Mi ubicación» y denegarlo. Debe aparecer un
