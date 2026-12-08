@@ -300,7 +300,18 @@
       "cerrar": "Cerrar ficha",
       "nativa": "Especie nativa",
       "introducida": "Especie introducida",
+      "endemica": "Endémica de Chile",
+      "formasDeVida": {
+        "arbol-siempreverde": "Árbol siempreverde",
+        "arbol-deciduo": "Árbol caducifolio",
+        "arbusto": "Arbusto",
+        "trepadora": "Trepadora",
+        "epifita": "Epífita",
+        "helecho": "Helecho"
+      },
       "tambienConocida": "También se le conoce como {{nombres}}.",
+      "leerMas": "Leer más",
+      "leerMenos": "Leer menos",
       "y": "y",
       "familia": "Familia",
       "conservacion": "Conservación",

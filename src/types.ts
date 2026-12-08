@@ -14,6 +14,9 @@ export interface TreeCard {
   sector?: string[];
   classification?: string[];
   annexes?: string[];
+  isEndemic?: boolean;
+  lifeForm?: string;
+  description?: Partial<Record<'es' | 'en', string>>;
 }
 export interface InformationalCard { _id: string; name: string; description?: string; images?: string[]; geometry?: Geometry }
 export interface TotemCard extends InformationalCard { _idTrials?: string }

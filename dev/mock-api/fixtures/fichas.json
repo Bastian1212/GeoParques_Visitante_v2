@@ -18,7 +18,13 @@
     "origin": ["Chile", "Argentina"],
     "sector": ["Sector de ejemplo A"],
     "classification": ["Árbol caducifolio"],
-    "annexes": ["https://es.wikipedia.org/wiki/Nothofagus_obliqua"]
+    "annexes": ["https://es.wikipedia.org/wiki/Nothofagus_obliqua"],
+    "isEndemic": false,
+    "lifeForm": "arbol-deciduo",
+    "description": {
+      "es": "Árbol caducifolio nativo de Chile, característico de los bosques templados. Puede alcanzar grandes alturas y desarrollar un tronco robusto con una copa amplia. Sus hojas son pequeñas, aserradas y adquieren tonalidades amarillas y rojizas antes de caer. Produce frutos pequeños contenidos en estructuras leñosas características del género Nothofagus. Es una especie importante para la composición del paisaje forestal y la regeneración de bosques nativos.",
+      "en": "Deciduous tree native to Chile, characteristic of temperate forests. It can reach great heights and develop a sturdy trunk with a broad crown. Its leaves are small and serrated, turning yellow and reddish before they fall. It produces small fruits enclosed in woody structures typical of the genus Nothofagus. It is an important species in the forest landscape and in the regeneration of native forests."
+    }
   },
   {
     "_id": "6650a10000000000000000a2",
@@ -39,7 +45,12 @@
     "origin": ["Chile", "Argentina"],
     "sector": ["Sector de ejemplo A"],
     "classification": ["Árbol siempreverde"],
-    "annexes": ["https://es.wikipedia.org/wiki/Nothofagus_dombeyi"]
+    "annexes": ["https://es.wikipedia.org/wiki/Nothofagus_dombeyi"],
+    "isEndemic": false,
+    "lifeForm": "arbol-siempreverde",
+    "description": {
+      "es": "Árbol siempreverde de gran tamaño, propio de los bosques templados y húmedos del sur de Chile. Presenta un tronco recto, corteza grisácea y una copa amplia y ramificada. Sus hojas son pequeñas, brillantes y de bordes suavemente aserrados. Se desarrolla principalmente en ambientes de alta humedad y puede formar bosques extensos. Destaca por su porte dominante y su importancia ecológica en los ecosistemas australes."
+    }
   },
   {
     "_id": "6650a10000000000000000a3",
@@ -60,7 +71,13 @@
     "origin": ["Chile", "Argentina"],
     "sector": ["Sector de ejemplo B"],
     "classification": ["Árbol siempreverde"],
-    "annexes": ["https://es.wikipedia.org/wiki/Drimys_winteri"]
+    "annexes": ["https://es.wikipedia.org/wiki/Drimys_winteri"],
+    "isEndemic": false,
+    "lifeForm": "arbol-siempreverde",
+    "description": {
+      "es": "Árbol siempreverde nativo de los bosques templados de Chile. Presenta una copa irregular y hojas grandes, simples y de color verde intenso. Su corteza es grisácea y sus ramas jóvenes pueden presentar tonalidades rojizas. Produce flores blancas con numerosos estambres y frutos pequeños de color oscuro. Es una especie característica de ambientes húmedos y posee gran importancia cultural y ecológica en el sur de Chile.",
+      "en": "Evergreen tree native to the temperate forests of Chile. It has an irregular crown and large, simple, bright green leaves. Its bark is greyish and its young branches may be reddish. It produces white flowers with numerous stamens and small dark fruits. It is characteristic of humid environments and has great cultural and ecological importance in southern Chile."
+    }
   },
   {
     "_id": "6650a10000000000000000a4",

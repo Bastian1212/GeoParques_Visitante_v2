@@ -7,13 +7,29 @@ export interface SpeciesCard {
   taxonomy?: { kingdom?: string; division?: string; class?: string; order?: string; family?: string; genus?: string; species?: string };
   conservationStatus?: { acronym?: string; description?: string };
   origin?: string[]; sector?: string[]; classification?: string[]; annexes?: string[];
+  isEndemic?: boolean; lifeForm?: string; description?: Partial<Record<'es' | 'en', string>>;
 }
 export interface SpeciesFilters { familia: string[]; genero: string[]; conservacion: string[]; origen: string[]; follaje: string[]; sector: string }
 export type FilterOptions = Record<keyof SpeciesFilters, string[]>;
 export const FILTROS_VACIOS = Object.freeze<SpeciesFilters>({ familia: [], genero: [], conservacion: [], origen: [], follaje: [], sector: '' });
 export const listaTextos = (valor: unknown): string[] => Array.isArray(valor) ? valor.filter(item => typeof item === 'string' && item.trim()) : [];
 export const nombreEspecie = (ficha: Partial<SpeciesCard> | null | undefined): string => listaTextos(ficha?.commonName)[0] || ficha?.binomialName || '';
-export const idEspecieValido = (id: unknown): id is string => typeof id === 'string' && /^[a-f\d]{24}$/i.test(id);
+// Códigos de forma de vida que guarda la base; un código desconocido no se muestra.
+export const FORMAS_DE_VIDA = ['arbol-siempreverde', 'arbol-deciduo', 'arbusto', 'trepadora', 'epifita', 'helecho'] as const;
+export type FormaDeVida = typeof FORMAS_DE_VIDA[number];
+export const formaDeVida = (ficha: Partial<SpeciesCard> | null | undefined): FormaDeVida | null => FORMAS_DE_VIDA.find(forma => forma === ficha?.lifeForm) ?? null;
+/** Descripción en el idioma pedido; si no existe, la otra disponible (con su idioma, para el atributo lang). */
+export function descripcionEspecie(ficha: Partial<SpeciesCard> | null | undefined, idioma: string): { texto: string; idioma: 'es' | 'en' } | null {
+  const textos: unknown = ficha?.description;
+  if (!textos || typeof textos !== 'object' || Array.isArray(textos)) return null;
+  const preferido = idioma.toLowerCase().startsWith('en') ? 'en' : 'es';
+  for (const opcion of [preferido, preferido === 'en' ? 'es' : 'en'] as const) {
+    const texto = (textos as Record<string, unknown>)[opcion];
+    if (typeof texto === 'string' && texto.trim()) return { texto: texto.trim(), idioma: opcion };
+  }
+  return null;
+}
+export const idEspecieValido =(id: unknown): id is string => typeof id === 'string' && /^[a-f\d]{24}$/i.test(id);
 const normalizar = (valor: unknown): string => String(valor ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase().trim();
 // classification también contiene etiquetas de origen; solo estas describen el follaje.
 export const follajeEspecie = (ficha: Partial<SpeciesCard> | null | undefined): string[] => listaTextos(ficha?.classification).filter(valor => /caducifoli|siempreverde|perennifoli|semicaduc|decidu|evergreen/i.test(valor));

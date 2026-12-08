@@ -298,7 +298,18 @@
       "cerrar": "Close fact sheet",
       "nativa": "Native species",
       "introducida": "Introduced species",
+      "endemica": "Endemic to Chile",
+      "formasDeVida": {
+        "arbol-siempreverde": "Evergreen tree",
+        "arbol-deciduo": "Deciduous tree",
+        "arbusto": "Shrub",
+        "trepadora": "Climbing plant",
+        "epifita": "Epiphyte",
+        "helecho": "Fern"
+      },
       "tambienConocida": "Also known as {{nombres}}.",
+      "leerMas": "Read more",
+      "leerMenos": "Show less",
       "y": "and",
       "familia": "Family",
       "conservacion": "Conservation",
