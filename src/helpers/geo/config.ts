@@ -24,4 +24,7 @@ export const CONFIG_GEO = Object.freeze({
   velocidadMaximaMs: 3,
   // Velocidad de caminata para estimar los minutos que faltan.
   velocidadCaminataMs: 1.2,
+  // Metros que debe cambiar la distancia al árbol para decir "te acercas" o "te alejas".
+  // Por debajo de este valor el cambio puede ser solo ruido del GPS.
+  umbralTendenciaM: 4,
 });

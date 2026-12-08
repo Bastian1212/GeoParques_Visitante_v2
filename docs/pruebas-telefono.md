@@ -101,9 +101,23 @@ Como referencia de los fixtures, hay un roble ficticio en latitud `-39.80420`, l
 `-73.25030`, con canelo y arrayán cerca. Es una referencia pública de prueba, no una
 ubicación obtenida de un visitante. Caminar solo por zonas permitidas.
 
-El guiado dibuja una **línea recta**, no una ruta por senderos. La flecha indica un rumbo
-geográfico, no una dirección calculada con la orientación física del teléfono. No seguir
-la línea a través de vegetación, cierres o zonas inaccesibles.
+El guiado dibuja una **línea recta**, no una ruta por senderos. No seguir la línea a través
+de vegetación, cierres o zonas inaccesibles.
+
+Con brújula disponible y permitida, la flecha apunta al árbol **desde donde mira el
+teléfono** y el punto azul muestra un cono. Sin brújula, o si se rechaza el permiso, la
+flecha vuelve al rumbo geográfico respecto del mapa («Hacia el noreste»).
+
+| Paso | Acción | Resultado esperado |
+| --- | --- | --- |
+| G12 | En iPhone, tocar «Ir a este árbol». | Safari pide acceso a «movimiento y orientación». Al permitir, aparecen la instrucción de giro y el cono. Al rechazar, se mantiene la guía por punto cardinal. |
+| G13 | Girar sobre uno mismo con el teléfono horizontal frente al pecho. | La flecha gira y la instrucción pasa por «Sigue derecho», «Gira a la derecha/izquierda» y «Date vuelta». El cono acompaña el giro. |
+| G14 | Caminar hacia el árbol. | Tras unos pasos aparece en verde «Vas bien, te estás acercando». |
+| G15 | Darse vuelta y caminar unos 5 m en sentido contrario. | Aparece en rojo «Te estás alejando. Date vuelta» y el círculo de la flecha se vuelve rojo. En Android vibra una vez; en iPhone no vibra. |
+
+Si la flecha apunta mal, calibrar la brújula del teléfono (mover el teléfono en forma de 8)
+y alejarse de autos o estructuras metálicas. En Android la precisión baja si el teléfono se
+sostiene muy vertical.
 
 ### Denegar, recuperar y perder señal
 

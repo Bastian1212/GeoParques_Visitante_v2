@@ -14,10 +14,12 @@ import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 import useSistemaTrack from '../hooks/sistemaTrack/useSistemaTrack';
 import useGeolocalizacion from '../hooks/geo/useGeolocalizacion';
 import useCercania from '../hooks/geo/useCercania';
+import useBrujula, { solicitarPermisoBrujula, type PermisoBrujula } from '../hooks/geo/useBrujula';
 import useEsEscritorio from '../hooks/useEsEscritorio';
 import { CONFIG_GEO } from '../helpers/geo/config';
 import { avanceRecorrido } from '../helpers/geo/cercania';
 import { distanciaMetros, minutosCaminando, puntoCardinal, rumboGrados, posicionDeArbol } from '../helpers/geo/distancia';
+import { actualizarTendencia, instruccionGiro, rumboRelativo, type EstadoTendencia } from '../helpers/geo/orientacion';
 import { Boton, CapsulaVidrio, Chip, PinHito, Search, X, LocateFixed, Radio, ArrowUpRight } from '../components/ui';
 import { buscarFichas, crearDestino, distanciaAlDestino, nombreFicha, normalizarBusqueda, validarFichaId } from '../components/Mapa/estadoMapa';
 import type { ArbolMapa, DestinoMapa, FichaMapa, FiltrosMapa, HitoMapa, MarcadorMapa, TipoFichaMapa, TipoHitoMapa } from '../components/Mapa/estadoMapa';
@@ -33,6 +35,13 @@ const LOGO = '/splash_screens/icon.png';
 // Tarjetas que en teléfono flotan sobre el borde inferior y en computador (lg) se apilan dentro
 // del panel izquierdo, separadas por una línea.
 const EN_PANEL = 'lg:static lg:inset-auto lg:rounded-none lg:border-t lg:border-borde lg:shadow-none';
+// Aviso del recorrido: alejarse debe saltar a la vista aunque se mire la pantalla de reojo.
+const CLASE_TENDENCIA: Record<'inicio' | 'acercando' | 'alejando' | 'llegado', string> = {
+  inicio: 'bg-liquen text-tinta-suave',
+  acercando: 'bg-musgo font-bold text-bosque-900',
+  alejando: 'bg-copihue-suave font-bold text-copihue',
+  llegado: 'bg-musgo font-bold text-bosque-900',
+};
 
 export default function PaginaMapa() {
   const { t } = useTranslation();
@@ -64,7 +73,10 @@ export default function PaginaMapa() {
   const [popup, setPopup] = useState<{ info: FichaMapa | HitoMapa; type: TipoFichaMapa; arbol?: ArbolMapa } | null>(null);
   const [arbolSeleccionado, setArbolSeleccionado] = useState<ArbolMapa | null>(null);
   const [filtros, setFiltros] = useState<FiltrosMapa>({ arbol: true, info: true, totem: true, mirador: true });
+  const [tendencia, setTendencia] = useState<EstadoTendencia | null>(null);
+  const [permisoBrujula, setPermisoBrujula] = useState<PermisoBrujula>('pendiente');
   const { estado, posicion } = useGeolocalizacion(modo !== 'inactivo', intentoGps);
+  const orientacion = useBrujula(modo === 'guiar' && permisoBrujula === 'concedido');
   const arbolesGenerales = useMemo<ArbolMapa[]>(() => Array.isArray(treesData) ? treesData : [], [treesData]);
   const arboles = especieId ? seleccion.arboles : arbolesGenerales;
   const idElegido = !quiereGuiar && arbolSeleccionado && (!especieId || arbolSeleccionado.treeCard === especieId) ? arbolSeleccionado._id : arbolId;
@@ -122,6 +134,18 @@ export default function PaginaMapa() {
     if (distancia !== null && distancia < CONFIG_GEO.radioLlegadaM && estado === 'activo') setLlegado(true);
   }, [distancia, estado]);
 
+  // Sin destino no hay recorrido: el siguiente empieza sin opinar hasta que la distancia cambie.
+  useEffect(() => {
+    if (distancia === null) { setTendencia(null); return; }
+    setTendencia((previo) => actualizarTendencia(previo, distancia, CONFIG_GEO.umbralTendenciaM));
+  }, [distancia]);
+
+  const tendenciaActual = llegado ? null : tendencia?.tendencia ?? 'inicio';
+  // En Android el teléfono vibra al empezar a alejarse; iPhone no permite vibrar desde la web.
+  useEffect(() => {
+    if (tendenciaActual === 'alejando') navigator.vibrate?.([180, 90, 180]);
+  }, [tendenciaActual]);
+
   useEffect(() => {
     if (!id) return;
     const fichaId = validarFichaId(id);
@@ -161,6 +185,7 @@ export default function PaginaMapa() {
   const cargandoCatalogos = (cargandoFichas && !fichas.length) || (especieId ? seleccion.cargando : cargandoArboles && !arboles.length);
   const nombre = nombreFicha(fichaElegida);
   const rumbo = posicion && destino ? rumboGrados(posicion, destino.punto) : 0;
+  const relativo = posicion && destino && orientacion !== null ? rumboRelativo(rumbo, orientacion) : null;
   const avance = destino && distancia !== null ? avanceRecorrido(destino.distanciaInicial, distancia) : 0;
   const tieneArboles = arboles.some((arbol) => arbol.treeCard === especieId && posicionDeArbol(arbol));
 
@@ -197,6 +222,8 @@ export default function PaginaMapa() {
 
   function iniciarUbicacion(modoNuevo: Modo, objetivo = arbolElegido) {
     if (modoNuevo === 'guiar' && (!objetivo || !validarFichaId(objetivo._id) || !validarFichaId(objetivo.treeCard) || !posicionDeArbol(objetivo))) return;
+    // iPhone solo muestra el permiso de la brújula si se pide en este mismo toque, antes de cualquier await.
+    if (modoNuevo === 'guiar' && permisoBrujula === 'pendiente') void solicitarPermisoBrujula().then(setPermisoBrujula);
     setIntentoGps((actual) => actual + 1);
     setModo(modoNuevo);
     setSolicitudCentro((actual) => actual + 1);
@@ -270,7 +297,7 @@ export default function PaginaMapa() {
       <div className="absolute inset-0 z-0">
         <MapaPrincipal
           arboles={arbolesVisibles} hitos={hitos} filtros={filtros} especieId={especieId} encuadrarEspecie={!quiereGuiar}
-          destacadoId={destacadoId} posicion={posicion} cercania={modo === 'cerca'} destino={destino}
+          destacadoId={destacadoId} posicion={posicion} cercania={modo === 'cerca'} destino={destino} orientacion={orientacion}
           solicitudCentro={solicitudCentro} onArbol={(arbol) => { void abrirArbol(arbol); }} onHito={abrirHito}
           textoUbicacion={t('app.mapa.miUbicacion')} nombreArbol={(arbol) => nombreFicha(porFicha.get(arbol.treeCard)) || t('app.mapa.tipos.arboles')}
           escritorio={esEscritorio ? {
@@ -362,17 +389,33 @@ export default function PaginaMapa() {
         <section className={`mov-panel absolute inset-x-4 bottom-[calc(24px+env(safe-area-inset-bottom))] z-600 rounded-3xl bg-white p-5 shadow-flotante ${EN_PANEL}`}>
           {destino && distancia !== null ? (
             <>
-              <p className="text-sm text-tinta-suave">{t('app.irAEspecie.faltan')}</p>
-              <p className="font-display text-6xl font-bold leading-tight font-stretch-75%">{t('app.irAEspecie.metros', { metros: Math.round(distancia) })}</p>
-              <p className="text-sm text-tinta-suave">{t('app.irAEspecie.minutos', { count: minutosCaminando(distancia, CONFIG_GEO.velocidadCaminataMs) })} {t('app.irAEspecie.caminando')}</p>
+              <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="text-sm text-tinta-suave">{t('app.irAEspecie.faltan')}</p>
+                  <p className="font-display text-6xl font-bold leading-tight font-stretch-75%">{t('app.irAEspecie.metros', { metros: Math.round(distancia) })}</p>
+                  <p className="text-sm text-tinta-suave">{t('app.irAEspecie.minutos', { count: minutosCaminando(distancia, CONFIG_GEO.velocidadCaminataMs) })} {t('app.irAEspecie.caminando')}</p>
+                </div>
+                {/* Con brújula la flecha apunta al árbol desde donde mira el teléfono; sin ella, respecto del mapa (norte arriba). */}
+                {!llegado && (
+                  <span aria-hidden="true" data-flecha-guia className={`mt-1 flex h-20 w-20 shrink-0 items-center justify-center rounded-full text-white shadow-suave transition-colors ${tendenciaActual === 'alejando' ? 'bg-copihue' : 'bg-bosque-700'}`}>
+                    <ArrowUpRight size={44} strokeWidth={2.5} style={{ transform: `rotate(${(relativo ?? rumbo) - 45}deg)` }} />
+                  </span>
+                )}
+              </div>
               <progress className="mt-4 h-2 w-full overflow-hidden rounded-full accent-bosque-700" value={llegado ? 1 : avance} max={1} aria-label={t('app.irAEspecie.avance')} />
-              <div className="mt-3 flex items-center gap-3"><ArrowUpRight aria-hidden="true" size={30} className="shrink-0 text-bosque-700" style={{ transform: `rotate(${rumbo - 45}deg)` }} /><p role="status" className="text-sm">{llegado ? t('app.irAEspecie.llegaste', { nombre, radio: CONFIG_GEO.radioLlegadaM }) : t('app.irAEspecie.direccion', { punto: t(`app.irAEspecie.puntos.${puntoCardinal(rumbo)}`) })}</p></div>
+              {!llegado && (
+                <div className="mt-3">
+                  <p className="text-base font-bold">{relativo !== null ? t(`app.irAEspecie.giro.${instruccionGiro(relativo)}`) : t('app.irAEspecie.direccion', { punto: t(`app.irAEspecie.puntos.${puntoCardinal(rumbo)}`) })}</p>
+                  {relativo !== null && <p className="text-xs text-tinta-suave">{t('app.irAEspecie.flechaBrujula')}</p>}
+                </div>
+              )}
+              <p role="status" data-tendencia={llegado ? 'llegado' : tendenciaActual} className={`mt-3 rounded-2xl px-3 py-2 text-sm ${CLASE_TENDENCIA[llegado ? 'llegado' : tendenciaActual ?? 'inicio']}`}>
+                {llegado ? t('app.irAEspecie.llegaste', { nombre, radio: CONFIG_GEO.radioLlegadaM }) : t(`app.irAEspecie.tendencia.${tendenciaActual}`)}
+              </p>
             </>
           ) : (
             <><h1 className="font-display text-3xl font-bold font-stretch-75%">{nombre}</h1><p className="mt-2 text-sm">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : arbolElegido ? 'app.irAEspecie.ubicacionArbol' : 'app.irAEspecie.arbolNoDisponible')}</p><Boton className="mt-4" icono={ArrowUpRight} disabled={!arbolElegido || cargandoCatalogos || errorCatalogos} onClick={() => iniciarUbicacion('guiar')}>{t('app.irAEspecie.iniciar')}</Boton></>
-          )}
-          <p className="mt-4 text-xs leading-relaxed text-tinta-suave">{t('app.irAEspecie.lineaRecta')}</p>
-        </section>
+          )}        </section>
       )}
       </div>
 

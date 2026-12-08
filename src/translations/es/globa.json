@@ -423,7 +423,18 @@
       "ubicacionArbol": "Activa tu ubicación para llegar al árbol que elegiste.",
       "arbolNoDisponible": "Este árbol no está disponible en el mapa. Termina el recorrido y elige otro.",
       "iniciar": "Iniciar recorrido",
-      "lineaRecta": "Guía en línea recta. Sigue los senderos del jardín.",
+      "giro": {
+        "derecho": "Sigue derecho",
+        "derecha": "Gira a la derecha",
+        "izquierda": "Gira a la izquierda",
+        "atras": "Date vuelta"
+      },
+      "flechaBrujula": "La flecha apunta al árbol desde donde miras.",
+      "tendencia": {
+        "inicio": "Camina unos pasos y te diremos si vas bien.",
+        "acercando": "Vas bien, te estás acercando.",
+        "alejando": "Te estás alejando. Date vuelta."
+      },
       "ubicacionNecesaria": "Activa tu ubicación para encontrar el árbol más cercano."
     },
     "escanear": {

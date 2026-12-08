@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { DomEvent } from 'leaflet';
-import { Circle, CircleMarker, MapContainer, Marker, Polyline, TileLayer, useMap } from 'react-leaflet';
+import { Circle, CircleMarker, MapContainer, Marker, Pane, Polygon, Polyline, TileLayer, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { LocateFixed, Minus, Plus } from '../ui/iconos';
 import { crearIconoHito } from '../Iconos/pinesHito';
 import { CONFIG_GEO } from '../../helpers/geo/config';
 import { posicionDeArbol } from '../../helpers/geo/distancia';
+import { conoOrientacion } from '../../helpers/geo/orientacion';
 import { protegerDesmontajeMapa } from './protegerDesmontaje';
 
 import type { ArbolMapa, DestinoMapa, FiltrosMapa, HitoMapa, MarcadorMapa, PosicionMapa, TipoFichaMapa, TipoHitoMapa } from './estadoMapa';
@@ -15,6 +16,8 @@ interface Props {
   destacadoId?: string; posicion: PosicionMapa | null; cercania: boolean; destino: DestinoMapa | null;
   solicitudCentro: number; onArbol: (arbol: ArbolMapa) => void;
   onHito: (info: HitoMapa, tipo: TipoFichaMapa) => void; textoUbicacion: string; nombreArbol: (arbol: ArbolMapa) => string;
+  /** Hacia dónde mira el teléfono (grados desde el norte); dibuja un cono sobre el punto azul. */
+  orientacion?: number | null;
   /** Desde 1024 px un panel de 400 px tapa el borde izquierdo: se centra en el área libre y se
    *  muestran los controles de zoom y ubicación abajo a la derecha. */
   escritorio?: ControlesEscritorioProps | null;
@@ -113,14 +116,15 @@ function CentrarMapa({ posicion, solicitudCentro, destino, arboles, especieId, d
     ultimoDestino.current = destino.arbol._id;
     mapa.fitBounds([[posicion.lat, posicion.lng], [destino.punto.lat, destino.punto.lng]], conPanel
       ? { paddingTopLeft: [ANCHO_PANEL_PX + 36, 100], paddingBottomRight: [100, 60], maxZoom: 18, animate: false }
-      : { paddingTopLeft: [36, 140], paddingBottomRight: [36, 280], maxZoom: 18, animate: false });
+      // El panel de guía mide unos 330 px en teléfono: el recorrido completo debe quedar a la vista sobre él.
+      : { paddingTopLeft: [36, 140], paddingBottomRight: [36, 340], maxZoom: 18, animate: false });
   }, [mapa, posicion, destino, conPanel]);
   return null;
 }
 
 export default function MapaPrincipal({
   arboles, hitos, filtros, especieId, destacadoId, posicion, cercania, destino,
-  solicitudCentro, onArbol, onHito, textoUbicacion, nombreArbol, encuadrarEspecie, escritorio = null,
+  solicitudCentro, onArbol, onHito, textoUbicacion, nombreArbol, encuadrarEspecie, escritorio = null, orientacion = null,
 }: Props) {
   const visibles = destino ? [destino.arbol] : arboles;
   return (
@@ -143,9 +147,16 @@ export default function MapaPrincipal({
       )}
       <CentrarMapa posicion={posicion} solicitudCentro={solicitudCentro} destino={destino} arboles={arboles} especieId={especieId} destacadoId={destacadoId} encuadrarEspecie={encuadrarEspecie} conPanel={Boolean(escritorio)} />
       {escritorio && <ControlesEscritorio {...escritorio} />}
+      {/* Capa propia bajo las demás figuras (overlayPane = 400): el cono llega después que el punto
+          azul y, en la misma capa, quedaría encima de él. */}
+      <Pane name="orientacion" style={{ zIndex: 390 }}>
+        {posicion && typeof orientacion === 'number' && (
+          <Polygon positions={conoOrientacion(posicion, orientacion, 22)} interactive={false} pathOptions={{ stroke: false, fillColor: '#1A73E8', fillOpacity: 0.28 }} />
+        )}
+      </Pane>
       {posicion && (
         <>
-          {cercania && <Circle center={posicion} radius={CONFIG_GEO.radioEntradaM} pathOptions={{ color: '#1A73E8', weight: 1, fillOpacity: 0.08 }} />}
+          {cercania &&<Circle center={posicion} radius={CONFIG_GEO.radioEntradaM} pathOptions={{ color: '#1A73E8', weight: 1, fillOpacity: 0.08 }} />}
           <CircleMarker center={posicion} radius={8} pathOptions={{ color: '#fff', weight: 3, fillColor: '#1A73E8', fillOpacity: 1 }} />
           <Circle center={posicion} radius={Math.min(posicion.precision ?? 60, 60)} pathOptions={{ color: '#1A73E8', weight: 0, fillOpacity: 0.05 }} />
         </>

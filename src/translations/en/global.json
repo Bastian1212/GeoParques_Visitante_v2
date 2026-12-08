@@ -418,7 +418,18 @@
       "ubicacionArbol": "Enable your location to reach the tree you selected.",
       "arbolNoDisponible": "This tree is not available on the map. End the route and choose another one.",
       "iniciar": "Start walking",
-      "lineaRecta": "Straight-line guidance. Follow the garden paths.",
+      "giro": {
+        "derecho": "Keep going straight",
+        "derecha": "Turn right",
+        "izquierda": "Turn left",
+        "atras": "Turn around"
+      },
+      "flechaBrujula": "The arrow points to the tree from where you're facing.",
+      "tendencia": {
+        "inicio": "Walk a few steps and we'll tell you if you're on track.",
+        "acercando": "You're on track, getting closer.",
+        "alejando": "You're moving away. Turn around."
+      },
       "ubicacionNecesaria": "Enable your location to find the nearest tree."
     },
     "escanear": {
