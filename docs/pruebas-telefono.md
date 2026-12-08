@@ -234,6 +234,17 @@ al computador por USB. Para simular el fallo de API, detener el proceso mock de 
 para comprobar la caché de la app, detener también su preview después de la primera carga.
 Reiniciar ambos al terminar. No detener procesos de otros trabajos.
 
+### Instalación
+
+| Paso | Acción | Resultado esperado |
+| --- | --- | --- |
+| I1 | iPhone: borrar el ícono anterior, Safari → Compartir → «Agregar a pantalla de inicio». | El nombre propuesto es «GeoParques». Al abrir desde el ícono aparece la pantalla blanca con el logo al centro, no una pantalla vacía. |
+| I2 | Android: Chrome → ⋮ → «Instalar aplicación». | El ícono llena la forma del launcher (círculo o cuadrado redondeado) sin quedar dentro de un círculo blanco. Al abrir, la hora y la batería siguen visibles. |
+| I3 | Con la app abierta, publicar una versión nueva y cambiar de pantalla (Mapa, Especies, QR). | La app recarga una vez y muestra la versión nueva; no queda en blanco. |
+
+El manifest es único: lo genera `vite-plugin-pwa` desde `vite.config.js`. No enlazar otro
+manifest en `index.html`, porque el navegador usa el primero que encuentra.
+
 ## Registro de resultados
 
 Completar una fila por dispositivo y escenario; «pendiente» hasta ejecutarlo físicamente.

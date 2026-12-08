@@ -10,6 +10,9 @@ import '@fontsource/atkinson-hyperlegible/400-italic.css'
 import '@fontsource/atkinson-hyperlegible/700.css'
 import '@fontsource/atkinson-hyperlegible/700-italic.css'
 import './estilos.css'
+import { escucharCambioDeVersion } from './helpers/recargaPorVersion.ts'
+
+escucharCambioDeVersion();
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Falta el elemento root');

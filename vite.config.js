@@ -17,37 +17,29 @@ export default defineConfig(({ command, mode, isPreview }) => {
   define: conexion.define,
   plugins: [react(), tailwindcss(),
     VitePWA({
-
+     // Único manifest de la app: el plugin lo publica como /manifest.webmanifest y agrega su <link>.
+     // No enlazar otro manifest en index.html: el navegador usa el primero que encuentra.
      manifest : {
-      name: "Geoparques",
-      short_name: "Geoparques",
+      // `id` fija la identidad de la app instalada aunque cambie start_url.
+      id: "/",
+      name: "GeoParques",
+      short_name: "GeoParques",
+      description: "Descubre los encantos del jardín botánico UACh de una forma digitalizada con GeoParques",
+      lang: "es",
+      dir : "ltr",
       start_url: "/",
-      display_override: ["fullscreen", "minimal-ui"],
+      scope : "/",
+      // standalone conserva la barra del sistema (hora, batería), útil al caminar con GPS.
       display: "standalone",
-      dir : "ltr", 
+      orientation: "portrait-primary",
       background_color: "#ffffff",
       theme_color: "#163A2A",
       icons: [
-        {
-          src: "/logo.png",
-          sizes: "192x192",
-          type: "image/png"
-        },
-
-        {
-                      "src": "/android-chrome-192x192.png",
-                      "sizes": "192x192",
-                      "type": "image/png"
-                  },
-                  {
-                      "src": "/android-chrome-512x512.png",
-                      "sizes": "512x512",
-                      "type": "image/png"
-                  }
+        { src: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+        // Con margen extra: Android lo recorta en círculo o en otras formas sin cortar el logo.
+        { src: "/maskable-512x512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
       ],
-      orientation: "portrait-primary", 
-      scope : "/"
-
     },
     workbox: {
       // woff2 y wasm se agregan para que las fuentes y el decodificador del escáner QR
