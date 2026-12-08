@@ -397,6 +397,17 @@
       "limpiar": "Limpiar",
       "mostrar": "Mostrar resultados"
     },
+    "irAHito": {
+      "irTotem": "Ir a este tótem",
+      "irMirador": "Ir a este mirador",
+      "ubicacion": "Activa tu ubicación para llegar a {{nombre}}.",
+      "noDisponible": "Este lugar no está disponible en el mapa. Termina el recorrido y elige otro.",
+      "flechaBrujula": "La flecha apunta a tu destino desde donde miras.",
+      "sinNombre": {
+        "totem": "este tótem",
+        "mirador": "este mirador"
+      }
+    },
     "irAEspecie": {
       "quitar": "Quitar la especie elegida",
       "masCercano": "a {{metros}} m, el más cercano",

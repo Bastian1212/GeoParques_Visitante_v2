@@ -21,7 +21,7 @@ import { avanceRecorrido } from '../helpers/geo/cercania';
 import { distanciaMetros, minutosCaminando, puntoCardinal, rumboGrados, posicionDeArbol } from '../helpers/geo/distancia';
 import { actualizarTendencia, instruccionGiro, rumboRelativo, type EstadoTendencia } from '../helpers/geo/orientacion';
 import { Boton, CapsulaVidrio, Chip, PinHito, Search, X, LocateFixed, Radio, ArrowUpRight } from '../components/ui';
-import { buscarFichas, crearDestino, distanciaAlDestino, nombreFicha, normalizarBusqueda, validarFichaId } from '../components/Mapa/estadoMapa';
+import { buscarFichas, claveDestinoHito, crearDestino, crearDestinoHito, distanciaAlDestino, esTipoHitoGuiable, nombreFicha, normalizarBusqueda, validarFichaId } from '../components/Mapa/estadoMapa';
 import type { ArbolMapa, DestinoMapa, FichaMapa, FiltrosMapa, HitoMapa, MarcadorMapa, TipoFichaMapa, TipoHitoMapa } from '../components/Mapa/estadoMapa';
 
 type Modo = 'inactivo' | 'ubicacion' | 'cerca' | 'guiar';
@@ -52,7 +52,15 @@ export default function PaginaMapa() {
   const [params] = useSearchParams();
   const especieId = validarFichaId(params.get('especie'));
   const arbolId = validarFichaId(params.get('arbol'));
-  const quiereGuiar = Boolean(especieId && arbolId && params.get('guiar') === '1');
+  // Guía a un árbol (?especie&arbol&guiar=1) o a un tótem/mirador (?hito&tipo&guiar=1).
+  const hitoId = validarFichaId(params.get('hito'));
+  const tipoHitoPedido = params.get('tipo');
+  const tipoHito = esTipoHitoGuiable(tipoHitoPedido) ? tipoHitoPedido : null;
+  const pideGuia = params.get('guiar') === '1';
+  const guiaArbol = Boolean(especieId && arbolId && pideGuia);
+  const guiaHito = Boolean(!guiaArbol && hitoId && tipoHito && pideGuia);
+  const claveHitoPedido = guiaHito && tipoHito ? claveDestinoHito(tipoHito, hitoId) : '';
+  const quiereGuiar = guiaArbol || guiaHito;
   const { treesData, cargandoArboles, errorArboles, reintentarArboles, getTreeByFilterFicha } = useArboles();
   const seleccion = useArbolesDeEspecie(especieId, getTreeByFilterFicha);
   const { fichaArbolData, getFichaArbolById, cargandoFichas, errorFichas, reintentarFichas } = useFichaArbol();
@@ -93,6 +101,7 @@ export default function PaginaMapa() {
     ...(totemData ?? []).map((info: HitoMapa) => ({ info, tipo: 'totem' as const, tipoFicha: 'TotemCard' as const })),
     ...(viewpointData ?? []).map((info: HitoMapa) => ({ info, tipo: 'mirador' as const, tipoFicha: 'ViewpointCard' as const })),
   ];
+  const hitoDestino = guiaHito ? hitos.find(({ tipo, info }) => tipo === tipoHito && validarFichaId(info._id) === hitoId) ?? null : null;
 
   useEffect(() => {
     setArbolSeleccionado(null);
@@ -116,18 +125,21 @@ export default function PaginaMapa() {
 
   useEffect(() => {
     // La URL puede pedir un recorrido, pero nunca concede permiso GPS por sí misma.
-    if (!quiereGuiar || (destino && (destino.fichaId !== especieId || destino.arbol._id !== arbolId))) {
+    const destinoVigente = !destino || (destino.tipo === 'arbol'
+      ? guiaArbol && destino.fichaId === especieId && destino.arbol._id === arbolId
+      : guiaHito && destino.clave === claveHitoPedido);
+    if (!quiereGuiar || !destinoVigente) {
       setDestino(null);
       setLlegado(false);
       setModo((actual) => actual === 'guiar' ? 'inactivo' : actual);
     }
-  }, [especieId, arbolId, quiereGuiar, destino]);
+  }, [especieId, arbolId, quiereGuiar, guiaArbol, guiaHito, claveHitoPedido, destino]);
 
   useEffect(() => {
-    if (modo !== 'guiar' || destino || !posicion || !especieId) return;
-    const elegido = crearDestino(posicion, arboles, especieId, arbolId);
+    if (modo !== 'guiar' || destino || !posicion) return;
+    const elegido = guiaHito ? crearDestinoHito(posicion, hitoDestino) : especieId ? crearDestino(posicion, arboles, especieId, arbolId) : null;
     if (elegido) setDestino(elegido);
-  }, [modo, destino, posicion, arboles, especieId, arbolId]);
+  }, [modo, destino, posicion, arboles, especieId, arbolId, guiaHito, hitoDestino]);
 
   const distancia = distanciaAlDestino(posicion, destino);
   useEffect(() => {
@@ -175,8 +187,12 @@ export default function PaginaMapa() {
 
   const puntoElegido = arbolElegido ? posicionDeArbol(arbolElegido) : null;
   const distanciaElegido = posicion && puntoElegido ? distanciaMetros(posicion, puntoElegido) : null;
-  const destacadoId = destino?.arbol._id ?? arbolElegido?._id;
+  const destacadoId = destino?.tipo === 'arbol' ? destino.arbol._id : arbolElegido?._id;
   const arbolDePopup = popup?.arbol;
+  // Tótem o mirador abierto con coordenadas válidas: su ficha ofrece «Ir a…».
+  const hitoDePopup = popup && popup.type !== 'TreeCard'
+    ? hitos.find(({ tipo, tipoFicha, info }) => tipoFicha === popup.type && info._id === popup.info._id && esTipoHitoGuiable(tipo) && posicionDeArbol(info)) ?? null
+    : null;
   const arbolesVisibles = modo === 'cerca' ? cercanos.arboles.map(({ arbol }: { arbol: ArbolMapa }) => arbol) : arboles;
   const resultados = buscarFichas(fichas, consulta).slice(0, 8);
   const lugares = consulta.trim() ? hitos.filter(({ info }) => normalizarBusqueda(info.name).includes(normalizarBusqueda(consulta))).slice(0, 4) : [];
@@ -184,6 +200,8 @@ export default function PaginaMapa() {
   const errorCatalogos = errorFichas || (especieId ? seleccion.error : errorArboles);
   const cargandoCatalogos = (cargandoFichas && !fichas.length) || (especieId ? seleccion.cargando : cargandoArboles && !arboles.length);
   const nombre = nombreFicha(fichaElegida);
+  // Nombre de lo que se busca durante la guía: la especie o el hito.
+  const nombreGuia = guiaHito ? hitoDestino?.info.name || t(`app.irAHito.sinNombre.${tipoHito}`) : nombre;
   const rumbo = posicion && destino ? rumboGrados(posicion, destino.punto) : 0;
   const relativo = posicion && destino && orientacion !== null ? rumboRelativo(rumbo, orientacion) : null;
   const avance = destino && distancia !== null ? avanceRecorrido(destino.distanciaInicial, distancia) : 0;
@@ -191,6 +209,9 @@ export default function PaginaMapa() {
 
   function actualizarConsulta(fichaId: string, guiar = false, objetivoId = '') {
     const nuevos = new URLSearchParams(params);
+    // Elegir o guiar a un árbol reemplaza cualquier guía a un hito.
+    nuevos.delete('hito');
+    nuevos.delete('tipo');
     if (fichaId) nuevos.set('especie', fichaId);
     else nuevos.delete('especie');
     if (guiar) nuevos.set('guiar', '1');
@@ -278,6 +299,26 @@ export default function PaginaMapa() {
     iniciarUbicacion('guiar', arbol);
   }
 
+  // Igual que guiar a un árbol, pero el destino es un tótem o mirador (va en la URL: ?hito&tipo&guiar=1).
+  function guiarAHito(hito: MarcadorMapa) {
+    const idHito = validarFichaId(hito.info._id);
+    if (!idHito || !esTipoHitoGuiable(hito.tipo) || !posicionDeArbol(hito.info)) return;
+    // iPhone solo muestra el permiso de la brújula si se pide en este mismo toque, antes de cualquier await.
+    if (permisoBrujula === 'pendiente') void solicitarPermisoBrujula().then(setPermisoBrujula);
+    solicitudFicha.current += 1;
+    setCargandoFicha(false);
+    setPopup(null);
+    setDataArbolReporteProblema(null);
+    setIntentoGps((actual) => actual + 1);
+    setModo('guiar');
+    setSolicitudCentro((actual) => actual + 1);
+    setErrorFicha(false);
+    setDestino(null);
+    setLlegado(false);
+    setArbolSeleccionado(null);
+    navigate({ pathname: '/mapa', search: `?${new URLSearchParams({ hito: idHito, tipo: hito.tipo, guiar: '1' })}` });
+  }
+
   // Botón de ubicación del mapa en computador: la primera vez pide el GPS; después solo centra.
   function pedirUbicacionEscritorio() {
     if (modo === 'inactivo') iniciarUbicacion('ubicacion');
@@ -320,7 +361,7 @@ export default function PaginaMapa() {
         </Link>
         {quiereGuiar ? (
           <CapsulaVidrio className="pointer-events-auto flex min-h-14 items-center justify-between gap-3 px-5 py-3 lg:min-h-12 lg:bg-bosque-900 lg:py-1 lg:pl-5 lg:pr-1">
-            <p className="min-w-0 truncate font-bold">{t('app.irAEspecie.rumbo', { nombre })}</p>
+            <p className="min-w-0 truncate font-bold">{t('app.irAEspecie.rumbo', { nombre: nombreGuia })}</p>
             <button type="button" className="mov-enlace min-h-11 shrink-0 rounded-full px-2 underline focus-visible:outline-solid focus-visible:outline-2 lg:min-h-10 lg:bg-white/16 lg:px-4 lg:text-sm lg:font-bold lg:no-underline lg:hover:bg-white/25" onClick={detener}>{t('app.irAEspecie.terminar')}</button>
           </CapsulaVidrio>
         ) : (
@@ -409,20 +450,25 @@ export default function PaginaMapa() {
               {!llegado && (
                 <div className="mt-3">
                   <p className="text-base font-bold">{relativo !== null ? t(`app.irAEspecie.giro.${instruccionGiro(relativo)}`) : t('app.irAEspecie.direccion', { punto: t(`app.irAEspecie.puntos.${puntoCardinal(rumbo)}`) })}</p>
-                  {relativo !== null && <p className="text-xs text-tinta-suave">{t('app.irAEspecie.flechaBrujula')}</p>}
+                  {relativo !== null && <p className="text-xs text-tinta-suave">{t(guiaHito ? 'app.irAHito.flechaBrujula' : 'app.irAEspecie.flechaBrujula')}</p>}
                 </div>
               )}
               <p role="status" data-tendencia={llegado ? 'llegado' : tendenciaActual} className={`mt-3 rounded-2xl px-3 py-2 text-sm ${CLASE_TENDENCIA[llegado ? 'llegado' : tendenciaActual ?? 'inicio']}`}>
-                {llegado ? t('app.irAEspecie.llegaste', { nombre, radio: CONFIG_GEO.radioLlegadaM }) : t(`app.irAEspecie.tendencia.${tendenciaActual}`)}
+                {llegado ? t('app.irAEspecie.llegaste', { nombre: nombreGuia, radio: CONFIG_GEO.radioLlegadaM }) : t(`app.irAEspecie.tendencia.${tendenciaActual}`)}
               </p>
             </>
           ) : (
-            <><h1 className="font-display text-3xl font-bold font-stretch-75%">{nombre}</h1><p className="mt-2 text-sm">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : arbolElegido ? 'app.irAEspecie.ubicacionArbol' : 'app.irAEspecie.arbolNoDisponible')}</p><Boton className="mt-4" icono={ArrowUpRight} disabled={!arbolElegido || cargandoCatalogos || errorCatalogos} onClick={() => iniciarUbicacion('guiar')}>{t('app.irAEspecie.iniciar')}</Boton></>
+            guiaHito ? (
+              // Tótem o mirador pedido por la URL (por ejemplo tras recargar): falta activar la ubicación.
+              <>{hitoDestino && <h1 className="font-display text-3xl font-bold font-stretch-75%">{nombreGuia}</h1>}<p className="mt-2 text-sm">{hitoDestino ? t('app.irAHito.ubicacion', { nombre: nombreGuia }) : t((tipoHito === 'totem' ? totemData : viewpointData)?.length ? 'app.irAHito.noDisponible' : 'app.general.cargando')}</p><Boton className="mt-4" icono={ArrowUpRight} disabled={!hitoDestino} onClick={() => { if (hitoDestino) guiarAHito(hitoDestino); }}>{t('app.irAEspecie.iniciar')}</Boton></>
+            ) : (
+              <><h1 className="font-display text-3xl font-bold font-stretch-75%">{nombre}</h1><p className="mt-2 text-sm">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : arbolElegido ? 'app.irAEspecie.ubicacionArbol' : 'app.irAEspecie.arbolNoDisponible')}</p><Boton className="mt-4" icono={ArrowUpRight} disabled={!arbolElegido || cargandoCatalogos || errorCatalogos} onClick={() => iniciarUbicacion('guiar')}>{t('app.irAEspecie.iniciar')}</Boton></>
+            )
           )}        </section>
       )}
       </div>
 
-      {popup && <PopupHandler lateral onIrAArbol={arbolDePopup ? () => guiarDesdeArbol(arbolDePopup) : undefined} type={popup.type} info={popup.info} closePopup={() => { solicitudFicha.current += 1; setCargandoFicha(false); setPopup(null); setDataArbolReporteProblema(null); if (id) navigate('/mapa', { replace: true }); }} />}
+      {popup && <PopupHandler lateral onIrAArbol={arbolDePopup ? () => guiarDesdeArbol(arbolDePopup) : undefined} onIrAHito={hitoDePopup ? () => guiarAHito(hitoDePopup) : undefined} type={popup.type} info={popup.info} closePopup={() => { solicitudFicha.current += 1; setCargandoFicha(false); setPopup(null); setDataArbolReporteProblema(null); if (id) navigate('/mapa', { replace: true }); }} />}
       <ModalReporteVisitante />
     </section>
   );

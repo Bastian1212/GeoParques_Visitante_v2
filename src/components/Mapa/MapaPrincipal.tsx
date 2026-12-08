@@ -112,8 +112,8 @@ function CentrarMapa({ posicion, solicitudCentro, destino, arboles, especieId, d
       ultimoDestino.current = null;
       return;
     }
-    if (!posicion || ultimoDestino.current === destino.arbol._id) return;
-    ultimoDestino.current = destino.arbol._id;
+    if (!posicion || ultimoDestino.current === destino.clave) return;
+    ultimoDestino.current = destino.clave;
     mapa.fitBounds([[posicion.lat, posicion.lng], [destino.punto.lat, destino.punto.lng]], conPanel
       ? { paddingTopLeft: [ANCHO_PANEL_PX + 36, 100], paddingBottomRight: [100, 60], maxZoom: 18, animate: false }
       // El panel de guía mide unos 330 px en teléfono: el recorrido completo debe quedar a la vista sobre él.
@@ -126,7 +126,9 @@ export default function MapaPrincipal({
   arboles, hitos, filtros, especieId, destacadoId, posicion, cercania, destino,
   solicitudCentro, onArbol, onHito, textoUbicacion, nombreArbol, encuadrarEspecie, escritorio = null, orientacion = null,
 }: Props) {
-  const visibles = destino ? [destino.arbol] : arboles;
+  // Durante una guía solo se ve el destino: el árbol elegido o el hito (tótem o mirador).
+  const visibles = destino ? (destino.tipo === 'arbol' ? [destino.arbol] : []) : arboles;
+  const hitosVisibles = destino ? (destino.tipo === 'hito' ? [destino.hito] : []) : hitos.filter(({ tipo }) => filtros[tipo]);
   return (
     <MapContainer
       center={CENTRO_JARDIN}
@@ -185,12 +187,15 @@ export default function MapaPrincipal({
         const punto = posicionDeArbol(arbol);
         return punto && filtros.arbol ? <CircleMarker key={`anillo-${arbol._id}`} center={punto} radius={19} interactive={false} pathOptions={{ color: '#245C42', weight: 2, fillOpacity: 0.05, className: 'motion-safe:animate-pulse' }} /> : null;
       })}
-      {!cercania && !destino && hitos.filter(({ tipo }) => filtros[tipo]).map(({ tipo, info, tipoFicha }) => {
+      {!cercania && hitosVisibles.map(({ tipo, info, tipoFicha }) => {
         const punto = posicionDeArbol(info);
         return punto ? (
-          <Marker key={`${tipo}-${info._id}`} position={punto} icon={ICONOS[tipo]} title={info.name} alt={info.name} eventHandlers={{ click: () => onHito(info, tipoFicha) }} />
+          <Marker key={`${tipo}-${info._id}`} position={punto} icon={ICONOS[tipo]} zIndexOffset={destino ? 500 : 0} title={info.name} alt={info.name} eventHandlers={{ click: () => onHito(info, tipoFicha) }} />
         ) : null;
       })}
+      {destino?.tipo === 'hito' && (
+        <CircleMarker center={destino.punto} radius={19} interactive={false} pathOptions={{ color: '#245C42', weight: 2, fillOpacity: 0.05, className: 'motion-safe:animate-pulse' }} />
+      )}
       {posicion && <span className="sr-only">{textoUbicacion}</span>}
     </MapContainer>
   );

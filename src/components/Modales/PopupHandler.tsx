@@ -15,11 +15,13 @@ type PopupProps = {
   modal?: boolean;
   /** Con `lateral`, permite guiar al ejemplar elegido tanto en móvil como en computador. */
   onIrAArbol?: () => void;
+  /** Con `lateral`, permite guiar al tótem o mirador abierto (los hitos informativos no lo ofrecen). */
+  onIrAHito?: () => void;
 };
 // Panel izquierdo en lg: mismo lugar y ancho que el panel del mapa, a toda la altura.
 const EN_PANEL_IZQUIERDO = 'lg:inset-x-auto lg:left-4 lg:top-4 lg:bottom-4 lg:w-[400px] lg:max-w-none lg:max-h-none lg:translate-x-0 lg:rounded-3xl';
 const EN_PANEL_CATALOGO = 'lg:inset-x-auto lg:inset-y-0 lg:left-0 lg:w-[440px] lg:max-w-none lg:max-h-none lg:translate-x-0 lg:rounded-none lg:shadow-[16px_0_64px_rgba(8,18,13,0.22)] lg:[&>div:first-child]:hidden lg:[&>div:last-child]:pb-0 lg:[&>div:last-child]:[scrollbar-width:none] lg:[&>div:last-child::-webkit-scrollbar]:hidden lg:[&>div:last-child>img]:h-[240px]';
-export default function PopupHandler({ type, info, closePopup, lateral = false, modal, onIrAArbol }: PopupProps) {
+export default function PopupHandler({ type, info, closePopup, lateral = false, modal, onIrAArbol, onIrAHito }: PopupProps) {
   const { t } = useTranslation();
   const esEscritorio = useEsEscritorio();
   if (!info) return null;
@@ -29,6 +31,6 @@ export default function PopupHandler({ type, info, closePopup, lateral = false, 
   const enPanel = lateral && esEscritorio;
   const enCatalogo = lateral && modal === true;
   return <HojaInferior abierta modal={modal ?? !enPanel} veloClassName={enCatalogo ? 'bg-[rgba(8,18,13,0.45)] lg:bg-bosque-900/30 lg:backdrop-blur-[2px]' : undefined} onCerrar={closePopup} titulo={<span className="sr-only">{titulo}</span>} etiquetaCerrar={t('app.ficha.cerrar')} className={`overflow-hidden md:inset-x-auto md:left-1/2 md:w-full md:max-w-2xl md:-translate-x-1/2 ${lateral ? enCatalogo ? EN_PANEL_CATALOGO : EN_PANEL_IZQUIERDO : ''} [&>div:last-child]:px-0 [&>div:last-child]:pt-0 [&>div:nth-child(2)]:absolute [&>div:nth-child(2)]:inset-x-0 [&>div:nth-child(2)]:top-0 [&>div:nth-child(2)]:z-10 [&>div:first-child]:absolute [&>div:first-child]:left-1/2 [&>div:first-child]:z-20 [&>div:first-child]:-translate-x-1/2 [&>div:first-child]:bg-white/70`}>
-    {esArbol ? <PopupTreeCard info={info as SpeciesCard} closePopup={closePopup} onIrAArbol={lateral ? onIrAArbol : undefined} /> : type === 'TotemCard' ? <PopupTotemCard info={info as TotemInfo} /> : type === 'ViewpointCard' ? <PopupViewpointCard info={info as HitoCard} /> : <PopupInfoCard info={info as HitoCard} />}
+    {esArbol ? <PopupTreeCard info={info as SpeciesCard} closePopup={closePopup} onIrAArbol={lateral ? onIrAArbol : undefined} /> : type === 'TotemCard' ? <PopupTotemCard info={info as TotemInfo} onIr={lateral ? onIrAHito : undefined} /> : type === 'ViewpointCard' ? <PopupViewpointCard info={info as HitoCard} onIr={lateral ? onIrAHito : undefined} /> : <PopupInfoCard info={info as HitoCard} />}
   </HojaInferior>;
 }

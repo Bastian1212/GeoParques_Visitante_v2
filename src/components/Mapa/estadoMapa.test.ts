@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { buscarFichas, crearDestino, distanciaAlDestino, validarFichaId } from './estadoMapa.ts';
+import { buscarFichas, crearDestino, crearDestinoHito, distanciaAlDestino, validarFichaId } from './estadoMapa.ts';
 
 describe('estado del mapa', () => {
   it('valida un ObjectId completo antes de usar consultas o rutas QR', () => {
@@ -77,5 +77,33 @@ describe('estado del mapa', () => {
       assert.equal(crearDestino({ lat: 0, lng: 0 }, invalidos, 'ficha', 'invalido'), null);
     }
     assert.equal(distanciaAlDestino(null, null), null);
+  });
+
+  it('guía a tótems y miradores con coordenadas válidas, nunca a hitos informativos', () => {
+    const inicio = { lat: -39.804, lng: -73.25 };
+    const info = { _id: '6B15CA374D6F34BB54D24C8E', name: 'Tótem', geometry: { type: 'Point', coordinates: [-73.25128, -39.803945] } };
+    const totem = { tipo: 'totem' as const, tipoFicha: 'TotemCard' as const, info };
+    const destino = crearDestinoHito(inicio, totem);
+    assert.ok(destino);
+    assert.equal(destino.tipo, 'hito');
+    assert.equal(destino.clave, 'totem:6b15ca374d6f34bb54d24c8e');
+    assert.equal(destino.hito, totem);
+    assert.deepEqual(destino.punto, { lat: -39.803945, lng: -73.25128 });
+    assert.equal(destino.distanciaInicial, destino.distancia);
+    assert.equal(crearDestinoHito(inicio, { ...totem, tipo: 'mirador', tipoFicha: 'ViewpointCard' })?.clave, 'mirador:6b15ca374d6f34bb54d24c8e');
+    // Informativo, árbol, sin id válido, sin coordenadas o sin GPS: sin destino.
+    assert.equal(crearDestinoHito(inicio, { ...totem, tipo: 'info', tipoFicha: 'InfoCard' }), null);
+    assert.equal(crearDestinoHito(inicio, { ...totem, tipo: 'arbol', tipoFicha: 'TreeCard' }), null);
+    assert.equal(crearDestinoHito(inicio, { ...totem, info: { ...info, _id: '../mapa' } }), null);
+    assert.equal(crearDestinoHito(inicio, { ...totem, info: { ...info, geometry: { type: 'Point', coordinates: [Number.NaN, 0] } } }), null);
+    assert.equal(crearDestinoHito(null, totem), null);
+    assert.equal(crearDestinoHito(inicio, null), null);
+  });
+
+  it('el destino de un árbol se identifica con una clave propia', () => {
+    const arboles = [{ _id: 'a', treeCard: 'ficha', geometry: { type: 'Point', coordinates: [-73.25, -39.8041] } }];
+    const destino = crearDestino({ lat: -39.804, lng: -73.25 }, arboles, 'ficha', 'a');
+    assert.equal(destino?.tipo, 'arbol');
+    assert.equal(destino?.clave, 'arbol:a');
   });
 });

@@ -393,6 +393,17 @@
       "limpiar": "Clear",
       "mostrar": "Show results"
     },
+    "irAHito": {
+      "irTotem": "Go to this totem",
+      "irMirador": "Go to this viewpoint",
+      "ubicacion": "Enable your location to reach {{nombre}}.",
+      "noDisponible": "This place is not available on the map. End the route and choose another one.",
+      "flechaBrujula": "The arrow points to your destination from where you're facing.",
+      "sinNombre": {
+        "totem": "this totem",
+        "mirador": "this viewpoint"
+      }
+    },
     "irAEspecie": {
       "quitar": "Remove the selected species",
       "masCercano": "{{metros}} m away, the nearest one",
