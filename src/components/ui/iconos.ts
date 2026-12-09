@@ -29,4 +29,8 @@ export {
   Check,
   Plus,
   Minus,
+  Play,
+  Pause,
+  RotateCcw,
+  Headphones,
 } from 'lucide-react';

@@ -6,6 +6,7 @@ import TarjetaA from '../components/contenidoPaginaInicial/TarjetaA';
 import TarjetaB from '../components/contenidoPaginaInicial/TarjetaB';
 import Eventos from '../components/contenidoPaginaInicial/Eventos';
 import BloqueCercania from '../components/contenidoPaginaInicial/BloqueCercania';
+import BloqueRutasInicio from '../components/rutas/BloqueRutasInicio';
 import Footer from '../components/footer/Footer';
 import Revelar from '../components/movimiento/Revelar';
 import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol';
@@ -47,6 +48,7 @@ export default function PaginaIncial() {
             nombres={especies.map((especie) => especie.commonName?.[0] || '').filter(Boolean).slice(0, 3)}
             onActivar={() => navigate('/mapa', { state: { activarCercania: true } })}
           />
+          <BloqueRutasInicio />
           <Revelar as="section" aria-labelledby="especies-inicio">
             <div className="flex items-center justify-between gap-3"><h2 id="especies-inicio" className="font-display text-[32px] font-bold leading-tight font-stretch-75%">{t('app.inicio.especiesTitulo')}</h2><Link to="/especies" className="mov-enlace inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-bold text-bosque-700">{t('app.inicio.verTodas')}<ChevronRight size={16} aria-hidden="true" /></Link></div>
             {/* En teléfono es un carrusel horizontal; en computador, una fila de cinco. */}

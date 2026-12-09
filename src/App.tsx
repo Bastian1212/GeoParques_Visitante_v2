@@ -20,6 +20,8 @@ const PaginaAgendarVisita = lazy(() => import('./pages/PaginaAgendarVisita'));
 const PaginaLogin = lazy(() => import('./pages/PaginaLogin'));
 const PaginaRegistro = lazy(() => import('./pages/PaginaRegistro'));
 const Post = lazy(() => import('./components/post/Post'));
+const PaginaRutas = lazy(() => import('./pages/PaginaRutas'));
+const PaginaRuta = lazy(() => import('./pages/PaginaRuta'));
 
 function Pantallas() {
   const { t } = useTranslation();
@@ -31,6 +33,8 @@ function Pantallas() {
         <Route path="mapa/ficha-arbol/:id" element={<PaginaMapa />} />
         <Route path="especies" element={<PaginaTodasEspecies />} />
         <Route path="qr" element={<PaginaQR />} />
+        <Route path="rutas" element={<PaginaRutas />} />
+        <Route path="rutas/:id" element={<PaginaRuta />} />
         <Route path="pruebaqr" element={<Navigate to="/qr" replace />} />
         <Route path="sugerencias" element={<PaginaSugerencias />} />
         <Route path="agendar-visita" element={<PaginaAgendarVisita />} />

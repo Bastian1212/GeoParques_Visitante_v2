@@ -16,7 +16,9 @@ export default function LayoutPrincipal() {
     && /^[0-9a-f]{24}$/i.test(parametros.get('arbol') || '')
     && parametros.get('guiar') === '1';
   const enMapa = pathname.startsWith('/mapa');
-  const pantallaCompleta = enMapa || pathname === '/qr';
+  // Una ruta (detalle y recorrido) ocupa toda la pantalla y lleva sus propios controles.
+  const enRuta = /^\/rutas\/[^/]+/.test(pathname);
+  const pantallaCompleta = enMapa || enRuta || pathname === '/qr';
   // Inicio y Especies abren con una portada que queda bajo la barra; el resto necesita espacio
   // arriba cuando la barra sube al borde superior (lg).
   const conPortada = pathname === '/' || pathname === '/especies';
@@ -34,7 +36,7 @@ export default function LayoutPrincipal() {
       <main className={espacioBarra}>
         <TransicionPagina ruta={pathname}><Outlet /></TransicionPagina>
       </main>
-      {!guiando && (
+      {!guiando && !enRuta && (
         <BarraNavegacion
           etiqueta={t('app.nav.principal')}
           textos={{

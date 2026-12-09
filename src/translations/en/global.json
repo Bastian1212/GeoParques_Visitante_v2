@@ -493,6 +493,70 @@
       "completar": "Enter your email, both answers and your comment.",
       "error": "We could not send your suggestion. Please try again.",
       "enviado": "Suggestion sent. Thank you for sharing."
+    },
+    "rutas": {
+      "titulo": "Narrated trails",
+      "bajada": "Walk with your phone and hear the story of each stop.",
+      "volver": "Back to trails",
+      "cargando": "Loading trails…",
+      "error": "We couldn't load the trails. Check your connection and try again.",
+      "reintentar": "Try again",
+      "vacio": "There are no narrated trails in this garden yet.",
+      "noEncontrada": "This trail is no longer available.",
+      "verRutas": "See the trails",
+      "minutos": "{{count}} min",
+      "metros": "{{metros}} m",
+      "kilometros": "{{km}} km",
+      "paradas_one": "{{count}} stop",
+      "paradas_other": "{{count}} stops",
+      "dificultad": {
+        "facil": "Easy",
+        "media": "Moderate",
+        "dificil": "Hard"
+      },
+      "listaParadas": "Along the way",
+      "comenzar": "Start the walk",
+      "continuar": "Continue the walk",
+      "notaComenzar": "Turn the volume up and keep the screen on.",
+      "inicio": {
+        "titulo": "Walk the garden and hear its story",
+        "texto": "Walking trails with narrated stops. Your phone tells you when you reach each one.",
+        "boton": "See narrated trails"
+      },
+      "guia": {
+        "progreso": "{{visitadas}} of {{total}} stops",
+        "terminar": "End",
+        "proxima": "Next stop: {{numero}}",
+        "aDistancia": "{{metros}} m along the trail",
+        "enLineaRecta": "{{metros}} m in a straight line",
+        "buscando": "Finding your location…",
+        "avisoLlegar": "We'll let you know when you arrive.",
+        "pantallaManual": "Your phone can't keep the screen on by itself: don't let it lock, or the walk won't move forward.",
+        "escucharAhora": "Listen now",
+        "sinGps": "Without your location we can't tell you when you arrive. Listen to each stop when you reach it.",
+        "fueraTitulo": "You've left the trail",
+        "fueraTexto": "You're {{metros}} m away. Head back to the green line to continue.",
+        "escuchando": "Listening: {{nombre}}",
+        "abrirTexto": "Show text",
+        "llegaste": "You reached stop {{numero}}: {{nombre}}"
+      },
+      "parada": {
+        "numero": "Stop {{numero}} of {{total}}",
+        "pausar": "Pause story",
+        "reproducir": "Play story",
+        "continuar": "Resume story",
+        "repetir": "Replay",
+        "sinVoz": "Your browser can't read aloud. Here is the full story.",
+        "seguir": "Go on to stop {{numero}}",
+        "verResumen": "Finish the trail",
+        "cerrar": "Close stop",
+        "otroIdioma": "This story hasn't been translated yet."
+      },
+      "final": {
+        "titulo": "Trail completed",
+        "otras": "See other trails",
+        "inicio": "Back to Home"
+      }
     }
   }
 }

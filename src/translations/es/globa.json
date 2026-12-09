@@ -498,6 +498,70 @@
       "completar": "Completa tu correo, las dos respuestas y tu comentario.",
       "error": "No pudimos enviar tu sugerencia. Inténtalo nuevamente.",
       "enviado": "Sugerencia enviada. Gracias por contarnos."
+    },
+    "rutas": {
+      "titulo": "Rutas narradas",
+      "bajada": "Camina con tu teléfono y escucha la historia de cada parada.",
+      "volver": "Volver a las rutas",
+      "cargando": "Cargando rutas…",
+      "error": "No pudimos cargar las rutas. Revisa tu conexión e inténtalo de nuevo.",
+      "reintentar": "Reintentar",
+      "vacio": "Todavía no hay rutas narradas en este jardín.",
+      "noEncontrada": "Esta ruta ya no está disponible.",
+      "verRutas": "Ver las rutas",
+      "minutos": "{{count}} min",
+      "metros": "{{metros}} m",
+      "kilometros": "{{km}} km",
+      "paradas_one": "{{count}} parada",
+      "paradas_other": "{{count}} paradas",
+      "dificultad": {
+        "facil": "Fácil",
+        "media": "Media",
+        "dificil": "Difícil"
+      },
+      "listaParadas": "Recorrido",
+      "comenzar": "Comenzar recorrido",
+      "continuar": "Continuar recorrido",
+      "notaComenzar": "Sube el volumen y mantén la pantalla encendida.",
+      "inicio": {
+        "titulo": "Recorre el jardín escuchando su historia",
+        "texto": "Rutas a pie con paradas narradas. El teléfono te avisa al llegar a cada una.",
+        "boton": "Ver rutas narradas"
+      },
+      "guia": {
+        "progreso": "{{visitadas}} de {{total}} paradas",
+        "terminar": "Terminar",
+        "proxima": "Próxima parada: {{numero}}",
+        "aDistancia": "A {{metros}} m por el sendero",
+        "enLineaRecta": "A {{metros}} m en línea recta",
+        "buscando": "Buscando tu ubicación…",
+        "avisoLlegar": "Te avisamos al llegar.",
+        "pantallaManual": "Tu teléfono no permite dejar la pantalla encendida sola: evita que se bloquee, o la ruta no avanzará.",
+        "escucharAhora": "Escuchar ahora",
+        "sinGps": "Sin ubicación no podemos avisarte al llegar. Escucha cada parada cuando estés en ella.",
+        "fueraTitulo": "Te alejaste del sendero",
+        "fueraTexto": "Estás a {{metros}} m. Vuelve a la línea verde para seguir la ruta.",
+        "escuchando": "Escuchando: {{nombre}}",
+        "abrirTexto": "Ver texto",
+        "llegaste": "Llegaste a la parada {{numero}}: {{nombre}}"
+      },
+      "parada": {
+        "numero": "Parada {{numero}} de {{total}}",
+        "pausar": "Pausar relato",
+        "reproducir": "Escuchar relato",
+        "continuar": "Continuar relato",
+        "repetir": "Repetir",
+        "sinVoz": "Tu navegador no puede leer en voz alta. Aquí está el relato completo.",
+        "seguir": "Seguir a la parada {{numero}}",
+        "verResumen": "Terminar la ruta",
+        "cerrar": "Cerrar parada",
+        "otroIdioma": "Este relato aún no está traducido."
+      },
+      "final": {
+        "titulo": "Ruta completada",
+        "otras": "Ver otras rutas",
+        "inicio": "Volver a Inicio"
+      }
     }
   }
 }
