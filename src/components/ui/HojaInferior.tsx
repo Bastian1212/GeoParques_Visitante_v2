@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-interface Props { abierta: boolean; onCerrar: () => void; titulo: ReactNode; etiquetaCerrar: string; modal?: boolean; className?: string; veloClassName?: string; children?: ReactNode }
+interface Props { abierta: boolean; onCerrar: () => void; titulo: ReactNode; etiquetaCerrar: string; modal?: boolean; className?: string; tituloClassName?: string; veloClassName?: string; children?: ReactNode }
 const hojasAbiertas: symbol[] = [];
 let modalesAbiertos = 0;
 let overflowAnterior = '';
@@ -54,6 +54,7 @@ function encerrarFoco(evento: KeyboardEvent, panel: HTMLDivElement | null, modal
  * @param {boolean} [props.modal=true] Con velo oscuro, aria-modal y foco encerrado. En false la hoja
  *   no bloquea lo que hay detrás (útil sobre el mapa).
  * @param {string} [props.className] Clases extra del panel (p. ej. otra altura máxima).
+ * @param {string} [props.tituloClassName] Reemplaza el estilo del título (tipografía y tamaño).
  * @param {import('react').ReactNode} [props.children] Contenido de la hoja.
  */
 export default function HojaInferior({
@@ -63,6 +64,7 @@ export default function HojaInferior({
   etiquetaCerrar,
   modal = true,
   className = '',
+  tituloClassName = 'pt-2 font-display text-2xl font-bold leading-tight font-stretch-75%',
   veloClassName = 'bg-[rgba(8,18,13,0.45)]',
   children,
 }: Props) {
@@ -131,7 +133,7 @@ export default function HojaInferior({
       >
         <div aria-hidden="true" className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-borde" />
         <div className="flex shrink-0 items-start justify-between gap-3 px-5 pt-3">
-          <h2 id={idTitulo} className="pt-2 font-display text-2xl font-bold leading-tight font-stretch-75%">
+          <h2 id={idTitulo} className={tituloClassName}>
             {titulo}
           </h2>
           <Boton variante="secundario" soloIcono icono={X} aria-label={etiquetaCerrar} onClick={onCerrar} />
