@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { DomEvent } from 'leaflet';
-import { Circle, CircleMarker, MapContainer, Marker, Pane, Polygon, Polyline, TileLayer, useMap } from 'react-leaflet';
+import { Circle, CircleMarker, MapContainer, Marker, Pane, Polygon, Polyline, useMap } from 'react-leaflet';
+import CapaBase, { CENTRO_JARDIN } from './CapaBase';
 import 'leaflet/dist/leaflet.css';
 import { LocateFixed, Minus, Plus } from '../ui/iconos';
 import { crearIconoHito } from '../Iconos/pinesHito';
@@ -61,11 +62,6 @@ function ControlesEscritorio({ onUbicacion, ubicacionActiva, textos }: Controles
   );
 }
 
-const CENTRO_JARDIN: [number, number] = [-39.804092305408524, -73.25013058088139];
-// Token público heredado, disponible únicamente al desarrollar. Producción requiere su variable.
-const TOKEN_DESARROLLO = 'pk.eyJ1IjoiYmFzdGlhbjEyMTIiLCJhIjoiY2x1MnphNXc1MHBwdzJsdGdqNGQ4OGN5byJ9.ITbzAjzDNO-bWIfyriY2Pw';
-const TOKEN_MAPA = import.meta.env.VITE_MAPBOX_TOKEN || (import.meta.env.DEV ? TOKEN_DESARROLLO : '');
-const SIN_TESELAS = import.meta.env.VITE_MAPA_SIN_TESELAS === '1' || !TOKEN_MAPA;
 const ICONOS = Object.fromEntries((['arbol', 'info', 'totem', 'mirador'] as TipoHitoMapa[]).map((tipo) => [tipo, crearIconoHito(tipo)]));
 const ICONO_DESTINO = crearIconoHito('arbol', { destacado: true });
 
@@ -138,15 +134,7 @@ export default function MapaPrincipal({
       className="h-full w-full bg-musgo"
       style={{ background: '#E6F0E7' }}
     >
-      {!SIN_TESELAS && (
-        <TileLayer
-          url={`https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/{z}/{x}/{y}?access_token=${encodeURIComponent(TOKEN_MAPA)}`}
-          attribution='Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Imagery © <a href="https://www.mapbox.com/">Mapbox</a>'
-          maxZoom={20}
-          tileSize={512}
-          zoomOffset={-1}
-        />
-      )}
+      <CapaBase />
       <CentrarMapa posicion={posicion} solicitudCentro={solicitudCentro} destino={destino} arboles={arboles} especieId={especieId} destacadoId={destacadoId} encuadrarEspecie={encuadrarEspecie} conPanel={Boolean(escritorio)} />
       {escritorio && <ControlesEscritorio {...escritorio} />}
       {/* Capa propia bajo las demás figuras (overlayPane = 400): el cono llega después que el punto
