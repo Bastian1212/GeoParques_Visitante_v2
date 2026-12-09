@@ -21,7 +21,24 @@ export interface TreeCard {
 export interface InformationalCard { _id: string; name: string; description?: string; images?: string[]; geometry?: Geometry }
 export interface TotemCard extends InformationalCard { _idTrials?: string }
 export type ViewpointCard = InformationalCard;
-export interface Trail { _id: string; name: string; description?: string; difficulty?: string; distance?: { value: number; unit: string }; duration?: { value: number; unit: string } }
+export type TextoBilingue = Partial<Record<'es' | 'en', string>>;
+/** Parada de una ruta narrada: `story` es el relato que se lee o se escucha al llegar. */
+export interface TrailStop { _id: string; order: number; name: TextoBilingue; story: TextoBilingue; geometry: Geometry; images?: string[] }
+/**
+ * Sendero. Los campos de siempre (name, description…) están en español. Una ruta narrada agrega
+ * `path` (LineString GeoJSON, [lng, lat]), `stops` y, si hay, la traducción al inglés.
+ */
+export interface Trail {
+  _id: string;
+  name: string;
+  description?: string;
+  difficulty?: string;
+  distance?: { value: number; unit: string };
+  duration?: { value: number; unit: string };
+  translations?: { en?: { name?: string; description?: string } };
+  path?: { type: 'LineString'; coordinates: number[][] };
+  stops?: TrailStop[];
+}
 export type HitoType = 'TreeCard' | 'InfoCard' | 'TotemCard' | 'ViewpointCard';
 export type HitoCard = TreeCard | InformationalCard | TotemCard | ViewpointCard;
 export interface GardenEvent { _id: string; nombreEvento: string; descripcion?: string; personaCreadorEvento?: string; fechaHoraEvento: { fechaInicio: string } }
