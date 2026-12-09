@@ -76,7 +76,9 @@ const datos = {
   arboles: cargarFixture('arboles'),
   fichasInformativas: cargarFixture('fichas-informativas'),
   totems: cargarFixture('totems'),
-  senderos: cargarFixture('senderos'),
+  // fixtures/senderos.local.json (datos reales, no versionado; ver senderos-geoar.mjs) reemplaza
+  // a los senderos ficticios mientras exista.
+  senderos: cargarFixture(fs.existsSync(path.join(DIR_FIXTURES, 'senderos.local.json')) ? 'senderos.local' : 'senderos'),
   miradores: cargarFixture('miradores'),
   portadaInicial: cargarFixture('portada-inicial'),
   tarjetasIniciales: cargarFixture('tarjetas-iniciales'),
@@ -118,6 +120,7 @@ const rutas = [
   ruta('GET', '/api/ficha-informativa-habilitados', () => datos.fichasInformativas),
   ruta('GET', '/api/totems', () => datos.totems),
   ruta('GET', '/api/viewpointcard', () => datos.miradores),
+  ruta('GET', '/api/senderos', () => datos.senderos),
   ruta('GET', '/api/senderos/:id', ({ id }) => buscarPorId(datos.senderos, id), { id: ID_MONGO }),
 
   // Back del visitante: `${VITE_BACKEND_URL3}/api-geo-info`

@@ -29,3 +29,5 @@ dist-ssr
 
 # Inventario y rescate de fotos: reportes locales, no se versionan.
 dev/fotos/salida/
+# Senderos reales para la API de prueba (dev/mock-api/senderos-geoar.mjs).
+dev/mock-api/fixtures/*.local.json

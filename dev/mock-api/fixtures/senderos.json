@@ -3,8 +3,617 @@
     "_id": "6650d20000000000000000d2",
     "name": "Sendero de ejemplo: Circuito del bosque",
     "difficulty": "Baja",
-    "distance": { "value": 850, "unit": "m" },
-    "duration": { "value": 20, "unit": "min" },
+    "distance": {
+      "value": 850,
+      "unit": "m"
+    },
+    "duration": {
+      "value": 20,
+      "unit": "min"
+    },
     "description": "Historia de ejemplo del sendero. Este texto es ficticio y solo sirve para probar la interfaz."
+  },
+  {
+    "_id": "6650d20000000000000000d3",
+    "name": "Ruta de ejemplo: Bosques del jardín",
+    "difficulty": "Fácil",
+    "distance": {
+      "value": 1.7,
+      "unit": "km"
+    },
+    "duration": {
+      "value": 30,
+      "unit": "minutos"
+    },
+    "description": "Ruta narrada de ejemplo con relatos ficticios. El trazado y las paradas siguen un sendero real del jardín para probar la guía.",
+    "translations": {
+      "en": {
+        "name": "Sample route: Garden forests",
+        "description": "Sample narrated route with fictional stories. The path and stops follow a real garden trail to test the guidance."
+      }
+    },
+    "path": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -73.251787,
+          -39.805618
+        ],
+        [
+          -73.251894,
+          -39.805576
+        ],
+        [
+          -73.251939,
+          -39.805524
+        ],
+        [
+          -73.251997,
+          -39.80546
+        ],
+        [
+          -73.25205,
+          -39.805405
+        ],
+        [
+          -73.252079,
+          -39.805346
+        ],
+        [
+          -73.252105,
+          -39.805287
+        ],
+        [
+          -73.252122,
+          -39.805249
+        ],
+        [
+          -73.252121,
+          -39.805226
+        ],
+        [
+          -73.252116,
+          -39.805177
+        ],
+        [
+          -73.252113,
+          -39.805148
+        ],
+        [
+          -73.252109,
+          -39.80511
+        ],
+        [
+          -73.252103,
+          -39.805085
+        ],
+        [
+          -73.252073,
+          -39.805043
+        ],
+        [
+          -73.252054,
+          -39.805015
+        ],
+        [
+          -73.252031,
+          -39.804978
+        ],
+        [
+          -73.252008,
+          -39.804941
+        ],
+        [
+          -73.251992,
+          -39.804914
+        ],
+        [
+          -73.251923,
+          -39.804812
+        ],
+        [
+          -73.251779,
+          -39.804564
+        ],
+        [
+          -73.251755,
+          -39.804494
+        ],
+        [
+          -73.251643,
+          -39.804327
+        ],
+        [
+          -73.25153,
+          -39.80416
+        ],
+        [
+          -73.251355,
+          -39.803902
+        ],
+        [
+          -73.251344,
+          -39.803879
+        ],
+        [
+          -73.251256,
+          -39.803742
+        ],
+        [
+          -73.251057,
+          -39.803406
+        ],
+        [
+          -73.250823,
+          -39.803365
+        ],
+        [
+          -73.25056,
+          -39.803475
+        ],
+        [
+          -73.250451,
+          -39.803529
+        ],
+        [
+          -73.250282,
+          -39.803618
+        ],
+        [
+          -73.250187,
+          -39.803694
+        ],
+        [
+          -73.250082,
+          -39.803794
+        ],
+        [
+          -73.249917,
+          -39.803879
+        ],
+        [
+          -73.2498,
+          -39.803937
+        ],
+        [
+          -73.249708,
+          -39.804003
+        ],
+        [
+          -73.249584,
+          -39.804043
+        ],
+        [
+          -73.24946,
+          -39.804124
+        ],
+        [
+          -73.249364,
+          -39.804228
+        ],
+        [
+          -73.24929,
+          -39.804428
+        ],
+        [
+          -73.24926,
+          -39.804471
+        ],
+        [
+          -73.249198,
+          -39.804493
+        ],
+        [
+          -73.249109,
+          -39.80453
+        ],
+        [
+          -73.249036,
+          -39.80456
+        ],
+        [
+          -73.248959,
+          -39.804606
+        ],
+        [
+          -73.248875,
+          -39.804656
+        ],
+        [
+          -73.24879,
+          -39.804705
+        ],
+        [
+          -73.248737,
+          -39.804745
+        ],
+        [
+          -73.248668,
+          -39.804799
+        ],
+        [
+          -73.248575,
+          -39.804859
+        ],
+        [
+          -73.248486,
+          -39.804887
+        ],
+        [
+          -73.24829,
+          -39.804862
+        ],
+        [
+          -73.248098,
+          -39.804794
+        ],
+        [
+          -73.24803,
+          -39.804689
+        ],
+        [
+          -73.247969,
+          -39.804579
+        ],
+        [
+          -73.248015,
+          -39.804478
+        ],
+        [
+          -73.248123,
+          -39.804387
+        ],
+        [
+          -73.248257,
+          -39.804329
+        ],
+        [
+          -73.248386,
+          -39.804274
+        ],
+        [
+          -73.248456,
+          -39.804244
+        ],
+        [
+          -73.248571,
+          -39.804158
+        ],
+        [
+          -73.248592,
+          -39.804076
+        ],
+        [
+          -73.248788,
+          -39.804021
+        ],
+        [
+          -73.249021,
+          -39.804028
+        ],
+        [
+          -73.249091,
+          -39.80411
+        ],
+        [
+          -73.249128,
+          -39.804156
+        ],
+        [
+          -73.249192,
+          -39.804219
+        ],
+        [
+          -73.249238,
+          -39.804285
+        ],
+        [
+          -73.249296,
+          -39.80438
+        ],
+        [
+          -73.249301,
+          -39.804387
+        ]
+      ]
+    },
+    "stops": [
+      {
+        "_id": "6650d3000000000000000001",
+        "order": 1,
+        "name": {
+          "es": "Parada de ejemplo: Inicio del recorrido",
+          "en": "Sample stop: Start of the route"
+        },
+        "story": {
+          "es": "Relato ficticio de la parada 1. Sirve para probar cómo se lee y se escucha el texto mientras caminas por el sendero; no es información real del jardín.",
+          "en": "Fictional story for stop 1. It is only for testing how the text is read and heard while you walk the trail; it is not real garden information."
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -73.251779,
+            -39.805603
+          ]
+        },
+        "images": [
+          "http://127.0.0.1:4010/imagenes/jardin2.jpg"
+        ]
+      },
+      {
+        "_id": "6650d3000000000000000002",
+        "order": 2,
+        "name": {
+          "es": "Parada de ejemplo: Olivillo",
+          "en": "Sample stop: Olivillo"
+        },
+        "story": {
+          "es": "Relato ficticio de la parada 2. Sirve para probar cómo se lee y se escucha el texto mientras caminas por el sendero; no es información real del jardín.",
+          "en": "Fictional story for stop 2. It is only for testing how the text is read and heard while you walk the trail; it is not real garden information."
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -73.249532,
+            -39.804022
+          ]
+        }
+      },
+      {
+        "_id": "6650d3000000000000000003",
+        "order": 3,
+        "name": {
+          "es": "Parada de ejemplo: Huala",
+          "en": "Sample stop: Huala"
+        },
+        "story": {
+          "es": "Relato ficticio de la parada 3. Sirve para probar cómo se lee y se escucha el texto mientras caminas por el sendero; no es información real del jardín.",
+          "en": "Fictional story for stop 3. It is only for testing how the text is read and heard while you walk the trail; it is not real garden information."
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -73.248994,
+            -39.804607
+          ]
+        },
+        "images": [
+          "http://127.0.0.1:4010/imagenes/jardin1.jpg"
+        ]
+      },
+      {
+        "_id": "6650d3000000000000000004",
+        "order": 4,
+        "name": {
+          "es": "Parada de ejemplo: Araucaria",
+          "en": "Sample stop: Monkey puzzle tree"
+        },
+        "story": {
+          "es": "Relato ficticio de la parada 4. Sirve para probar cómo se lee y se escucha el texto mientras caminas por el sendero; no es información real del jardín.",
+          "en": "Fictional story for stop 4. It is only for testing how the text is read and heard while you walk the trail; it is not real garden information."
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -73.248481,
+            -39.804902
+          ]
+        }
+      },
+      {
+        "_id": "6650d3000000000000000005",
+        "order": 5,
+        "name": {
+          "es": "Parada de ejemplo: Arrayán",
+          "en": "Sample stop: Chilean myrtle"
+        },
+        "story": {
+          "es": "Relato ficticio de la parada 5. Sirve para probar cómo se lee y se escucha el texto mientras caminas por el sendero; no es información real del jardín.",
+          "en": "Fictional story for stop 5. It is only for testing how the text is read and heard while you walk the trail; it is not real garden information."
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -73.248614,
+            -39.804134
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "_id": "6650d20000000000000000d4",
+    "name": "Ruta de ejemplo: Paseo corto sin traducción",
+    "difficulty": "Baja",
+    "distance": {
+      "value": 400,
+      "unit": "m"
+    },
+    "duration": {
+      "value": 10,
+      "unit": "min"
+    },
+    "description": "Ruta de ejemplo solo en español, para probar el respaldo de idioma.",
+    "path": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -73.251787,
+          -39.805618
+        ],
+        [
+          -73.251894,
+          -39.805576
+        ],
+        [
+          -73.251939,
+          -39.805524
+        ],
+        [
+          -73.251997,
+          -39.80546
+        ],
+        [
+          -73.25205,
+          -39.805405
+        ],
+        [
+          -73.252079,
+          -39.805346
+        ],
+        [
+          -73.252105,
+          -39.805287
+        ],
+        [
+          -73.252122,
+          -39.805249
+        ],
+        [
+          -73.252121,
+          -39.805226
+        ],
+        [
+          -73.252116,
+          -39.805177
+        ],
+        [
+          -73.252113,
+          -39.805148
+        ],
+        [
+          -73.252109,
+          -39.80511
+        ],
+        [
+          -73.252103,
+          -39.805085
+        ],
+        [
+          -73.252073,
+          -39.805043
+        ],
+        [
+          -73.252054,
+          -39.805015
+        ],
+        [
+          -73.252031,
+          -39.804978
+        ],
+        [
+          -73.252008,
+          -39.804941
+        ],
+        [
+          -73.251992,
+          -39.804914
+        ],
+        [
+          -73.251923,
+          -39.804812
+        ],
+        [
+          -73.251779,
+          -39.804564
+        ],
+        [
+          -73.251755,
+          -39.804494
+        ],
+        [
+          -73.251643,
+          -39.804327
+        ],
+        [
+          -73.25153,
+          -39.80416
+        ],
+        [
+          -73.251355,
+          -39.803902
+        ],
+        [
+          -73.251344,
+          -39.803879
+        ],
+        [
+          -73.251256,
+          -39.803742
+        ],
+        [
+          -73.251057,
+          -39.803406
+        ],
+        [
+          -73.250823,
+          -39.803365
+        ],
+        [
+          -73.25056,
+          -39.803475
+        ],
+        [
+          -73.250451,
+          -39.803529
+        ],
+        [
+          -73.250282,
+          -39.803618
+        ],
+        [
+          -73.250187,
+          -39.803694
+        ],
+        [
+          -73.250082,
+          -39.803794
+        ],
+        [
+          -73.249917,
+          -39.803879
+        ],
+        [
+          -73.2498,
+          -39.803937
+        ]
+      ]
+    },
+    "stops": [
+      {
+        "_id": "6650d4000000000000000001",
+        "order": 1,
+        "name": {
+          "es": "Parada de ejemplo: Inicio del recorrido"
+        },
+        "story": {
+          "es": "Relato ficticio de la parada 1. Sirve para probar cómo se lee y se escucha el texto mientras caminas por el sendero; no es información real del jardín."
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -73.251779,
+            -39.805603
+          ]
+        }
+      },
+      {
+        "_id": "6650d4000000000000000002",
+        "order": 2,
+        "name": {
+          "es": "Parada de ejemplo: Olivillo"
+        },
+        "story": {
+          "es": "Relato ficticio de la parada 2. Sirve para probar cómo se lee y se escucha el texto mientras caminas por el sendero; no es información real del jardín."
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -73.249532,
+            -39.804022
+          ]
+        }
+      }
+    ]
   }
 ]
