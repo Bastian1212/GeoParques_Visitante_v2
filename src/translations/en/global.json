@@ -255,8 +255,8 @@
       "sugerenciaTitulo": "How was your visit?",
       "sugerenciaTexto": "Tell us what to improve, or let us know if you spot an error in a fact sheet.",
       "sugerenciaBoton": "Write a suggestion",
-      "sugerenciaPara": "To: UACh Botanical Garden",
-      "pie": "GeoParques, UACh Botanical Garden"
+      "pieProyecto": "A project by",
+      "pieDesarrollo": "Developed by"
     },
     "mapa": {
       "buscarPlaceholder": "Search species or places",

@@ -256,8 +256,8 @@
       "sugerenciaTitulo": "¿Cómo estuvo tu visita?",
       "sugerenciaTexto": "Cuéntanos qué mejorar o avísanos si encuentras un error en una ficha.",
       "sugerenciaBoton": "Escribir una sugerencia",
-      "sugerenciaPara": "Para: Jardín Botánico UACh",
-      "pie": "GeoParques, Jardín Botánico UACh"
+      "pieProyecto": "Un proyecto de",
+      "pieDesarrollo": "Desarrollado por"
     },
     "mapa": {
       "buscarPlaceholder": "Buscar especie o lugar",
