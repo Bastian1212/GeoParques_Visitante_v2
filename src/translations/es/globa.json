@@ -238,6 +238,8 @@
       "en": "EN"
     },
     "inicio": {
+      "portadaTitulo": "Jardín Botánico UACh",
+      "portadaTexto": "Con GeoParques recorres el bosque, reconoces sus árboles y escuchas su historia.",
       "creditoFoto": "Foto: {{credito}}",
       "explorarMapa": "Explorar el mapa",
       "escanearQr": "Escanear un código QR",
@@ -250,6 +252,7 @@
       "eventosTitulo": "Próximos eventos",
       "verTodos": "Ver todos",
       "sinEventos": "No hay eventos programados por ahora.",
+      "sinEventosRedes": "Te recomendamos ver las redes sociales del jardín: ahí avisan lo que viene. Síguelo en Instagram:",
       "sugerenciaTitulo": "¿Cómo estuvo tu visita?",
       "sugerenciaTexto": "Cuéntanos qué mejorar o avísanos si encuentras un error en una ficha.",
       "sugerenciaBoton": "Escribir una sugerencia",
@@ -528,7 +531,9 @@
       "inicio": {
         "titulo": "Recorre el jardín escuchando su historia",
         "texto": "Rutas a pie con paradas narradas. El teléfono te avisa al llegar a cada una.",
-        "boton": "Ver rutas narradas"
+        "boton": "Ver rutas narradas",
+        "elegir": "Elige una ruta para ver su camino",
+        "verRuta": "Ver esta ruta"
       },
       "guia": {
         "progreso": "{{visitadas}} de {{total}} paradas",

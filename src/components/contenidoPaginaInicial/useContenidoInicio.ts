@@ -10,12 +10,13 @@ interface EstadoContenido {
 }
 
 // Portada y tarjetas comparten el contrato { data: [contenido] } del back visitante.
-export default function useContenidoInicio(ruta: string, idioma: string) {
-  const [estado, setEstado] = useState<EstadoContenido>({ contenido: null, cargando: true, error: false });
+// Con `ruta` null no se pide nada.
+export default function useContenidoInicio(ruta: string | null, idioma: string) {
+  const [estado, setEstado] = useState<EstadoContenido>({ contenido: null, cargando: ruta !== null, error: false });
   const [intento, setIntento] = useState(0);
 
   useEffect(() => {
-    if (idioma !== 'es' && idioma !== 'en') return undefined;
+    if (ruta === null || (idioma !== 'es' && idioma !== 'en')) return undefined;
     const controlador = new AbortController();
     setEstado({ contenido: null, cargando: true, error: false });
     clienteAxiosBackVisitante.get<{ data?: unknown }>(`${ruta}${idioma}`, { signal: controlador.signal })

@@ -1,12 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import jardin2 from '../assets/jardin2.jpg';
 const logo = '/splash_screens/icon.png';
 import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 import useContenidoInicio from './contenidoPaginaInicial/useContenidoInicio';
+import Traza from './contenidoPaginaInicial/sendero/Traza';
 import { Boton, CapsulaVidrio } from './ui/index.ts';
 import { Map, ScanLine } from './ui/iconos.ts';
+
+/**
+ * El título y el texto de la portada son fijos (`app.inicio.portada*` en las traducciones).
+ * Con `true` vuelven a venir de la API, como los escriba el administrador.
+ */
+const PORTADA_DESDE_API: boolean = false;
 
 /** El vertical es un recorte del horizontal: pesa menos y es lo que se ve en un teléfono. */
 interface VideoPortada { horizontal: string; vertical: string }
@@ -14,7 +21,8 @@ interface VideoPortada { horizontal: string; vertical: string }
 export default function ContenidoInicial2({ video }: { video?: VideoPortada }) {
   const { t } = useTranslation();
   const { idioma, selectIdiomaI18neEncuesta } = useConfiguracion();
-  const { contenido, cargando, error, reintentar } = useContenidoInicio('/info-vista-inicial/portada-inicial/', idioma);
+  const { contenido: contenidoApi, cargando, error, reintentar } = useContenidoInicio(PORTADA_DESDE_API ? '/info-vista-inicial/portada-inicial/' : null, idioma);
+  const contenido = PORTADA_DESDE_API ? contenidoApi : { titulo: t('app.inicio.portadaTitulo'), contenido: t('app.inicio.portadaTexto') };
   // La foto es el estado inicial: jamás arranca video antes de conocer la preferencia de
   // movimiento ni si el visitante pidió ahorrar datos.
   const [permiteVideo, setPermiteVideo] = useState(false);
@@ -35,22 +43,56 @@ export default function ContenidoInicial2({ video }: { video?: VideoPortada }) {
     return () => preferencia.removeEventListener('change', actualizar);
   }, []);
 
+  // Al bajar, el video deja de verse: se pausa para no gastar batería (Safari no lo hace solo).
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const nodo = videoRef.current;
+    if (!nodo || !window.IntersectionObserver) return undefined;
+    const observador = new IntersectionObserver(([entrada]) => {
+      if (!entrada.isIntersecting) nodo.pause();
+      // Si el navegador no deja reproducir, sigue la foto.
+      else if (nodo.paused) nodo.play().catch(() => {});
+    });
+    observador.observe(nodo);
+    return () => {
+      observador.disconnect();
+      // Chromium retiene el <source> con `media`, y con él toda la página, después de salir de Inicio.
+      nodo.querySelectorAll('source').forEach((fuente) => fuente.removeAttribute('media'));
+    };
+  }, [permiteVideo]);
+
+  // Un título corto llena la portada y su última palabra comparte fila con el texto (en computador).
+  // Uno largo se achica y los botones van antes que el texto, para que no queden bajo la barra.
+  const titulo = (contenido?.titulo || (error ? t('app.nav.inicio') : '')).trim();
+  const palabras = titulo.split(/\s+/);
+  const largo = titulo.length > 26;
+  const cola = largo ? '' : palabras.pop() ?? '';
+  const cabeza = palabras.join(' ');
+  const medidas = {
+    '--letras': Math.max(8, ...titulo.split(/\s+/).map((palabra) => palabra.length)),
+    '--total': Math.max(15, cabeza.length),
+    '--ajuste': titulo.length > 70 ? 0.42 : titulo.length > 48 ? 0.5 : largo ? 0.66 : 1,
+  } as CSSProperties;
+  // El nombre de la app va destacado donde aparezca, en cualquier idioma.
+  const bajada = contenido?.contenido && (
+    <p className="sd-bajada">
+      {contenido.contenido.split(/(GeoParques)/).map((parte, i) => (parte === 'GeoParques' ? <strong key={i} translate="no">{parte}</strong> : parte))}
+    </p>
+  );
+
   return (
-    <section data-animacion="portada" className="relative isolate flex min-h-screen min-h-svh flex-col overflow-hidden bg-bosque-900 text-white">
-      <img src={jardin2} alt="" className="mov-hero-foto absolute inset-0 -z-20 h-full w-full object-cover" />
+    <section data-animacion="portada" className={`sd-portada ${largo ? 'sd-portada-larga' : ''}`}>
+      <img src={jardin2} alt="" className="mov-hero-foto sd-fondo" />
       {video && permiteVideo && (
-        <video autoPlay muted loop playsInline aria-hidden="true" onPlaying={() => setVideoReproduciendo(true)} className={`absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-700 ease-(--mov-curva-salida) ${videoReproduciendo ? 'opacity-100' : 'opacity-0'}`}>
+        <video ref={videoRef} autoPlay muted loop playsInline aria-hidden="true" onPlaying={() => setVideoReproduciendo(true)} className={`sd-fondo transition-opacity duration-700 ease-(--mov-curva-salida) ${videoReproduciendo ? 'opacity-100' : 'opacity-0'}`}>
           {/* El navegador elige la fuente al cargar; girar el teléfono después no la cambia. */}
           <source src={video.vertical} type="video/mp4" media="(orientation: portrait)" />
           <source src={video.horizontal} type="video/mp4" />
         </video>
       )}
-      {/* En teléfono el texto ocupa la mitad inferior y el video tiene neblina y cielo claros: el
-          velo se mantiene oscuro hasta esa zona. En computador lo cubre el degradado lateral. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-black/40 via-black/45 via-45% to-bosque-900/95 lg:via-black/25 lg:via-50% lg:to-bosque-900/90" />
-      {/* En computador el texto queda a la izquierda sobre una foto ancha: se oscurece ese lado. */}
-      <div aria-hidden="true" className="absolute inset-y-0 left-0 -z-10 hidden w-3/4 bg-linear-to-r from-black/55 to-transparent lg:block" />
-      <header className="mov-hero-paso mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-5 pt-[calc(24px+env(safe-area-inset-top))] sm:px-8 lg:max-w-[1296px] lg:px-12">
+      <div aria-hidden="true" className="sd-velo" />
+      <Traza />
+      <header className="mov-hero-paso sd-cabecera">
         <Link to="/" className="mov-enlace flex items-center gap-2 rounded-full focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-white">
           {/* El dibujo ocupa solo el 83 % del PNG (el resto es blanco). Sin relleno y al 110 %
               llena ~91 % del círculo: el blanco queda como un borde fino sin cortar el pin. */}
@@ -65,16 +107,22 @@ export default function ContenidoInicial2({ video }: { video?: VideoPortada }) {
           ))}
         </CapsulaVidrio>
       </header>
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-6 pb-44 pt-24 sm:px-8 sm:pb-48 lg:max-w-[1296px] lg:px-12 lg:pb-32">
-        {cargando && <p role="status">{t('app.general.cargando')}</p>}
-        <h1 className={`${contenido?.titulo ? 'mov-hero-paso ' : ''}max-w-xl font-display text-[44px] font-bold leading-[0.98] tracking-[-0.035em] font-stretch-75% text-shadow-[0_2px_16px_rgb(0_0_0/0.35)] sm:text-[56px] lg:max-w-3xl lg:text-[64px]`} style={contenido?.titulo ? { animationDelay: '50ms' } : undefined}>{contenido?.titulo || (error ? t('app.nav.inicio') : '')}</h1>
-        {contenido?.contenido && <p className="mov-hero-paso mt-5 max-w-md text-lg leading-relaxed text-white text-shadow-[0_1px_10px_rgb(0_0_0/0.45)] lg:text-white/90" style={{ animationDelay: '100ms' }}>{contenido.contenido}</p>}
-        {error && <div role="alert" className="mt-4 max-w-md"><p>{t('app.general.errorCarga')}</p><button type="button" onClick={reintentar} className="mov-enlace mt-2 min-h-11 underline underline-offset-4">{t('app.general.reintentar')}</button></div>}
-        <div className="mov-hero-paso mt-8 flex max-w-md flex-col gap-3 sm:flex-row" style={{ animationDelay: '150ms' }}>
-          <Boton as={Link} to="/mapa" variante="secundario" icono={Map} className="mov-enlace bg-white! text-bosque-900!">{t('app.inicio.explorarMapa')}</Boton>
-          {/* `!`: si no, el bg-white/16 de la variante le gana al fondo oscuro y el texto blanco
-              queda sin contraste sobre un video claro. */}
-          <Boton as={Link} to="/qr" variante="vidrio" icono={ScanLine} className="mov-enlace vidrio-oscuro!">{t('app.inicio.escanearQr')}</Boton>
+      <div className="sd-cuerpo">
+        <h1 className="sd-titular" style={medidas}>
+          {cabeza && <span className="mov-hero-paso sd-cabeza" style={{ animationDelay: '50ms' }}>{cabeza} </span>}
+          {cola && <span className="mov-hero-paso sd-cola" style={{ animationDelay: '50ms' }}>{cola}</span>}
+        </h1>
+        <div className="mov-hero-paso sd-copia" style={{ animationDelay: '100ms' }}>
+          {!largo && bajada}
+          {cargando && <p role="status">{t('app.general.cargando')}</p>}
+          {error && <div role="alert"><p>{t('app.general.errorCarga')}</p><button type="button" onClick={reintentar} className="mov-enlace mt-2 min-h-11 underline underline-offset-4">{t('app.general.reintentar')}</button></div>}
+          <div className="sd-acciones">
+            <Boton as={Link} to="/mapa" variante="secundario" icono={Map} className="mov-enlace bg-white! text-bosque-900! focus-visible:ring-white! focus-visible:ring-offset-bosque-900!">{t('app.inicio.explorarMapa')}</Boton>
+            {/* `!`: si no, el bg-white/16 de la variante le gana al fondo oscuro y el texto blanco
+                queda sin contraste sobre un video claro. */}
+            <Boton as={Link} to="/qr" variante="vidrio" icono={ScanLine} className="mov-enlace vidrio-oscuro!">{t('app.inicio.escanearQr')}</Boton>
+          </div>
+          {largo && bajada}
         </div>
       </div>
     </section>

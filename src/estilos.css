@@ -117,19 +117,6 @@
   }
 }
 
-/* Borde dentado de la estampilla (postal de Inicio). La capa sólida cubre el contenido; la de
-   círculos, centrados sobre el borde cada 3 radios, recorta los dientes dentro del relleno. */
-@utility estampilla {
-  --diente: 3px;
-  padding: calc(var(--diente) * 2);
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    radial-gradient(var(--diente), #0000 98%, #000) calc(var(--diente) * -1.5) calc(var(--diente) * -1.5) / calc(var(--diente) * 3) calc(var(--diente) * 3) round;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    radial-gradient(var(--diente), #0000 98%, #000) calc(var(--diente) * -1.5) calc(var(--diente) * -1.5) / calc(var(--diente) * 3) calc(var(--diente) * 3) round;
-}
-
 @utility vidrio-claro {
   background-color: rgba(255, 255, 255, 0.96);
 
@@ -249,32 +236,6 @@
     to { opacity: 1; scale: 1; }
 }
 
-/* Radar de «Cerca de mí» en Inicio (computador). La onda crece en forma lineal para que el
-   destello de cada árbol coincida con su retraso (ver PaginaIncial.tsx). */
-@keyframes mov-radar-onda {
-    from { scale: 0; opacity: 1; }
-    70% { opacity: 0.6; }
-    to { scale: 1; opacity: 0; }
-}
-
-@keyframes mov-radar-ubicacion {
-    0% { box-shadow: 0 0 0 0 rgb(26 115 232 / 0.4); }
-    40%, 100% { box-shadow: 0 0 0 10px rgb(26 115 232 / 0); }
-}
-
-@keyframes mov-radar-arbol {
-    0%, 16%, 100% { scale: 1; }
-    6% { scale: 1.3; }
-}
-
-/* Ícono de señal del mismo bloque: sus arcos se encienden de adentro hacia afuera cuando sale
-   cada onda del radar y luego quedan tenues hasta la siguiente. */
-/* Fila de la lista de ejemplo del mismo bloque: se ilumina cuando la onda alcanza su árbol. */
-@keyframes mov-radar-fila {
-    0%, 24%, 100% { background-color: rgb(230 240 231 / 0); }
-    6% { background-color: rgb(230 240 231 / 1); }
-}
-
 @keyframes mov-sendero {
     from { stroke-dasharray: 1; stroke-dashoffset: 1; }
     to { stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -285,10 +246,6 @@
 }
 @keyframes mov-sendero-parada {
     from { opacity: 0; transform: scale(0.4); }
-}
-@keyframes mov-senal {
-    0%, 30%, 100% { opacity: 0.35; }
-    8% { opacity: 1; }
 }
 
 .mov-control,
@@ -327,8 +284,6 @@
         transform: translateY(var(--mov-distancia-revelar));
     }
 
-    /* Movimiento continuo: comunica que la búsqueda de árboles está viva.
-       Solo anima scale, opacidad y sombra; con movimiento reducido el radar queda quieto. */
     /* Mientras la sección espera entrar en pantalla (data-revelar='pendiente') no se gasta. */
     [data-revelar='visible'] .mov-sendero {
         animation: mov-sendero var(--mov-duracion-sendero) linear backwards;
@@ -345,31 +300,6 @@
        de medio píxel (22 por segundo) para gastar menos batería en un recorrido largo. */
     .mov-puntos {
         animation: mov-puntos 2s steps(44) infinite;
-    }
-
-    .mov-radar-onda {
-        animation: mov-radar-onda 3.2s linear infinite;
-    }
-
-    .mov-radar-ubicacion {
-        animation: mov-radar-ubicacion 3.2s var(--mov-curva-salida) infinite;
-    }
-
-    .mov-radar-arbol {
-        animation: mov-radar-arbol 3.2s var(--mov-curva-salida) infinite backwards;
-    }
-
-    .mov-radar-fila {
-        animation: mov-radar-fila 3.2s var(--mov-curva-salida) infinite backwards;
-    }
-
-    .mov-senal-cerca,
-    .mov-senal-lejos {
-        animation: mov-senal 3.2s ease-out infinite;
-    }
-
-    .mov-senal-lejos {
-        animation-delay: 0.25s;
     }
 
     /* Al presionar se hunde en 80 ms y al soltar vuelve con la duración normal: así un toque

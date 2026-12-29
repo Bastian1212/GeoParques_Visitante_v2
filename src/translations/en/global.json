@@ -237,6 +237,8 @@
       "en": "EN"
     },
     "inicio": {
+      "portadaTitulo": "UACh Botanical Garden",
+      "portadaTexto": "With GeoParques you walk the forest, get to know its trees and listen to its story.",
       "creditoFoto": "Photo: {{credito}}",
       "explorarMapa": "Explore the map",
       "escanearQr": "Scan a QR code",
@@ -249,6 +251,7 @@
       "eventosTitulo": "Upcoming events",
       "verTodos": "See all",
       "sinEventos": "No events scheduled right now.",
+      "sinEventosRedes": "We recommend checking the garden's social media, where upcoming activities are announced. Follow it on Instagram:",
       "sugerenciaTitulo": "How was your visit?",
       "sugerenciaTexto": "Tell us what to improve, or let us know if you spot an error in a fact sheet.",
       "sugerenciaBoton": "Write a suggestion",
@@ -523,7 +526,9 @@
       "inicio": {
         "titulo": "Walk the garden and hear its story",
         "texto": "Walking trails with narrated stops. Your phone tells you when you reach each one.",
-        "boton": "See narrated trails"
+        "boton": "See narrated trails",
+        "elegir": "Choose a trail to see its path",
+        "verRuta": "See this trail"
       },
       "guia": {
         "progreso": "{{visitadas}} of {{total}} stops",

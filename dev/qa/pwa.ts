@@ -24,7 +24,7 @@ export async function ejecutarPwa(): Promise<void> {
     });
     const page = await ctx.newPage();
     await ingresoAnonimo(page, () => page.goto(base));
-    await page.getByRole('heading', { name: 'Portada de ejemplo: Jardín Botánico' }).waitFor();
+    await page.getByRole('heading', { name: 'Jardín Botánico UACh' }).waitFor();
     // La encuesta de visita se retiró: la postal solo lleva a Sugerencias y no hay diálogo ni
     // solicitudes a los endpoints de la encuesta.
     const postal = page.locator('section[aria-labelledby="sugerencia-inicio"]');
@@ -46,7 +46,7 @@ export async function ejecutarPwa(): Promise<void> {
     await protegerRed(offline, externas);
     const p = await offline.newPage();
     await p.goto(base);
-    await p.getByRole('heading', { name: 'Portada de ejemplo: Jardín Botánico' }).waitFor();
+    await p.getByRole('heading', { name: 'Jardín Botánico UACh' }).waitFor();
     await p.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
     await p.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
     const cachesInfo = await p.evaluate(async () => {
@@ -58,7 +58,8 @@ export async function ejecutarPwa(): Promise<void> {
     await offline.setOffline(true);
     await p.reload();
     await p.getByRole('navigation').waitFor();
-    await p.getByRole('heading', { name: 'Inicio', exact: true }).waitFor();
+    // El título de la portada es fijo: también se ve sin conexión.
+    await p.getByRole('heading', { name: 'Jardín Botánico UACh' }).waitFor();
     assert.ok(await p.locator('img').first().evaluate((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0));
     await p.getByRole('navigation').getByRole('link', { name: 'Especies', exact: true }).click();
     // React Router 7 navega dentro de startTransition: el Inicio (que también tiene una sección

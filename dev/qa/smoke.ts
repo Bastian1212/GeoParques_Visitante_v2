@@ -18,14 +18,14 @@ export async function ejecutarSmoke(): Promise<void> {
     page.on('pageerror', (error) => errors.push(error.message));
     const noOverflow = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'desborde horizontal');
     await page.goto(base);
-    await page.getByRole('heading', { name: 'Portada de ejemplo: Jardín Botánico' }).waitFor();
+    await page.getByRole('heading', { name: 'Jardín Botánico UACh' }).waitFor();
     assert.equal(await page.evaluate(() => window.__gps.calls), 0);
     await noOverflow();
     await page.screenshot({ path: captura('inicio.png'), fullPage: true });
     await page.getByRole('button', { name: 'EN', exact: true }).click();
-    await page.getByRole('heading', { name: 'Sample cover: Botanical Garden' }).waitFor();
+    await page.getByRole('heading', { name: 'UACh Botanical Garden' }).waitFor();
     await page.getByRole('button', { name: 'ES', exact: true }).click();
-    await page.getByRole('heading', { name: 'Portada de ejemplo: Jardín Botánico' }).waitFor();
+    await page.getByRole('heading', { name: 'Jardín Botánico UACh' }).waitFor();
     await page.getByRole('navigation').getByRole('link', { name: 'Especies', exact: true }).click();
     await page.getByText('6 especies', { exact: true }).waitFor();
     await noOverflow();

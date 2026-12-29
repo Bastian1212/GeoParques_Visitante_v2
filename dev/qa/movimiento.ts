@@ -142,7 +142,7 @@ export async function ejecutarMovimiento(): Promise<void> {
     comprobaciones.push('consulta preserva instancia Leaflet y suscripción GPS');
 
     await navegar(page, '/');
-    await page.getByRole('heading', { name: 'Portada de ejemplo: Jardín Botánico' }).waitFor();
+    await page.getByRole('heading', { name: 'Jardín Botánico UACh' }).waitFor();
     const pendiente = page.locator('[data-revelar="pendiente"]').last();
     await pendiente.waitFor({ state: 'attached' });
     await pendiente.evaluate((elemento) => elemento.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -230,7 +230,7 @@ export async function ejecutarMovimiento(): Promise<void> {
     const quieta = await reducido.newPage();
     quieta.on('pageerror', (error) => errores.push(error.message));
     await quieta.goto(base);
-    await quieta.getByRole('heading', { name: 'Portada de ejemplo: Jardín Botánico' }).waitFor();
+    await quieta.getByRole('heading', { name: 'Jardín Botánico UACh' }).waitFor();
     await comprobarReducido(quieta);
     assert.equal(await quieta.evaluate(() => window.__movimiento.animaciones.length), 0, 'La preferencia inicial de movimiento reducido no debe iniciar entradas');
     await navegar(quieta, '/mapa');
