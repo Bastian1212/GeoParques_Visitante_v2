@@ -333,13 +333,13 @@
       "enElJardinMas_one": "{{nombres}} y {{count}} más",
       "enElJardinMas_other": "{{nombres}} y {{count}} más",
       "rangosAyuda": {
-        "reino": { "pregunta": "¿Qué es el reino?", "texto": "Es el grupo más grande en que se ordenan los seres vivos. Hay un reino para las plantas, otro para los animales y otro para los hongos. Este árbol pertenece al reino {{valor}}." },
-        "division": { "pregunta": "¿Qué es la división?", "texto": "Dentro del reino, separa a las plantas en grandes grupos según rasgos muy básicos, como si tienen flores o semillas. En los animales se le llama «filo». Este árbol está en la división {{valor}}." },
-        "clase": { "pregunta": "¿Qué es la clase?", "texto": "Divide cada división en grupos más pequeños de plantas que se parecen, por ejemplo en cómo son sus semillas o sus hojas. Este árbol es de la clase {{valor}}." },
-        "orden": { "pregunta": "¿Qué es el orden?", "texto": "Reúne a varias familias de plantas que están emparentadas, como si fueran primos lejanos. Su nombre casi siempre termina en ‑ales. Este árbol es del orden {{valor}}." },
-        "familia": { "pregunta": "¿Qué es la familia?", "texto": "Agrupa plantas bastante parecidas, sobre todo en sus flores y frutos, como un apellido que comparten. Su nombre casi siempre termina en ‑aceae. Este árbol es de la familia {{valor}}." },
-        "genero": { "pregunta": "¿Qué es el género?", "texto": "Es un grupo de especies muy parecidas, como hermanas. Es la primera palabra del nombre científico y va con mayúscula. Este árbol es del género {{valor}}." },
-        "especie": { "pregunta": "¿Qué es la especie?", "texto": "Es el tipo exacto de planta: los árboles de una misma especie pueden cruzarse entre sí y tener descendencia. Su nombre científico tiene dos palabras, el género y la especie: {{valor}}." }
+        "reino": { "pregunta": "¿Qué es el reino?", "texto": "Es el grupo más grande en que se ordenan los seres vivos. Hay un reino para las plantas, otro para los animales y otro para los hongos. Esta especie pertenece al reino {{valor}}." },
+        "division": { "pregunta": "¿Qué es la división?", "texto": "Dentro del reino, separa a las plantas en grandes grupos según rasgos muy básicos, como si tienen flores o semillas. En los animales se le llama «filo». Esta especie está en la división {{valor}}." },
+        "clase": { "pregunta": "¿Qué es la clase?", "texto": "Divide cada división en grupos más pequeños de plantas que se parecen, por ejemplo en cómo son sus semillas o sus hojas. Esta especie es de la clase {{valor}}." },
+        "orden": { "pregunta": "¿Qué es el orden?", "texto": "Reúne a varias familias de plantas que están emparentadas, como si fueran primos lejanos. Su nombre casi siempre termina en ‑ales. Esta especie es del orden {{valor}}." },
+        "familia": { "pregunta": "¿Qué es la familia?", "texto": "Agrupa plantas bastante parecidas, sobre todo en sus flores y frutos, como un apellido que comparten. Su nombre casi siempre termina en ‑aceae. Esta especie es de la familia {{valor}}." },
+        "genero": { "pregunta": "¿Qué es el género?", "texto": "Es un grupo de especies muy parecidas, como hermanas. Es la primera palabra del nombre científico y va con mayúscula. Esta especie es del género {{valor}}." },
+        "especie": { "pregunta": "¿Qué es la especie?", "texto": "Es el tipo exacto de planta: las plantas de una misma especie pueden cruzarse entre sí y tener descendencia. Su nombre científico tiene dos palabras, el género y la especie: {{valor}}." }
       },
       "paraSaberMas": "Para saber más en {{sitio}}",
       "verEnMapa": "Ver en el mapa",
@@ -495,6 +495,7 @@
       "enviado": "Reporte enviado. Gracias por ayudarnos."
     },
     "sugerencias": {
+      "correoInvalido": "Revisa tu correo: parece incompleto.",
       "completar": "Completa tu correo, las dos respuestas y tu comentario.",
       "error": "No pudimos enviar tu sugerencia. Inténtalo nuevamente.",
       "enviado": "Sugerencia enviada. Gracias por contarnos."

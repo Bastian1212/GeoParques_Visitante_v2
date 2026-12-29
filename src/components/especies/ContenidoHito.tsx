@@ -9,7 +9,7 @@ export default function ContenidoHito({ info, children, onIr, textoIr }: { info:
   return <>
     {imagenes.length > 0 && <div className="flex snap-x snap-mandatory overflow-x-auto">{imagenes.map((foto, indice) => <img key={`${foto}-${indice}`} src={foto} alt={info.name || ''} loading={indice ? 'lazy' : 'eager'} className="h-[248px] w-full shrink-0 snap-center object-cover" />)}</div>}
     <div className="px-5 pb-5 pt-6"><h2 className="font-display text-[40px] font-bold leading-tight font-stretch-75%">{info.name}</h2>{info.description && <p className="mt-4 whitespace-pre-line text-tinta-suave">{info.description}</p>}{children}
-      {onIr && textoIr && <div className="sticky bottom-0 mt-5 flex bg-white py-4"><Boton icono={ArrowUpRight} className="flex-1" onClick={onIr}>{textoIr}</Boton></div>}
+      {onIr && textoIr && <div className="sticky -bottom-[calc(20px+env(safe-area-inset-bottom))] -mb-[calc(20px+env(safe-area-inset-bottom))] pb-[calc(16px+env(safe-area-inset-bottom))] mt-5 flex bg-white pt-4"><Boton icono={ArrowUpRight} className="flex-1" onClick={onIr}>{textoIr}</Boton></div>}
     </div>
   </>;
 }

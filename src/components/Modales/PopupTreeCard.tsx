@@ -124,7 +124,7 @@ export default function PopupTreeCard({ info, closePopup, onIrAArbol }: { info: 
           })}
         </dl></details>
       <div className="my-5 space-y-3">{listaTextos(info.annexes).map(enlaceSeguro).filter(enlace => enlace !== null).map(enlace => <a key={enlace.href} href={enlace.href} target="_blank" rel="noopener noreferrer" className="mov-enlace flex items-center gap-2 break-all text-bosque-700 underline underline-offset-4">{t('app.ficha.paraSaberMas', { sitio: enlace.dominio })}<ExternalLink size={16} aria-hidden="true" className="shrink-0" /></a>)}</div>
-      <div className="sticky bottom-0 flex gap-3 bg-white py-4">
+      <div className="sticky -bottom-[calc(20px+env(safe-area-inset-bottom))] -mb-[calc(20px+env(safe-area-inset-bottom))] pb-[calc(16px+env(safe-area-inset-bottom))] flex gap-3 bg-white pt-4">
         {onIrAArbol
           ? <Boton icono={ArrowUpRight} className="flex-1" onClick={onIrAArbol}>{t('app.irAEspecie.irArbol')}</Boton>
           : idEspecieValido(info._id) && <Boton as={Link} to={`/mapa?especie=${info._id}`} icono={MapPin} className="flex-1" onClick={closePopup}>{t('app.ficha.verEnMapa')}</Boton>}

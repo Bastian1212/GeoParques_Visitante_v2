@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import BarraNavegacion from '../components/ui/BarraNavegacion.tsx';
 import TransicionPagina from '../components/movimiento/TransicionPagina';
+import { esTipoHitoGuiable, validarFichaId } from '../components/Mapa/estadoMapa.ts';
 
 // En el mapa (lg) la barra se centra sobre el área libre: a la derecha del panel de 400 px + 16 px
 // de margen, el centro se corre (400 + 16) / 2 = 208 px.
@@ -11,9 +12,10 @@ export default function LayoutPrincipal() {
   const { t } = useTranslation();
   const { pathname, search } = useLocation();
   const parametros = new URLSearchParams(search);
+  const conId = (nombre: string) => validarFichaId(parametros.get(nombre)) !== '';
+  // Guía a un árbol, o a un tótem o mirador: su panel ocupa el lugar de la barra.
   const guiando = /^\/mapa(?:\/|$)/.test(pathname)
-    && /^[0-9a-f]{24}$/i.test(parametros.get('especie') || '')
-    && /^[0-9a-f]{24}$/i.test(parametros.get('arbol') || '')
+    && ((conId('especie') && conId('arbol')) || (conId('hito') && esTipoHitoGuiable(parametros.get('tipo'))))
     && parametros.get('guiar') === '1';
   const enMapa = pathname.startsWith('/mapa');
   // Una ruta (detalle y recorrido) ocupa toda la pantalla y lleva sus propios controles.

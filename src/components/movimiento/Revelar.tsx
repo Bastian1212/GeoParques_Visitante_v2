@@ -50,7 +50,13 @@ export default function Revelar({ as = 'div', demora = 0, className = '', childr
       });
     }
 
-    const alEnfocar = () => { cancelar(); mostrar(false); };
+    const alEnfocar = ({ target }: FocusEvent) => {
+      // Un toque también enfoca: si ahí se cortara la entrada, el botón saltaría bajo el dedo y el
+      // toque se perdería. Solo se corta para quien navega con teclado.
+      if (revelado && target instanceof Element && !target.matches(':focus-visible')) return;
+      cancelar();
+      mostrar(false);
+    };
     const alCambiarPreferencia = () => {
       if (preferencia.matches) { cancelar(); mostrar(false); }
     };

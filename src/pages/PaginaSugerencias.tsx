@@ -13,7 +13,8 @@ export default function PaginaSugerencias() {
     evento.preventDefault();
     if (bloqueo.current) return;
     setEnviado(false);
-    if (!correoPersona.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correoPersona) || gustoExperienciaGeoParques === null || gustoParque === null || !opinion.trim()) {
+    if (correoPersona.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correoPersona.trim())) { setError(t('app.sugerencias.correoInvalido')); return; }
+    if (!correoPersona.trim() || gustoExperienciaGeoParques === null || gustoParque === null || !opinion.trim()) {
       setError(t('app.sugerencias.completar')); return;
     }
     bloqueo.current = true; setEnviando(true); setError('');

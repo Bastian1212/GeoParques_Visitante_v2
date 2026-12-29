@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, type PropsWithChildren } from 'react';
+import { useNavigationType } from 'react-router-dom';
 
 export default function TransicionPagina({ ruta, children }: PropsWithChildren<{ ruta: string }>) {
   const pagina = useRef<HTMLDivElement>(null);
@@ -13,6 +14,15 @@ export default function TransicionPagina({ ruta, children }: PropsWithChildren<{
       document.removeEventListener('pointerdown', puntero, true);
     };
   }, []);
+
+  // Una pantalla nueva se abre desde arriba. Con «atrás» o al recargar, el navegador vuelve solo
+  // al lugar donde iba la persona.
+  const navegacion = useNavigationType();
+  useLayoutEffect(() => {
+    if (navegacion !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
+    // Solo al cambiar de pantalla: el tipo de navegación por sí solo no debe mover la página.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ruta]);
 
   useLayoutEffect(() => {
     const nodo = pagina.current;
