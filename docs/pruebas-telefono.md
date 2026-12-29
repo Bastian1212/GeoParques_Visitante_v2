@@ -148,6 +148,45 @@ iOS guarda el estilo de la barra al instalar: sin reinstalar (P1) se sigue viend
 6. Salir del mapa. Comprobar que no sigue habiendo seguimiento activo del GPS por la app.
    El indicador de «uso reciente» del sistema puede durar más que la suscripción activa.
 
+## Rutas narradas
+
+Para probar en el teléfono con la API de prueba, sin tocar producción, usar tres terminales:
+
+```sh
+npm run mock-api
+```
+
+```sh
+VITE_BACKEND_URL=http://127.0.0.1:4010 VITE_BACKEND_URL3=http://127.0.0.1:4010 npm run dev:oficial
+```
+
+```sh
+ngrok http 5173 --host-header="localhost:5173"
+```
+
+Abrir en el teléfono la dirección de ngrok con `/rutas` al final, y cerrar ngrok al terminar porque
+esa dirección es pública. El audio y las imágenes de los datos de prueba apuntan a `127.0.0.1`: el
+teléfono no los alcanza, así que ahí siempre habla la voz del teléfono (sirve para probar R7). Las
+grabaciones se prueban con datos cuyos MP3 estén en una dirección `https`.
+
+| Paso | Acción | Resultado esperado |
+| --- | --- | --- |
+| R1 | Abrir una ruta y tocar «Comenzar recorrido». Permitir la ubicación. | Aparece el mapa con la próxima parada. En iPhone no se oye nada todavía. |
+| R2 | Llegar a una parada sin tocar la pantalla. | Se abre su hoja y suena sola la grabación. **En iPhone es la prueba más importante:** confirma que el audio quedó desbloqueado en R1. |
+| R3 | Pausar, continuar y repetir. Cerrar la hoja con el relato sonando. | La barra avanza. Al continuar sigue donde iba y repetir parte de cero. Con la hoja cerrada se controla desde la tarjeta. |
+| R3b | Bajar la hoja desde la rayita: poco y soltar; después hasta abajo. Repetir con un gesto corto y rápido. | Con poco vuelve a subir. Con mucho, o rápido, se cierra. Deslizar el texto solo lo desplaza. |
+| R4 | Seguir caminando sin tocar nada. | Unos 25 m después de la parada suena la historia del tramo y su nombre aparece en la tarjeta, con «Ver texto» y «Omitir». Si aún suena la parada anterior, espera a que termine. |
+| R5 | Llegar a la siguiente parada con la historia sonando. | La historia se corta y empieza la parada. El contador de paradas no suma la historia. |
+| R6 | Devolverse por el mismo tramo, o alejarse más de 35 m del sendero. | No empieza ninguna historia, y la que ya sonó no se repite. |
+| R7 | Con la hoja de una parada sonando, activar el modo avión; llegar así a la parada que sigue y a la subsiguiente. | La que sigue suena igual, porque se descargó antes. En la subsiguiente, tras unos segundos, lee la voz del teléfono. |
+| R8 | Recibir una llamada o desconectar los audífonos con un relato sonando. | Queda en pausa y se puede continuar. |
+| R9 | Poner el iPhone en silencio con el interruptor lateral. | Anotar si suenan la grabación y la voz del teléfono: pueden comportarse distinto. |
+| R10 | Negar la ubicación, o hacerlo lejos del jardín. En el detalle, tocar una historia de la lista; en el recorrido, tocar «Escuchar ahora» e «Historia del camino». | Todo se puede escuchar y leer a mano. |
+| R10b | Comenzar un recorrido y acostar el teléfono; volver a enderezarlo. | Acostado, la guía pasa a un panel a la izquierda con la foto y todas las paradas, y el mapa se ajusta al lado. Tocar una parada la abre y suena. |
+| R10c | Comenzar un recorrido a unas cuadras del jardín (menos de 1 km), sin estar en el sendero. | Aviso «Ve al inicio de la ruta» con los metros a la parada 1; el mapa muestra tu punto azul y una línea punteada hasta la parada 1. Al llegar, el aviso se quita y suena la parada. Si ya estás dentro del jardín, lejos de la parada 1, dice «Entra al sendero» y la línea va al punto más cercano del sendero (no te devuelve al inicio); el tramo anterior queda punteado, no pintado como caminado, y al llegar a la última parada sale «Llegaste al final» con las paradas que faltaron para escucharlas. A más de 1 km dice «Aún no estás en el jardín». |
+| R10d | Mirar el mapa en el detalle de una ruta y durante el recorrido. | Los puntos del sendero avanzan suave de la parada 1 a la última. Con «Reducir movimiento» (iPhone) o «Quitar animaciones» (Android) quedan quietos. |
+| R11 | Recargar la página a mitad de la ruta y tocar «Continuar recorrido». | No se repiten las paradas ni las historias ya escuchadas. |
+
 ## Cámara, linterna y QR
 
 Preparar un QR de ejemplo con una ficha presente en el mock:

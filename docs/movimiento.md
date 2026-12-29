@@ -15,8 +15,15 @@ Se consultó la guía; no se instaló globalmente ni se añadieron dependencias.
 - Rutas: entrada por opacidad de 200 ms en Inicio, Mapa, Especies, QR, Sugerencias,
   Agendar visita, Inicio de sesión, Registro y artículos del blog. Cambiar la consulta de
   una misma ruta no repite la entrada ni remonta la pantalla.
+- Rutas narradas (Inicio y lista): al verse cada foto, el sendero se dibuja encima en 1,1 s y cada
+  parada aparece cuando la línea pasa por ella. En Inicio, con mouse o teclado, se redibuja con la
+  ruta mirada.
+- Mapa de una ruta: los puntos del sendero avanzan sin parar en el sentido de la caminata (11 px por
+  segundo), y los de la línea café, hacia el sendero o la parada 1. Lo ya caminado y lo saltado quedan
+  quietos. Con movimiento reducido no se mueven.
 - Paneles, fichas y filtros: entrada de 240–280 ms; velo y hoja comparten duración y curva.
-  Las hojas usan `translate` independiente para conservar su centrado en escritorio.
+  Las hojas usan `translate` independiente para conservar su centrado en escritorio. Desde el tirador
+  o la cabecera siguen al dedo (`transform`): al soltarlas se cierran o vuelven en 220 ms.
 - Botones, chips, tarjetas y enlaces: al presionar se hunden en 80 ms (controles al 96 %,
   tarjetas-enlace al 98 %) y vuelven en 160 ms. Con puntero preciso, las tarjetas suben 4 px
   y su foto se amplía al 105 %; la taxonomía rota su indicador al desplegarse.
