@@ -21,6 +21,15 @@ export function distanciaMetros(a: Position, b: Position) {
   return 2 * RADIO_TIERRA_M * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
+/**
+ * Los puntos a menos de `radioM` del centro o, si no hay ninguno, todos. El catálogo tiene
+ * ejemplares en otros campus, a 3 km: encuadrarlos junto al jardín alejaría el mapa a la ciudad.
+ */
+export function puntosCercaDe(centro: Position, puntos: Position[], radioM: number): Position[] {
+  const cerca = puntos.filter((punto) => distanciaMetros(centro, punto) <= radioM);
+  return cerca.length ? cerca : puntos;
+}
+
 /** Rumbo inicial desde a hacia b, en grados desde el norte (0 a 360). */
 export function rumboGrados(a: Position, b: Position) {
   const lat1 = aRadianes(a.lat);

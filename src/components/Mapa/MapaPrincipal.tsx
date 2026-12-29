@@ -6,7 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import { LocateFixed, Minus, Plus } from '../ui/iconos';
 import { crearIconoHito } from '../Iconos/pinesHito';
 import { CONFIG_GEO } from '../../helpers/geo/config';
-import { posicionDeArbol } from '../../helpers/geo/distancia';
+import { posicionDeArbol, puntosCercaDe } from '../../helpers/geo/distancia';
 import { conoOrientacion } from '../../helpers/geo/orientacion';
 import { protegerDesmontajeMapa } from './protegerDesmontaje';
 
@@ -65,6 +65,9 @@ function ControlesEscritorio({ onUbicacion, ubicacionActiva, textos }: Controles
 const ICONOS = Object.fromEntries((['arbol', 'info', 'totem', 'mirador'] as TipoHitoMapa[]).map((tipo) => [tipo, crearIconoHito(tipo)]));
 const ICONO_DESTINO = crearIconoHito('arbol', { destacado: true });
 
+// Todo lo que está dentro del jardín queda a menos de esto de su centro.
+const RADIO_JARDIN_M = 1000;
+
 function CentrarMapa({ posicion, solicitudCentro, destino, arboles, especieId, destacadoId, encuadrarEspecie, conPanel }: Pick<Props, 'posicion' | 'solicitudCentro' | 'destino' | 'arboles' | 'especieId' | 'destacadoId' | 'encuadrarEspecie'> & { conPanel: boolean }) {
   const mapa = useMap();
   const ultimaSolicitud = useRef(-1);
@@ -86,12 +89,14 @@ function CentrarMapa({ posicion, solicitudCentro, destino, arboles, especieId, d
     if (anterior?.id === especieId && anterior.arboles === arboles && anterior.conPanel === conPanel && anterior.inferior === inferior) return;
     const puntos = arboles.flatMap(arbol => {
       const punto = posicionDeArbol(arbol);
-      return punto ? [[punto.lat, punto.lng] as [number, number]] : [];
+      return punto ? [punto] : [];
     });
     if (!puntos.length) return;
+    const encuadre = puntosCercaDe({ lat: CENTRO_JARDIN[0], lng: CENTRO_JARDIN[1] }, puntos, RADIO_JARDIN_M)
+      .map(({ lat, lng }): [number, number] => [lat, lng]);
     ultimoEncuadre.current = { id: especieId, arboles, conPanel, inferior };
     mapa.stop();
-    mapa.fitBounds(puntos, conPanel
+    mapa.fitBounds(encuadre, conPanel
       ? { paddingTopLeft: [ANCHO_PANEL_PX + 36, 100], paddingBottomRight: [100, 60], maxZoom: 18, animate: false }
       : { paddingTopLeft: [36, 170], paddingBottomRight: [36, inferior], maxZoom: 18, animate: false });
   }, [mapa, arboles, especieId, destacadoId, encuadrarEspecie, destino, conPanel]);
@@ -158,15 +163,17 @@ export default function MapaPrincipal({
         const punto = posicionDeArbol(arbol);
         if (!punto) return null;
         const destacado = arbol._id === destacadoId;
+        const nombre = nombreArbol(arbol);
         return (
           <Marker
-            key={arbol._id}
+            // Leaflet no cambia el nombre de un pin ya creado, y las fichas pueden llegar después.
+            key={`${arbol._id}-${nombre}`}
             position={punto}
             icon={destacado ? ICONO_DESTINO : ICONOS.arbol}
             opacity={especieId && arbol.treeCard !== especieId ? 0.25 : 1}
             zIndexOffset={destacado ? 500 : 0}
-            title={nombreArbol(arbol)}
-            alt={nombreArbol(arbol)}
+            title={nombre}
+            alt={nombre}
             eventHandlers={{ click: () => onArbol(arbol) }}
           />
         );

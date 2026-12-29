@@ -9,6 +9,7 @@ import {
   posicionDeArbol,
   puntoCardinal,
   rumboGrados,
+  puntosCercaDe,
 } from './distancia.ts';
 import { crearFiltroPosicion } from './suavizado.ts';
 import {
@@ -169,4 +170,11 @@ describe('suavizado de lecturas GPS', () => {
     assert.equal(filtro.agregar(lectura(desplazar(JARDIN, 3, 0), 6, 2000)).estado, 'ok');
     assert.equal(filtro.agregar(lectura(JARDIN, 6, 2000)).estado, 'repetida');
   });
+});
+
+it('el encuadre deja fuera los ejemplares de otro campus, salvo que no haya más', () => {
+  const cerca = { lat: JARDIN.lat + 0.001, lng: JARDIN.lng };
+  const lejos = { lat: JARDIN.lat - 0.027, lng: JARDIN.lng };
+  assert.deepEqual(puntosCercaDe(JARDIN, [cerca, lejos], 1000), [cerca]);
+  assert.deepEqual(puntosCercaDe(JARDIN, [lejos], 1000), [lejos]);
 });

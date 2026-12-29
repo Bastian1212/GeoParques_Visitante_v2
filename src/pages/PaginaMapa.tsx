@@ -374,7 +374,7 @@ export default function PaginaMapa() {
                   aria-label={t('app.mapa.buscarEtiqueta')} placeholder={t('app.mapa.buscarPlaceholder')}
                   className="min-w-0 flex-1 bg-transparent py-3 outline-hidden focus-visible:ring-2 focus-visible:ring-bosque-700"
                   onFocus={() => setBuscando(true)} onChange={(event) => { setConsulta(event.target.value); setBuscando(true); }}
-                  onKeyDown={(event) => { if (event.key === 'Escape') setBuscando(false); }}
+                  onKeyDown={(event) => { if (event.key === 'Escape') { event.preventDefault(); setConsulta(''); setBuscando(false); } }}
                 />
                 {(especieId || consulta || buscando) && <button type="button" className="mov-enlace flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-bosque-700" aria-label={t(especieId ? 'app.irAEspecie.quitar' : 'app.mapa.limpiarBusqueda')} onClick={() => { actualizarConsulta(''); setConsulta(''); setBuscando(false); }}><X aria-hidden="true" size={20} /></button>}
               </div>
