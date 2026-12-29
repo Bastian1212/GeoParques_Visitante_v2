@@ -45,5 +45,5 @@ export interface Trail {
 export type HitoType = 'TreeCard' | 'InfoCard' | 'TotemCard' | 'ViewpointCard';
 export type HitoCard = TreeCard | InformationalCard | TotemCard | ViewpointCard;
 export interface GardenEvent { _id: string; nombreEvento: string; descripcion?: string; personaCreadorEvento?: string; fechaHoraEvento: { fechaInicio: string } }
-export interface Article { _id: string; titulo: string; contenido: string; textoSuperior?: string; botonLeerMas?: string; autorTarjeta?: string; urlImagen?: string }
+export interface Article { _id: string; titulo: string; contenido: string; textoSuperior?: string; botonLeerMas?: string; autorTarjeta?: string; urlImagen?: string; tipoTarjeta?: string }
 export interface ApiResponse<T> { data: T; status: boolean }

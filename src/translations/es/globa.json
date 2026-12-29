@@ -238,6 +238,7 @@
       "en": "EN"
     },
     "inicio": {
+      "creditoFoto": "Foto: {{credito}}",
       "explorarMapa": "Explorar el mapa",
       "escanearQr": "Escanear un código QR",
       "cercaTitulo": "¿Qué árbol tienes al lado?",

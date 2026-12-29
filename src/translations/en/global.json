@@ -237,6 +237,7 @@
       "en": "EN"
     },
     "inicio": {
+      "creditoFoto": "Photo: {{credito}}",
       "explorarMapa": "Explore the map",
       "escanearQr": "Scan a QR code",
       "cercaTitulo": "Which tree is next to you?",
