@@ -38,6 +38,13 @@ de la imagen Docker (`.dockerignore`).
   1 mirador, portada y tarjetas A/B en `es` y `en`, 2 eventos y las opciones de discapacidad.
   Los textos que en la realidad edita el administrador están marcados como "de ejemplo".
 - `imagenes/`: imágenes servidas en `http://127.0.0.1:4010/imagenes/<archivo>`.
+- `audio/tono.mp3`: un tono de 8 s que hace de grabación en la ruta de ejemplo (parada 1 y su
+  historia del camino). El resto de los relatos lo lee la voz del teléfono.
+- `fixtures/senderos.local.json` (senderos reales, no versionado) reemplaza a los de ejemplo si
+  existe, con los textos de `dev/narracion` y las voces ya grabadas en `dev/narracion/salida`.
+  Con `MOCK_SENDEROS=ficticios npm run mock-api` se usan los de ejemplo igual.
+- `GET /rest/v1/senderos` imita la API REST de Supabase (pide la cabecera `apikey`, con cualquier
+  valor): sirve para probar `VITE_SUPABASE_URL=http://127.0.0.1:4010`.
 - Los POST (seguimiento, sugerencias, encuesta, reportes) validan que el cuerpo sea JSON de
   máximo 100 KB, responden `201` y lo descartan: no se guarda ni se escribe en la consola.
 

@@ -5,6 +5,8 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { componerSenderos, leerRegistro } from '../narracion/comun.ts';
+import { paraPantalla } from '../narracion/pantalla.ts';
 
 // Fijo y no configurable: la API de prueba nunca debe quedar expuesta a la red local.
 const HOST = '127.0.0.1';
@@ -13,6 +15,10 @@ const LIMITE_CUERPO_BYTES = 100 * 1024;
 
 const DIR_FIXTURES = path.join(import.meta.dirname, 'fixtures');
 const DIR_IMAGENES = path.join(import.meta.dirname, 'imagenes');
+const DIR_AUDIO = path.join(import.meta.dirname, 'audio');
+const DIR_NARRACION = path.join(import.meta.dirname, '..', 'narracion');
+const SENDEROS_REALES = path.join(DIR_FIXTURES, 'senderos.local.json');
+const usarReales = process.env.MOCK_SENDEROS !== 'ficticios' && fs.existsSync(SENDEROS_REALES);
 
 const puerto = leerPuerto(process.env.MOCK_API_PORT);
 const ORIGEN_PROPIO = `http://${HOST}:${puerto}`;
@@ -27,6 +33,9 @@ const ID_MONGO = /^[0-9a-f]{24}$/i;
 const IDIOMA = /^(es|en)$/;
 const CLAVE_TARJETA = /^[AB]-(es|en)$/;
 const ARCHIVO_IMAGEN = /^[\w-]+\.(jpe?g|png|webp)$/i;
+
+const ARCHIVO_AUDIO = /^[\w-]+\.mp3$/i;
+const TIPOS_AUDIO = { '.mp3': 'audio/mpeg' };
 
 const TIPOS_IMAGEN = {
   '.jpg': 'image/jpeg',
@@ -58,17 +67,23 @@ function cargarFixture(nombre) {
   }
 }
 
-// Las imágenes se leen una vez al arrancar y se sirven desde esta lista cerrada: el nombre que
+// Las imágenes y los audios se leen una vez al arrancar y se sirven desde esta lista cerrada: el nombre que
 // llega en la URL nunca se concatena a una ruta del disco, así "../" no permite salir de la carpeta.
-function cargarImagenes() {
-  const imagenes = new Map();
-  for (const nombre of fs.readdirSync(DIR_IMAGENES)) {
-    const tipo = TIPOS_IMAGEN[path.extname(nombre).toLowerCase()];
-    if (tipo && ARCHIVO_IMAGEN.test(nombre)) {
-      imagenes.set(nombre, { tipo, contenido: fs.readFileSync(path.join(DIR_IMAGENES, nombre)) });
+function cargarArchivos(carpeta, tipos, nombreValido) {
+  const archivos = new Map();
+  for (const nombre of fs.readdirSync(carpeta)) {
+    const tipo = tipos[path.extname(nombre).toLowerCase()];
+    if (tipo && nombreValido.test(nombre)) {
+      archivos.set(nombre, { tipo, contenido: fs.readFileSync(path.join(carpeta, nombre)) });
     }
   }
-  return imagenes;
+  return archivos;
+}
+
+// Los senderos reales se arman igual que al publicarlos: con los relatos y la historia de dev/narracion.
+function cargarSenderosReales() {
+  const en = (nombre) => path.join(DIR_NARRACION, nombre);
+  return paraPantalla(componerSenderos({ senderos: SENDEROS_REALES, relatos: en('relatos.json'), historia: en('historia.json') }));
 }
 
 const datos = {
@@ -77,15 +92,41 @@ const datos = {
   fichasInformativas: cargarFixture('fichas-informativas'),
   totems: cargarFixture('totems'),
   // fixtures/senderos.local.json (datos reales, no versionado; ver senderos-geoar.mjs) reemplaza
-  // a los senderos ficticios mientras exista.
-  senderos: cargarFixture(fs.existsSync(path.join(DIR_FIXTURES, 'senderos.local.json')) ? 'senderos.local' : 'senderos'),
+  // a los senderos ficticios mientras exista, salvo con MOCK_SENDEROS=ficticios.
+  senderos: usarReales ? cargarSenderosReales() : cargarFixture('senderos'),
   miradores: cargarFixture('miradores'),
   portadaInicial: cargarFixture('portada-inicial'),
   tarjetasIniciales: cargarFixture('tarjetas-iniciales'),
   eventos: cargarFixture('eventos'),
   opcionesDiscapacidad: cargarFixture('opciones-discapacidad'),
 };
-const imagenes = cargarImagenes();
+const imagenes = cargarArchivos(DIR_IMAGENES, TIPOS_IMAGEN, ARCHIVO_IMAGEN);
+const audios = cargarArchivos(DIR_AUDIO, TIPOS_AUDIO, ARCHIVO_AUDIO);
+
+// Voces ya grabadas (dev/narracion/salida): «es/<id>» → nombre con que se sirven aquí.
+const voces = new Map();
+if (usarReales) {
+  const salida = path.join(DIR_NARRACION, 'salida');
+  for (const [clave, archivo] of Object.entries(leerRegistro(salida).vigentes)) {
+    const nombre = archivo.replaceAll('/', '-');
+    if (!ARCHIVO_AUDIO.test(nombre) || !fs.existsSync(path.join(salida, archivo))) continue;
+    audios.set(nombre, { tipo: 'audio/mpeg', contenido: fs.readFileSync(path.join(salida, archivo)) });
+    voces.set(clave, nombre);
+  }
+}
+
+// Desde el teléfono la app entra por ngrok: ahí los audios van por el mismo túnel y el proxy de Vite.
+const TUNEL = /^[a-z0-9-]+\.ngrok-free\.(app|dev)$/;
+const baseDeAudios = ({ headers }) => (TUNEL.test(headers['x-forwarded-host'] ?? '') ? `https://${headers['x-forwarded-host']}/__api/recursos` : ORIGEN_PROPIO);
+function senderosConVoz(req) {
+  if (voces.size === 0) return datos.senderos;
+  const conVoz = (relato) => {
+    const audio = Object.fromEntries(['es', 'en'].filter((idioma) => voces.has(`${idioma}/${relato._id}`))
+      .map((idioma) => [idioma, `${baseDeAudios(req)}/audio/${voces.get(`${idioma}/${relato._id}`)}`]));
+    return Object.keys(audio).length ? { ...relato, audio } : relato;
+  };
+  return datos.senderos.map((s) => ({ ...s, stops: s.stops.map(conVoz), interludes: s.interludes.map(conVoz) }));
+}
 
 const buscarPorId = (lista, id) => lista.find((documento) => documento._id === id);
 
@@ -120,7 +161,7 @@ const rutas = [
   ruta('GET', '/api/ficha-informativa-habilitados', () => datos.fichasInformativas),
   ruta('GET', '/api/totems', () => datos.totems),
   ruta('GET', '/api/viewpointcard', () => datos.miradores),
-  ruta('GET', '/api/senderos', () => datos.senderos),
+  ruta('GET', '/api/senderos', (_, req) => senderosConVoz(req)),
   ruta('GET', '/api/senderos/:id', ({ id }) => buscarPorId(datos.senderos, id), { id: ID_MONGO }),
 
   // Back del visitante: `${VITE_BACKEND_URL3}/api-geo-info`
@@ -224,13 +265,39 @@ function servirImagen(res, nombre) {
   res.end(imagen.contenido);
 }
 
+// Safari solo reproduce audio si el servidor responde pedidos parciales (Range).
+function servirAudio(req, res, nombre) {
+  const audio = audios.get(nombre);
+  if (!audio) {
+    enviarError(res, 404, 'Audio no encontrado');
+    return;
+  }
+  const { tipo, contenido } = audio;
+  const encabezados = { 'Content-Type': tipo, 'Accept-Ranges': 'bytes', 'X-Content-Type-Options': 'nosniff' };
+  const pedido = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
+  if (!pedido) {
+    res.writeHead(200, { ...encabezados, 'Content-Length': contenido.length });
+    res.end(contenido);
+    return;
+  }
+  const desde = Number(pedido[1]);
+  const hasta = Math.min(pedido[2] === '' ? Infinity : Number(pedido[2]), contenido.length - 1);
+  if (desde > hasta) {
+    res.writeHead(416, { ...encabezados, 'Content-Range': `bytes */${contenido.length}` });
+    res.end();
+    return;
+  }
+  res.writeHead(206, { ...encabezados, 'Content-Range': `bytes ${desde}-${hasta}/${contenido.length}`, 'Content-Length': hasta - desde + 1 });
+  res.end(contenido.subarray(desde, hasta + 1));
+}
+
 async function atender(req, res, rutaPedida) {
   const origenPermitido = aplicarCors(req, res);
 
   if (req.method === 'OPTIONS') {
     if (origenPermitido) {
       res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, apikey');
       res.setHeader('Access-Control-Max-Age', '600');
     }
     res.writeHead(204);
@@ -244,6 +311,18 @@ async function atender(req, res, rutaPedida) {
       return;
     }
     servirImagen(res, rutaPedida.slice('/imagenes/'.length));
+    return;
+  }
+
+  if (rutaPedida.startsWith('/audio/') && req.method === 'GET') {
+    servirAudio(req, res, rutaPedida.slice('/audio/'.length));
+    return;
+  }
+
+  // Imita la API REST de Supabase (arreglo directo, con clave) para probar esa fuente sin salir de aquí.
+  if (rutaPedida === '/rest/v1/senderos' && req.method === 'GET') {
+    if (req.headers.apikey) enviarJson(res, 200, senderosConVoz(req));
+    else enviarError(res, 401, 'Falta la cabecera apikey');
     return;
   }
 
@@ -279,7 +358,7 @@ async function atender(req, res, rutaPedida) {
     return;
   }
 
-  const contenido = definicion.responder(params);
+  const contenido = definicion.responder(params, req);
   if (contenido === undefined) {
     enviarError(res, 404, 'Recurso no encontrado');
     return;
@@ -319,5 +398,5 @@ servidor.on('error', (error) => {
 
 servidor.listen(puerto, HOST, () => {
   console.log(`API de prueba (solo desarrollo) escuchando en ${ORIGEN_PROPIO}`);
-  console.log(`Fichas: ${datos.fichas.length} · Árboles: ${datos.arboles.length} · Imágenes: ${imagenes.size}`);
+  console.log(`Fichas: ${datos.fichas.length} · Árboles: ${datos.arboles.length} · Imágenes: ${imagenes.size} · Audios: ${audios.size}`);
 });

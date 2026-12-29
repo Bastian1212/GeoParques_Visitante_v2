@@ -338,7 +338,11 @@
         },
         "images": [
           "http://127.0.0.1:4010/imagenes/jardin2.jpg"
-        ]
+        ],
+        "audio": {
+          "es": "http://127.0.0.1:4010/audio/tono.mp3",
+          "en": "http://127.0.0.1:4010/audio/tono.mp3"
+        }
       },
       {
         "_id": "6650d3000000000000000002",
@@ -417,6 +421,36 @@
             -73.248614,
             -39.804134
           ]
+        }
+      }
+    ],
+    "interludes": [
+      {
+        "_id": "capsula-ejemplo-1",
+        "afterStop": 1,
+        "name": {
+          "es": "Historia de ejemplo con grabación",
+          "en": "Sample story with a recording"
+        },
+        "story": {
+          "es": "Historia ficticia que suena mientras caminas entre las paradas 1 y 2. La grabación de prueba es solo un tono; no es información real del jardín.",
+          "en": "Fictional story that plays while you walk between stops 1 and 2. The test recording is just a tone; it is not real garden information."
+        },
+        "audio": {
+          "es": "http://127.0.0.1:4010/audio/tono.mp3",
+          "en": "http://127.0.0.1:4010/audio/tono.mp3"
+        }
+      },
+      {
+        "_id": "capsula-ejemplo-2",
+        "afterStop": 3,
+        "name": {
+          "es": "Historia de ejemplo sin grabación",
+          "en": "Sample story without a recording"
+        },
+        "story": {
+          "es": "Historia ficticia que lee la voz del teléfono mientras caminas entre las paradas 3 y 4. No es información real del jardín.",
+          "en": "Fictional story read by the phone voice while you walk between stops 3 and 4. It is not real garden information."
         }
       }
     ]
