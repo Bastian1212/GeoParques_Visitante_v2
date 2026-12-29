@@ -239,3 +239,20 @@ test('una cápsula no suena de vuelta, fuera del sendero ni con mala precisión'
   assert.deepEqual(sonar(preparada, [[150, 0], [130, 0], [110, 0]], ocupado).suena, []);
   assert.deepEqual(sonar(preparada, [[150, 0], [172, 0]], ocupado).suena, ['c1@172'], 'al volver a avanzar sí');
 });
+
+test('una parada vecina no corta el relato que suena: espera, y no se da por escuchada', () => {
+  const preparada = rutaDe([[0, 0], [200, 0]], [[50, 0], [65, 0], [180, 0]]);
+  const [p1, p2] = preparada.ruta.paradas;
+  const llegada = avanzarRuta(preparada, ESTADO_INICIAL_RUTA, en(50, 0));
+  assert.equal(llegada.llegada?.id, p1.id);
+  const sonando = avanzarRuta(preparada, llegada.estado, en(52, 0), CONFIG_RUTA, true, { parada: p1, pausada: false });
+  assert.equal(sonando.llegada, null);
+  assert.equal(sonando.enEspera?.id, p2.id);
+  assert.deepEqual(sonando.estado.visitadas, [p1.id]);
+  assert.equal(sonando.proxima?.id, p2.id);
+  // En pausa y al lado también espera; si ya se alejó, la parada siguiente manda.
+  assert.equal(avanzarRuta(preparada, llegada.estado, en(52, 0), CONFIG_RUTA, true, { parada: p1, pausada: true }).enEspera?.id, p2.id);
+  assert.equal(avanzarRuta(preparada, { ...llegada.estado, avanceM: 175 }, en(178, 0), CONFIG_RUTA, true, { parada: p1, pausada: true }).llegada?.orden, 3);
+  // Una cápsula sí se interrumpe al llegar.
+  assert.equal(avanzarRuta(preparada, llegada.estado, en(60, 0), CONFIG_RUTA, true, null).llegada?.id, p2.id);
+});

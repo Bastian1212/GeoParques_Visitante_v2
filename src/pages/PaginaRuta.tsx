@@ -42,7 +42,7 @@ export default function PaginaRuta() {
   const ruta = useMemo(() => rutas.find((r) => r.id === id.toLowerCase()) ?? null, [rutas, id]);
   const narracion = useNarracion();
   const sonando = narracion.estado === 'sonando' || narracion.estado === 'pausada';
-  const recorrido = useRecorrido(ruta, sonando);
+  const recorrido = useRecorrido(ruta, narracion.estado);
   // Id de la parada o la cápsula cuya hoja está abierta.
   const [abierto, setAbierto] = useState<string | null>(null);
   const [aviso, setAviso] = useState('');
@@ -258,7 +258,7 @@ export default function PaginaRuta() {
       <div ref={tituloResumen} className={`pointer-events-none absolute inset-x-0 bottom-0 z-1000 ${PANEL}`}>
         <div className="mx-auto max-w-xl lateral:h-full lateral:max-w-none">
           {verResumen ? (
-            <ResumenRuta ruta={ruta} indice={indice} faltan={ruta.paradas.filter(pendiente)} onEscuchar={recorrido.escuchar} escuchadas={recorrido.visitadas.size} minutos={Math.round((Date.now() - recorrido.inicio) / 60000)} onSalir={terminar} />
+            <ResumenRuta ruta={ruta} indice={indice} faltan={ruta.paradas.filter(pendiente)} onEscuchar={recorrido.escuchar} escuchadas={recorrido.visitadas.size} minutos={Math.round((Date.now() - recorrido.inicio) / 60000)} caminadoM={recorrido.avance.entradaM === undefined ? null : recorrido.avance.avanceM - recorrido.avance.entradaM} onSalir={terminar} />
           ) : (
             <TarjetaGuia
               ruta={ruta}
@@ -293,7 +293,8 @@ export default function PaginaRuta() {
         antetitulo={paradaAbierta ? t('app.rutas.parada.numero', { numero: numeroDe(paradaAbierta.id), total }) : t('app.rutas.capsula.antetitulo')}
         textoBoton={!paradaAbierta ? t('app.rutas.capsula.seguir') : despuesDeAbierta && !recorrido.terminada ? t('app.rutas.parada.seguir', { numero: numeroDe(despuesDeAbierta.id) }) : t('app.rutas.parada.verResumen')}
         narracion={narracion}
-        onCerrar={() => setAbierto(null)}
+        // El resumen no tiene controles de audio: al pasar a él, el relato se calla.
+        onCerrar={() => { if (recorrido.terminada) narracion.detener(); setAbierto(null); }}
         className={HOJA_EN_PANEL}
       />
     </div>

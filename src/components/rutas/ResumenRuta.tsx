@@ -16,15 +16,17 @@ interface Props {
   onEscuchar: (parada: ParadaRuta) => void;
   escuchadas: number;
   minutos: number;
+  /** Metros caminados por el sendero; null si escuchó todo sin ubicación. */
+  caminadoM: number | null;
   onSalir: () => void;
 }
 
 /** Cierre de la ruta: el sendero completo se dibuja, cuánto se recorrió y adónde seguir. */
-export default function ResumenRuta({ ruta, indice, faltan, onEscuchar, escuchadas, minutos, onSalir }: Props) {
+export default function ResumenRuta({ ruta, indice, faltan, onEscuchar, escuchadas, minutos, caminadoM, onSalir }: Props) {
   const { t, i18n } = useTranslation();
   const datos = [
     t('app.rutas.guia.progreso', { visitadas: escuchadas, total: ruta.paradas.length }),
-    largoRuta(t, ruta.largoM, i18n.language),
+    ...(caminadoM === null ? [] : [largoRuta(t, caminadoM, i18n.language)]),
     t('app.rutas.minutos', { count: Math.max(1, minutos) }),
   ];
   return (

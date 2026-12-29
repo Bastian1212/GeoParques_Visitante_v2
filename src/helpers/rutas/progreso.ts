@@ -32,6 +32,8 @@ export const CONFIG_RUTA = Object.freeze({
   // Una cápsula empieza a esta distancia de la parada que acaba de quedar atrás: ya se está
   // caminando y queda casi todo el tramo para escucharla antes de la parada siguiente.
   salidaCapsulaM: 25,
+  // Un relato en pausa sigue reteniendo a la parada vecina mientras el visitante no se aleje más que esto.
+  retencionPausaM: 40,
 });
 export type ConfigRuta = typeof CONFIG_RUTA;
 
@@ -60,10 +62,15 @@ export interface EstadoRuta {
 }
 export const ESTADO_INICIAL_RUTA: EstadoRuta = Object.freeze({ visitadas: [], capsulas: [], avanceM: 0, fueraDeRuta: false }) as EstadoRuta;
 
+/** Relato de una parada que suena o está en pausa. */
+export interface RelatoEnCurso { parada: ParadaRuta; pausada: boolean }
+
 export interface LecturaRuta {
   estado: EstadoRuta;
   /** Parada a la que acaba de llegar en esta lectura (para reproducir su relato), o null. */
   llegada: ParadaRuta | null;
+  /** Parada a la que llegó mientras sonaba otra: suena cuando esa termine. */
+  enEspera: ParadaRuta | null;
   /** Cápsula que empieza a sonar en esta lectura, o null. Nunca junto con una llegada. */
   capsula: Capsula | null;
   proxima: ParadaRuta | null;
@@ -148,9 +155,10 @@ export function prepararRuta(ruta: RutaNarrada, config: ConfigRuta = CONFIG_RUTA
 
 /**
  * Nuevo estado del recorrido con una lectura del GPS ya filtrada. Con `narrando` (hay un relato
- * sonando o en pausa) las cápsulas esperan; las paradas no, porque tienen prioridad.
+ * sonando o en pausa) las cápsulas esperan. Una parada interrumpe a una cápsula, pero no al
+ * relato de otra parada (`enCurso`): hay paradas a 15 m, y sin esto se cortarían entre sí.
  */
-export function avanzarRuta(preparada: RutaPreparada, estado: EstadoRuta, posicion: Position & { precision?: number }, config: ConfigRuta = CONFIG_RUTA, narrando = false): LecturaRuta {
+export function avanzarRuta(preparada: RutaPreparada, estado: EstadoRuta, posicion: Position & { precision?: number }, config: ConfigRuta = CONFIG_RUTA, narrando = false, enCurso: RelatoEnCurso | null = null): LecturaRuta {
   const { ruta } = preparada;
   const largoM = preparada.acumulado[preparada.acumulado.length - 1] ?? 0;
   const ubicacion = ubicar(posicion, preparada, estado.avanceM, config);
@@ -183,13 +191,17 @@ export function avanzarRuta(preparada: RutaPreparada, estado: EstadoRuta, posici
       }
     }
   }
+  const retiene = enCurso !== null
+    && (!enCurso.pausada || distanciaMetros(posicion, enCurso.parada.posicion) <= config.retencionPausaM);
+  const enEspera = retiene ? llegada : null;
+  if (enEspera) llegada = null;
   if (llegada) visitadas.add(llegada.id);
 
   // Cápsula: caminando hacia adelante por el sendero, pasada la mitad del camino y antes de la
   // parada que sigue. Si algo suena, se vuelve a intentar en la próxima lectura del mismo tramo.
   // Tras un salto confirmado a otro tramo, lo «más lejos» se cuenta desde ahí.
   const maximoAnteriorM = ubicacion.lejos && !confirmando ? avanceM : estado.avanceMaxM ?? estado.avanceM;
-  const puedeSonar = confiable && !narrando && !llegada && !fueraDeRuta && !confirmando && avanceM >= maximoAnteriorM;
+  const puedeSonar = confiable && !narrando && !llegada && !enEspera && !fueraDeRuta && !confirmando && avanceM >= maximoAnteriorM;
   const capsula = puedeSonar
     ? preparada.tramosCapsula.find((tramo) => avanceM >= tramo.desdeM && avanceM < tramo.hastaM
       && !visitadas.has(tramo.siguienteId) && !estado.capsulas.includes(tramo.capsula.id))?.capsula ?? null
@@ -207,6 +219,7 @@ export function avanzarRuta(preparada: RutaPreparada, estado: EstadoRuta, posici
   return {
     estado: { visitadas: ruta.paradas.filter((parada) => visitadas.has(parada.id)).map((parada) => parada.id), capsulas: capsula ? [...estado.capsulas, capsula.id] : estado.capsulas, avanceM, fueraDeRuta, lecturasLejos: confirmando ? lecturasLejos : 0, avanceMaxM: Math.max(maximoAnteriorM, avanceM), ...(entradaM === undefined ? {} : { entradaM }) },
     llegada,
+    enEspera,
     capsula,
     proxima,
     distanciaProximaM,
