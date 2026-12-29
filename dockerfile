@@ -11,6 +11,9 @@ ARG VITE_MAPBOX_TOKEN
 ARG VITE_QR_ALLOWED_HOSTS=geoparques.robleaustral.cl
 ARG VITE_GEO_RADIO_M=50
 ARG VITE_MAPA_SIN_TESELAS=0
+# Rutas narradas. La clave publicable es pública por diseño; nunca poner aquí la de servicio.
+ARG VITE_SUPABASE_URL=
+ARG VITE_SUPABASE_PUBLISHABLE_KEY=
 RUN npm run build
 
 FROM nginx:stable-alpine AS production

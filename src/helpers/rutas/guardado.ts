@@ -18,16 +18,16 @@ export function leerRecorrido(texto: string | null, ruta: RutaNarrada, ahora = D
     return null; // Guardado corrupto: se empieza de cero.
   }
   if (!datos || typeof datos !== 'object') return null;
-  const { visitadas, avanceM, inicio } = datos as Record<string, unknown>;
+  const { visitadas, capsulas, avanceM, entradaM, inicio } = datos as Record<string, unknown>;
   if (!Array.isArray(visitadas) || typeof avanceM !== 'number' || typeof inicio !== 'number') return null;
   if (!Number.isFinite(avanceM) || !Number.isFinite(inicio) || inicio > ahora) return null;
-  const ids = new Set(ruta.paradas.map(({ id }) => id));
-  const validas = [...new Set(visitadas.filter((id): id is string => typeof id === 'string' && ids.has(id)))];
+  const conocidos = (lista: unknown[], de: { id: string }[]) => [...new Set(lista.filter((id): id is string => typeof id === 'string' && de.some((relato) => relato.id === id)))];
   return {
-    estado: { visitadas: validas, avanceM: Math.min(Math.max(avanceM, 0), ruta.largoM), fueraDeRuta: false },
+    // `capsulas` falta en los avances guardados antes de que existieran.
+    estado: { visitadas: conocidos(visitadas, ruta.paradas), capsulas: conocidos(Array.isArray(capsulas) ? capsulas : [], ruta.capsulas), avanceM: Math.min(Math.max(avanceM, 0), ruta.largoM), fueraDeRuta: false, ...(typeof entradaM === 'number' && Number.isFinite(entradaM) ? { entradaM: Math.min(Math.max(entradaM, 0), ruta.largoM) } : {}) },
     inicio,
   };
 }
 
 export const escribirRecorrido = ({ estado, inicio }: RecorridoGuardado) =>
-  JSON.stringify({ visitadas: estado.visitadas, avanceM: estado.avanceM, inicio });
+  JSON.stringify({ visitadas: estado.visitadas, capsulas: estado.capsulas, avanceM: estado.avanceM, entradaM: estado.entradaM, inicio });

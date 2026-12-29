@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import type { Position } from '../../types.ts';
-import { CONFIG_RUTA, ESTADO_INICIAL_RUTA, avanzarRuta, partirTrazado, prepararRuta, puntoEnAvance, type EstadoRuta, type LecturaRuta, type RutaPreparada } from './progreso.ts';
+import { CONFIG_RUTA, ESTADO_INICIAL_RUTA, avanzarRuta, partirTrazado, tramoTrazado, prepararRuta, puntoEnAvance, type EstadoRuta, type LecturaRuta, type RutaPreparada } from './progreso.ts';
 import { rutaNarrada, type RutaNarrada } from './ruta.ts';
 
 const senderos = JSON.parse(readFileSync(new URL('../../../dev/mock-api/fixtures/senderos.json', import.meta.url), 'utf8'));
@@ -136,6 +136,21 @@ test('quien entra a mitad de camino retoma desde ahí', () => {
   assert.equal(lectura.terminada, false);
 });
 
+test('quien entra a mitad del sendero no tiene caminado el tramo anterior', () => {
+  const preparada = rutaDe([[0, 0], [0, 40], [0, 100]], [[0, 0], [0, 100]]);
+  // Fuera del sendero todavía no hay entrada.
+  let lectura = avanzarRuta(preparada, ESTADO_INICIAL_RUTA, en(60, 50));
+  assert.equal(lectura.estado.entradaM, undefined);
+  lectura = avanzarRuta(preparada, lectura.estado, en(0, 50));
+  assert.ok(Math.abs((lectura.estado.entradaM ?? 0) - 50) < 1);
+  lectura = avanzarRuta(preparada, lectura.estado, en(0, 80));
+  assert.ok(Math.abs((lectura.estado.entradaM ?? 0) - 50) < 1);
+  const caminado = tramoTrazado(preparada, lectura.estado.entradaM ?? 0, lectura.estado.avanceM);
+  assert.equal(caminado.length, 2);
+  assert.equal(tramoTrazado(preparada, 0, 50).length, 3);
+  assert.deepEqual(tramoTrazado(preparada, 50, 50), []);
+});
+
 test('parte el trazado en lo caminado y lo que falta, sin perder puntos', () => {
   const preparada = rutaDe([[0, 0], [0, 40], [0, 100]], [[0, 100]]);
   const { hecho, porHacer } = partirTrazado(preparada, 50);
@@ -173,4 +188,54 @@ test('en un circuito, un atajo hacia el final no salta paradas hasta confirmarse
   const ida = avanzarRuta(preparada, otra, en(40, 3)).estado;
   const vuelta = avanzarRuta(preparada, ida, en(0, 55)).estado;
   assert.equal(avanzarRuta(preparada, vuelta, en(40, 3)).estado.avanceM, vuelta.avanceM);
+});
+
+/** Ruta recta de 400 m con paradas en 0, 200 y 400 y cápsulas después de las paradas indicadas. */
+function conCapsulas(despuesDe: number[]): RutaPreparada {
+  const { ruta } = rutaDe([[0, 0], [400, 0]], [[0, 0], [200, 0], [400, 0]]);
+  return prepararRuta({ ...ruta, capsulas: despuesDe.map((n, i) => ({ id: `c${i + 1}`, nombre: '', relato: '', idiomaRelato: 'es', audio: null, despuesDe: ruta.paradas[n - 1].id })) });
+}
+/** Recorre las posiciones [x, y, precisión?, narrando?] y anota qué empezó en cada x. */
+function sonar(preparada: RutaPreparada, pasos: [number, number, number?, boolean?][], inicial: EstadoRuta = ESTADO_INICIAL_RUTA) {
+  let estado = inicial;
+  const suena: string[] = [];
+  for (const [x, y, precision, narrando] of pasos) {
+    const lectura = avanzarRuta(preparada, estado, { ...en(x, y), precision }, CONFIG_RUTA, narrando);
+    estado = lectura.estado;
+    assert.ok(!(lectura.llegada && lectura.capsula), 'nunca parada y cápsula a la vez');
+    if (lectura.llegada) suena.push(`P${lectura.llegada.orden}@${x}`);
+    if (lectura.capsula) suena.push(`${lectura.capsula.id}@${x}`);
+  }
+  return { estado, suena };
+}
+const pasos = (desde: number, hasta: number, y = 0): [number, number][] =>
+  Array.from({ length: Math.abs(hasta - desde) / 10 + 1 }, (_, i) => [desde + Math.sign(hasta - desde) * i * 10, y]);
+
+test('una cápsula suena una vez, poco después de la parada, y no cuenta como parada', () => {
+  const { estado, suena } = sonar(conCapsulas([1, 2]), pasos(5, 395));
+  assert.deepEqual(suena, ['P1@5', 'c1@35', 'P2@185', 'c2@235', 'P3@385']);
+  assert.equal(estado.visitadas.length, 3);
+  assert.deepEqual(estado.capsulas, ['c1', 'c2']);
+});
+
+test('varias cápsulas del mismo tramo se reparten', () => {
+  assert.deepEqual(sonar(conCapsulas([1, 1]), pasos(0, 200)).suena, ['P1@0', 'c1@30', 'c2@120', 'P2@180']);
+});
+
+test('una cápsula espera a que termine el relato y se pierde si antes llega la parada', () => {
+  const preparada = conCapsulas([1]);
+  const narrandoHasta = (metros: number) => pasos(0, 200).map(([x, y]): [number, number, undefined, boolean] => [x, y, undefined, x < metros]);
+  assert.deepEqual(sonar(preparada, narrandoHasta(150)).suena, ['P1@0', 'c1@150', 'P2@180']);
+  assert.deepEqual(sonar(preparada, narrandoHasta(190)).suena, ['P1@0', 'P2@180']);
+});
+
+test('una cápsula no suena de vuelta, fuera del sendero ni con mala precisión', () => {
+  const preparada = conCapsulas([1]);
+  const hasta20 = sonar(preparada, pasos(0, 20)).estado;
+  assert.deepEqual(sonar(preparada, pasos(100, 200, 60), hasta20).suena, [], 'fuera del sendero');
+  assert.deepEqual(sonar(preparada, [[110, 0, 50], [120, 0, 8]], hasta20).suena, ['c1@120'], 'espera una lectura precisa');
+  // Avanzó con otro relato sonando y se devolvió: no suena caminando hacia atrás.
+  const ocupado = sonar(preparada, [[170, 0, 5, true]], hasta20).estado;
+  assert.deepEqual(sonar(preparada, [[150, 0], [130, 0], [110, 0]], ocupado).suena, []);
+  assert.deepEqual(sonar(preparada, [[150, 0], [172, 0]], ocupado).suena, ['c1@172'], 'al volver a avanzar sí');
 });

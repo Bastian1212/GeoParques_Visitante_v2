@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { dividirEnFrases, elegirVoz } from './narracion.ts';
+import { dividirEnFrases, elegirVoz, fraseEnFraccion } from './narracion.ts';
 
 describe('dividirEnFrases', () => {
   it('separa por frases y conserva la puntuación', () => {
@@ -39,4 +39,11 @@ describe('elegirVoz', () => {
     assert.deepEqual(elegirVoz([{ lang: 'es_PE' }], 'es'), { lang: 'es_PE' });
     assert.equal(elegirVoz([{ lang: 'fr-FR' }], 'es'), null);
   });
+});
+
+it('si la grabación se corta, la voz sigue desde la frase en que iba', () => {
+  const frases = ['aaaaaaaaaa', 'bbbbbbbbbb', 'cccccccccc'];
+  assert.deepEqual([0, 0.2, 0.34, 0.5, 0.99, 1, 2].map((f) => fraseEnFraccion(frases, f)), [0, 0, 1, 1, 2, 2, 2]);
+  assert.equal(fraseEnFraccion(frases, NaN), 0, 'aún no se sabe cuánto dura');
+  assert.equal(fraseEnFraccion([], 0.5), 0);
 });

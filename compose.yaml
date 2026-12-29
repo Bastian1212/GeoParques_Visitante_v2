@@ -13,6 +13,8 @@ services:
         VITE_QR_ALLOWED_HOSTS: ${VITE_QR_ALLOWED_HOSTS:-geoparques.robleaustral.cl}
         VITE_GEO_RADIO_M: ${VITE_GEO_RADIO_M:-50}
         VITE_MAPA_SIN_TESELAS: "0"
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:-}
     ports:
       - "5005:5005"
     restart: unless-stopped

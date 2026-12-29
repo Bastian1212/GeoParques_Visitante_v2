@@ -8,15 +8,27 @@ import { distanciaMetros, esCoordenadaValida } from '../geo/distancia.ts';
 export type Idioma = 'es' | 'en';
 export type Dificultad = 'facil' | 'media' | 'dificil';
 
-export interface ParadaRuta {
+/** Lo que se lee o se escucha, sea en una parada o caminando. */
+export interface Relato {
   id: string;
-  orden: number;
   nombre: string;
   relato: string;
   /** Idioma real del relato: puede ser el otro si falta la traducción (para el atributo lang). */
   idiomaRelato: Idioma;
+  /** MP3 grabado en ese mismo idioma, o null si lo lee la voz del teléfono. */
+  audio: string | null;
+}
+
+export interface ParadaRuta extends Relato {
+  orden: number;
   posicion: Position;
   imagenes: string[];
+}
+
+/** Trozo de historia que suena caminando entre una parada y la siguiente. No cuenta como parada. */
+export interface Capsula extends Relato {
+  /** Id de la parada que la antecede; siempre hay otra después. */
+  despuesDe: string;
 }
 
 export interface RutaNarrada {
@@ -29,6 +41,7 @@ export interface RutaNarrada {
   largoM: number;
   trazado: Position[];
   paradas: ParadaRuta[];
+  capsulas: Capsula[];
 }
 
 const ID_MONGO = /^[0-9a-f]{24}$/i;
@@ -57,18 +70,26 @@ function textoEn(valor: unknown, idioma: Idioma): { texto: string; idioma: Idiom
 // http solo se acepta desde el propio computador (datos de prueba locales): nunca sale a la red.
 const LOCALES = new Set(['localhost', '127.0.0.1', '[::1]']);
 
+export function esUrlSegura(url: unknown): url is string {
+  if (typeof url !== 'string') return false;
+  try {
+    const { protocol, hostname } = new URL(url);
+    return protocol === 'https:' || (protocol === 'http:' && LOCALES.has(hostname));
+  } catch {
+    return false; // No es una URL absoluta: se descarta a propósito.
+  }
+}
+
 /** Solo imágenes https (o http local): los nombres de archivo sueltos de GeoAR no se muestran. */
-function imagenesSeguras(valor: unknown): string[] {
-  if (!Array.isArray(valor)) return [];
-  return valor.filter((url): url is string => {
-    if (typeof url !== 'string') return false;
-    try {
-      const { protocol, hostname } = new URL(url);
-      return protocol === 'https:' || (protocol === 'http:' && LOCALES.has(hostname));
-    } catch {
-      return false; // No es una URL absoluta: se descarta a propósito.
-    }
-  });
+const imagenesSeguras = (valor: unknown): string[] => (Array.isArray(valor) ? valor.filter(esUrlSegura) : []);
+
+/** Nombre y relato en el idioma pedido (o el otro), con el audio del idioma en que quedó el relato. */
+function relatoDe(dato: Record<string, unknown>, idioma: Idioma): Omit<Relato, 'id'> | null {
+  const nombre = textoEn(dato.name, idioma);
+  const relato = textoEn(dato.story, idioma);
+  if (!nombre || !relato) return null;
+  const audio = esObjeto(dato.audio) ? dato.audio[relato.idioma] : null;
+  return { nombre: nombre.texto, relato: relato.texto, idiomaRelato: relato.idioma, audio: esUrlSegura(audio) ? audio : null };
 }
 
 function trazadoDe(path: unknown): Position[] {
@@ -110,10 +131,29 @@ function paradaDe(parada: unknown, idioma: Idioma): ParadaRuta | null {
   const orden = parada.order;
   if (!ID_MONGO.test(id) || typeof orden !== 'number' || !Number.isFinite(orden)) return null;
   const posicion = esObjeto(parada.geometry) && parada.geometry.type === 'Point' ? posicionDe(parada.geometry.coordinates) : null;
-  const nombre = textoEn(parada.name, idioma);
-  const relato = textoEn(parada.story, idioma);
-  if (!posicion || !nombre || !relato) return null;
-  return { id: id.toLowerCase(), orden, nombre: nombre.texto, relato: relato.texto, idiomaRelato: relato.idioma, posicion, imagenes: imagenesSeguras(parada.images) };
+  const relato = relatoDe(parada, idioma);
+  if (!posicion || !relato) return null;
+  return { id: id.toLowerCase(), orden, ...relato, posicion, imagenes: imagenesSeguras(parada.images) };
+}
+
+const ID_CAPSULA = /^[\w-]{1,64}$/;
+
+/** Cápsulas válidas en el orden del recorrido. Una mala se descarta sin botar la ruta. */
+function capsulasDe(valor: unknown, paradas: ParadaRuta[], idioma: Idioma): Capsula[] {
+  if (!Array.isArray(valor)) return [];
+  const usados = new Set(paradas.map(({ id }) => id));
+  const capsulas: { indice: number; capsula: Capsula }[] = [];
+  for (const dato of valor) {
+    if (!esObjeto(dato)) continue;
+    const id = texto(dato._id);
+    const indice = paradas.findIndex(({ orden }) => orden === dato.afterStop);
+    const relato = relatoDe(dato, idioma);
+    // Después de la última parada ya no se camina: no hay dónde escucharla.
+    if (!ID_CAPSULA.test(id) || usados.has(id) || indice < 0 || indice >= paradas.length - 1 || !relato) continue;
+    usados.add(id);
+    capsulas.push({ indice, capsula: { id, ...relato, despuesDe: paradas[indice].id } });
+  }
+  return capsulas.sort((a, b) => a.indice - b.indice).map(({ capsula }) => capsula);
 }
 
 /** Ruta narrada a partir de un sendero de la API, o null si no tiene trazado o paradas válidas. */
@@ -149,6 +189,7 @@ export function rutaNarrada(sendero: unknown, idiomaPedido: string): RutaNarrada
     largoM: Math.round(largoTrazado(trazado)),
     trazado,
     paradas,
+    capsulas: capsulasDe(sendero.interludes, paradas, idioma),
   };
 }
 

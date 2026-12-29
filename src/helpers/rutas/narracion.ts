@@ -24,6 +24,18 @@ export function dividirEnFrases(texto: string): string[] {
   return resultado;
 }
 
+/** Frase que toca al llevar `fraccion` (0 a 1) del relato: si la grabación se corta, la voz sigue desde ahí. */
+export function fraseEnFraccion(frases: readonly string[], fraccion: number): number {
+  if (!(fraccion > 0)) return 0; // También NaN: aún no se sabe cuánto dura la grabación.
+  const meta = Math.min(fraccion, 1) * frases.reduce((total, frase) => total + frase.length, 0);
+  let leido = 0;
+  for (let i = 0; i < frases.length; i++) {
+    leido += frases[i].length;
+    if (leido > meta) return i;
+  }
+  return Math.max(0, frases.length - 1);
+}
+
 /** Etiqueta de idioma para la voz: español de Chile, como el jardín. */
 export const LENGUA_VOZ: Record<Idioma, string> = { es: 'es-CL', en: 'en-US' };
 

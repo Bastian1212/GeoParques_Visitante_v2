@@ -1,6 +1,6 @@
 import type { Position } from '../../types.ts';
 import { aRadianes, distanciaMetros } from '../geo/distancia.ts';
-import type { ParadaRuta, RutaNarrada } from './ruta.ts';
+import type { Capsula, ParadaRuta, RutaNarrada } from './ruta.ts';
 
 // Avance del visitante por una ruta narrada: dónde va sobre el trazado, a qué parada llegó,
 // cuál sigue y si se salió del sendero. Todo es lógica pura (sin GPS ni React) para probarla
@@ -29,6 +29,9 @@ export const CONFIG_RUTA = Object.freeze({
   // atajo de pocos pasos no debe dar por saltadas las paradas de en medio. Antes de escuchar la
   // primera parada el salto es inmediato, para poder unirse a mitad de la ruta.
   lecturasParaSaltar: 8,
+  // Una cápsula empieza a esta distancia de la parada que acaba de quedar atrás: ya se está
+  // caminando y queda casi todo el tramo para escucharla antes de la parada siguiente.
+  salidaCapsulaM: 25,
 });
 export type ConfigRuta = typeof CONFIG_RUTA;
 
@@ -38,24 +41,36 @@ export interface RutaPreparada {
   acumulado: number[];
   /** Metros del recorrido en que queda cada parada (por id). */
   avanceParada: Map<string, number>;
+  /** Tramo del recorrido en que puede empezar cada cápsula: desde que se aleja de una parada hasta la que sigue. */
+  tramosCapsula: { capsula: Capsula; desdeM: number; hastaM: number; siguienteId: string }[];
 }
 
 export interface EstadoRuta {
   visitadas: string[];
+  /** Cápsulas que ya sonaron. No cuentan como paradas. */
+  capsulas: string[];
   avanceM: number;
   fueraDeRuta: boolean;
   /** Lecturas seguidas que calzan solo con un tramo lejano del recorrido. */
   lecturasLejos?: number;
+  /** Lo más lejos que ha llegado: al devolverse no suenan cápsulas. */
+  avanceMaxM?: number;
+  /** Metros del recorrido en que entró al sendero: lo anterior no lo caminó. */
+  entradaM?: number;
 }
-export const ESTADO_INICIAL_RUTA: EstadoRuta = Object.freeze({ visitadas: [], avanceM: 0, fueraDeRuta: false }) as EstadoRuta;
+export const ESTADO_INICIAL_RUTA: EstadoRuta = Object.freeze({ visitadas: [], capsulas: [], avanceM: 0, fueraDeRuta: false }) as EstadoRuta;
 
 export interface LecturaRuta {
   estado: EstadoRuta;
   /** Parada a la que acaba de llegar en esta lectura (para reproducir su relato), o null. */
   llegada: ParadaRuta | null;
+  /** Cápsula que empieza a sonar en esta lectura, o null. Nunca junto con una llegada. */
+  capsula: Capsula | null;
   proxima: ParadaRuta | null;
   distanciaProximaM: number | null;
   distanciaAlTrazadoM: number;
+  /** Metros del recorrido en que queda el punto del sendero más cercano al visitante. */
+  avanceCercanoM: number;
   restanteM: number;
   terminada: boolean;
 }
@@ -103,10 +118,10 @@ function ubicar(posicion: Position, preparada: RutaPreparada, avanceAnteriorM: n
 }
 
 /** Calcula una vez lo que no cambia durante el recorrido. */
-export function prepararRuta(ruta: RutaNarrada): RutaPreparada {
+export function prepararRuta(ruta: RutaNarrada, config: ConfigRuta = CONFIG_RUTA): RutaPreparada {
   const acumulado = [0];
   for (let i = 1; i < ruta.trazado.length; i++) acumulado.push(acumulado[i - 1] + distanciaMetros(ruta.trazado[i - 1], ruta.trazado[i]));
-  const preparada: RutaPreparada = { ruta, acumulado, avanceParada: new Map() };
+  const preparada: RutaPreparada = { ruta, acumulado, avanceParada: new Map(), tramosCapsula: [] };
   // Cada parada se ubica sobre el trazado avanzando en orden, así dos paradas en el mismo lugar
   // de un circuito (inicio y fin) quedan en su vuelta correcta.
   let avance = 0;
@@ -116,11 +131,26 @@ export function prepararRuta(ruta: RutaNarrada): RutaPreparada {
     avance = ubicada ? ubicada.avanceM : avance;
     preparada.avanceParada.set(parada.id, avance);
   }
+  ruta.paradas.slice(0, -1).forEach((parada, i) => {
+    const siguiente = ruta.paradas[i + 1];
+    const inicioM = preparada.avanceParada.get(parada.id) ?? 0;
+    const hastaM = preparada.avanceParada.get(siguiente.id) ?? 0;
+    // En un tramo muy corto parte a la mitad; si hay varias cápsulas, se reparten lo que queda.
+    const salidaM = Math.min(config.salidaCapsulaM, (hastaM - inicioM) / 2);
+    const capsulas = ruta.capsulas.filter(({ despuesDe }) => despuesDe === parada.id);
+    capsulas.forEach((capsula, n) => {
+      const desdeM = inicioM + salidaM + ((hastaM - inicioM - salidaM) * n) / capsulas.length;
+      preparada.tramosCapsula.push({ capsula, desdeM, hastaM, siguienteId: siguiente.id });
+    });
+  });
   return preparada;
 }
 
-/** Nuevo estado del recorrido con una lectura del GPS ya filtrada. */
-export function avanzarRuta(preparada: RutaPreparada, estado: EstadoRuta, posicion: Position & { precision?: number }, config: ConfigRuta = CONFIG_RUTA): LecturaRuta {
+/**
+ * Nuevo estado del recorrido con una lectura del GPS ya filtrada. Con `narrando` (hay un relato
+ * sonando o en pausa) las cápsulas esperan; las paradas no, porque tienen prioridad.
+ */
+export function avanzarRuta(preparada: RutaPreparada, estado: EstadoRuta, posicion: Position & { precision?: number }, config: ConfigRuta = CONFIG_RUTA, narrando = false): LecturaRuta {
   const { ruta } = preparada;
   const largoM = preparada.acumulado[preparada.acumulado.length - 1] ?? 0;
   const ubicacion = ubicar(posicion, preparada, estado.avanceM, config);
@@ -132,6 +162,7 @@ export function avanzarRuta(preparada: RutaPreparada, estado: EstadoRuta, posici
     : estado.fueraDeRuta ? ubicacion.distanciaM > config.vueltaARutaM : ubicacion.distanciaM > config.fueraDeRutaM;
   // Fuera del sendero el avance no se mueve: la proyección de un punto lejano no dice dónde va.
   const avanceM = fueraDeRuta || confirmando ? estado.avanceM : ubicacion.avanceM;
+  const entradaM = fueraDeRuta || confirmando ? estado.entradaM : Math.min(estado.entradaM ?? avanceM, avanceM);
   const visitadas = new Set(estado.visitadas);
   const avanceDe = (parada: ParadaRuta) => preparada.avanceParada.get(parada.id) ?? 0;
   const pendientes = ruta.paradas.filter((parada) => !visitadas.has(parada.id));
@@ -154,6 +185,16 @@ export function avanzarRuta(preparada: RutaPreparada, estado: EstadoRuta, posici
   }
   if (llegada) visitadas.add(llegada.id);
 
+  // Cápsula: caminando hacia adelante por el sendero, pasada la mitad del camino y antes de la
+  // parada que sigue. Si algo suena, se vuelve a intentar en la próxima lectura del mismo tramo.
+  // Tras un salto confirmado a otro tramo, lo «más lejos» se cuenta desde ahí.
+  const maximoAnteriorM = ubicacion.lejos && !confirmando ? avanceM : estado.avanceMaxM ?? estado.avanceM;
+  const puedeSonar = confiable && !narrando && !llegada && !fueraDeRuta && !confirmando && avanceM >= maximoAnteriorM;
+  const capsula = puedeSonar
+    ? preparada.tramosCapsula.find((tramo) => avanceM >= tramo.desdeM && avanceM < tramo.hastaM
+      && !visitadas.has(tramo.siguienteId) && !estado.capsulas.includes(tramo.capsula.id))?.capsula ?? null
+    : null;
+
   const restantes = ruta.paradas.filter((parada) => !visitadas.has(parada.id));
   // Próxima: la primera pendiente que queda adelante; si todas quedaron atrás, la primera pendiente.
   const proxima = restantes.find((parada) => avanceDe(parada) >= avanceM - config.radioParadaM) ?? restantes[0] ?? null;
@@ -164,11 +205,13 @@ export function avanzarRuta(preparada: RutaPreparada, estado: EstadoRuta, posici
   }
 
   return {
-    estado: { visitadas: ruta.paradas.filter((parada) => visitadas.has(parada.id)).map((parada) => parada.id), avanceM, fueraDeRuta, lecturasLejos: confirmando ? lecturasLejos : 0 },
+    estado: { visitadas: ruta.paradas.filter((parada) => visitadas.has(parada.id)).map((parada) => parada.id), capsulas: capsula ? [...estado.capsulas, capsula.id] : estado.capsulas, avanceM, fueraDeRuta, lecturasLejos: confirmando ? lecturasLejos : 0, avanceMaxM: Math.max(maximoAnteriorM, avanceM), ...(entradaM === undefined ? {} : { entradaM }) },
     llegada,
+    capsula,
     proxima,
     distanciaProximaM,
     distanciaAlTrazadoM: Math.round(ubicacion.distanciaM),
+    avanceCercanoM: ubicacion.avanceM,
     restanteM: Math.round(Math.max(0, largoM - avanceM)),
     terminada: restantes.length === 0,
   };
@@ -187,6 +230,13 @@ export function puntoEnAvance(preparada: RutaPreparada, avanceM: number): Positi
     }
   }
   return trazado[trazado.length - 1];
+}
+
+/** Puntos del trazado entre dos avances, con sus extremos interpolados. */
+export function tramoTrazado(preparada: RutaPreparada, desdeM: number, hastaM: number): Position[] {
+  if (hastaM <= desdeM) return [];
+  const medio = preparada.ruta.trazado.filter((_, i) => preparada.acumulado[i] > desdeM && preparada.acumulado[i] < hastaM);
+  return [puntoEnAvance(preparada, desdeM), ...medio, puntoEnAvance(preparada, hastaM)];
 }
 
 /** El trazado partido en lo ya caminado y lo que falta, para dibujarlos distinto. */

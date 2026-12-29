@@ -80,3 +80,31 @@ test('los datos de prueba traen rutas narradas y un sendero simple que no lo es'
   }
   assert.ok(rutasNarradas(senderos, 'en').some((ruta) => ruta.paradas.some((p) => p.idiomaRelato === 'es')), 'hay un caso sin traducción para probar el respaldo');
 });
+
+test('el audio es el del idioma en que quedó el relato y solo de direcciones seguras', () => {
+  const datos = base();
+  datos.stops[0].audio = { es: 'https://x.supabase.co/2-es.mp3', en: 'https://x.supabase.co/2-en.mp3' };
+  // Inicio no tiene relato en inglés: en inglés cae al español y debe sonar la grabación en español.
+  datos.stops[1].audio = { es: 'http://127.0.0.1:4010/audio/1-es.mp3', en: 'https://x.supabase.co/1-en.mp3' };
+  assert.deepEqual(rutaNarrada(datos, 'en')?.paradas.map((p) => p.audio), ['http://127.0.0.1:4010/audio/1-es.mp3', 'https://x.supabase.co/2-en.mp3']);
+  for (const audio of [undefined, null, 'https://x.supabase.co/a.mp3', { es: 'http://ejemplo.cl/a.mp3' }, { es: 'javascript:alert(1)' }, { en: 'https://x.supabase.co/a.mp3' }]) {
+    datos.stops[0].audio = audio;
+    assert.equal(rutaNarrada(datos, 'es')?.paradas[1].audio, null);
+  }
+});
+
+test('las cápsulas inválidas se descartan sin botar la ruta', () => {
+  const capsula = (cambios = {}) => ({ _id: 'historia-1', afterStop: 1, name: { es: 'Historia', en: 'Story' }, story: { es: 'Texto', en: 'Text' }, ...cambios });
+  const de = (interludes: unknown, idioma = 'es') => rutaNarrada({ ...base(), interludes }, idioma)?.capsulas;
+  assert.deepEqual(de([capsula({ audio: { en: 'https://x.supabase.co/h.mp3' } })], 'en'), [{ id: 'historia-1', nombre: 'Story', relato: 'Text', idiomaRelato: 'en', audio: 'https://x.supabase.co/h.mp3', despuesDe: id(11) }]);
+  for (const vacias of [undefined, null, {}, 'x', [null, 3]]) assert.deepEqual(de(vacias), []);
+  assert.deepEqual(de([
+    capsula({ afterStop: 2 }), // Después de la última parada ya no se camina.
+    capsula({ afterStop: 7 }),
+    capsula({ afterStop: '1' }),
+    capsula({ _id: id(11) }), // Mismo id que una parada.
+    capsula({ _id: '' }),
+    capsula({ story: {} }),
+  ]), []);
+  assert.equal(de([capsula(), capsula()])?.length, 1, 'repetida');
+});
