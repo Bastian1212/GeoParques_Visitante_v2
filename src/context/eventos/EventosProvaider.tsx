@@ -2,12 +2,14 @@ import type { PropsWithChildren } from 'react';
 import type { GardenEvent } from '../../types';
 import { useState,  useEffect, createContext } from "react";
 import clienteAxiosBackVisitante from "../../config/clienteAxiosBackVisitante";
+import { listaApi } from '../../helpers/listaApi.ts';
 
 
 
 function useEventosProvaiderValue() {
     // Estados básicos
     const [eventosData, setEventosData] = useState<GardenEvent[]>([]);
+    const [errorEventos, setErrorEventos] = useState(false);
     const [trackerActive] = useState(false);
     const [dataEventoFiltro, setDataEventoFiltro] = useState<GardenEvent[]>([]);
    
@@ -23,8 +25,9 @@ function useEventosProvaiderValue() {
     const getEventos = async () => {
         try {
         const { data } = await clienteAxiosBackVisitante("/eventos-habilitados");
-        setEventosData(data.data);
-        } catch { /* El catálogo conserva los últimos datos disponibles. */ }
+        setEventosData(listaApi<GardenEvent>(data));
+        setErrorEventos(false);
+        } catch { setErrorEventos(true); /* El catálogo conserva los últimos datos disponibles. */ }
     };
     
     const getEventoByFilter = async (id: string) => {
@@ -42,6 +45,7 @@ function useEventosProvaiderValue() {
     
     return {
             eventosData,
+            errorEventos,
         
             trackerActive,
            

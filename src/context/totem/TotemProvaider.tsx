@@ -2,6 +2,7 @@ import type { PropsWithChildren } from 'react';
 import type { HitoType, TotemCard, Trail } from '../../types';
 import { useState, createContext, useEffect } from "react";
 import clientAxios from "../../config/ClienteAxios";
+import { listaApi } from '../../helpers/listaApi.ts';
 
 
 
@@ -32,7 +33,7 @@ function useTotemProviderValue() {
   const getTotems = async () => {
     try {
       const { data } = await clientAxios(`/totems`);
-      setTotemData(data.data);
+      setTotemData(listaApi<TotemCard>(data));
     } catch { /* El catálogo conserva los últimos datos disponibles. */ }
 
   };

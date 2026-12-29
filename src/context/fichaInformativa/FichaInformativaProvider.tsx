@@ -2,6 +2,7 @@ import type { PropsWithChildren } from 'react';
 import type { InformationalCard } from '../../types';
 import { useState, useEffect, createContext } from "react";
 import clientAxios from "../../config/ClienteAxios";
+import { listaApi } from '../../helpers/listaApi.ts';
 
 
 
@@ -12,7 +13,7 @@ function useFichaInformativaProviderValue() {
   const fetchData = async () => {
     try {
       const { data } = await clientAxios("/ficha-informativa-habilitados");
-      setFichaInformativaData(data.data);
+      setFichaInformativaData(listaApi<InformationalCard>(data));
     } catch { /* El catálogo conserva los últimos datos disponibles. */ }
   };
 

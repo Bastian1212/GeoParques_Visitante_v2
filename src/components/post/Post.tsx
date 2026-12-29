@@ -18,7 +18,9 @@ export default function Post() {
     if (!id || !/^[a-f\d]{24}$/i.test(id)) { setError(true); return; }
     const controlador = new AbortController();
     clienteAxiosBackVisitante.get<ApiResponse<Article>>(`/info-vista-inicial/tarjeta-inicial-id/${id}`, { signal: controlador.signal }).then(({ data }) => {
-      if (!controlador.signal.aborted) setPost(data.data);
+      if (controlador.signal.aborted) return;
+      // El servidor responde bien, pero sin artículo, cuando el id no existe.
+      if (data.data) setPost(data.data); else setError(true);
     }).catch(() => { if (!controlador.signal.aborted) setError(true); });
     return () => controlador.abort();
   }, [id]);

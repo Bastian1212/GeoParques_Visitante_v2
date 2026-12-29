@@ -38,8 +38,11 @@ function useFichaArbolProviderValue() {
     setErrorFichas(false);
     try {
       const { data } = await clientAxios.get<ApiResponse<TreeCard[]>>('/fichas', { signal: controlador.signal });
-      if (!Array.isArray(data.data) || !data.data.every(esFicha) || data.status === false) throw new Error('invalid-catalog');
-      if (montado.current && !controlador.signal.aborted) setFichaArbolData(data.data);
+      if (!Array.isArray(data.data) || data.status === false) throw new Error('invalid-catalog');
+      // Una ficha mal cargada no debe esconder a las demás; si ninguna sirve, es una falla.
+      const fichas = data.data.filter(esFicha);
+      if (data.data.length > 0 && fichas.length === 0) throw new Error('invalid-catalog');
+      if (montado.current && !controlador.signal.aborted) setFichaArbolData(fichas);
     } catch {
       if (montado.current && !controlador.signal.aborted) setErrorFichas(true);
     } finally {

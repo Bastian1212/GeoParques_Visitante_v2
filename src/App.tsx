@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import LimiteErrores from './components/LimiteErrores';
 import LayoutsPrincipal from './layouts/LayoutsPrincipal';
 import PaginaIncial from './pages/PaginaIncial';
 import { FichaInformativaProvider } from './context/fichaInformativa/FichaInformativaProvider';
@@ -25,7 +26,7 @@ const PaginaRuta = lazy(() => import('./pages/PaginaRuta'));
 
 function Pantallas() {
   const { t } = useTranslation();
-  return <Suspense fallback={<p role="status" className="grid min-h-screen place-items-center bg-liquen text-bosque-900">{t('app.general.cargando')}</p>}>
+  return <LimiteErrores><Suspense fallback={<p role="status" className="grid min-h-screen place-items-center bg-liquen text-bosque-900">{t('app.general.cargando')}</p>}>
     <Routes>
       <Route path="/" element={<LayoutsPrincipal />}>
         <Route index element={<PaginaIncial />} />
@@ -44,7 +45,7 @@ function Pantallas() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
-  </Suspense>;
+  </Suspense></LimiteErrores>;
 }
 
 export default function App() {

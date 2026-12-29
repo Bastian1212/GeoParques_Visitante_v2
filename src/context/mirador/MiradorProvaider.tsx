@@ -2,6 +2,7 @@ import type { PropsWithChildren } from 'react';
 import type { HitoType, ViewpointCard } from '../../types';
 import { useState, createContext, useEffect } from "react";
 import clientAxios from "../../config/ClienteAxios";
+import { listaApi } from '../../helpers/listaApi.ts';
 
 
 
@@ -36,7 +37,7 @@ function useMiradorProviderValue() {
     const getMiradores = async () => {
         try {
             const { data } = await clientAxios(`/viewpointcard`);
-            setViewpointData(data.data);
+            setViewpointData(listaApi<ViewpointCard>(data));
         } catch { /* El catálogo conserva los últimos datos disponibles. */ }
     };
 
