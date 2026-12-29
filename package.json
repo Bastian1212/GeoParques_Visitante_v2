@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:oficial": "vite --mode production --host 127.0.0.1 --port 5173 --strictPort",
+    "dev:real": "GEO_SOLO_LECTURA=1 npm run dev:oficial",
     "mock-api": "node dev/mock-api/server.js",
     "dev:mock": "VITE_APP_HOST=127.0.0.1 VITE_APP_PORT=5173 VITE_BACKEND_URL=http://127.0.0.1:4010 VITE_BACKEND_URL3=http://127.0.0.1:4010 VITE_MAPA_SIN_TESELAS=1 vite",
     "build": "tsc --noEmit && vite build",
