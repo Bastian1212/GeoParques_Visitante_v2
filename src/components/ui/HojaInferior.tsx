@@ -6,6 +6,7 @@ let overflowAnterior = '';
 import { createPortal } from 'react-dom';
 import Boton from './Boton.tsx';
 import { X } from './iconos.ts';
+import useArrastreHoja from './useArrastreHoja.ts';
 
 const ENFOCABLES = [
   'a[href]',
@@ -42,13 +43,15 @@ function encerrarFoco(evento: KeyboardEvent, panel: HTMLDivElement | null, modal
  * Accesibilidad: role="dialog" nombrado por su título; al abrir mueve el foco a la hoja, Escape y
  * el botón cerrar llaman a `onCerrar`, y al cerrarse el foco vuelve al elemento que la abrió.
  * En modo modal además muestra el velo oscuro, encierra el foco con Tab y cierra al tocar el velo.
+ * Se puede bajar con el dedo desde el tirador o la cabecera para cerrarla.
  * La animación de entrada solo corre si el usuario no pidió movimiento reducido.
  * Se renderiza en un portal sobre <body> para no quedar atrapada en el contexto de apilamiento
  * del mapa.
  *
  * @param {object} props
  * @param {boolean} props.abierta Monta la hoja cuando es true; con false no renderiza nada.
- * @param {() => void} props.onCerrar Se llama con Escape, con el botón cerrar o al tocar el velo.
+ * @param {() => void} props.onCerrar Se llama con Escape, con el botón cerrar, al tocar el velo o al
+ *   bajar la hoja con el dedo. Si no la cierra, la hoja vuelve a su lugar.
  * @param {import('react').ReactNode} props.titulo Título visible; también es el nombre accesible.
  * @param {string} props.etiquetaCerrar Nombre accesible (ya traducido) del botón cerrar.
  * @param {boolean} [props.modal=true] Con velo oscuro, aria-modal y foco encerrado. En false la hoja
@@ -70,6 +73,8 @@ export default function HojaInferior({
 }: Props) {
   const idTitulo = useId();
   const panelRef = useRef<HTMLDivElement>(null);
+  const veloRef = useRef<HTMLDivElement>(null);
+  const arrastre = useArrastreHoja(panelRef, veloRef, onCerrar);
   const identificador = useRef(Symbol('hoja'));
   const [nivel, setNivel] = useState(0);
 
@@ -115,6 +120,7 @@ export default function HojaInferior({
     <>
       {modal && (
         <div
+          ref={veloRef}
           aria-hidden="true"
           style={{ zIndex: 1200 + nivel * 100 }}
           className={`mov-velo fixed inset-0 z-1200 motion-safe:animate-velo-aparecer ${veloClassName}`}
@@ -131,8 +137,9 @@ export default function HojaInferior({
         className={'mov-hoja fixed inset-x-0 bottom-0 z-1200 flex max-h-[85vh] flex-col rounded-t-3xl bg-white text-tinta '
           + 'shadow-flotante focus:outline-hidden motion-safe:animate-hoja-subir ' + className}
       >
-        <div aria-hidden="true" className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-borde" />
-        <div className="flex shrink-0 items-start justify-between gap-3 px-5 pt-3">
+        {/* El tirador se ve delgado, pero se toma desde un área más grande (el ::before). */}
+        <div aria-hidden="true" data-tirador {...arrastre} className="relative mx-auto mt-2.5 h-1.5 w-10 shrink-0 cursor-grab touch-none rounded-full bg-borde before:absolute before:-inset-x-10 before:-inset-y-3 active:cursor-grabbing" />
+        <div {...arrastre} className="flex shrink-0 touch-none items-start justify-between gap-3 px-5 pt-3">
           <h2 id={idTitulo} className={tituloClassName}>
             {titulo}
           </h2>
