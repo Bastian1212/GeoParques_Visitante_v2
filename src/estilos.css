@@ -1,6 +1,14 @@
 /* Estilos CSS generales */
 @import 'tailwindcss';
 
+/* Panel a un lado del mapa en vez de tarjeta abajo: computador y teléfono acostado. La misma consulta
+   está en PaginaRuta.tsx (CONSULTA_LATERAL). */
+@custom-variant lateral {
+  @media (min-width: 1024px), (min-width: 640px) and (max-height: 480px) {
+    @slot;
+  }
+}
+
 @theme {
   --color-bosque-500: #3c7d5c;
   --color-bosque-700: #245c42;
@@ -218,6 +226,7 @@
     --mov-duracion-revelar: 560ms;
     --mov-distancia-revelar: 28px;
     --mov-escalon: 60ms;
+    --mov-duracion-sendero: 1100ms;
 }
 
 @keyframes mov-aparecer {
@@ -266,6 +275,17 @@
     6% { background-color: rgb(230 240 231 / 1); }
 }
 
+@keyframes mov-sendero {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+/* 22 px = dos repeticiones del punteado de 11 px (y una del de 22 px): la vuelta no se nota. */
+@keyframes mov-puntos {
+    to { stroke-dashoffset: -22px; }
+}
+@keyframes mov-sendero-parada {
+    from { opacity: 0; transform: scale(0.4); }
+}
 @keyframes mov-senal {
     0%, 30%, 100% { opacity: 0.35; }
     8% { opacity: 1; }
@@ -307,8 +327,26 @@
         transform: translateY(var(--mov-distancia-revelar));
     }
 
-    /* Único movimiento continuo de la app: comunica que la búsqueda de árboles está viva.
+    /* Movimiento continuo: comunica que la búsqueda de árboles está viva.
        Solo anima scale, opacidad y sombra; con movimiento reducido el radar queda quieto. */
+    /* Mientras la sección espera entrar en pantalla (data-revelar='pendiente') no se gasta. */
+    [data-revelar='visible'] .mov-sendero {
+        animation: mov-sendero var(--mov-duracion-sendero) linear backwards;
+    }
+
+    [data-revelar='visible'] .mov-sendero-parada {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: mov-sendero-parada 260ms var(--mov-curva-salida) backwards;
+        animation-delay: calc(var(--avance) * var(--mov-duracion-sendero));
+    }
+
+    /* Movimiento continuo: los puntos del sendero avanzan en el sentido de la caminata. Va a pasos
+       de medio píxel (22 por segundo) para gastar menos batería en un recorrido largo. */
+    .mov-puntos {
+        animation: mov-puntos 2s steps(44) infinite;
+    }
+
     .mov-radar-onda {
         animation: mov-radar-onda 3.2s linear infinite;
     }

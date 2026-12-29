@@ -532,18 +532,32 @@
         "progreso": "{{visitadas}} de {{total}} paradas",
         "terminar": "Terminar",
         "proxima": "Próxima parada: {{numero}}",
-        "aDistancia": "A {{metros}} m por el sendero",
-        "enLineaRecta": "A {{metros}} m en línea recta",
+        "aDistancia": "A {{distancia}} por el sendero",
+        "enLineaRecta": "A {{distancia}} en línea recta",
         "buscando": "Buscando tu ubicación…",
         "avisoLlegar": "Te avisamos al llegar.",
         "pantallaManual": "Tu teléfono no permite dejar la pantalla encendida sola: evita que se bloquee, o la ruta no avanzará.",
         "escucharAhora": "Escuchar ahora",
         "sinGps": "Sin ubicación no podemos avisarte al llegar. Escucha cada parada cuando estés en ella.",
         "fueraTitulo": "Te alejaste del sendero",
-        "fueraTexto": "Estás a {{metros}} m. Vuelve a la línea verde para seguir la ruta.",
-        "escuchando": "Escuchando: {{nombre}}",
+        "fueraTexto": "Estás a {{distancia}}. Vuelve a la línea verde para seguir la ruta.",
+        "lejosTitulo": "Aún no estás en el jardín",
+        "lejosTexto": "El inicio de la ruta está a {{distancia}}. Puedes escuchar cada parada desde aquí.",
+        "entraTitulo": "Entra al sendero",
+        "entraTexto": "Estás a {{distancia}}. Sigue la línea punteada: la ruta sigue desde donde entres.",
+        "inicioTitulo": "Ve al inicio de la ruta",
+        "inicioTexto": "La parada 1 está a {{distancia}}. Sigue la línea punteada del mapa.",
+        "escuchada": "ya escuchada",
         "abrirTexto": "Ver texto",
-        "llegaste": "Llegaste a la parada {{numero}}: {{nombre}}"
+        "llegaste": "Llegaste a la parada {{numero}}: {{nombre}}",
+        "omitir": "Omitir",
+        "historiaCamino": "Historia del camino",
+        "enCamino": "En el camino: {{nombre}}"
+      },
+      "capsula": {
+        "antetitulo": "En el camino",
+        "volver": "Volver al recorrido",
+        "seguir": "Seguir caminando"
       },
       "parada": {
         "numero": "Parada {{numero}} de {{total}}",
@@ -559,6 +573,9 @@
       },
       "final": {
         "titulo": "Ruta completada",
+        "tituloParcial": "Llegaste al final",
+        "faltan_one": "Te faltó escuchar {{count}} parada",
+        "faltan_other": "Te faltó escuchar {{count}} paradas",
         "otras": "Ver otras rutas",
         "inicio": "Volver a Inicio"
       }

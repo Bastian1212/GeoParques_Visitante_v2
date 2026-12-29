@@ -527,18 +527,32 @@
         "progreso": "{{visitadas}} of {{total}} stops",
         "terminar": "End",
         "proxima": "Next stop: {{numero}}",
-        "aDistancia": "{{metros}} m along the trail",
-        "enLineaRecta": "{{metros}} m in a straight line",
+        "aDistancia": "{{distancia}} along the trail",
+        "enLineaRecta": "{{distancia}} in a straight line",
         "buscando": "Finding your location…",
         "avisoLlegar": "We'll let you know when you arrive.",
         "pantallaManual": "Your phone can't keep the screen on by itself: don't let it lock, or the walk won't move forward.",
         "escucharAhora": "Listen now",
         "sinGps": "Without your location we can't tell you when you arrive. Listen to each stop when you reach it.",
         "fueraTitulo": "You've left the trail",
-        "fueraTexto": "You're {{metros}} m away. Head back to the green line to continue.",
-        "escuchando": "Listening: {{nombre}}",
+        "fueraTexto": "You're {{distancia}} away. Head back to the green line to continue.",
+        "lejosTitulo": "You're not at the garden yet",
+        "lejosTexto": "The start of the route is {{distancia}} away. You can listen to each stop from here.",
+        "entraTitulo": "Join the trail",
+        "entraTexto": "You're {{distancia}} away. Follow the dotted line: the route continues from where you join.",
+        "inicioTitulo": "Head to the start of the route",
+        "inicioTexto": "Stop 1 is {{distancia}} away. Follow the dotted line on the map.",
+        "escuchada": "already heard",
         "abrirTexto": "Show text",
-        "llegaste": "You reached stop {{numero}}: {{nombre}}"
+        "llegaste": "You reached stop {{numero}}: {{nombre}}",
+        "omitir": "Skip",
+        "historiaCamino": "Story along the way",
+        "enCamino": "Along the way: {{nombre}}"
+      },
+      "capsula": {
+        "antetitulo": "Along the way",
+        "volver": "Back to the trail",
+        "seguir": "Keep walking"
       },
       "parada": {
         "numero": "Stop {{numero}} of {{total}}",
@@ -554,6 +568,9 @@
       },
       "final": {
         "titulo": "Trail completed",
+        "tituloParcial": "You reached the end",
+        "faltan_one": "You missed {{count}} stop",
+        "faltan_other": "You missed {{count}} stops",
         "otras": "See other trails",
         "inicio": "Back to Home"
       }

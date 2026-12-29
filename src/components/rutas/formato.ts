@@ -7,6 +7,13 @@ export function distanciaTexto(t: TFunction, metros: number, idioma: string): st
   return t('app.rutas.kilometros', { km: new Intl.NumberFormat(idioma, { maximumFractionDigits: 1 }).format(metros / 1000) });
 }
 
+/** Más lejos que esto del sendero, el visitante no se desvió: todavía no llega al jardín. */
+export const LEJOS_M = 1000;
+
+/** Distancia que cambia mientras se camina: al metro, sin redondear a 10 como `distanciaTexto`. */
+export const distanciaViva = (t: TFunction, metros: number, idioma: string) =>
+  (metros < 995 ? t('app.rutas.metros', { metros: Math.round(metros) }) : distanciaTexto(t, metros, idioma));
+
 /** Largo de una ruta: como `distanciaTexto`, pero nunca «0 m». */
 export const largoRuta = (t: TFunction, metros: number, idioma: string) => distanciaTexto(t, Math.max(10, metros), idioma);
 

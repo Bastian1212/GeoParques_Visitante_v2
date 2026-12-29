@@ -1,23 +1,29 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { divIcon, latLngBounds, type PointExpression } from 'leaflet';
 import { Circle, CircleMarker, MapContainer, Marker, Polyline, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { GPSPosition, Position } from '../../types.ts';
 import CapaBase, { CENTRO_JARDIN } from '../Mapa/CapaBase';
 import { protegerDesmontajeMapa } from '../Mapa/protegerDesmontaje';
-import { partirTrazado, puntoEnAvance, type RutaPreparada } from '../../helpers/rutas/progreso.ts';
+import { partirTrazado, puntoEnAvance, tramoTrazado, type RutaPreparada } from '../../helpers/rutas/progreso.ts';
 
 interface Props {
   preparada: RutaPreparada;
   /** Metros ya caminados: se dibujan en verde sólido y lo que falta, punteado. */
   avanceM?: number;
+  /** Metros del recorrido en que entró al sendero: lo anterior no se pinta como caminado. */
+  desdeM?: number;
   visitadas?: ReadonlySet<string>;
   proximaId?: string | null;
   posicion?: GPSPosition | null;
   /** Con el visitante fuera del sendero, una línea le muestra por dónde volver. */
   fueraDeRuta?: boolean;
+  /** Antes de llegar al sendero la línea lleva a este punto (la parada 1) y el mapa muestra también al visitante. */
+  destino?: Position | null;
   /** Espacio que tapan las tarjetas encima del mapa: [arriba, abajo] en píxeles. */
   margen?: [number, number];
+  /** Hay un panel sobre la izquierda del mapa (ver PANEL en PaginaRuta). */
+  conPanel?: boolean;
   className?: string;
 }
 
@@ -39,17 +45,20 @@ function iconoParada(numero: number, estado: 'visitada' | 'proxima' | 'pendiente
   });
 }
 
-function Encuadre({ trazado, margen }: { trazado: Position[]; margen: [number, number] }) {
+// Mismo ancho que el panel: min(420px, 46vw) más su separación.
+const anchoPanel = (anchoMapa: number) => Math.min(420, anchoMapa * 0.46) + 12;
+
+function Encuadre({ trazado, margen, conPanel, incluir }: { trazado: Position[]; margen: [number, number]; conPanel: boolean; incluir: Position | null }) {
   const mapa = useMap();
   useEffect(() => { protegerDesmontajeMapa(mapa); }, [mapa]);
   const [arriba, abajo] = margen;
   useEffect(() => {
     if (trazado.length < 2) return undefined;
-    const izquierda: PointExpression = [28, arriba + 24];
     const derecha: PointExpression = [28, abajo + 24];
-    const limites = latLngBounds(trazado.map(({ lat, lng }) => [lat, lng]));
+    const limites = latLngBounds([...trazado, ...(incluir ? [incluir] : [])].map(({ lat, lng }) => [lat, lng]));
     const encuadrar = () => {
       mapa.invalidateSize({ animate: false });
+      const izquierda: PointExpression = [28 + (conPanel ? anchoPanel(mapa.getContainer().clientWidth) : 0), arriba + 24];
       mapa.fitBounds(limites, { paddingTopLeft: izquierda, paddingBottomRight: derecha, maxZoom: 19, animate: false });
     };
     encuadrar();
@@ -58,37 +67,52 @@ function Encuadre({ trazado, margen }: { trazado: Position[]; margen: [number, n
     const observador = new ResizeObserver(encuadrar);
     observador.observe(mapa.getContainer());
     return () => observador.disconnect();
-  }, [mapa, trazado, arriba, abajo]);
+  }, [mapa, trazado, arriba, abajo, conPanel, incluir]);
   return null;
 }
 
 /** Mapa de una ruta: el sendero, sus paradas numeradas y, durante el recorrido, el visitante. */
-export default function MapaRuta({ preparada, avanceM = 0, visitadas, proximaId = null, posicion = null, fueraDeRuta = false, margen = [0, 0], className = '' }: Props) {
+export default function MapaRuta({ preparada, avanceM = 0, desdeM = 0, visitadas, proximaId = null, posicion = null, fueraDeRuta = false, destino = null, margen = [0, 0], conPanel = false, className = '' }: Props) {
   const { ruta } = preparada;
-  const { hecho, porHacer } = useMemo(() => partirTrazado(preparada, avanceM), [preparada, avanceM]);
+  const { hecho, porHacer, saltado } = useMemo(() => ({
+    hecho: tramoTrazado(preparada, desdeM, avanceM),
+    porHacer: partirTrazado(preparada, avanceM).porHacer,
+    saltado: tramoTrazado(preparada, 0, Math.min(desdeM, avanceM)),
+  }), [preparada, avanceM, desdeM]);
+  const PUNTEADO = { color: VERDE_CLARO, weight: 4, dashArray: '2 9', lineCap: 'round' } as const;
   const iconos = useMemo(() => ruta.paradas.map((parada, i) => {
     const estado = visitadas?.has(parada.id) ? 'visitada' : parada.id === proximaId ? 'proxima' : 'pendiente';
     return iconoParada(i + 1, estado);
   }), [ruta.paradas, visitadas, proximaId]);
   const recorriendo = Boolean(visitadas);
-  const regreso = fueraDeRuta && posicion ? puntoEnAvance(preparada, avanceM) : null;
+  const regreso = fueraDeRuta && posicion ? destino ?? puntoEnAvance(preparada, avanceM) : null;
+  // Camino al inicio, el mapa se abre una vez para mostrar al visitante; no lo sigue en cada
+  // lectura para no pelear con quien mueve el mapa. Al llegar al sendero vuelve a la ruta.
+  const [desde, setDesde] = useState<Position | null>(null);
+  const guiando = Boolean(fueraDeRuta && destino && posicion);
+  if (guiando && !desde && posicion) setDesde({ lat: posicion.lat, lng: posicion.lng });
+  if (!guiando && desde) setDesde(null);
 
   return (
     <MapContainer center={CENTRO_JARDIN} zoom={17} minZoom={14} zoomSnap={0.25} zoomControl={false} className={`bg-musgo ${className}`} style={{ background: '#E6F0E7' }}>
       <CapaBase />
-      <Encuadre trazado={ruta.trazado} margen={margen} />
+      <Encuadre trazado={ruta.trazado} margen={margen} conPanel={conPanel} incluir={desde} />
       {recorriendo ? (
         <>
-          {porHacer.length > 1 && <Polyline positions={porHacer} interactive={false} pathOptions={{ color: VERDE_CLARO, weight: 4, dashArray: '2 9', lineCap: 'round' }} />}
+          {saltado.length > 1 && <Polyline positions={saltado} interactive={false} pathOptions={PUNTEADO} />}
+          {porHacer.length > 1 && <Polyline positions={porHacer} className="mov-puntos" interactive={false} pathOptions={PUNTEADO} />}
           {hecho.length > 1 && <Polyline positions={hecho} interactive={false} pathOptions={{ color: VERDE, weight: 6, lineCap: 'round', lineJoin: 'round' }} />}
         </>
       ) : (
-        <Polyline positions={ruta.trazado} interactive={false} pathOptions={{ color: VERDE, weight: 5, lineCap: 'round', lineJoin: 'round' }} />
+        <>
+          <Polyline positions={ruta.trazado} interactive={false} pathOptions={{ color: VERDE, weight: 7, lineCap: 'round', lineJoin: 'round' }} />
+          <Polyline positions={ruta.trazado} className="mov-puntos" interactive={false} pathOptions={{ color: '#fff', weight: 3, dashArray: '1 21', lineCap: 'round' }} />
+        </>
       )}
       {ruta.paradas.map((parada, i) => (
         <Marker key={parada.id} position={parada.posicion} icon={iconos[i]} interactive={false} keyboard={false} zIndexOffset={parada.id === proximaId ? 500 : 0} />
       ))}
-      {regreso && posicion && <Polyline positions={[posicion, regreso]} interactive={false} pathOptions={{ color: '#6E4206', weight: 2.5, dashArray: '3 6' }} />}
+      {regreso && posicion && <Polyline positions={[posicion, regreso]} className="mov-puntos" interactive={false} pathOptions={{ color: '#6E4206', weight: 3.5, dashArray: '2 9', lineCap: 'round' }} />}
       {posicion && (
         <>
           <Circle center={posicion} radius={Math.min(posicion.precision ?? 30, 60)} interactive={false} pathOptions={{ color: '#1A73E8', weight: 0, fillOpacity: 0.12 }} />

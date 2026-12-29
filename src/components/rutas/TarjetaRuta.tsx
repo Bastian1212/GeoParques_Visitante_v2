@@ -1,29 +1,30 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { RutaNarrada } from '../../helpers/rutas/ruta.ts';
-import TrazoRuta from './TrazoRuta';
+import { ChevronRight } from '../ui/iconos.ts';
+import FotoSendero from './FotoSendero';
 import DatosRuta from './DatosRuta';
 import { datosRuta } from './formato.ts';
 
 /**
- * Una ruta en la lista: una foto de sus paradas con el nombre y los datos debajo, sin tarjeta.
- * Sin fotos (o si la foto falla), la forma del sendero ocupa su lugar.
+ * Una ruta en la lista: una foto con su sendero dibujado, el nombre y los datos, sin tarjeta.
+ * `destacada` ocupa todo el ancho, con el texto al lado de la foto en computador.
  */
-export default function TarjetaRuta({ ruta }: { ruta: RutaNarrada }) {
+export default function TarjetaRuta({ ruta, indice, destacada }: { ruta: RutaNarrada; indice: number; destacada: boolean }) {
   const { t, i18n } = useTranslation();
-  const [fotoRota, setFotoRota] = useState(false);
-  const foto = fotoRota ? '' : ruta.paradas.find(({ imagenes }) => imagenes.length > 0)?.imagenes[0] ?? '';
 
   return (
-    <Link to={`/rutas/${ruta.id}`} className="group block rounded-2xl focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bosque-700">
-      <span className="relative block h-[150px] overflow-hidden rounded-2xl bg-musgo sm:h-[180px]">
-        {foto
-          ? <img src={foto} alt="" loading="lazy" decoding="async" onError={() => setFotoRota(true)} className="mov-foto absolute inset-0 h-full w-full object-cover" />
-          : <TrazoRuta ruta={ruta} fino className="absolute inset-0 m-auto h-[80%] w-[80%]" />}
-      </span>
-      <span className="mt-2.5 block text-[15.5px] font-bold leading-snug text-tinta decoration-1 underline-offset-2 group-hover:underline">{ruta.nombre}</span>
-      <DatosRuta datos={datosRuta(t, ruta, i18n.language, false)} className="mt-0.5 text-[13px] text-[#5B6A61]" />
+    <Link to={`/rutas/${ruta.id}`} className={`mov-tarjeta group block rounded-3xl focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bosque-700 ${destacada ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-14' : ''}`}>
+      <FotoSendero ruta={ruta} indice={indice} prioritaria={indice === 0} className={`aspect-4/3 sm:aspect-video ${destacada ? 'lg:aspect-4/3' : ''}`} />
+      <div className={destacada ? 'mt-4 lg:mt-0' : 'mt-4'}>
+        <h2 className={`flex items-start justify-between gap-4 font-display text-[28px] font-bold leading-[1.08] text-tinta font-stretch-75% ${destacada ? 'sm:text-4xl lg:text-5xl lg:leading-[1.02]' : ''}`}>
+          <span className="text-balance decoration-2 underline-offset-4 group-hover:underline">{ruta.nombre}</span>
+          <ChevronRight aria-hidden="true" size={24} className={`mt-[0.1em] shrink-0 text-bosque-700 ${destacada ? 'lg:hidden' : ''}`} />
+        </h2>
+        <DatosRuta datos={datosRuta(t, ruta, i18n.language, false)} className="mt-2 text-[15px] text-tinta-suave" />
+        {/* En teléfono se omite para comparar las rutas de un vistazo; está completa en el detalle. */}
+        {ruta.descripcion && <p className={`mt-3 hidden max-w-prose leading-relaxed text-tinta-suave sm:block ${destacada ? 'lg:mt-5 lg:text-lg' : ''}`}>{ruta.descripcion}</p>}
+      </div>
     </Link>
   );
 }
