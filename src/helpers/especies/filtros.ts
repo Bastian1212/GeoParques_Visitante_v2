@@ -29,6 +29,9 @@ export function descripcionEspecie(ficha: Partial<SpeciesCard> | null | undefine
   }
   return null;
 }
+const AMENAZAS = ['VU', 'EN', 'CR'] as const;
+/** Estado de conservación solo si la especie está amenazada; los demás no se destacan en la tarjeta. */
+export const amenazaEspecie = (ficha: Partial<SpeciesCard> | null | undefined): typeof AMENAZAS[number] | null => AMENAZAS.find(sigla => sigla === ficha?.conservationStatus?.acronym) ?? null;
 export const idEspecieValido =(id: unknown): id is string => typeof id === 'string' && /^[a-f\d]{24}$/i.test(id);
 const normalizar = (valor: unknown): string => String(valor ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase().trim();
 // classification también contiene etiquetas de origen; solo estas describen el follaje.

@@ -1,13 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import jardin from '../assets/jardin1.jpg';
-import TarjetaEspecie from '../components/componenteEspecies/TarjetaEspecie';
+import TarjetaEspecie, { type TamanoTarjeta } from '../components/componenteEspecies/TarjetaEspecie';
+import useFotosAlBajar from '../components/componenteEspecies/useFotosAlBajar';
 import FiltrosEspecies from '../components/especies/FiltrosEspecies';
 import useFichaArbol from '../hooks/useFichaArboles/useFichaArbol';
 import PopupHandler from '../components/Modales/PopupHandler';
 import ModalReporteVisitante from '../components/Modales/ModalReporteVisitante';
 import { Boton, Chip, LayoutGrid, List, Search, SlidersHorizontal } from '../components/ui';
 import { contarFiltros, FILTROS_VACIOS, filtrarEspecies, opcionesFiltros, type SpeciesFilters } from '../helpers/especies/filtros';
+import { mosaico } from '../helpers/especies/mosaico';
 export default function PaginaTodasEspecies() {
   const { t } = useTranslation();
   const { fichaArbolData, isModalOpenI, modalType, closeModalI, modalInfo, cargandoFichas, errorFichas, reintentarFichas } = useFichaArbol();
@@ -18,6 +20,13 @@ export default function PaginaTodasEspecies() {
   const [mostrarFiltros, setMostrarFiltros] = useState(false);
   const opciones = useMemo(() => opcionesFiltros(fichaArbolData), [fichaArbolData]);
   const resultado = useMemo(() => filtrarEspecies(fichaArbolData, { busqueda, origen, filtros }), [fichaArbolData, busqueda, origen, filtros]);
+  const tamanos = useMemo<TamanoTarjeta[]>(() => {
+    const [dos, tres, cuatro] = ([2, 3, 4] as const).map(columnas => mosaico(resultado.length, columnas));
+    return resultado.map((_, i) => ({ '--c2': dos[i][0], '--c3': tres[i][0], '--f3': tres[i][1], '--c4': cuatro[i][0], '--f4': cuatro[i][1] }));
+  }, [resultado]);
+  const mosaicoRef = useRef<HTMLDivElement>(null);
+  // La clave junta lo que cambia las tarjetas en pantalla: qué especies son y en qué vista.
+  useFotosAlBajar(mosaicoRef, vista === 'tarjetas' ? resultado : null);
   return <div className="min-h-screen bg-liquen pb-32 text-tinta">
     <header className="mov-panel relative h-72 overflow-hidden bg-bosque-900 text-white lg:h-[360px]">
       <img src={jardin} alt="" className="absolute inset-0 h-full w-full object-cover" />
@@ -45,7 +54,7 @@ export default function PaginaTodasEspecies() {
       </div>
       {cargandoFichas && <p role="status" className="mb-4 rounded-3xl bg-white p-5 text-tinta-suave">{t('app.general.cargando')}</p>}
       {errorFichas && <div role="alert" className="mb-4 rounded-3xl bg-white p-5"><p className="text-copihue">{t('app.general.errorCarga')}</p><Boton variante="secundario" className="mt-3" onClick={() => { void reintentarFichas(); }}>{t('app.general.reintentar')}</Boton></div>}
-      <div className={vista === 'tarjetas' ? 'grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-6 xl:grid-cols-4' : 'grid gap-3'}>{resultado.map(ficha => <TarjetaEspecie key={ficha._id} especieData={ficha} vista={vista} />)}</div>
+      <div ref={mosaicoRef} className={vista === 'tarjetas' ? 'mz' : 'grid gap-3'}>{resultado.map((ficha, i) => <TarjetaEspecie key={ficha._id} especieData={ficha} tamano={vista === 'tarjetas' ? tamanos[i] : undefined} />)}</div>
       {!resultado.length && !cargandoFichas && !errorFichas && <p role="status" className="rounded-3xl bg-white p-8 text-center text-tinta-suave">{t('app.especies.sinResultados')}</p>}
     </div>
     {mostrarFiltros && <FiltrosEspecies filtros={filtros} opciones={opciones} onCerrar={() => setMostrarFiltros(false)} onAplicar={nuevos => { setFiltros(nuevos); setMostrarFiltros(false); }} />}
