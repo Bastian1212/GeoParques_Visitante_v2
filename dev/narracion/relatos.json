@@ -1,0 +1,301 @@
+[
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "64e944a0becc4864fe6189fe",
+    "order": 1,
+    "name": {
+      "es": "Inicio - Bienvenidos al Jardín Botánico UACh",
+      "en": "Start - Welcome to the UACh Botanical Garden"
+    },
+    "story": {
+      "es": "Este jardín es parte de la vida académica y social del campus Isla Teja de la Universidad Austral de Chile, y también de la comunidad valdiviana. Se fundó en mil novecientos cincuenta y cinco. Hoy tiene diez hectáreas y más de novecientos cincuenta árboles, entre especies de la selva valdiviana y de distintas partes del mundo. Acá te vas a encontrar con jardineros, estudiantes, profesores, investigadores, valdivianos y visitantes de Chile y del extranjero. Llegan unas doscientas personas al día. El jardín sigue siendo un lugar donde se conectan la naturaleza, la ciencia y la sociedad. Sigue el sendero y conoce nuestra historia. En cada parada verás un árbol importante y un momento de la vida del jardín.",
+      "en": "This garden is part of the academic and social life of the Isla Teja campus of the Universidad Austral de Chile, and of the Valdivian community. It was founded in nineteen fifty-five. Today it covers ten hectares and has more than nine hundred and fifty trees, from the Valdivian rainforest and from different parts of the world. Here you will meet gardeners, students, professors, researchers, locals, and visitors from Chile and abroad. About two hundred people come every day. The garden is still a place where nature, science, and society connect. Follow the trail and discover our history. At each stop you will see an important tree and a moment in the life of the garden."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "64e944a0becc4864fe6189ff",
+    "order": 2,
+    "name": {
+      "es": "Jardín Cambio Climático - Alerce Patagónico (Fitzroya cupressoides)",
+      "en": "Climate Change Garden - Patagonian Cypress (Fitzroya cupressoides)"
+    },
+    "story": {
+      "es": "Cerca de la entrada del jardín está el alerce, Fitzroya cupressoides. Es una conífera nativa que está en peligro. Solo crece en los bosques templados de Chile y de una parte de Argentina. Es un árbol siempreverde. Puede medir hasta cuarenta y cinco metros de alto, con un tronco de cuatro metros de diámetro. Sus hojas son delgadas y crecen en grupos de tres, alternadas con las del grupo anterior. Lo más especial del alerce es cuánto vive. Es la especie más longeva de Sudamérica y una de las más longevas del mundo. Se han registrado árboles de más de tres mil seiscientos años. Gracias a ellos se ha podido reconstruir el clima de los últimos tres mil quinientos años. Volvamos ahora al comienzo del jardín, en mil novecientos cincuenta y cinco. Su creación empezó a unir los valores culturales y científicos de la Universidad Austral de Chile. En ese tiempo tenía solo siete hectáreas y pocos árboles. Carlos Ramírez, exdirector del jardín, cuenta que en el terreno solo había espinillo, y que sacarlo fue muy difícil. Lo lograron, con mucho esfuerzo, los jardineros y muchos estudiantes de la universidad.",
+      "en": "Near the garden entrance stands the alerce, or Patagonian cypress, Fitzroya cupressoides. It is a native conifer, and it is endangered. It grows only in the temperate forests of Chile and part of Argentina. It is an evergreen. It can reach forty-five meters in height, with a trunk four meters in diameter. Its leaves are thin and grow in groups of three, alternating with the group before. The most special thing about the alerce is how long it lives. It is the longest-lived species in South America and one of the longest-lived in the world. Trees more than three thousand six hundred years old have been recorded. Thanks to them, scientists have reconstructed the climate of the past three thousand five hundred years. Now let's go back to the beginning of the garden, in nineteen fifty-five. Its creation began to connect the cultural and scientific values of the Universidad Austral de Chile. At that time it had only seven hectares and few trees. Carlos Ramírez, a former director of the garden, says there was nothing on the land but gorse, and that clearing it was very hard. The gardeners and many university students managed it with a great deal of effort."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "64e944a0becc4864fe618a00",
+    "order": 3,
+    "name": {
+      "es": "Jardín Hemisferio Norte - Pino insigne (Pinus radiata)",
+      "en": "Northern Hemisphere Garden - Monterey Pine (Pinus radiata)"
+    },
+    "story": {
+      "es": "El pino insigne, o pino de Monterrey, se llama Pinus radiata. Suele crecer hasta treinta metros, con un tronco de hasta un metro de diámetro. Viene de la costa de California y de dos islas de México. Allá está en peligro. Acá en Chile, en cambio, puede invadir el bosque nativo. Sus ramas suben, con ramitas delgadas de color café, a veces verdoso. Su madera se usa mucho en la industria, porque tiene la fibra recta y el grano entre fino y medio. Como crece rápido, se usa sobre todo para hacer celulosa, la pasta del papel. Chile y Nueva Zelanda son los países con más plantaciones de este pino. En Chile se cosechan más de cuarenta mil hectáreas al año. En mil novecientos sesenta, Valdivia vivió el terremoto más grande registrado en el mundo. Golpeó con fuerza a la ciudad y también cambió el jardín. El suelo se movió y se hundió. Así se formaron zonas inundadas a un lado del río Cau Cau. La lluvia abundante de Valdivia y la cercanía del río hacen que sigan siempre con agua.",
+      "en": "The Monterey pine, or radiata pine, is Pinus radiata. It usually grows up to thirty meters tall, with a trunk up to one meter in diameter. It comes from the coast of California and two Mexican islands. There, it is endangered. Here in Chile, however, it can invade the native forest. Its branches point upward, with thin twigs that are brown and sometimes greenish. Its wood is widely used in industry, because it has straight fibers and a fine to medium grain. Since it grows fast, it is mainly used to make pulp for paper. Chile and New Zealand have the largest plantations of this pine. In Chile, more than forty thousand hectares are harvested each year. In nineteen sixty, Valdivia lived through the largest earthquake ever recorded in the world. It struck the city hard and changed the garden too. The ground shifted and sank. This created flooded areas beside the Cau Cau River. Valdivia's heavy rainfall and the nearby river keep them permanently under water."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "64e944a0becc4864fe618a01",
+    "order": 4,
+    "name": {
+      "es": "Jardín Selva Valdiviana - Olivillo (Aextoxicon punctatum)",
+      "en": "Valdivian Rainforest Garden - Olivillo (Aextoxicon punctatum)"
+    },
+    "story": {
+      "es": "En el jardín de la Selva Valdiviana encontramos el olivillo, Aextoxicon punctatum. Se llama así porque sus frutos maduros parecen pequeñas aceitunas. Tiene el tronco grueso y la corteza casi lisa. Sus hojas son alargadas y se mantienen verdes todo el año. Por arriba son verde oscuro. Por abajo son más claras, con pequeñas escamas rojizas que también cubren los tallos nuevos. Suelen crecer de a pares, una frente a la otra, y a veces tienen los bordes un poco enrollados. Hay olivillos con flores masculinas y olivillos con flores femeninas. Las flores son pequeñas, pálidas y con forma de estrella. Aparecen en otoño, agrupadas en racimos. Mientras lo miras, pensemos en los años setenta y ochenta. Durante la dictadura, los rectores militares vigilaban y restringían muchas actividades de la universidad y del jardín. Aun así, y aunque sorprenda, el jardín avanzó mucho en esos años. A los rectores militares les interesaba mantenerlo en buen estado y apoyaron su cuidado. Querían dar una buena imagen, sobre todo ante los colonos alemanes de Valdivia.",
+      "en": "In the Valdivian Rainforest garden we find the olivillo, Aextoxicon punctatum. Its name means little olive, because its ripe fruits look like small olives. It has a thick trunk and almost smooth bark. Its leaves are long and stay green all year. On top they are dark green. Underneath they are paler, with small reddish scales that also cover the new stems. They usually grow in pairs, facing each other, and sometimes the edges are slightly rolled. Some olivillos have male flowers, and others have female flowers. The flowers are small, pale, and star-shaped. They appear in autumn, grouped in clusters. As you look at it, let's think about the nineteen seventies and eighties. During the dictatorship, military rectors monitored and restricted many activities at the university and the garden. Even so, and surprisingly, the garden made great progress in those years. The military rectors wanted to keep it in good condition and supported its care. They wanted to project a good image, especially to the German settlers of Valdivia."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "64e944a0becc4864fe618a02",
+    "order": 5,
+    "name": {
+      "es": "Jardín Myrtaceae - Arrayán (Luma apiculata)",
+      "en": "Myrtaceae Garden - Arrayán (Luma apiculata)"
+    },
+    "story": {
+      "es": "En el jardín de las mirtáceas está el arrayán, o palo colorado, Luma apiculata. Es una especie nativa muy importante para este lugar. El arrayán mantiene sus hojas todo el año. Puede medir hasta veinticinco metros de alto y sesenta centímetros de diámetro. Su corteza es rojiza y se va desprendiendo, dejando manchas blanquecinas. En Chile crece desde Coquimbo hasta Aysén, entre el nivel del mar y los mil metros de altitud. Le gustan los lugares húmedos, por eso hay tantos en Valdivia. Su fruto es dulce y comestible, y con él se prepara chicha. Su corteza se usa en la medicina tradicional. Los años ochenta y noventa se consideran la mejor época del jardín. Las autoridades de la universidad tenían un interés genuino en su mantención y su avance científico. Fue también un tiempo de auge del turismo científico, centrado en la selva valdiviana, que atrajo a investigadores de otros países. El jardín se convirtió en un ejemplo de conservación fuera del hábitat natural, y cada día llegaban visitantes de todo el mundo.",
+      "en": "In the myrtle family garden stands the arrayán, or palo colorado, Luma apiculata. It is a very important native species here. The arrayán keeps its leaves all year. It can reach twenty-five meters in height and sixty centimeters in diameter. Its bark is reddish and peels away, leaving whitish patches. In Chile it grows from Coquimbo to Aysén, from sea level up to one thousand meters. It likes humid places, which is why there are so many in Valdivia. Its fruit is sweet and edible, and it is used to make chicha, a fermented drink. Its bark is used in traditional medicine. The nineteen eighties and nineties are considered the garden's best years. The university authorities had a genuine interest in its upkeep and scientific progress. It was also a boom time for scientific tourism focused on the Valdivian rainforest, which attracted researchers from other countries. The garden became an example of conservation outside the natural habitat, and visitors from all over the world arrived every day."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "64e944a0becc4864fe618a03",
+    "order": 6,
+    "name": {
+      "es": "Río Cau Cau",
+      "en": "Cau Cau River"
+    },
+    "story": {
+      "es": "Aprovecha este mirador del río Cau Cau. Cerca de acá se junta con el Calle-Calle, y así nace el río Valdivia. El agua y los ríos son una parte muy importante del ambiente y la cultura de la ciudad. En esta zona hay suelos siempre inundados, y todavía se ve cómo el terremoto cambió el terreno. Mientras descansas junto al río, piensa en la historia del jardín. No es una línea recta. Este sendero cuenta los hechos en orden, pero la formación del jardín fue un proceso complicado, con idas y vueltas. Hasta hoy sigue cambiando y creciendo. Recuerda que acá solo escuchas una historia de hechos oficiales, y que no es toda la historia del jardín.",
+      "en": "Enjoy this viewpoint over the Cau Cau River. Near here it joins the Calle-Calle, and that is where the Valdivia River begins. Water and rivers are a very important part of the city's environment and culture. In this area the ground is always flooded, and you can still see how the earthquake changed the land. While you rest by the river, think about the history of the garden. It is not a straight line. This trail tells the events in order, but the making of the garden was a complicated process, with many turns. It is still changing and growing today. Remember that here you only hear a history of official events, and that it is not the garden's whole history."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "64e944a0becc4864fe618a04",
+    "order": 7,
+    "name": {
+      "es": "Jardín Evolución - Aromo (Acacia melanoxylon)",
+      "en": "Evolution Garden - Blackwood (Acacia melanoxylon)"
+    },
+    "story": {
+      "es": "El aromo, Acacia melanoxylon, suele medir entre ocho y quince metros de alto. Es originario de Australia. Cuando es joven, sus hojas se dividen en muchos folíolos pequeños. En los árboles adultos eso cambia: lo que parece una hoja es en realidad su tallito, que se aplanó. Sus flores son de color amarillo pálido y forman pequeñas bolitas de entre treinta y cincuenta flores. Puede vivir cerca de cien años. Sus semillas son muy resistentes y se conservan en el suelo por muchos años. Como el calor del fuego las ayuda a germinar, el aromo vuelve con fuerza después de los incendios. Los años noventa llegaron con el fin de la dictadura, de sus restricciones y de los rectores militares. Hacia el año dos mil, internet empezó a cambiar rápidamente la vida de los estudiantes. También creció su vida social. Muchos jóvenes pasaban más tiempo al aire libre, conversando y descansando. Así, el Jardín Botánico se convirtió en un lugar de encuentro.",
+      "en": "The blackwood, Acacia melanoxylon, is usually eight to fifteen meters tall. It is native to Australia. When it is young, its leaves are divided into many small leaflets. In adult trees that changes: what looks like a leaf is really its stalk, which has flattened. Its flowers are pale yellow and form little balls of thirty to fifty flowers. It can live for about a hundred years. Its seeds are very tough and last in the soil for many years. Because the heat of fire helps them sprout, the blackwood comes back strongly after wildfires. The nineteen nineties brought the end of the dictatorship, its restrictions, and the military rectors. Around the year two thousand, the internet began to change students' lives quickly. Their social life grew too. Many young people spent more time outdoors, talking and relaxing. And so the Botanical Garden became a meeting place."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "64e944a0becc4864fe618a05",
+    "order": 8,
+    "name": {
+      "es": "Jardín Coníferas Chilenas - Araucaria o Pehuén (Araucaria araucana)",
+      "en": "Chilean Conifer Garden - Araucaria or Pehuén (Araucaria araucana)"
+    },
+    "story": {
+      "es": "La araucaria, o pehuén, es Araucaria araucana. Es nativa de Chile y de una parte de Argentina. Es siempreverde y puede crecer hasta cincuenta metros. Su tronco es recto y cilíndrico, y puede superar los dos metros de diámetro. Al madurar pierde las ramas de abajo, y por eso la copa empieza muy arriba. Sus hojas son duras y de color verde oscuro. Cubren toda la rama, unas sobre otras, como las tejas de un techo. Los conos masculinos son alargados y de color café oscuro. Los femeninos son redondos y verdes. La araucaria crece en suelos volcánicos de la cordillera de los Andes, y también en la cordillera de Nahuelbuta. Soporta la nieve y temperaturas de hasta diez grados bajo cero. Su madera es semipesada, durable y resistente. El siguiente gran momento de nuestra historia fue el año dos mil siete, con el incendio del edificio Pugin, de la Facultad de Ciencias. El fuego no llegó al jardín, pero se perdieron un herbario de mil novecientos cuarenta y una gran colección de semillas. Después de esa tragedia, el doctor en botánica Mylthon Jiménez se hizo cargo del jardín. No le dieron una misión específica. Él formó un equipo para investigar y animó a los estudiantes a hacer sus tesis acá.",
+      "en": "The araucaria, or pehuén, is Araucaria araucana. It is native to Chile and part of Argentina. It is evergreen and can grow up to fifty meters tall. Its trunk is straight and cylindrical, and can be more than two meters in diameter. As it matures it loses its lower branches, so the crown starts very high up. Its leaves are hard and dark green. They cover the whole branch, overlapping like the tiles on a roof. The male cones are long and dark brown. The female cones are round and green. The araucaria grows on volcanic soils in the Andes, and also in the Nahuelbuta mountain range. It withstands snow and temperatures as low as ten degrees below zero Celsius. Its wood is medium-heavy, durable, and strong. The next big moment in our history came in two thousand seven, with the fire in the Pugin Building of the Faculty of Sciences. The fire did not reach the garden, but a herbarium from nineteen forty and a large seed collection were lost. After that tragedy, Mylthon Jiménez, who holds a doctorate in botany, took charge of the garden. He was not given a specific mission. He built a research team and encouraged students to do their theses here."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "64e944a0becc4864fe618a06",
+    "order": 9,
+    "name": {
+      "es": "Jardín Nothofagus - Huala (Nothofagus leonii)",
+      "en": "Nothofagus Garden - Huala (Nothofagus leonii)"
+    },
+    "story": {
+      "es": "El huala, Nothofagus leonii, es un híbrido natural entre dos árboles chilenos: el roble y el hualo. Es endémico, es decir, solo crece en forma natural en una zona específica. Se encuentra en Chile central, sobre todo en la Región del Maule. Puede medir entre veinte y treinta metros. Un mismo árbol tiene flores masculinas y femeninas. Su corteza varía: puede ser gris o café rojiza, y a veces se desprende en placas delgadas. Sus hojas son ovaladas, con el borde dentado, y caen en otoño. El fruto tiene tres nueces pequeñas: una aplastada al centro y dos triangulares a los lados. Van dentro de una cápsula dividida en cuatro partes. En dos mil doce, el jardín vivió un hito: recibió semillas de plantas que sobrevivieron a la bomba de Hiroshima. Las donó la organización Ant Hiroshima. Antes de donar, estudiaban el clima de cada país, y Valdivia tenía buenas condiciones. Las semillas crecieron en el invernadero y, con tiempo y cuidado, dieron unas ochenta plantas.",
+      "en": "The huala, Nothofagus leonii, is a natural hybrid of two Chilean trees: the roble and the hualo. It is endemic, which means it grows naturally only in one specific area. It is found in central Chile, mainly in the Maule Region. It can be twenty to thirty meters tall. The same tree has both male and female flowers. Its bark varies: it can be gray or reddish brown, and sometimes it peels off in thin plates. Its leaves are oval, with toothed edges, and they fall in autumn. The fruit has three small nuts: a flat one in the middle and two triangular ones on the sides. They sit inside a cup divided into four parts. In two thousand twelve the garden reached a milestone: it received seeds from plants that survived the Hiroshima bomb. They were donated by the organization Ant Hiroshima. Before donating, they studied the climate of each country, and Valdivia had good conditions. The seeds grew in the greenhouse and, with time and care, produced about eighty plants."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "64e944a0becc4864fe618a07",
+    "order": 10,
+    "name": {
+      "es": "Sector Sureste y Fin de Sendero - Nogal negro (Juglans nigra)",
+      "en": "Southeast Sector and End of Trail - Black Walnut (Juglans nigra)"
+    },
+    "story": {
+      "es": "El nogal negro, Juglans nigra, viene del sudeste de Canadá y del centro y este de Estados Unidos. Alcanza unos treinta metros y tiene una copa amplia y redondeada. Hay muchos a lo largo del jardín. Su corteza es oscura, con grietas profundas. Cada hoja está formada por muchas hojitas de borde dentado. Las flores masculinas cuelgan en racimos largos, y las femeninas crecen en grupos pequeños. El fruto es verde y redondo, y su semilla se puede comer. Este árbol se cultiva por su excelente madera, muy usada para hacer muebles. Llegamos al final del sendero, y también al presente. Hoy el jardín sigue siendo gratuito y abierto a todo el público, y recibe visitantes de todo el mundo. Después de la pandemia, hay una gran oportunidad para mejorar y reimaginar tu experiencia acá. Hay proyectos para sumar herramientas digitales, renovar los letreros y plantar más epífitas, que son plantas que viven sobre los árboles. El Jardín Botánico del futuro seguirá siendo un lugar maravilloso y una parte esencial de la Universidad Austral de Chile.",
+      "en": "The black walnut, Juglans nigra, comes from southeastern Canada and the central and eastern United States. It reaches about thirty meters and has a broad, rounded crown. There are many throughout the garden. Its bark is dark, with deep furrows. Each leaf is made up of many small leaflets with toothed edges. The male flowers hang in long clusters, and the female flowers grow in small groups. The fruit is green and round, and its seed can be eaten. This tree is grown for its excellent wood, widely used to make furniture. We have reached the end of the trail, and also the present day. The garden is still free and open to everyone, and it welcomes visitors from all over the world. After the pandemic, there is a great opportunity to improve and reimagine your experience here. There are projects to add digital tools, renew the signs, and plant more epiphytes, which are plants that live on trees. The Botanical Garden of the future will still be a wonderful place and an essential part of the Universidad Austral de Chile."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609c",
+    "_id": "64e944a0becc4864fe618a08",
+    "order": 1,
+    "name": {
+      "es": "Inicio - Bienvenidos al Jardín Botánico UACh",
+      "en": "Start - Welcome to the UACh Botanical Garden"
+    },
+    "story": {
+      "es": "Este jardín es parte de la vida académica y social del campus Isla Teja de la Universidad Austral de Chile, y también de la comunidad valdiviana. Se fundó en mil novecientos cincuenta y cinco. Hoy tiene diez hectáreas y más de novecientos cincuenta árboles, entre especies de la selva valdiviana y de distintas partes del mundo. Acá te vas a encontrar con jardineros, estudiantes, profesores, investigadores, valdivianos y visitantes de Chile y del extranjero. Llegan unas doscientas personas al día. El jardín sigue siendo un lugar donde se conectan la naturaleza, la ciencia y la sociedad. Este sendero trata sobre la conservación. En las próximas seis paradas conocerás árboles con distintos grados de riesgo. Al final te espera un letrero sobre el cambio climático.",
+      "en": "This garden is part of the academic and social life of the Isla Teja campus of the Universidad Austral de Chile, and of the Valdivian community. It was founded in nineteen fifty-five. Today it covers ten hectares and has more than nine hundred and fifty trees, from the Valdivian rainforest and from different parts of the world. Here you will meet gardeners, students, professors, researchers, locals, and visitors from Chile and abroad. About two hundred people come every day. The garden is still a place where nature, science, and society connect. This trail is about conservation. At the next six stops you will meet trees facing different levels of risk. At the end, a sign about climate change awaits you."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609c",
+    "_id": "64e944a0becc4864fe618a09",
+    "order": 2,
+    "name": {
+      "es": "Alerce Patagónico (Fitzroya cupressoides) - En Peligro",
+      "en": "Patagonian Cypress (Fitzroya cupressoides) - Endangered"
+    },
+    "story": {
+      "es": "Cerca de la entrada del jardín está el alerce, Fitzroya cupressoides. Es una conífera nativa que está en peligro. Solo crece en los bosques templados de Chile y de una parte de Argentina. Es un árbol siempreverde. Puede medir hasta cuarenta y cinco metros de alto, con un tronco de cuatro metros de diámetro. Sus hojas son delgadas y crecen en grupos de tres, alternadas con las del grupo anterior. Lo más especial del alerce es cuánto vive. Es la especie más longeva de Sudamérica y una de las más longevas del mundo. Se han registrado árboles de más de tres mil seiscientos años. Gracias a ellos se ha podido reconstruir el clima de los últimos tres mil quinientos años.",
+      "en": "Near the garden entrance stands the alerce, or Patagonian cypress, Fitzroya cupressoides. It is a native conifer, and it is endangered. It grows only in the temperate forests of Chile and part of Argentina. It is an evergreen. It can reach forty-five meters in height, with a trunk four meters in diameter. Its leaves are thin and grow in groups of three, alternating with the group before. The most special thing about the alerce is how long it lives. It is the longest-lived species in South America and one of the longest-lived in the world. Trees more than three thousand six hundred years old have been recorded. Thanks to them, scientists have reconstructed the climate of the past three thousand five hundred years."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609c",
+    "_id": "64e944a0becc4864fe618a0a",
+    "order": 3,
+    "name": {
+      "es": "Araucaria o Pehuén (Araucaria araucana) - En Peligro",
+      "en": "Araucaria or Pehuén (Araucaria araucana) - Endangered"
+    },
+    "story": {
+      "es": "La araucaria, o pehuén, es Araucaria araucana. Es nativa de Chile y de una parte de Argentina. Es siempreverde y puede crecer hasta cincuenta metros. Su tronco es recto y cilíndrico, y puede superar los dos metros de diámetro. Al madurar pierde las ramas de abajo, y por eso la copa empieza muy arriba. Sus hojas son duras y de color verde oscuro. Cubren toda la rama, unas sobre otras, como las tejas de un techo. Los conos masculinos son alargados y de color café oscuro. Los femeninos son redondos y verdes. La araucaria crece en suelos volcánicos de la cordillera de los Andes, y también en la cordillera de Nahuelbuta. Soporta la nieve y temperaturas de hasta diez grados bajo cero. Su madera es semipesada, durable y resistente.",
+      "en": "The araucaria, or pehuén, is Araucaria araucana. It is native to Chile and part of Argentina. It is evergreen and can grow up to fifty meters tall. Its trunk is straight and cylindrical, and can be more than two meters in diameter. As it matures it loses its lower branches, so the crown starts very high up. Its leaves are hard and dark green. They cover the whole branch, overlapping like the tiles on a roof. The male cones are long and dark brown. The female cones are round and green. The araucaria grows on volcanic soils in the Andes, and also in the Nahuelbuta mountain range. It withstands snow and temperatures as low as ten degrees below zero Celsius. Its wood is medium-heavy, durable, and strong."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609c",
+    "_id": "64e944a0becc4864fe618a0b",
+    "order": 4,
+    "name": {
+      "es": "Pino Paraná (Araucaria angustifolia) - Peligro Crítico",
+      "en": "Paraná Pine (Araucaria angustifolia) - Critically Endangered"
+    },
+    "story": {
+      "es": "El pino Paraná, Araucaria angustifolia, es la única especie en peligro crítico de este sendero. Es nativo del sur de Brasil, del noreste de Argentina y de Paraguay. Puede superar los cuarenta metros de alto y el metro de diámetro. Su madera es fácil de trabajar y se usó mucho en la construcción. Esa tala, y la pérdida de sus bosques, lo llevaron al peligro de extinción. Es pariente del pehuén, pero sus hojas son más angostas y más suaves. Al igual que las del pehuén, sus semillas se pueden comer.",
+      "en": "The Paraná pine, Araucaria angustifolia, is the only critically endangered species on this trail. It is native to southern Brazil, northeastern Argentina, and Paraguay. It can grow over forty meters tall and one meter in diameter. Its wood is easy to work with and was widely used in construction. That logging, and the loss of its forests, put it in danger of extinction. It is a relative of the pehuén, but its leaves are narrower and softer. Like those of the pehuén, its seeds can be eaten."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609c",
+    "_id": "64e944a0becc4864fe618a0c",
+    "order": 5,
+    "name": {
+      "es": "Secuoya (Sequoia sempervirens) - En Peligro",
+      "en": "Coast Redwood (Sequoia sempervirens) - Endangered"
+    },
+    "story": {
+      "es": "Tenemos la suerte de contar con secuoyas, Sequoia sempervirens, la especie de árbol más alta del mundo. Son coníferas siempreverdes de la costa de California y del sur de Oregón, en Estados Unidos. Pueden pasar los ciento diez metros de alto, con un tronco de hasta siete metros en la base. Crecen muy rápido: hasta noventa centímetros en un año. Su silueta recuerda a una pirámide, con ramas densas. Tardan unos cuatrocientos años en madurar, y pueden vivir más de dos mil.",
+      "en": "We are lucky to have coast redwoods, Sequoia sempervirens, the tallest tree species in the world. They are evergreen conifers from the coast of California and southern Oregon, in the United States. They can grow over one hundred and ten meters tall, with a trunk up to seven meters wide at the base. They grow very fast: up to ninety centimeters in a year. Their outline recalls a pyramid, with dense branches. They take about four hundred years to mature, and can live for more than two thousand."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609c",
+    "_id": "64e944a0becc4864fe618a0d",
+    "order": 6,
+    "name": {
+      "es": "Pino insigne (Pinus radiata) - En Peligro",
+      "en": "Radiata Pine (Pinus radiata) - Endangered"
+    },
+    "story": {
+      "es": "El pino insigne, o pino de Monterrey, se llama Pinus radiata. Suele crecer hasta treinta metros, con un tronco de hasta un metro de diámetro. Viene de la costa de California y de dos islas de México. Allá está en peligro. Acá en Chile, en cambio, puede invadir el bosque nativo. Sus ramas suben, con ramitas delgadas de color café, a veces verdoso. Su madera se usa mucho en la industria, porque tiene la fibra recta y el grano entre fino y medio. Como crece rápido, se usa sobre todo para hacer celulosa, la pasta del papel. Chile y Nueva Zelanda son los países con más plantaciones de este pino. En Chile se cosechan más de cuarenta mil hectáreas al año.",
+      "en": "The Monterey pine, or radiata pine, is Pinus radiata. It usually grows up to thirty meters tall, with a trunk up to one meter in diameter. It comes from the coast of California and two Mexican islands. There, it is endangered. Here in Chile, however, it can invade the native forest. Its branches point upward, with thin twigs that are brown and sometimes greenish. Its wood is widely used in industry, because it has straight fibers and a fine to medium grain. Since it grows fast, it is mainly used to make pulp for paper. Chile and New Zealand have the largest plantations of this pine. In Chile, more than forty thousand hectares are harvested each year."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609c",
+    "_id": "64e944a0becc4864fe618a0e",
+    "order": 7,
+    "name": {
+      "es": "Ciprés de Lawson (Chamaecyparis lawsoniana) - Casi Amenazado",
+      "en": "Lawson Cypress (Chamaecyparis lawsoniana) - Near Threatened"
+    },
+    "story": {
+      "es": "El ciprés de Lawson viene del oeste de Estados Unidos, de una zona pequeña entre Oregón y California. Hoy se clasifica como casi amenazado. Puede crecer hasta sesenta metros, con un tronco de unos dos metros de diámetro. Su copa tiene forma de cono y la punta siempre se inclina. Su corteza es pardusca, con grietas irregulares a lo largo. Su follaje parece una pluma. Las hojas son escamas de hasta cinco milímetros, ordenadas en cuatro filas. Son de color verde azulado, un poco blanquecinas por debajo. Los conos son redondos y verdes, con ocho a diez escamas y semillas con alas.",
+      "en": "The Lawson cypress comes from the western United States, from a small area between Oregon and California. Today it is classified as near threatened. It can grow up to sixty meters, with a trunk about two meters in diameter. Its crown is cone-shaped and its tip always leans over. Its bark is brownish, with irregular cracks running lengthwise. Its foliage looks like a feather. The leaves are scales up to five millimeters long, arranged in four rows. They are bluish green, slightly whitish underneath. The cones are round and green, with eight to ten scales and winged seeds."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609c",
+    "_id": "64e944a0becc4864fe618a0f",
+    "order": 8,
+    "name": {
+      "es": "Letrero de cambio climático",
+      "en": "Climate Change Sign"
+    },
+    "story": {
+      "es": "Lee este letrero y piensa en el impacto de los humanos en la naturaleza. Cuidar nuestra relación con ella es clave para protegerla y lograr un futuro mejor. Muchos llaman Antropoceno a esta época. No es un período geológico oficial, pero nuestros efectos se ven en todos lados.",
+      "en": "Read this sign and think about the impact of humans on nature. A good relationship with nature is key to protecting it and to a better future. Many people call this time the Anthropocene. It is not an official geological period, but our effects can be seen everywhere."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609d",
+    "_id": "64e944a0becc4864fe618a11",
+    "order": 1,
+    "name": {
+      "es": "Inicio - Bienvenidos al Jardín Botánico UACh",
+      "en": "Start - Welcome to the UACh Botanical Garden"
+    },
+    "story": {
+      "es": "Este jardín es parte de la vida académica y social del campus Isla Teja de la Universidad Austral de Chile, y también de la comunidad valdiviana. Se fundó en mil novecientos cincuenta y cinco. Hoy tiene diez hectáreas y más de novecientos cincuenta árboles, entre especies de la selva valdiviana y de distintas partes del mundo. Acá te vas a encontrar con jardineros, estudiantes, profesores, investigadores, valdivianos y visitantes de Chile y del extranjero. Llegan unas doscientas personas al día. El jardín sigue siendo un lugar donde se conectan la naturaleza, la ciencia y la sociedad. Este sendero es un viaje por los bosques de Chile. En las próximas cuatro paradas conocerás especies nativas, y algunas endémicas. Las endémicas solo crecen en forma natural en una región específica.",
+      "en": "This garden is part of the academic and social life of the Isla Teja campus of the Universidad Austral de Chile, and of the Valdivian community. It was founded in nineteen fifty-five. Today it covers ten hectares and has more than nine hundred and fifty trees, from the Valdivian rainforest and from different parts of the world. Here you will meet gardeners, students, professors, researchers, locals, and visitors from Chile and abroad. About two hundred people come every day. The garden is still a place where nature, science, and society connect. This trail is a journey through the forests of Chile. At the next four stops you will meet native species, some of them endemic. Endemic species grow naturally only in one specific region."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609d",
+    "_id": "64e944a0becc4864fe618a12",
+    "order": 2,
+    "name": {
+      "es": "Jardín Selva Valdiviana - Olivillo (Aextoxicon punctatum)",
+      "en": "Valdivian Rainforest Garden - Olivillo (Aextoxicon punctatum)"
+    },
+    "story": {
+      "es": "En el jardín de la Selva Valdiviana encontramos el olivillo, Aextoxicon punctatum. Se llama así porque sus frutos maduros parecen pequeñas aceitunas. Tiene el tronco grueso y la corteza casi lisa. Sus hojas son alargadas y se mantienen verdes todo el año. Por arriba son verde oscuro. Por abajo son más claras, con pequeñas escamas rojizas que también cubren los tallos nuevos. Suelen crecer de a pares, una frente a la otra, y a veces tienen los bordes un poco enrollados. Hay olivillos con flores masculinas y olivillos con flores femeninas. Las flores son pequeñas, pálidas y con forma de estrella. Aparecen en otoño, agrupadas en racimos.",
+      "en": "In the Valdivian Rainforest garden we find the olivillo, Aextoxicon punctatum. Its name means little olive, because its ripe fruits look like small olives. It has a thick trunk and almost smooth bark. Its leaves are long and stay green all year. On top they are dark green. Underneath they are paler, with small reddish scales that also cover the new stems. They usually grow in pairs, facing each other, and sometimes the edges are slightly rolled. Some olivillos have male flowers, and others have female flowers. The flowers are small, pale, and star-shaped. They appear in autumn, grouped in clusters."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609d",
+    "_id": "64e944a0becc4864fe618a13",
+    "order": 3,
+    "name": {
+      "es": "Jardín Nothofagus - Huala (Nothofagus leonii)",
+      "en": "Nothofagus Garden - Huala (Nothofagus leonii)"
+    },
+    "story": {
+      "es": "El huala, Nothofagus leonii, es un híbrido natural entre dos árboles chilenos: el roble y el hualo. Es endémico, es decir, solo crece en forma natural en una zona específica. Se encuentra en Chile central, sobre todo en la Región del Maule. Puede medir entre veinte y treinta metros. Un mismo árbol tiene flores masculinas y femeninas. Su corteza varía: puede ser gris o café rojiza, y a veces se desprende en placas delgadas. Sus hojas son ovaladas, con el borde dentado, y caen en otoño. El fruto tiene tres nueces pequeñas: una aplastada al centro y dos triangulares a los lados. Van dentro de una cápsula dividida en cuatro partes.",
+      "en": "The huala, Nothofagus leonii, is a natural hybrid of two Chilean trees: the roble and the hualo. It is endemic, which means it grows naturally only in one specific area. It is found in central Chile, mainly in the Maule Region. It can be twenty to thirty meters tall. The same tree has both male and female flowers. Its bark varies: it can be gray or reddish brown, and sometimes it peels off in thin plates. Its leaves are oval, with toothed edges, and they fall in autumn. The fruit has three small nuts: a flat one in the middle and two triangular ones on the sides. They sit inside a cup divided into four parts."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609d",
+    "_id": "64e944a0becc4864fe618a14",
+    "order": 4,
+    "name": {
+      "es": "Jardín Coníferas Chilenas - Araucaria o Pehuén (Araucaria araucana)",
+      "en": "Chilean Conifer Garden - Araucaria or Pehuén (Araucaria araucana)"
+    },
+    "story": {
+      "es": "La araucaria, o pehuén, es Araucaria araucana. Es nativa de Chile y de una parte de Argentina. Es siempreverde y puede crecer hasta cincuenta metros. Su tronco es recto y cilíndrico, y puede superar los dos metros de diámetro. Al madurar pierde las ramas de abajo, y por eso la copa empieza muy arriba. Sus hojas son duras y de color verde oscuro. Cubren toda la rama, unas sobre otras, como las tejas de un techo. Los conos masculinos son alargados y de color café oscuro. Los femeninos son redondos y verdes. La araucaria crece en suelos volcánicos de la cordillera de los Andes, y también en la cordillera de Nahuelbuta. Soporta la nieve y temperaturas de hasta diez grados bajo cero. Su madera es semipesada, durable y resistente.",
+      "en": "The araucaria, or pehuén, is Araucaria araucana. It is native to Chile and part of Argentina. It is evergreen and can grow up to fifty meters tall. Its trunk is straight and cylindrical, and can be more than two meters in diameter. As it matures it loses its lower branches, so the crown starts very high up. Its leaves are hard and dark green. They cover the whole branch, overlapping like the tiles on a roof. The male cones are long and dark brown. The female cones are round and green. The araucaria grows on volcanic soils in the Andes, and also in the Nahuelbuta mountain range. It withstands snow and temperatures as low as ten degrees below zero Celsius. Its wood is medium-heavy, durable, and strong."
+    }
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609d",
+    "_id": "64e944a0becc4864fe618a15",
+    "order": 5,
+    "name": {
+      "es": "Jardín Myrtaceae - Arrayán (Luma apiculata)",
+      "en": "Myrtaceae Garden - Arrayán (Luma apiculata)"
+    },
+    "story": {
+      "es": "En el jardín de las mirtáceas está el arrayán, o palo colorado, Luma apiculata. Es una especie nativa muy importante para este lugar. El arrayán mantiene sus hojas todo el año. Puede medir hasta veinticinco metros de alto y sesenta centímetros de diámetro. Su corteza es rojiza y se va desprendiendo, dejando manchas blanquecinas. En Chile crece desde Coquimbo hasta Aysén, entre el nivel del mar y los mil metros de altitud. Le gustan los lugares húmedos, por eso hay tantos en Valdivia. Su fruto es dulce y comestible, y con él se prepara chicha. Su corteza se usa en la medicina tradicional.",
+      "en": "In the myrtle family garden stands the arrayán, or palo colorado, Luma apiculata. It is a very important native species here. The arrayán keeps its leaves all year. It can reach twenty-five meters in height and sixty centimeters in diameter. Its bark is reddish and peels away, leaving whitish patches. In Chile it grows from Coquimbo to Aysén, from sea level up to one thousand meters. It likes humid places, which is why there are so many in Valdivia. Its fruit is sweet and edible, and it is used to make chicha, a fermented drink. Its bark is used in traditional medicine."
+    }
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "_id": "64e96567c1bc6327bf02609b",
+    "description": {
+      "es": "Recorre el jardín en diez paradas, desde los árboles del hemisferio norte hasta la selva valdiviana. En cada una conocerás un árbol y un momento de la historia del lugar. Mientras caminas, escucharás relatos sobre su gente, el río y la isla.",
+      "en": "Explore the garden in ten stops, from the trees of the northern hemisphere to the Valdivian rainforest. At each one you will meet a tree and a moment in the history of this place. As you walk, you will hear stories about its people, the river and the island."
+    }
+  },
+  {
+    "_id": "64e96567c1bc6327bf02609c",
+    "description": {
+      "es": "Los jardines botánicos ayudan a que muchas especies no desaparezcan. En este sendero conocerás árboles amenazados de Chile y de otras partes del mundo, y por qué vale la pena cuidarlos.",
+      "en": "Botanical gardens help keep many species from disappearing. On this trail you will meet threatened trees from Chile and other parts of the world, and learn why they are worth protecting."
+    }
+  },
+  {
+    "_id": "64e96567c1bc6327bf02609d",
+    "description": {
+      "es": "Conoce los bosques de Chile a través de cuatro árboles nativos: el olivillo, el huala, la araucaria y el arrayán. Mientras caminas, escucharás historias sobre quienes habitaron esta tierra y los grandes árboles que aún quedan.",
+      "en": "Discover the forests of Chile through four native trees: the olivillo, the huala, the araucaria and the arrayán. As you walk, you will hear stories about the people who lived on this land and the great trees that remain."
+    }
+  }
+]

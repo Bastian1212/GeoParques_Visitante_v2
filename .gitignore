@@ -31,3 +31,5 @@ dist-ssr
 dev/fotos/salida/
 # Senderos reales para la API de prueba (dev/mock-api/senderos-geoar.mjs).
 dev/mock-api/fixtures/*.local.json
+# Voces generadas con ElevenLabs (dev/narracion): se publican en Supabase, no en git.
+dev/narracion/salida/

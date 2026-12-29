@@ -1,0 +1,228 @@
+[
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "647b41cb2fb2bd1036d0443e",
+    "afterStop": 1,
+    "name": {
+      "es": "Un sueño que partió antes",
+      "en": "A dream that came first"
+    },
+    "story": {
+      "es": "Antes del jardín hubo un sueño. En 1942, un grupo de vecinos de Valdivia creó la Sociedad Amigos del Arte, con el médico Eduardo Morales Miranda a la cabeza. Querían más cultura para la ciudad y también una universidad para el sur. Lo lograron en septiembre de 1954, y Morales fue el primer rector. Para él, el conocimiento y la naturaleza tenían que ir juntos. Por eso impulsó la creación de este jardín botánico. Esas dos palabras, conocimiento y naturaleza, son hasta hoy el lema de la universidad.",
+      "en": "Before the garden, there was a dream. In 1942, a group of people in Valdivia founded the Friends of Art Society, led by a doctor named Eduardo Morales Miranda. They wanted more culture for the city, and a university for the south. In September 1954 they succeeded, and Morales became its first rector. He believed that knowledge and nature belonged together, so he pushed for this botanical garden. Those two words, knowledge and nature, are still the university's motto today."
+    },
+    "sources": [
+      "https://ciencias.uach.cl/wp-content/uploads/2022/12/Libro-Botanico-VF-2022.pdf",
+      "https://es.wikipedia.org/wiki/Universidad_Austral_de_Chile",
+      "https://www.uach.cl/uach/_file/presentacion-institucional-uach-587e77a95f513.pdf"
+    ]
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "34131d2f7b9235bfde08dab7",
+    "afterStop": 2,
+    "name": {
+      "es": "Las manos que plantaron",
+      "en": "The hands that planted"
+    },
+    "story": {
+      "es": "Detrás de un jardín siempre hay personas. El rector Morales recordaba que las primeras plantaciones de arbustos estuvieron a cargo de don Juan Pino, el jefe de jardineros. Muchos recuerdan también a Katherine Taylor, la paisajista de la universidad, a quien llamaban Kathy. Antiguos estudiantes cuentan que la veían ir y venir con plantas y tierra, y que les pedía cuidar los árboles que recién crecían. Otras plantas llegaron de regalo. Un estudiante de agronomía, por ejemplo, trajo azaleas desde California.",
+      "en": "Behind every garden there are people. Rector Morales remembered that the first shrubs were planted under the care of Juan Pino, the head gardener. Many also remember Katherine Taylor, the university's landscape designer, known as Kathy. Former students say they used to see her coming and going with plants and soil, and that she asked them to look after the young trees. Other plants arrived as gifts. One agronomy student, for example, brought azaleas all the way from California."
+    },
+    "sources": [
+      "https://ciencias.uach.cl/wp-content/uploads/2022/12/Libro-Botanico-VF-2022.pdf",
+      "https://diario.uach.cl/exalumnos-de-agronoma-uach-destacan-aporte-de-kate-taylor/"
+    ]
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "f68e63f8dda9bee109195422",
+    "afterStop": 4,
+    "name": {
+      "es": "Una puerta abierta",
+      "en": "An open door"
+    },
+    "story": {
+      "es": "En los años ochenta, el jardín enfrentó una pregunta sencilla. ¿Había que cobrar entrada? Carlos Ramírez, académico de botánica y director en esa época, recordaba que muchos querían hacerlo. Él dijo que no. Le parecía injusto, y quería que los estudiantes tuvieran un lugar para juntarse y estudiar. Esa decisión terminó abriendo el jardín a toda la ciudad. Y en vez de llenarlo de prohibiciones, se prefirió enseñar a conocerlo y a cuidarlo. Por eso hoy puedes caminar por aquí sin pagar entrada.",
+      "en": "In the nineteen eighties, the garden faced a simple question. Should visitors pay to come in? Carlos Ramírez, a botany professor and the director at the time, remembered that many people thought so. He said no. He felt it was unfair, and he wanted students to have a place to meet and study. That decision ended up opening the garden to the whole city. And instead of filling it with rules, the idea was to teach people to know it and care for it. That is why you can walk here today without paying a fee."
+    },
+    "sources": [
+      "https://ciencias.uach.cl/wp-content/uploads/2022/12/Libro-Botanico-VF-2022.pdf"
+    ]
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "4bdce301f539e4db4385059b",
+    "afterStop": 5,
+    "name": {
+      "es": "Tierra con memoria de agua",
+      "en": "Land that remembers water"
+    },
+    "story": {
+      "es": "Este suelo tiene memoria de agua. Antes del jardín, aquí había un predio agrícola en una zona de humedal. Para poder plantar hubo que rellenar algunos sectores y hacer drenes para las aguas de lluvia. Pero el humedal no se borró del mapa. Desde el principio, la idea fue sumarlo al jardín sin intervenirlo. Después llegó el terremoto de 1960. En Valdivia, el terreno bajó cerca de dos metros y el paisaje cambió. Así se formó, junto al río Cau Cau, la parte del jardín que hoy llaman el pantano.",
+      "en": "This land remembers water. Before the garden, there was farmland here, in a wetland area. To plant it, some parts had to be filled in, and drains were made for the rain water. But the wetland was not erased. From the beginning, the idea was to make it part of the garden and leave it alone. Then came the earthquake of 1960. In Valdivia, the ground sank by almost two meters, and the landscape changed. That is how, beside the Cau Cau River, the part of the garden now known as the swamp was formed."
+    },
+    "sources": [
+      "https://ciencias.uach.cl/wp-content/uploads/2022/12/Libro-Botanico-VF-2022.pdf",
+      "https://revistas.ucsc.cl/index.php/oyp/article/download/2020-06-01/746",
+      "https://sogeocol.edu.co/conferencias/5_2_21_Valdivia_1960.pdf"
+    ]
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "36d225c91f92c35ba4cfa2b3",
+    "afterStop": 6,
+    "name": {
+      "es": "Por qué se llama Isla Teja",
+      "en": "Why it is called Teja Island"
+    },
+    "story": {
+      "es": "Esta isla no siempre se llamó Teja. Antes fue la isla de Valenzuela, por un español que se instaló en ella en el siglo dieciséis. Su nombre actual recuerda una industria muy antigua, la fabricación de tejas. Desde mediados del siglo diecinueve se sumaron otras fábricas, de cerveza, de cueros y de calzado, muchas de familias alemanas. Durante años, sus trabajadores cruzaron el río en bote. El puente Pedro de Valdivia se empezó a construir en 1938 y recién se entregó en 1954, el mismo año en que nació la universidad.",
+      "en": "This island was not always called Teja. It used to be Valenzuela Island, after a Spaniard who settled here in the sixteenth century. Its current name recalls a very old local industry, because teja is the Spanish word for roof tile. From the middle of the nineteenth century, other factories arrived, making beer, leather and shoes. Many belonged to German families. For years, workers crossed the river by boat. Work on the Pedro de Valdivia bridge began in 1938, but it only opened in 1954, the same year the university was born."
+    },
+    "sources": [
+      "https://www.redalyc.org/pdf/2817/281750069007.pdf",
+      "https://dialnet.unirioja.es/descarga/articulo/9416772.pdf",
+      "https://en.wikipedia.org/wiki/Teja_Island",
+      "https://es.wikipedia.org/wiki/Isla_Teja"
+    ]
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609b",
+    "_id": "caeb85311fab5600520ff15e",
+    "afterStop": 9,
+    "name": {
+      "es": "El árbol que se recorría caminando",
+      "en": "The tree you could walk through"
+    },
+    "story": {
+      "es": "Imagina un árbol tan grande que solo se entiende caminando. Este jardín tuvo uno, dibujado en el suelo. Es una sección que se atribuye al profesor Carlos Ramírez. Los senderos eran las ramas, y en unos círculos crecían distintos grupos de plantas con flores. Iban desde las más antiguas hasta las más nuevas en la historia de la evolución. Paseabas por las ramas y, sin darte cuenta, viajabas millones de años. Con el tiempo, el dibujo se fue deteriorando. Pero en el jardín todavía lo recuerdan como el árbol genealógico.",
+      "en": "Imagine a tree so big that you can only understand it by walking. This garden had one, drawn on the ground. It is a section credited to Professor Carlos Ramírez. The paths were the branches, and different groups of flowering plants grew inside circles. They went from the oldest to the newest in the history of evolution. You strolled along the branches and, without noticing, you traveled through millions of years. Over time, the drawing wore away. But people at the garden still remember it as the family tree."
+    },
+    "sources": [
+      "https://ciencias.uach.cl/wp-content/uploads/2022/12/Libro-Botanico-VF-2022.pdf"
+    ]
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609c",
+    "_id": "eba1cbe14ad34299a6a778b2",
+    "afterStop": 1,
+    "name": {
+      "es": "El jardín que salió de viaje",
+      "en": "The garden that went traveling"
+    },
+    "story": {
+      "es": "Un jardín botánico también puede salir de viaje. En 2009, el equipo de este jardín ganó un fondo para crear una colección itinerante. Reunió especies del bosque valdiviano lluvioso y las llevó a otras comunas de la región, pensando sobre todo en las escuelas de lugares más aislados. También ha sido clave el voluntariado. Con el grupo Amigos del Botánico, estudiantes de la universidad guiaron visitas por estos senderos. Conservar no es solo cuidar plantas. También es compartir lo que sabemos de ellas.",
+      "en": "A botanical garden can also go traveling. In 2009, this garden's team won a grant to create a touring collection. They gathered species from the Valdivian rainforest and took them to other towns in the region, thinking above all of schools in more remote places. Volunteers have been essential too. With a group called Friends of the Botanical Garden, university students guided visits along these paths. Conservation is not only about looking after plants. It is also about sharing what we know about them."
+    },
+    "sources": [
+      "https://ciencias.uach.cl/wp-content/uploads/2022/12/Libro-Botanico-VF-2022.pdf"
+    ]
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609c",
+    "_id": "1be74f2578e87aea8d22458e",
+    "afterStop": 2,
+    "name": {
+      "es": "Un árbol que es monumento",
+      "en": "A tree that is a monument"
+    },
+    "story": {
+      "es": "En Chile, un árbol también puede ser un monumento. El alerce se cortó durante más de tres siglos, porque su madera es liviana y muy durable. En tiempos de la Colonia, desde Chiloé y Valdivia se enviaban tablas al Perú. En Chiloé, esas tablas hasta se usaron como dinero. En 1976, Chile declaró al alerce Monumento Natural para frenar su corta. La ley ayudó, pero no resolvió todo, porque la tala ilegal continuó. Proteger una especie es una tarea larga, y necesita que mucha gente la conozca y la valore.",
+      "en": "In Chile, a tree can also be a monument. The alerce was cut down for more than three centuries, because its wood is light and very durable. In colonial times, planks were shipped to Peru from Chiloé and Valdivia. In Chiloé, those planks were even used as money. In 1976, Chile declared the alerce a Natural Monument to stop the logging. The law helped, but it did not solve everything, because illegal logging went on. Protecting a species is a long task, and it needs many people to know it and value it."
+    },
+    "sources": [
+      "https://clasificacionespecies.mma.gob.cl/wp-content/uploads/2019/10/Fitzroya_cupressoides_FINAL.pdf",
+      "https://en.wikipedia.org/wiki/Fitzroya"
+    ]
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609c",
+    "_id": "425daed13fa033f43f1ff838",
+    "afterStop": 4,
+    "name": {
+      "es": "Queule y ruil, lejos de casa",
+      "en": "Queule and ruil, far from home"
+    },
+    "story": {
+      "es": "Hay dos árboles chilenos que quizás nunca has oído nombrar, el queule y el ruil. El queule es único. No tiene parientes cercanos, porque es la única especie de toda su familia. Vive en la costa del centro sur de Chile. El ruil crece de forma natural solo en la costa del Maule. Los dos están en peligro, y desde 1995 son Monumento Natural. Un catastro reciente registró ambas especies en el campus de la universidad, aquí en Valdivia. Cuidar plantas lejos de su bosque es otra forma de evitar que desaparezcan.",
+      "en": "There are two Chilean trees you may never have heard of, the queule and the ruil. The queule is one of a kind. It has no close relatives, because it is the only species in its entire family. It lives on the coast of south central Chile. The ruil grows naturally only on the coast of the Maule region. Both are endangered, and both have been Natural Monuments since 1995. A recent survey recorded the two species on the university campus, here in Valdivia. Caring for plants far from their forest is another way to keep them from disappearing."
+    },
+    "sources": [
+      "https://clasificacionespecies.mma.gob.cl/wp-content/uploads/2019/10/Ficha_Web_Queule.pdf",
+      "https://faolex.fao.org/docs/pdf/chi165202.pdf",
+      "https://faolex.fao.org/docs/pdf/chi183126.pdf",
+      "https://www.uach.cl/uach/_file/catastro-biodiversidad-uach-2023-2024-v1-67213141d02a6.pdf"
+    ]
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609c",
+    "_id": "80d4215656ad01d111b03ed1",
+    "afterStop": 4,
+    "name": {
+      "es": "Los árboles que volvieron a brotar",
+      "en": "The trees that sprouted again"
+    },
+    "story": {
+      "es": "En agosto de 1945, una bomba atómica destruyó la ciudad japonesa de Hiroshima. Pocos meses después, entre las ruinas, algunos árboles quemados volvieron a brotar. Para los sobrevivientes, esos brotes fueron un mensaje de vida. Hoy la ciudad los cuida, y sus semillas viajan por el mundo como un gesto de paz. Algunas llegaron a este jardín, de ginkgo, de alcanforero y de un acebo asiático. El acebo fue el más lento, y recién germinó en 2014. A veces, cuidar la vida es también saber esperar.",
+      "en": "In August 1945, an atomic bomb destroyed the Japanese city of Hiroshima. A few months later, among the ruins, some of the burned trees began to sprout again. For the survivors, those shoots were a message of life. Today the city cares for them, and their seeds travel the world as a gesture of peace. Some came to this garden, from ginkgo, camphor and an Asian holly. The holly was the slowest, and it only sprouted in 2014. Sometimes, caring for life also means knowing how to wait."
+    },
+    "sources": [
+      "https://diario.uach.cl/rboles-sobrevivientes-de-hiroshima-sern-exhibidos-en-la-uach/",
+      "https://unitar.org/hiroshimas-green-timeless-legacy-article-nassrine-azimi",
+      "https://www.cooperativa.cl/noticias/site/artic/20150805/pags-amp/20150805195441.html",
+      "https://vlex.cl/vid/resguardan-sobrevivieron-hiroshima-523042458",
+      "https://ciencias.uach.cl/wp-content/uploads/2022/12/Libro-Botanico-VF-2022.pdf"
+    ]
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609d",
+    "_id": "7d8d9bdc91554badb2a86cc0",
+    "afterStop": 1,
+    "name": {
+      "es": "Gente de ríos y bosques",
+      "en": "People of rivers and forests"
+    },
+    "story": {
+      "es": "Mucho antes de la universidad, estas tierras ya estaban habitadas. La ciudad de Valdivia se fundó en 1552 sobre un asentamiento mapuche huilliche. En Isla Teja se ha encontrado cerámica de hace unos ochocientos años. Con tanta selva, ríos y humedales, la gente de esta zona se movía en canoa. Y no es solo pasado. En la isla hay una comunidad mapuche que ha usado esos hallazgos para defender la naturaleza y su territorio. Mientras caminas entre árboles nativos, piensa en cuánta gente los conoció antes que tú.",
+      "en": "Long before the university, people already lived on this land. The city of Valdivia was founded in 1552 on top of a Mapuche Huilliche settlement. On Teja Island, pottery about eight hundred years old has been found. With so much forest, so many rivers and wetlands, people in this area traveled by canoe. And this is not only the past. There is a Mapuche community on the island that has used those findings to defend nature and its territory. As you walk among native trees, think of how many people knew them before you."
+    },
+    "sources": [
+      "https://revistas.uncu.edu.ar/ojs3/index.php/analarqueyetno/article/download/6647/5863",
+      "https://ciencias.uach.cl/wp-content/uploads/2022/12/Libro-Botanico-VF-2022.pdf"
+    ]
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609d",
+    "_id": "d7c3bb8ed2077bbb6613c749",
+    "afterStop": 2,
+    "name": {
+      "es": "Un jardín en el aire",
+      "en": "A garden in the air"
+    },
+    "story": {
+      "es": "No todas las plantas del bosque viven en el suelo. En el verano de 2023, niñas y niños del Club Bosque Valdiviano ayudaron a crear un jardín distinto en el sector Selva Valdiviana. Lo plantaron sobre los árboles. Pusieron chupallitas en grandes canelos, robles y coihues. Las chupallitas son epífitas, es decir, plantas que crecen sobre otras plantas. Por eso también las llaman plantas aéreas. Cuando esos niños vuelvan, quizás ya grandes, podrán buscar la chupallita que plantaron.",
+      "en": "Not every forest plant lives on the ground. In the summer of 2023, children from the Valdivian Forest Club helped create a different kind of garden in the Valdivian Rainforest area. They planted it on the trees. They placed small plants called chupallitas on large canelo, roble and coihue trees. Chupallitas are epiphytes, which means plants that grow on other plants. That is why people also call them air plants. When those children come back, perhaps as adults, they can look for the one they planted."
+    },
+    "sources": [
+      "https://diario.uach.cl/jardin-botanico-de-la-uach-tiene-un-nuevo-sendero-con-epifitas/"
+    ]
+  },
+  {
+    "senderoId": "64e96567c1bc6327bf02609d",
+    "_id": "637222dce7f81c589bcdb1c0",
+    "afterStop": 4,
+    "name": {
+      "es": "Sobrevivientes del bosque original",
+      "en": "Survivors of the original forest"
+    },
+    "story": {
+      "es": "Una ciudad también puede tener árboles patrimoniales. Un equipo de la Universidad Austral empezó a buscarlos en Valdivia, ejemplares grandes, antiguos y llenos de historias. En el barrio El Bosque hay un roble de al menos trescientos cincuenta años. Y entre los árboles destacados del campus nombraron una pitra de este jardín. La pitra crece en humedales y orillas de ríos, y es de la misma familia del arrayán. Para el investigador Iván Díaz, los grandes árboles nativos son sobrevivientes del bosque original.",
+      "en": "A city can have heritage trees too. A team from the Universidad Austral began looking for them in Valdivia, trees that are large, old and full of stories. In the El Bosque neighborhood there is a native oak, called roble, that is at least three hundred and fifty years old. And among the notable trees on campus, they named a pitra in this garden. The pitra grows in wetlands and on river banks, and belongs to the same family as the arrayán. For researcher Iván Díaz, the great native trees are survivors of the original forest."
+    },
+    "sources": [
+      "https://diario.uach.cl/valdivia-la-ciudad-de-los-arboles-patrimoniales/",
+      "https://en.wikipedia.org/wiki/Myrceugenia_exsucca"
+    ]
+  }
+]
