@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import MapaPrincipal from '../components/Mapa/MapaPrincipal';
+import SenderosMapa from '../components/Mapa/SenderosMapa';
 import PopupHandler from '../components/Modales/PopupHandler';
 import ModalReporteVisitante from '../components/Modales/ModalReporteVisitante';
 import useArboles from '../hooks/arboles/useArboles';
@@ -16,11 +17,12 @@ import useGeolocalizacion from '../hooks/geo/useGeolocalizacion';
 import useCercania from '../hooks/geo/useCercania';
 import useBrujula, { solicitarPermisoBrujula, type PermisoBrujula } from '../hooks/geo/useBrujula';
 import useEsEscritorio from '../hooks/useEsEscritorio';
+import useRutas from '../hooks/rutas/useRutas';
 import { CONFIG_GEO } from '../helpers/geo/config';
 import { avanceRecorrido } from '../helpers/geo/cercania';
 import { distanciaMetros, minutosCaminando, puntoCardinal, rumboGrados, posicionDeArbol } from '../helpers/geo/distancia';
 import { actualizarTendencia, instruccionGiro, rumboRelativo, type EstadoTendencia } from '../helpers/geo/orientacion';
-import { Boton, CapsulaVidrio, Chip, PinHito, Search, X, LocateFixed, Radio, ArrowUpRight } from '../components/ui';
+import { Boton, CapsulaVidrio, Chip, PinHito, Search, X, LocateFixed, Radio, Route, ArrowUpRight } from '../components/ui';
 import { buscarFichas, claveDestinoHito, crearDestino, crearDestinoHito, distanciaAlDestino, esTipoHitoGuiable, nombreFicha, normalizarBusqueda, validarFichaId } from '../components/Mapa/estadoMapa';
 import type { ArbolMapa, DestinoMapa, FichaMapa, FiltrosMapa, HitoMapa, MarcadorMapa, TipoFichaMapa, TipoHitoMapa } from '../components/Mapa/estadoMapa';
 
@@ -67,6 +69,10 @@ export default function PaginaMapa() {
   const { fichaInformativaData } = useFichaInformativa();
   const { totemData } = useTotem();
   const { viewpointData } = useMirador();
+  const { rutas } = useRutas();
+  // El sendero a la vista va en la URL (?sendero): al volver desde él, el mapa sigue donde estaba.
+  const senderoId = params.get('sendero');
+  const sendero = !id && !especieId && !quiereGuiar ? rutas.find((ruta) => ruta.id === senderoId) ?? null : null;
   const { setDataArbolReporteProblema } = useConfiguracion();
   const { QRActivate, postTackQR, postTackProximidadMapa } = useSistemaTrack();
   const [modo, setModo] = useState<Modo>('inactivo');
@@ -205,11 +211,13 @@ export default function PaginaMapa() {
   const rumbo = posicion && destino ? rumboGrados(posicion, destino.punto) : 0;
   const relativo = posicion && destino && orientacion !== null ? rumboRelativo(rumbo, orientacion) : null;
   const avance = destino && distancia !== null ? avanceRecorrido(destino.distanciaInicial, distancia) : 0;
+  const senderos = useMemo(() => (sendero ? { elegido: sendero, todos: rutas } : null), [sendero, rutas]);
   const tieneArboles = arboles.some((arbol) => arbol.treeCard === especieId && posicionDeArbol(arbol));
 
   function actualizarConsulta(fichaId: string, guiar = false, objetivoId = '') {
     const nuevos = new URLSearchParams(params);
-    // Elegir o guiar a un árbol reemplaza cualquier guía a un hito.
+    // Elegir o guiar a un árbol reemplaza cualquier guía a un hito y los senderos.
+    nuevos.delete('sendero');
     nuevos.delete('hito');
     nuevos.delete('tipo');
     if (fichaId) nuevos.set('especie', fichaId);
@@ -232,6 +240,14 @@ export default function PaginaMapa() {
     setBuscando(false);
     actualizarConsulta(ficha._id);
     setFiltros((actual) => ({ ...actual, arbol: true }));
+  }
+
+  function verSendero(idRuta: string | null, reemplazar = false) {
+    if (idRuta === senderoId) return;
+    setBuscando(false);
+    // «Cerca de mí» esconde los pines lejanos y tiene su propio panel: queda solo el punto azul.
+    setModo((actual) => (actual === 'cerca' ? 'ubicacion' : actual));
+    navigate({ pathname: '/mapa', search: idRuta ? `?sendero=${idRuta}` : '' }, { replace: reemplazar });
   }
 
   function detener() {
@@ -343,7 +359,7 @@ export default function PaginaMapa() {
           arboles={arbolesVisibles} hitos={hitos} filtros={filtros} especieId={especieId} encuadrarEspecie={!quiereGuiar}
           destacadoId={destacadoId} posicion={posicion} cercania={modo === 'cerca'} destino={destino} orientacion={orientacion}
           solicitudCentro={solicitudCentro} onArbol={(arbol) => { void abrirArbol(arbol); }} onHito={abrirHito}
-          textoUbicacion={t('app.mapa.miUbicacion')} nombreArbol={(arbol) => nombreFicha(porFicha.get(arbol.treeCard)) || t('app.mapa.tipos.arboles')}
+          senderos={senderos} textoUbicacion={t('app.mapa.miUbicacion')} nombreArbol={(arbol) => nombreFicha(porFicha.get(arbol.treeCard)) || t('app.mapa.tipos.arboles')}
           escritorio={esEscritorio ? {
             onUbicacion: pedirUbicacionEscritorio, ubicacionActiva: modo !== 'inactivo',
             textos: { grupo: t('app.mapa.controles'), acercar: t('app.mapa.acercar'), alejar: t('app.mapa.alejar'), ubicacion: t(modo === 'inactivo' ? 'app.mapa.miUbicacion' : 'app.mapa.centrar') },
@@ -387,27 +403,36 @@ export default function PaginaMapa() {
               )}
             </div>
             <div className={`pointer-events-auto flex gap-2 overflow-x-auto pb-1 lg:flex-wrap ${modo === 'cerca' ? 'lg:hidden' : ''}`} role="group" aria-label={t('app.mapa.filtrosGrupo')}>
-              {TIPOS.map(([tipo, clave]) => <Chip key={tipo} activo={filtros[tipo]} onCambio={(activo: boolean) => setFiltros((actual) => ({ ...actual, [tipo]: activo }))}><PinHito tipo={tipo} ancho={17} className={filtros[tipo] ? '' : 'grayscale opacity-50'} />{t(`app.mapa.tipos.${clave}`)}</Chip>)}
+              {/* No es un filtro más: abre los senderos, y mientras están a la vista los pines sobran. */}
+              {rutas.length > 0 && (
+                <Chip activo={Boolean(sendero)} icono={Route} onCambio={() => verSendero(sendero ? null : rutas[0].id)} className={sendero ? 'bg-bosque-900! text-white! shadow-none!' : 'border-transparent! bg-white/92! text-tinta! shadow-suave'}>
+                  {t('app.mapa.senderos')}{sendero && <X aria-hidden="true" size={16} className="-mr-1" />}
+                </Chip>
+              )}
+              {!sendero && TIPOS.map(([tipo, clave]) => <Chip key={tipo} activo={filtros[tipo]} onCambio={(activo: boolean) => setFiltros((actual) => ({ ...actual, [tipo]: activo }))}><PinHito tipo={tipo} ancho={17} className={filtros[tipo] ? '' : 'grayscale opacity-50'} />{t(`app.mapa.tipos.${clave}`)}</Chip>)}
             </div>
             {modo === 'cerca' && <CapsulaVidrio className="pointer-events-auto flex items-center justify-between gap-3 px-5 py-1 lg:w-fit lg:bg-bosque-900 lg:py-1 lg:pl-4 lg:pr-1"><span className="flex items-center gap-2 font-bold"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-green-400 motion-safe:animate-pulse" />{t('app.cerca.activo')}</span><button type="button" className="mov-enlace min-h-11 rounded-full px-2 underline lg:min-h-10 lg:bg-white/16 lg:px-4 lg:text-sm lg:font-bold lg:no-underline lg:hover:bg-white/25" onClick={detener}>{t('app.cerca.detener')}</button></CapsulaVidrio>}
           </>
         )}
-        {cargandoCatalogos && <p role="status" className="rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave">{t('app.general.cargando')}</p>}
-        {errorCatalogos && <div role="alert" className="pointer-events-auto rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave"><p className="text-copihue">{t('app.general.errorCarga')}</p><button type="button" className="mov-enlace mt-1 min-h-11 rounded-full font-bold text-bosque-700 underline focus-visible:outline-solid focus-visible:outline-2" onClick={() => { if (errorFichas) void reintentarFichas(); if (especieId) { if (seleccion.error) seleccion.reintentar(); } else if (errorArboles) void reintentarArboles(); }}>{t('app.general.reintentar')}</button></div>}
+        {/* Los senderos no dependen de los árboles: si estos fallan o tardan, el aviso solo taparía la línea. */}
+        {!sendero && cargandoCatalogos && <p role="status" className="rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave">{t('app.general.cargando')}</p>}
+        {!sendero && errorCatalogos && <div role="alert" className="pointer-events-auto rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave"><p className="text-copihue">{t('app.general.errorCarga')}</p><button type="button" className="mov-enlace mt-1 min-h-11 rounded-full font-bold text-bosque-700 underline focus-visible:outline-solid focus-visible:outline-2" onClick={() => { if (errorFichas) void reintentarFichas(); if (especieId) { if (seleccion.error) seleccion.reintentar(); } else if (errorArboles) void reintentarArboles(); }}>{t('app.general.reintentar')}</button></div>}
         {SIN_TESELAS && <p className="mx-auto max-w-sm rounded-2xl bg-white/95 px-4 py-2 text-center text-xs shadow-suave">{t('app.mapa.sinTeselas')}</p>}
         {(mensajeGps || errorFicha || cargandoFicha) && <p role={errorFicha ? 'alert' : 'status'} className="rounded-2xl bg-white/95 px-4 py-3 text-sm shadow-suave">{errorFicha ? t('app.general.errorCarga') : cargandoFicha ? t('app.general.cargando') : mensajeGps}</p>}
       </div>
 
-      {!quiereGuiar && modo !== 'cerca' && !especieId && (
+      {sendero && <SenderosMapa rutas={rutas} elegido={sendero.id} escritorio={esEscritorio} onElegir={(idRuta) => verSendero(idRuta, true)} />}
+
+      {!sendero && !quiereGuiar && modo !== 'cerca' && !especieId && (
         <div className="mov-panel pointer-events-none absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-600 flex items-center justify-between gap-3 lg:static lg:inset-auto lg:mt-auto lg:p-5">
           <Boton icono={Radio} className="pointer-events-auto lg:w-full" onClick={() => iniciarUbicacion('cerca')}>{t('app.mapa.cercaDeMi')}</Boton>
           <Boton variante="secundario" soloIcono icono={LocateFixed} className="pointer-events-auto bg-white lg:hidden" aria-label={t('app.mapa.miUbicacion')} onClick={() => iniciarUbicacion('ubicacion')} />
         </div>
       )}
 
-      {modo === 'cerca' && !quiereGuiar && (
+      {!sendero && modo === 'cerca' && !quiereGuiar && (
         <section className={`mov-panel absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-600 max-h-[36vh] overflow-y-auto rounded-3xl bg-white px-5 py-4 shadow-flotante lg:max-h-none lg:min-h-0 lg:flex-1 ${EN_PANEL}`} aria-labelledby="especies-cercanas">
-          <div className="flex items-center justify-between gap-2"><h1 id="especies-cercanas" className="font-display text-2xl font-bold font-stretch-75%" aria-live="polite">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : 'app.cerca.especies', { count: cercanos.especies.length })}</h1><Boton variante="secundario" soloIcono icono={LocateFixed} className="lg:hidden" aria-label={t('app.mapa.centrar')} onClick={() => setSolicitudCentro((actual) => actual + 1)} /></div>
+          <div className="flex items-center justify-between gap-2"><h1 id="especies-cercanas" className="font-display text-2xl font-bold font-stretch-75%" aria-live="polite">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : estado !== 'activo' && !cercanos.especies.length ? 'app.mapa.cercaDeMi' : 'app.cerca.especies', { count: cercanos.especies.length })}</h1><Boton variante="secundario" soloIcono icono={LocateFixed} className="lg:hidden" aria-label={t('app.mapa.centrar')} onClick={() => setSolicitudCentro((actual) => actual + 1)} /></div>
           <p className="mt-1 text-xs text-tinta-suave">{t('app.cerca.actualiza')}</p>
           {cercanos.especies.map(({ fichaId, arbol, distancia: metros }: { fichaId: string; arbol: ArbolMapa; distancia: number }) => {
             const ficha = porFicha.get(fichaId);

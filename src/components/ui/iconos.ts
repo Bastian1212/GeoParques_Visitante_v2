@@ -32,5 +32,6 @@ export {
   Play,
   Pause,
   RotateCcw,
+  Route,
   Headphones,
 } from 'lucide-react';

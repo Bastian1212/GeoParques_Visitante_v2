@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { divIcon, latLngBounds, type PointExpression } from 'leaflet';
+import { latLngBounds, type PointExpression } from 'leaflet';
 import { Circle, CircleMarker, MapContainer, Marker, Polyline, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { GPSPosition, Position } from '../../types.ts';
 import CapaBase, { CENTRO_JARDIN } from '../Mapa/CapaBase';
 import { protegerDesmontajeMapa } from '../Mapa/protegerDesmontaje';
+import LineaSendero, { VERDE_SENDERO } from './LineaSendero';
+import { iconoParada } from './iconoParada.ts';
 import { partirTrazado, puntoEnAvance, tramoTrazado, type RutaPreparada } from '../../helpers/rutas/progreso.ts';
 
 interface Props {
@@ -27,23 +29,7 @@ interface Props {
   className?: string;
 }
 
-const VERDE = '#245C42';
 const VERDE_CLARO = '#3C7D5C';
-
-// Los números de las paradas los lee el lector de pantalla en la lista; en el mapa son dibujo.
-function iconoParada(numero: number, estado: 'visitada' | 'proxima' | 'pendiente') {
-  const clases = {
-    visitada: 'bg-bosque-700 text-white border-bosque-700',
-    proxima: 'bg-white text-bosque-700 border-bosque-700 border-[3px] scale-115 shadow-flotante',
-    pendiente: 'bg-white text-bosque-700 border-bosque-700',
-  }[estado];
-  return divIcon({
-    className: '',
-    iconSize: [28, 28],
-    iconAnchor: [14, 14],
-    html: `<span aria-hidden="true" class="grid h-7 w-7 place-items-center rounded-full border-2 text-xs font-bold ${clases}">${estado === 'visitada' ? '✓' : numero}</span>`,
-  });
-}
 
 // Mismo ancho que el panel: min(420px, 46vw) más su separación.
 const anchoPanel = (anchoMapa: number) => Math.min(420, anchoMapa * 0.46) + 12;
@@ -101,13 +87,10 @@ export default function MapaRuta({ preparada, avanceM = 0, desdeM = 0, visitadas
         <>
           {saltado.length > 1 && <Polyline positions={saltado} interactive={false} pathOptions={PUNTEADO} />}
           {porHacer.length > 1 && <Polyline positions={porHacer} className="mov-puntos" interactive={false} pathOptions={PUNTEADO} />}
-          {hecho.length > 1 && <Polyline positions={hecho} interactive={false} pathOptions={{ color: VERDE, weight: 6, lineCap: 'round', lineJoin: 'round' }} />}
+          {hecho.length > 1 && <Polyline positions={hecho} interactive={false} pathOptions={{ color: VERDE_SENDERO, weight: 6, lineCap: 'round', lineJoin: 'round' }} />}
         </>
       ) : (
-        <>
-          <Polyline positions={ruta.trazado} interactive={false} pathOptions={{ color: VERDE, weight: 7, lineCap: 'round', lineJoin: 'round' }} />
-          <Polyline positions={ruta.trazado} className="mov-puntos" interactive={false} pathOptions={{ color: '#fff', weight: 3, dashArray: '1 21', lineCap: 'round' }} />
-        </>
+        <LineaSendero trazado={ruta.trazado} />
       )}
       {ruta.paradas.map((parada, i) => (
         <Marker key={parada.id} position={parada.posicion} icon={iconos[i]} interactive={false} keyboard={false} zIndexOffset={parada.id === proximaId ? 500 : 0} />

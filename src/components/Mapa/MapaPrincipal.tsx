@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { DomEvent } from 'leaflet';
+import { useEffect, useMemo, useRef } from 'react';
+import { DomEvent, latLngBounds } from 'leaflet';
 import { Circle, CircleMarker, MapContainer, Marker, Pane, Polygon, Polyline, useMap } from 'react-leaflet';
 import CapaBase, { CENTRO_JARDIN } from './CapaBase';
 import 'leaflet/dist/leaflet.css';
@@ -9,6 +9,9 @@ import { CONFIG_GEO } from '../../helpers/geo/config';
 import { posicionDeArbol, puntosCercaDe } from '../../helpers/geo/distancia';
 import { conoOrientacion } from '../../helpers/geo/orientacion';
 import { protegerDesmontajeMapa } from './protegerDesmontaje';
+import LineaSendero from '../rutas/LineaSendero';
+import { iconoParada } from '../rutas/iconoParada.ts';
+import type { RutaNarrada } from '../../helpers/rutas/ruta.ts';
 
 import type { ArbolMapa, DestinoMapa, FiltrosMapa, HitoMapa, MarcadorMapa, PosicionMapa, TipoFichaMapa, TipoHitoMapa } from './estadoMapa';
 
@@ -19,6 +22,8 @@ interface Props {
   onHito: (info: HitoMapa, tipo: TipoFichaMapa) => void; textoUbicacion: string; nombreArbol: (arbol: ArbolMapa) => string;
   /** Hacia dónde mira el teléfono (grados desde el norte); dibuja un cono sobre el punto azul. */
   orientacion?: number | null;
+  /** Con un sendero elegido el mapa muestra solo su línea y sus paradas; `todos` define el encuadre. */
+  senderos?: { elegido: RutaNarrada; todos: RutaNarrada[] } | null;
   /** Desde 1024 px un panel de 400 px tapa el borde izquierdo: se centra en el área libre y se
    *  muestran los controles de zoom y ubicación abajo a la derecha. */
   escritorio?: ControlesEscritorioProps | null;
@@ -123,13 +128,38 @@ function CentrarMapa({ posicion, solicitudCentro, destino, arboles, especieId, d
   return null;
 }
 
+// Se encuadran todos los senderos a la vez: al pasar de uno a otro cambia la línea y el mapa no salta.
+function EncuadrarSenderos({ todos, conPanel }: { todos: RutaNarrada[]; conPanel: boolean }) {
+  const mapa = useMap();
+  useEffect(() => {
+    const contenedor = mapa.getContainer().getBoundingClientRect();
+    const tarjetas = document.querySelector('[data-senderos]')?.getBoundingClientRect();
+    const abajo = tarjetas ? contenedor.bottom - tarjetas.top : 220;
+    // Con el teléfono acostado las tarjetas no llegan al otro borde: el sendero va al lado, no encima.
+    const alLado = tarjetas && tarjetas.right < contenedor.right - 200 ? tarjetas.right : 0;
+    const limites = latLngBounds(todos.flatMap(({ trazado }) => trazado.map(({ lat, lng }): [number, number] => [lat, lng])));
+    // Con zoom entero el sendero quedaría hasta la mitad de chico en un teléfono.
+    const { zoomSnap } = mapa.options;
+    mapa.options.zoomSnap = 0.25;
+    mapa.stop();
+    mapa.fitBounds(limites, conPanel
+      ? { paddingTopLeft: [ANCHO_PANEL_PX + 36, 60], paddingBottomRight: [100, 60], animate: false }
+      : alLado
+        ? { paddingTopLeft: [alLado + 24, 96], paddingBottomRight: [32, 108], animate: false }
+        : { paddingTopLeft: [32, 148], paddingBottomRight: [32, abajo + 22], animate: false });
+    mapa.options.zoomSnap = zoomSnap;
+  }, [mapa, todos, conPanel]);
+  return null;
+}
+
 export default function MapaPrincipal({
   arboles, hitos, filtros, especieId, destacadoId, posicion, cercania, destino,
-  solicitudCentro, onArbol, onHito, textoUbicacion, nombreArbol, encuadrarEspecie, escritorio = null, orientacion = null,
+  solicitudCentro, onArbol, onHito, textoUbicacion, nombreArbol, encuadrarEspecie, escritorio = null, orientacion = null, senderos = null,
 }: Props) {
   // Durante una guía solo se ve el destino: el árbol elegido o el hito (tótem o mirador).
   const visibles = destino ? (destino.tipo === 'arbol' ? [destino.arbol] : []) : arboles;
   const hitosVisibles = destino ? (destino.tipo === 'hito' ? [destino.hito] : []) : hitos.filter(({ tipo }) => filtros[tipo]);
+  const paradas = useMemo(() => (senderos?.elegido.paradas ?? []).map(({ id, posicion: punto }, i) => ({ id, punto, icono: iconoParada(i + 1, 'pendiente') })), [senderos?.elegido]);
   return (
     <MapContainer
       center={CENTRO_JARDIN}
@@ -159,7 +189,14 @@ export default function MapaPrincipal({
       {destino && posicion && (
         <Polyline positions={[posicion, destino.punto]} pathOptions={{ color: '#1A73E8', weight: 4, dashArray: '2 10', lineCap: 'round' }} />
       )}
-      {filtros.arbol && visibles.map((arbol) => {
+      {senderos && (
+        <>
+          <EncuadrarSenderos todos={senderos.todos} conPanel={Boolean(escritorio)} />
+          <LineaSendero trazado={senderos.elegido.trazado} />
+          {paradas.map(({ id, punto, icono }) => <Marker key={id} position={punto} icon={icono} interactive={false} keyboard={false} />)}
+        </>
+      )}
+      {!senderos && filtros.arbol && visibles.map((arbol) => {
         const punto = posicionDeArbol(arbol);
         if (!punto) return null;
         const destacado = arbol._id === destacadoId;
@@ -178,11 +215,11 @@ export default function MapaPrincipal({
           />
         );
       })}
-      {destacadoId && visibles.filter((arbol) => arbol._id === destacadoId).map((arbol) => {
+      {!senderos && destacadoId && visibles.filter((arbol) => arbol._id === destacadoId).map((arbol) => {
         const punto = posicionDeArbol(arbol);
         return punto && filtros.arbol ? <CircleMarker key={`anillo-${arbol._id}`} center={punto} radius={19} interactive={false} pathOptions={{ color: '#245C42', weight: 2, fillOpacity: 0.05, className: 'motion-safe:animate-pulse' }} /> : null;
       })}
-      {!cercania && hitosVisibles.map(({ tipo, info, tipoFicha }) => {
+      {!senderos && !cercania && hitosVisibles.map(({ tipo, info, tipoFicha }) => {
         const punto = posicionDeArbol(info);
         return punto ? (
           <Marker key={`${tipo}-${info._id}`} position={punto} icon={ICONOS[tipo]} zIndexOffset={destino ? 500 : 0} title={info.name} alt={info.name} eventHandlers={{ click: () => onHito(info, tipoFicha) }} />
