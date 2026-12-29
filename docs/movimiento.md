@@ -9,15 +9,23 @@ Se consultó la guía; no se instaló globalmente ni se añadieron dependencias.
 ## Qué se mueve
 
 - Inicio: la foto se acerca suavemente durante 800 ms; encabezado, título y acciones entran
-  con opacidad y un desplazamiento de 12 px. Las secciones editoriales se revelan una sola
+  con opacidad y un desplazamiento de 12 px. El pie y las secciones editoriales de otras pantallas se revelan una sola
   vez cuando ya están a la vista (8 % sobre el borde inferior): suben 28 px en 560 ms y
   sus tarjetas (`data-escalon`) entran en cascada cada 60 ms, hasta ~0,5 s en total.
 - Rutas: entrada por opacidad de 200 ms en Inicio, Mapa, Especies, QR, Sugerencias,
   Agendar visita, Inicio de sesión, Registro y artículos del blog. Cambiar la consulta de
   una misma ruta no repite la entrada ni remonta la pantalla.
-- Rutas narradas (Inicio y lista): al verse cada foto, el sendero se dibuja encima en 1,1 s y cada
-  parada aparece cuando la línea pasa por ella. En Inicio, con mouse o teclado, se redibuja con la
-  ruta mirada.
+- Inicio «El sendero»: una línea parte en el video de portada, rodea el título y avanza con el scroll. Se
+  vuelve el círculo de los 50 metros de Cerca de mí, el camino real de la ruta elegida, pasa por debajo de
+  cada especie, timbra la postal y termina dando la vuelta al logo del pie. Lo que toca se abre: árboles, paradas y estampilla. Las fotos no la
+  esperan: entran como un círculo y se abren cuando casi la mitad está en pantalla. En Especies, una sola
+  foto fija y el color de fondo cambian con el nombre que se está mirando.
+- Especies en mosaico: al bajar, la foto de cada tarjeta se abre en círculo desde su alfiler (900 ms; las que
+  entran juntas, con 80 ms entre una y otra). Espera a que la foto cargue; el nombre se ve siempre. Al pasar el mouse la foto se acerca (6 %) y al tocarla en el teléfono, un 3 %. Las
+  tarjetas no se mueven de su lugar.
+- Rutas narradas: en la lista, el sendero se dibuja sobre cada foto en 1,1 s. En Inicio, al tocar otra
+  ruta la línea se transforma en ella (750 ms).
+- Video de portada: solo sin movimiento reducido ni ahorro de datos, y se pausa al salir de la pantalla.
 - Mapa de una ruta: los puntos del sendero avanzan sin parar en el sentido de la caminata (11 px por
   segundo), y los de la línea café, hacia el sendero o la parada 1. Lo ya caminado y lo saltado quedan
   quietos. Con movimiento reducido no se mueven.
@@ -44,6 +52,18 @@ su entrada; la navegación de ruta y los revelados por teclado son inmediatos. L
 conservan su entrada breve con teclado y respetan movimiento reducido. Alternar teclado y
 puntero no elimina/reinstala sus animaciones: eso reiniciaba la ficha bajo el cursor y
 podía perder un clic al cancelar y reabrir un reporte.
+
+## El sendero de Inicio
+
+Vive en `src/components/contenidoPaginaInicial/sendero/`, sin dependencias nuevas:
+
+- `trazo.ts`: geometría pura (curvas, reparto de puntos, relación entre scroll y largo), con pruebas.
+- `recorrido.ts`: mide la página y decide por dónde pasa. Una sección que falta se salta.
+- `motor.ts`: pinta, mueve al caminante y elige la especie. Solo escribe en los `<svg class="sd-traza">` y
+  en atributos `data-*` que React no usa. El scroll del visitante nunca se intercepta.
+- `sendero.css`: estilos. Sin `data-mueve` (movimiento reducido) todo está abierto y la línea completa.
+
+Al cambiar textos, márgenes o cantidad de contenido no hay que tocar el recorrido: se vuelve a medir solo.
 
 ## Verificación local
 
