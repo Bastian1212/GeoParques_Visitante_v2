@@ -11,9 +11,11 @@ import '@fontsource/atkinson-hyperlegible/700.css'
 import '@fontsource/atkinson-hyperlegible/700-italic.css'
 import './estilos.css'
 import { escucharCambioDeVersion } from './helpers/recargaPorVersion.ts'
+import estadisticas from './helpers/estadisticas/index.ts'
 
 escucharCambioDeVersion();
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Falta el elemento root');
 ReactDOM.createRoot(root).render(<App />);
+void estadisticas?.ingreso();

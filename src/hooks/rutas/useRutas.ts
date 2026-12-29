@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import clientAxios from '../../config/ClienteAxios';
-import { fuenteSupabase, pedirSenderosSupabase } from '../../helpers/rutas/fuente.ts';
+import { supabase } from '../../config/supabase.ts';
+import { pedirSenderosSupabase } from '../../helpers/rutas/fuente.ts';
 import { rutasNarradas, type RutaNarrada } from '../../helpers/rutas/ruta.ts';
 
 export type EstadoCarga = 'cargando' | 'listo' | 'error';
@@ -9,7 +10,6 @@ export type EstadoCarga = 'cargando' | 'listo' | 'error';
 // Los senderos se piden una sola vez por visita y se comparten entre la lista, el detalle e Inicio.
 // Se guarda la respuesta cruda para volver a armar las rutas al cambiar de idioma sin otra petición.
 let pedido: Promise<unknown> | null = null;
-const supabase = fuenteSupabase(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
 
 function pedirSenderos(): Promise<unknown> {
   if (!pedido) {

@@ -21,6 +21,7 @@ import useRutas from '../hooks/rutas/useRutas';
 import useRecorrido from '../hooks/rutas/useRecorrido';
 import useNarracion from '../hooks/rutas/useNarracion';
 import usePantallaEncendida from '../hooks/rutas/usePantallaEncendida';
+import estadisticas from '../helpers/estadisticas/index.ts';
 
 const guardadoDe = (id: string) => { try { return window.sessionStorage.getItem(claveRecorrido(id)); } catch { return null; } };
 
@@ -53,6 +54,13 @@ export default function PaginaRuta() {
   const verResumen = recorrido.activo && recorrido.terminada && abierto === null;
   const pantalla = usePantallaEncendida(recorrido.activo && !verResumen);
   const tituloResumen = useRef<HTMLDivElement>(null);
+
+  // Cuánta gente abre, comienza y termina cada sendero. Sin datos personales; cada paso cuenta una vez al día.
+  const idRuta = ruta?.id;
+  const pasoVisita = !idRuta ? null : recorrido.activo ? (recorrido.terminada ? 'terminar' : 'comenzar') : 'ver';
+  useEffect(() => {
+    if (idRuta && pasoVisita) void estadisticas?.sendero(pasoVisita, idRuta);
+  }, [idRuta, pasoVisita]);
 
   // Cada llegada (por GPS o a mano) abre su parada y empieza el relato.
   const { narrar, precargar } = narracion;
