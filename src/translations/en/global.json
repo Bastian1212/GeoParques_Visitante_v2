@@ -504,6 +504,7 @@
       "titulo": "Narrated trails",
       "bajada": "Walk with your phone and hear the story of each stop.",
       "volver": "Back to trails",
+      "volverMapa": "Back to the map",
       "cargando": "Loading trails…",
       "error": "We couldn't load the trails. Check your connection and try again.",
       "reintentar": "Try again",

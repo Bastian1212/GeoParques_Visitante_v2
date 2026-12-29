@@ -1,18 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Boton } from '../components/ui/index.ts';
-import { ArrowLeft, Headphones, Play } from '../components/ui/iconos.ts';
+import { ArrowLeft, Play } from '../components/ui/iconos.ts';
 import MapaRuta from '../components/rutas/MapaRuta';
 import DatosRuta from '../components/rutas/DatosRuta';
+import DetalleEnMapa from '../components/rutas/DetalleEnMapa';
+import ListaParadas from '../components/rutas/ListaParadas';
 import FotoRuta from '../components/rutas/FotoRuta';
 import HojaParada from '../components/rutas/HojaParada';
 import TarjetaGuia, { Avance } from '../components/rutas/TarjetaGuia';
 import ResumenRuta from '../components/rutas/ResumenRuta';
-import { LEJOS_M, datosRuta, distanciaTexto } from '../components/rutas/formato.ts';
+import { LEJOS_M, datosRuta } from '../components/rutas/formato.ts';
 import { puntoEnAvance } from '../helpers/rutas/progreso.ts';
 import { claveRecorrido, leerRecorrido } from '../helpers/rutas/guardado.ts';
-import { partesNombre } from '../helpers/rutas/nombre.ts';
 import { distanciaMetros } from '../helpers/geo/distancia.ts';
 import type { Capsula } from '../helpers/rutas/ruta.ts';
 import useConsulta from '../hooks/useConsulta';
@@ -36,6 +37,7 @@ const HOJA_SOBRE_MAPA = 'lg:inset-x-auto lg:bottom-4 lg:right-4 lg:mx-0 lg:w-[ca
 /** Una ruta narrada: primero el detalle; al comenzar, la guía en el mapa con cada parada narrada. */
 export default function PaginaRuta() {
   const { id = '' } = useParams();
+  const desdeMapa = useLocation().state?.desdeMapa === true;
   const { t, i18n } = useTranslation();
   const lateral = useConsulta(CONSULTA_LATERAL);
   const { estado: carga, rutas, reintentar } = useRutas();
@@ -143,7 +145,25 @@ export default function PaginaRuta() {
   }
 
   if (!recorrido.activo || !preparada) {
-    const conAvance = leerRecorrido(guardadoDe(ruta.id), ruta) !== null;
+    const textoComenzar = t(leerRecorrido(guardadoDe(ruta.id), ruta) ? 'app.rutas.continuar' : 'app.rutas.comenzar');
+    const hojaCapsula = (
+      <HojaParada
+        relato={capsulaAbierta}
+        antetitulo={t('app.rutas.capsula.antetitulo')}
+        textoBoton={t('app.rutas.capsula.volver')}
+        className={desdeMapa ? HOJA_EN_PANEL : HOJA_SOBRE_MAPA}
+        narracion={narracion}
+        onCerrar={() => { narracion.detener(); setAbierto(null); }}
+      />
+    );
+    // Quien viene del mapa sigue en el mapa; desde Inicio o la lista de rutas, el detalle abre con foto.
+    if (desdeMapa) {
+      return (
+        <DetalleEnMapa ruta={ruta} preparada={preparada} lateral={lateral} panel={PANEL} textoComenzar={textoComenzar} onComenzar={comenzar} onCapsula={abrirCapsula}>
+          {hojaCapsula}
+        </DetalleEnMapa>
+      );
+    }
     return (
       <div className="bg-liquen pb-[calc(150px+env(safe-area-inset-bottom))] lg:grid lg:min-h-screen lg:grid-cols-[minmax(0,1fr)_minmax(400px,42%)] lg:grid-rows-[auto_auto_1fr] lg:pb-0 [@media(max-height:480px)]:pb-12">
         <header className="relative isolate flex min-h-[320px] flex-col justify-end overflow-hidden bg-bosque-900 px-6 pb-7 pt-[calc(env(safe-area-inset-top)+88px)] text-white sm:min-h-[min(380px,72svh)] sm:px-8 lg:min-h-[min(400px,55svh)] lg:px-12 lg:pb-10">
@@ -165,7 +185,7 @@ export default function PaginaRuta() {
           {/* En teléfono el botón queda siempre a mano, abajo. En computador, o con el teléfono acostado
               (donde taparía media pantalla), va con el texto. */}
           <div className="fixed inset-x-0 bottom-0 z-20 bg-linear-to-t from-liquen from-70% to-transparent px-6 pb-[calc(20px+env(safe-area-inset-bottom))] pt-6 text-center lg:static lg:mt-7 lg:flex lg:flex-wrap lg:items-center lg:gap-x-5 lg:gap-y-2 lg:bg-none lg:p-0 lg:text-left [@media(max-height:480px)]:static [@media(max-height:480px)]:bg-none [@media(max-height:480px)]:px-0 [@media(max-height:480px)]:pb-0">
-            <Boton icono={Play} tamano="lg" className="w-full max-w-xl lg:w-auto" onClick={comenzar}>{conAvance ? t('app.rutas.continuar') : t('app.rutas.comenzar')}</Boton>
+            <Boton icono={Play} tamano="lg" className="w-full max-w-xl lg:w-auto" onClick={comenzar}>{textoComenzar}</Boton>
             <p className="mt-2 text-sm text-tinta-suave lg:mt-0">{t('app.rutas.notaComenzar')}</p>
           </div>
         </div>
@@ -178,38 +198,9 @@ export default function PaginaRuta() {
 
         <section aria-labelledby="paradas-ruta" className="px-6 pt-9 sm:px-8 lg:px-12 lg:pb-16 lg:pt-12">
           <h2 id="paradas-ruta" className="font-display text-[32px] font-bold leading-tight text-bosque-900 font-stretch-75%">{t('app.rutas.listaParadas')}</h2>
-          {/* Las paradas como un camino: una línea las une y los números son los del mapa, donde se
-              destaca la parada que se mira con el mouse. */}
-          <ol className="mt-5 max-w-2xl" onPointerLeave={() => setMiradaId(null)}>
-            {ruta.paradas.map((parada, i) => {
-              const { titulo, cientifico, detalle } = partesNombre(parada.nombre);
-              const capsulas = ruta.capsulas.filter(({ despuesDe }) => despuesDe === parada.id);
-              return (
-                <li key={parada.id} onPointerEnter={({ pointerType }) => { if (pointerType === 'mouse') setMiradaId(parada.id); }} className="group relative pb-7 pl-12 before:absolute before:bottom-0 before:left-[15px] before:top-8 before:w-0.5 before:bg-borde last:pb-0 last:before:hidden">
-                  <span aria-hidden="true" className="absolute left-0 top-0 grid h-8 w-8 place-items-center rounded-full border-2 border-bosque-700 bg-white text-sm font-bold text-bosque-700 transition-colors group-hover:bg-bosque-700 group-hover:text-white">{i + 1}</span>
-                  <div className="flex items-baseline justify-between gap-4 pt-0.5">
-                    <p className="text-pretty font-display text-[22px] font-bold leading-[1.15] text-tinta font-stretch-75%">{titulo}</p>
-                    <span className="shrink-0 text-sm tabular-nums text-tinta-suave">{distanciaTexto(t, preparada?.avanceParada.get(parada.id) ?? 0, i18n.language)}</span>
-                  </div>
-                  {cientifico && <p className="mt-1 flex flex-wrap gap-x-3 text-[15px] leading-snug text-tinta-suave"><i lang="la">{cientifico}</i>{detalle && <span>{detalle}</span>}</p>}
-                  {capsulas.map((capsula) => (
-                    <button key={capsula.id} type="button" onClick={() => abrirCapsula(capsula)} className="mov-control mt-4 flex min-h-11 max-w-full items-center gap-2.5 rounded-full bg-musgo py-2 pl-3.5 pr-5 text-left text-[15px] font-bold leading-snug text-bosque-700 hover:bg-[#D6E6D9] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-bosque-700 focus-visible:ring-offset-2">
-                      <Headphones aria-hidden="true" size={18} className="shrink-0" />{capsula.nombre}
-                    </button>
-                  ))}
-                </li>
-              );
-            })}
-          </ol>
+          <ListaParadas ruta={ruta} preparada={preparada} onMirar={setMiradaId} onCapsula={abrirCapsula} className="mt-5 max-w-2xl" />
         </section>
-        <HojaParada
-          relato={capsulaAbierta}
-          antetitulo={t('app.rutas.capsula.antetitulo')}
-          textoBoton={t('app.rutas.capsula.volver')}
-          className={HOJA_SOBRE_MAPA}
-          narracion={narracion}
-          onCerrar={() => { narracion.detener(); setAbierto(null); }}
-        />
+        {hojaCapsula}
       </div>
     );
   }

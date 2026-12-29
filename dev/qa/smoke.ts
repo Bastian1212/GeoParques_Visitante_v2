@@ -80,6 +80,41 @@ export async function ejecutarSmoke(): Promise<void> {
     await page.getByRole('dialog', { name: 'Roble', exact: true }).waitFor();
     await page.getByRole('button', { name: 'Cerrar ficha', exact: true }).click();
     await page.waitForURL(`${base}/mapa`);
+    const senderos = page.getByRole('button', { name: 'Senderos', exact: true });
+    await senderos.click();
+    const tarjetas = page.locator('[data-sendero]');
+    await tarjetas.first().waitFor();
+    assert.equal(await page.locator('.pin-hito').count(), 0, 'Con un sendero a la vista no se muestran los pines');
+    const primero = await tarjetas.first().getAttribute('data-sendero');
+    assert.ok(page.url().endsWith(`?sendero=${primero}`));
+    // Safari en iPhone no desplaza con el dedo un contenedor con `pointer-events: none`; Chromium sí.
+    const recibeElDedo = (selector: string) => page.locator(selector).first().evaluate((nodo) => {
+      for (let caja: Element | null = nodo; caja; caja = caja.parentElement) {
+        const { overflowX, overflowY, pointerEvents } = getComputedStyle(caja);
+        if ([overflowX, overflowY].includes('auto')) return pointerEvents !== 'none';
+      }
+      return false;
+    });
+    assert.ok(await recibeElDedo('[data-sendero]'), 'Las tarjetas de senderos deben poder deslizarse en iPhone');
+    await tarjetas.first().locator('a').click();
+    await page.waitForURL(`${base}/rutas/${primero}`);
+    await page.getByRole('button', { name: 'Comenzar recorrido', exact: true }).waitFor();
+    const mapaSendero = await page.locator('.leaflet-container').boundingBox();
+    assert.ok(mapaSendero && mapaSendero.width === 375 && mapaSendero.height === 812, 'Desde el mapa, el sendero se abre sobre el mapa completo');
+    assert.ok(await recibeElDedo('ol'), 'La lista de paradas debe poder desplazarse en iPhone');
+    const nombre = page.getByRole('heading', { level: 1 });
+    const alturaNombre = async () => (await nombre.boundingBox())?.y ?? 0;
+    const asomada = await alturaNombre();
+    await page.mouse.move(180, asomada + 15);
+    await page.mouse.down();
+    await page.mouse.move(180, asomada - 250, { steps: 8 });
+    await page.mouse.up();
+    await page.waitForFunction((antes) => (document.querySelector('h1')?.getBoundingClientRect().top ?? antes) < antes - 300, asomada);
+    await page.getByRole('link', { name: 'Volver al mapa', exact: true }).click();
+    await page.waitForURL(`${base}/mapa?sendero=${primero}`);
+    await senderos.click();
+    await page.locator('.pin-hito').first().waitFor();
+    assert.equal(await tarjetas.count(), 0);
     await page.goto(`${base}/pruebaqr`);
     await page.waitForURL(`${base}/qr`);
     await page.getByText(/GeoParques no tiene permiso para usar la cámara/).waitFor();
@@ -88,7 +123,7 @@ export async function ejecutarSmoke(): Promise<void> {
     await page.screenshot({ path: captura('qr.png') });
     assert.deepEqual(errors, []);
     assert.deepEqual(blocked, []);
-    console.log(JSON.stringify({ suite: 'smoke', status: 'PASS', viewport: '375x812', flows: ['inicio API', 'ES/EN', '6 especies', 'origen', 'familia', 'ficha', 'reporte anidado Escape', 'GPS sin permiso implícito', 'cercanía', 'detener', 'GPS denegado/reintentar', 'guiado explícito', 'llegada', 'QR impreso', 'alias escáner', 'error cámara'], runtimeErrors: errors, externalRequests: blocked, screenshots: directorioCapturas, localRequests: calls.length }, null, 2));
+    console.log(JSON.stringify({ suite: 'smoke', status: 'PASS', viewport: '375x812', flows: ['inicio API', 'ES/EN', '6 especies', 'origen', 'familia', 'ficha', 'senderos desde el mapa', 'reporte anidado Escape', 'GPS sin permiso implícito', 'cercanía', 'detener', 'GPS denegado/reintentar', 'guiado explícito', 'llegada', 'QR impreso', 'alias escáner', 'error cámara'], runtimeErrors: errors, externalRequests: blocked, screenshots: directorioCapturas, localRequests: calls.length }, null, 2));
   } finally {
     await browser.close();
   }

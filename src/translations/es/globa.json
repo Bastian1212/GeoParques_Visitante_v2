@@ -509,6 +509,7 @@
       "titulo": "Rutas narradas",
       "bajada": "Camina con tu teléfono y escucha la historia de cada parada.",
       "volver": "Volver a las rutas",
+      "volverMapa": "Volver al mapa",
       "cargando": "Cargando rutas…",
       "error": "No pudimos cargar las rutas. Revisa tu conexión e inténtalo de nuevo.",
       "reintentar": "Reintentar",

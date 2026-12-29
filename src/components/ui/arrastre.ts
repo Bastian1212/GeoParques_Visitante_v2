@@ -15,3 +15,13 @@ export function debeCerrar(bajadoPx: number, altoPx: number, velocidad: number):
   if (bajadoPx < MINIMO_PX || velocidad < -VELOCIDAD_PX_MS) return false;
   return velocidad > VELOCIDAD_PX_MS || bajadoPx > Math.min(MAXIMO_PX, altoPx * FRACCION);
 }
+
+/**
+ * Si una hoja de dos alturas termina arriba al soltarla: manda el gesto rápido y, sin él, basta con
+ * haberla movido un tercio del camino.
+ * @param y Dónde quedó: 0 es arriba y `recorridoPx`, asomada.
+ */
+export function quedaArriba(y: number, recorridoPx: number, velocidad: number, estabaArriba: boolean): boolean {
+  if (Math.abs(velocidad) > VELOCIDAD_PX_MS) return velocidad < 0;
+  return y < recorridoPx * (estabaArriba ? FRACCION : 1 - FRACCION);
+}
