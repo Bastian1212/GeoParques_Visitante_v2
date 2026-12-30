@@ -20,7 +20,7 @@ export default function LayoutPrincipal() {
   const enMapa = pathname.startsWith('/mapa');
   // Una ruta (detalle y recorrido) ocupa toda la pantalla y lleva sus propios controles.
   const enRuta = /^\/rutas\/[^/]+/.test(pathname);
-  const pantallaCompleta = enMapa || enRuta || pathname === '/qr';
+  const pantallaCompleta = enMapa || enRuta || pathname === '/qr' || pathname === '/sugerencias';
   // Inicio y Especies abren con una portada que queda bajo la barra; el resto necesita espacio
   // arriba cuando la barra sube al borde superior (lg).
   const conPortada = pathname === '/' || pathname === '/especies';

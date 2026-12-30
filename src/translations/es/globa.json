@@ -501,9 +501,15 @@
     },
     "sugerencias": {
       "correoInvalido": "Revisa tu correo: parece incompleto.",
-      "completar": "Completa tu correo, las dos respuestas y tu comentario.",
+      "faltaCorreo": "Escribe tu correo.",
+      "faltaRespuesta": "Elige sí o no.",
+      "faltaComentario": "Escribe tu comentario.",
+      "para": "Para: Jardín Botánico UACh",
       "error": "No pudimos enviar tu sugerencia. Inténtalo nuevamente.",
-      "enviado": "Sugerencia enviada. Gracias por contarnos."
+      "gracias": "¡Gracias por contarnos!",
+      "enviado": "Tu sugerencia ya fue enviada.",
+      "volverInicio": "Volver a Inicio",
+      "otra": "Escribir otra"
     },
     "rutas": {
       "titulo": "Rutas narradas",

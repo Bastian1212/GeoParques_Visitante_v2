@@ -32,6 +32,7 @@
 
   --color-ubicacion: #1a73e8;
 
+  --color-ambar: #f3b23c;
   --color-ambar-suave: #f6ebdd;
   --color-ambar-texto: #6e4206;
 
@@ -114,6 +115,54 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background-color: rgba(18, 34, 26, 0.94);
+  }
+}
+
+/* Borde dentado de la estampilla de la postal, en Inicio y en Sugerencias. */
+@utility estampilla {
+  --dientes: radial-gradient(circle 4px, #0000 96%, #000) -7px -7px / 14px 14px round, linear-gradient(#000 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat;
+  position: relative;
+  aspect-ratio: 112 / 140;
+  background: #fff;
+  -webkit-mask: var(--dientes);
+  mask: var(--dientes);
+
+  /* Fuera del flujo: con un alto de 100 %, Safari estira la estampilla. */
+  & > * {
+    position: absolute;
+    inset: 9px;
+    width: calc(100% - 18px);
+    height: calc(100% - 18px);
+  }
+}
+
+/* Papel con renglones para escribir la postal: las líneas avanzan con el texto. */
+@utility renglones {
+  background: repeating-linear-gradient(#0000 0 42px, color-mix(in srgb, var(--color-bosque-900) 60%, #0000) 42px 44px) local;
+  font-size: 20px;
+  line-height: 44px;
+  caret-color: var(--color-bosque-900);
+  outline: none;
+
+  &:focus {
+    background-image: repeating-linear-gradient(#0000 0 42px, var(--color-bosque-900) 42px 44px);
+  }
+}
+
+/* El timbre cae sobre la estampilla al enviar la postal. */
+@utility matasellos {
+  rotate: -14deg;
+  animation: matasellos 420ms var(--mov-curva-salida) 180ms backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes matasellos {
+  from {
+    opacity: 0;
+    scale: 1.9;
   }
 }
 

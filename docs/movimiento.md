@@ -25,6 +25,8 @@ Se consultó la guía; no se instaló globalmente ni se añadieron dependencias.
   tarjetas no se mueven de su lugar.
 - Rutas narradas: en la lista, el sendero se dibuja sobre cada foto en 1,1 s. En Inicio, al tocar otra
   ruta la línea se transforma en ella (750 ms).
+- Sugerencias: al enviar la postal, el timbre con la fecha cae sobre la estampilla (420 ms). Es el único
+  movimiento propio de esa pantalla.
 - Video de portada: solo sin movimiento reducido ni ahorro de datos, y se pausa al salir de la pantalla.
 - Mapa de una ruta: los puntos del sendero avanzan sin parar en el sentido de la caminata (11 px por
   segundo), y los de la línea café, hacia el sendero o la parada 1. Lo ya caminado y lo saltado quedan

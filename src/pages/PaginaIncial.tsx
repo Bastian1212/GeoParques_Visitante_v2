@@ -81,7 +81,7 @@ export default function PaginaIncial() {
           <Traza />
           <div className="sd-tarjeta">
             <Traza />
-            <div aria-hidden="true" className="sd-estampilla"><span><img src={rama} alt="" loading="lazy" decoding="async" /></span></div>
+            <div aria-hidden="true" className="sd-estampilla"><span className="estampilla"><img src={rama} alt="" loading="lazy" decoding="async" /></span></div>
             <div className="sd-texto">
               <h2 id="sugerencia-inicio" className="sd-titulo">{t('app.inicio.sugerenciaTitulo')}</h2>
               <p className="sd-bajada">{t('app.inicio.sugerenciaTexto')}</p>

@@ -115,6 +115,19 @@ export async function ejecutarSmoke(): Promise<void> {
     await senderos.click();
     await page.locator('.pin-hito').first().waitFor();
     assert.equal(await tarjetas.count(), 0);
+    await page.goto(`${base}/sugerencias`);
+    const enviar = page.getByRole('button', { name: 'Enviar', exact: true });
+    await enviar.click();
+    await page.getByText('Escribe tu correo.', { exact: true }).waitFor();
+    assert.equal(await page.getByText('Elige sí o no.', { exact: true }).count(), 2);
+    await page.getByRole('radiogroup', { name: '¿Te gustó la experiencia de GeoParques?' }).getByRole('radio', { name: 'Sí' }).check();
+    await page.getByRole('radiogroup', { name: '¿Te gustó el parque?' }).getByRole('radio', { name: 'No' }).check();
+    await page.getByLabel('Comentarios').fill('Comentario de prueba');
+    await page.getByLabel('Tu correo electrónico').fill('visita@ejemplo.cl');
+    const envio = page.waitForRequest((peticion) => peticion.method() === 'POST' && peticion.url().endsWith('/sugerencia'));
+    await enviar.click();
+    assert.deepEqual((await envio).postDataJSON(), { correoPersona: 'visita@ejemplo.cl', gustoExperienciaGeoParque: true, gustoParque: false, opinion: 'Comentario de prueba' });
+    await page.getByRole('heading', { name: '¡Gracias por contarnos!' }).waitFor();
     await page.goto(`${base}/pruebaqr`);
     await page.waitForURL(`${base}/qr`);
     await page.getByText(/GeoParques no tiene permiso para usar la cámara/).waitFor();
@@ -123,7 +136,7 @@ export async function ejecutarSmoke(): Promise<void> {
     await page.screenshot({ path: captura('qr.png') });
     assert.deepEqual(errors, []);
     assert.deepEqual(blocked, []);
-    console.log(JSON.stringify({ suite: 'smoke', status: 'PASS', viewport: '375x812', flows: ['inicio API', 'ES/EN', '6 especies', 'origen', 'familia', 'ficha', 'senderos desde el mapa', 'reporte anidado Escape', 'GPS sin permiso implícito', 'cercanía', 'detener', 'GPS denegado/reintentar', 'guiado explícito', 'llegada', 'QR impreso', 'alias escáner', 'error cámara'], runtimeErrors: errors, externalRequests: blocked, screenshots: directorioCapturas, localRequests: calls.length }, null, 2));
+    console.log(JSON.stringify({ suite: 'smoke', status: 'PASS', viewport: '375x812', flows: ['inicio API', 'ES/EN', '6 especies', 'origen', 'familia', 'ficha', 'senderos desde el mapa', 'reporte anidado Escape', 'GPS sin permiso implícito', 'cercanía', 'detener', 'GPS denegado/reintentar', 'guiado explícito', 'llegada', 'QR impreso', 'alias escáner', 'error cámara', 'opinión: errores y envío'], runtimeErrors: errors, externalRequests: blocked, screenshots: directorioCapturas, localRequests: calls.length }, null, 2));
   } finally {
     await browser.close();
   }

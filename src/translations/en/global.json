@@ -496,9 +496,15 @@
     },
     "sugerencias": {
       "correoInvalido": "Check your email: it looks incomplete.",
-      "completar": "Enter your email, both answers and your comment.",
+      "faltaCorreo": "Enter your email.",
+      "faltaRespuesta": "Choose yes or no.",
+      "faltaComentario": "Write your comment.",
+      "para": "To: UACh Botanical Garden",
       "error": "We could not send your suggestion. Please try again.",
-      "enviado": "Suggestion sent. Thank you for sharing."
+      "gracias": "Thank you for sharing!",
+      "enviado": "Your suggestion has been sent.",
+      "volverInicio": "Back to Home",
+      "otra": "Write another"
     },
     "rutas": {
       "titulo": "Narrated trails",

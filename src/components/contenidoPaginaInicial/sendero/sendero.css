@@ -2,7 +2,7 @@
    El recorrido se calcula en recorrido.ts y se pinta en motor.ts. Sin `data-mueve` (movimiento
    reducido o sin JavaScript) todo está ya abierto y el camino completo. */
 .sendero {
-  --sd-ambar: #f3b23c; /* de las hojas de la portada */
+  --sd-ambar: var(--color-ambar); /* de las hojas de la portada */
   --sd-claro: #d5e6d8;
   --sd-grosor: 6px;
   --sd-caminante: 22px;
@@ -141,11 +141,8 @@
 .sd-postal > .sd-fondo { object-position: 60% 50%; }
 .sd-tarjeta { --sd-linea: var(--color-bosque-900); position: relative; z-index: 1; padding: 28px 28px 40px; background: var(--sd-ambar); color: var(--color-bosque-900); box-shadow: 0 24px 60px rgb(8 18 13 / 0.4); }
 .sd-estampilla { width: 112px; margin-left: auto; }
-.sd-estampilla > span {
-  --dientes: radial-gradient(circle 4px, #0000 96%, #000) -7px -7px / 14px 14px, linear-gradient(#000 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat;
-  display: block; aspect-ratio: 112 / 140; padding: 9px; background: #fff; transform: rotate(4deg); -webkit-mask: var(--dientes); mask: var(--dientes);
-}
-.sd-estampilla img { width: 100%; height: 100%; object-fit: cover; }
+.sd-estampilla > span { display: block; transform: rotate(4deg); }
+.sd-estampilla img { object-fit: cover; }
 .sd-tarjeta .sd-texto { margin-top: 44px; }
 .sd-tarjeta .sd-bajada { margin: 18px 0 26px; }
 
