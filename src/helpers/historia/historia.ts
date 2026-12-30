@@ -9,6 +9,8 @@ export interface CapituloEscrito {
   anio: Bilingue | null;
   nombre: Bilingue;
   relato: Bilingue;
+  /** Grabación propia en el bucket de voces. Sin ella, el capítulo es un relato de una ruta y usa la suya. */
+  voz?: Bilingue;
   /** Color de fondo: cambia con la época. */
   tono: 'liquen' | 'claro' | 'ambar' | 'bosque';
   foto: {
@@ -27,27 +29,22 @@ export interface CapituloEscrito {
   };
 }
 
-export interface CapituloHistoria extends Omit<CapituloEscrito, 'anio' | 'nombre' | 'relato' | 'foto'> {
+export interface CapituloHistoria extends Omit<CapituloEscrito, 'anio' | 'nombre' | 'relato' | 'voz' | 'foto'> {
   anio: string | null;
   nombre: string;
   relato: string;
+  voz: string | null;
   foto: Omit<CapituloEscrito['foto'], 'pie'> & { pie: string };
 }
 
 export const capitulosEn = (capitulos: readonly CapituloEscrito[], idioma: Idioma): CapituloHistoria[] =>
-  capitulos.map(({ anio, nombre, relato, foto, ...resto }) => ({
-    ...resto, anio: anio?.[idioma] ?? null, nombre: nombre[idioma], relato: relato[idioma], foto: { ...foto, pie: foto.pie[idioma] },
+  capitulos.map(({ anio, nombre, relato, voz, foto, ...resto }) => ({
+    ...resto, anio: anio?.[idioma] ?? null, nombre: nombre[idioma], relato: relato[idioma], voz: voz?.[idioma] ?? null, foto: { ...foto, pie: foto.pie[idioma] },
   }));
 
-/** Id e idioma de una grabación guardada en la app: `…/voz/es/<id>-<huella>.mp3`. */
-export function vocesPorId(archivos: Record<string, string>, idioma: Idioma): Map<string, string> {
-  const voces = new Map<string, string>();
-  for (const [ruta, url] of Object.entries(archivos)) {
-    const partes = /\/voz\/(es|en)\/([0-9a-f]{24})-[0-9a-f]{8}\.mp3$/.exec(ruta);
-    if (partes?.[1] === idioma) voces.set(partes[2], url);
-  }
-  return voces;
-}
+/** Dirección pública de una grabación, o null si Supabase no está configurado (lee el teléfono). */
+export const urlDeVoz = (archivo: string, supabase: { url: string } | null) =>
+  (supabase ? `${supabase.url}/storage/v1/object/public/audios-rutas/${archivo}` : null);
 
 // A paso de lectura en voz alta, las grabaciones van a unos 15 caracteres por segundo.
 const CARACTERES_POR_MINUTO = 900;

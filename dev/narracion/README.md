@@ -52,12 +52,16 @@ Desde la raíz del repo. Revisa los textos **antes** de grabar: cambiar uno desp
 
 ## La historia del jardín (`/historia`)
 
-Tiene 14 capítulos: nueve son relatos de `historia.json` y usan el audio ya publicado en Supabase; los de
-`jardin.json` llevan su MP3 dentro de la app, en `src/assets/historia/voz/<idioma>/`. Lo que se lee en
-pantalla está en `src/components/historia/capitulos.json`, y una prueba falla si no calza con lo grabado.
+Tiene 14 capítulos: nueve son relatos de `historia.json` y usan la voz de su ruta; los de `jardin.json`
+tienen la suya. Todas las voces están en el bucket `audios-rutas`. Lo que se lee en pantalla está en
+`src/components/historia/capitulos.json`, y una prueba falla si no calza con lo grabado.
 
-Para cambiar un capítulo de `jardin.json`: edita el texto en los dos archivos, genera su voz
-(`--solo=<_id> --ejecutar`), copia el MP3 nuevo de `salida/` a `voz/` y borra ahí el anterior.
+Para cambiar un capítulo de `jardin.json`:
+
+1. Edita el texto en `jardin.json` y en `capitulos.json`.
+2. Graba su voz: `node dev/narracion/generar-voces.ts --solo=<_id> --ejecutar`.
+3. Súbela: `node dev/narracion/publicar.ts --jardin --ejecutar`. No toca los senderos.
+4. Pon el nombre del MP3 nuevo en el campo `voz` de `capitulos.json`.
 
 ## Para tener en cuenta
 

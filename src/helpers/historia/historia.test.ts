@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { capitulosEn, minutosDeEscucha, vocesPorId, type CapituloEscrito } from './historia.ts';
+import { capitulosEn, minutosDeEscucha, urlDeVoz, type CapituloEscrito } from './historia.ts';
+import { archivoDe } from '../../../dev/narracion/comun.ts';
 import { textoDePantalla } from '../../../dev/narracion/pantalla.ts';
 
 const leer = (ruta: string) => JSON.parse(readFileSync(new URL(`../../../${ruta}`, import.meta.url), 'utf8'));
@@ -32,10 +33,19 @@ test('los capítulos salen en el idioma pedido', () => {
   assert.equal(primero.foto.pie, capitulos[0].foto.pie.en);
 });
 
-test('las grabaciones se buscan por id e idioma', () => {
-  const id = 'a'.repeat(24);
-  const voces = vocesPorId({ [`../voz/es/${id}-0123abcd.mp3`]: '/es.mp3', [`../voz/en/${id}-0123abcd.mp3`]: '/en.mp3', '../voz/es/otro.mp3': '/no.mp3' }, 'es');
-  assert.deepEqual([...voces], [[id, '/es.mp3']]);
+test('los capítulos nuevos traen la voz grabada con su texto', () => {
+  const nuevos = leer('dev/narracion/jardin.json') as { _id: string; story: Record<'es' | 'en', string> }[];
+  assert.deepEqual(capitulos.filter(({ voz }) => voz).map(({ id }) => id).sort(), nuevos.map(({ _id }) => _id).sort());
+  for (const { _id, story } of nuevos) {
+    const voz = capitulos.find(({ id }) => id === _id)?.voz;
+    // El nombre lleva una huella del texto: si cambia el relato y no se vuelve a grabar, esto falla.
+    for (const idioma of ['es', 'en'] as const) assert.equal(voz?.[idioma], archivoDe({ _id, idioma, texto: story[idioma], nombre: '', sendero: '' }, { voz: 'eEyWolF7iBpMA65GbtAm', modelo: 'eleven_v4', formato: 'mp3_44100_64' }));
+  }
+});
+
+test('la voz se pide al bucket público, y sin Supabase no hay grabación', () => {
+  assert.equal(urlDeVoz('es/a.mp3', { url: 'https://x.supabase.co' }), 'https://x.supabase.co/storage/v1/object/public/audios-rutas/es/a.mp3');
+  assert.equal(urlDeVoz('es/a.mp3', null), null);
 });
 
 test('la duración nunca es cero', () => {

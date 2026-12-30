@@ -166,23 +166,30 @@ export async function ejecutarSmoke(): Promise<void> {
     await page.getByRole('link', { name: /Conocer la historia/ }).click();
     await page.waitForURL(`${base}/historia`);
     await page.getByRole('heading', { name: 'La historia del jardín', level: 1 }).waitFor();
+    // Sin Supabase no hay grabaciones: lee la voz del teléfono, que aquí se simula (Chromium de prueba no trae voces).
     await page.evaluate(() => {
-      const reproducir = HTMLMediaElement.prototype.play;
-      HTMLMediaElement.prototype.play = function play() { Object.assign(window, { __audio: this }); return reproducir.call(this); };
+      const prueba = { fin: () => {} };
+      Object.assign(window, { __voz: prueba });
+      window.speechSynthesis.speak = (frase) => { prueba.fin = () => frase.onend?.(new Event('end') as SpeechSynthesisEvent); };
+      window.speechSynthesis.cancel = () => { prueba.fin = () => {}; };
     });
     await page.getByRole('button', { name: 'Escuchar desde «Cuando el jardín quedó solo»', exact: true }).click();
     const reproductor = page.getByRole('region', { name: 'Audio de la historia' });
     await reproductor.getByText('13 de 14').waitFor();
-    await page.waitForFunction(() => { const { __audio: audio } = window as unknown as { __audio: HTMLAudioElement }; return !audio.paused && audio.duration > 20 && audio.currentTime > 0.1; });
     await page.getByRole('navigation').waitFor({ state: 'hidden' });
     await noOverflow();
     // Al terminar un capítulo sigue el otro, sin tocar nada, y la página lo acompaña.
-    await page.evaluate(() => { const { __audio: audio } = window as unknown as { __audio: HTMLAudioElement }; audio.currentTime = audio.duration - 0.2; });
+    await page.evaluate(() => {
+      const { __voz: voz } = window as unknown as { __voz: { fin: () => void } };
+      const contar = window.setInterval(() => {
+        if (document.querySelector('.hi-reproductor')?.textContent?.includes('14 de 14')) window.clearInterval(contar); else voz.fin();
+      }, 30);
+    });
     await reproductor.getByText('14 de 14').waitFor();
     await page.waitForFunction(() => Math.abs([...document.querySelectorAll('.hi-capitulo')].at(-1)?.getBoundingClientRect().top ?? 999) < 60);
     await page.screenshot({ path: captura('historia.png') });
     await reproductor.getByRole('button', { name: 'Cerrar el audio' }).click();
-    assert.equal(await page.evaluate(() => (window as unknown as { __audio: HTMLAudioElement }).__audio.paused), true);
+    await reproductor.waitFor({ state: 'detached' });
     await page.getByRole('navigation').waitFor();
     await page.locator('footer').getByRole('link', { name: 'robleaustral.cl' }).waitFor();
     await page.goto(`${base}/sugerencias`);

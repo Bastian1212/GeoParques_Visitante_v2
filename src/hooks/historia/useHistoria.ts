@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import useNarracion from '../rutas/useNarracion';
 import useRutas from '../rutas/useRutas';
-import { vocesPorId, type CapituloHistoria } from '../../helpers/historia/historia.ts';
+import { supabase } from '../../config/supabase.ts';
+import { urlDeVoz, type CapituloHistoria } from '../../helpers/historia/historia.ts';
 import type { Idioma } from '../../helpers/rutas/ruta.ts';
 
 // Un respiro entre un capítulo y el siguiente.
 const PAUSA_MS = 900;
-
-const VOCES = import.meta.glob<string>('../../assets/historia/voz/*/*.mp3', { eager: true, query: '?url', import: 'default' });
 
 /** Cuenta la historia capítulo por capítulo, sin volver a tocar la pantalla. */
 export default function useHistoria(capitulos: readonly CapituloHistoria[], idioma: Idioma) {
@@ -16,13 +15,17 @@ export default function useHistoria(capitulos: readonly CapituloHistoria[], idio
   /** Capítulo que suena, o null si no se ha empezado. */
   const [actual, setActual] = useState<number | null>(null);
 
-  // Varios capítulos son relatos que ya se grabaron para las rutas: se usa esa misma voz. Sin
-  // grabación (o sin las rutas) lee el teléfono.
+  // Las voces están en Supabase. Varios capítulos son relatos que ya se grabaron para las rutas y usan
+  // esa misma; los demás traen la suya. Sin grabación lee el teléfono.
   const voces = useMemo(() => {
-    const todas = vocesPorId(VOCES, idioma);
-    for (const { capsulas } of rutas) for (const { id, audio, idiomaRelato } of capsulas) if (audio && idiomaRelato === idioma && !todas.has(id)) todas.set(id, audio);
+    const todas = new Map<string, string>();
+    for (const { capsulas } of rutas) for (const { id, audio, idiomaRelato } of capsulas) if (audio && idiomaRelato === idioma) todas.set(id, audio);
+    for (const { id, voz } of capitulos) {
+      const url = voz && urlDeVoz(voz, supabase);
+      if (url) todas.set(id, url);
+    }
     return todas;
-  }, [rutas, idioma]);
+  }, [rutas, capitulos, idioma]);
 
   const contar = useCallback((indice: number) => {
     const capitulo = capitulos[indice];

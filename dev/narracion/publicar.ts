@@ -4,13 +4,14 @@
 //   node dev/narracion/publicar.ts --ejecutar               # sube todo como BORRADOR (la app no lo ve)
 //   node dev/narracion/publicar.ts --publicar --ejecutar    # lo deja visible en la app
 //   node dev/narracion/publicar.ts --despublicar --ejecutar # lo oculta sin borrar nada
+//   node dev/narracion/publicar.ts --jardin --ejecutar      # solo las voces de jardin.json; no toca los senderos
 //
 // Antes hay que correr dev/narracion/senderos.sql en ese proyecto de Supabase. La clave de servicio se
 // lee de dev/fotos/subida.env, nunca se imprime y jamás debe ir en el frontend.
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { isDeepStrictEqual, parseArgs, parseEnv } from 'node:util';
-import { RAIZ, archivoDe, claveDe, componerSenderos, leerRegistro, piezasDe, servidor, sha256, type Audio, type Sendero } from './comun.ts';
+import { RAIZ, archivoDe, claveDe, componerSenderos, leerRegistro, piezasDe, piezasDelJardin, servidor, sha256, type Audio, type Sendero } from './comun.ts';
 import { paraPantalla } from './pantalla.ts';
 
 const { values } = parseArgs({
@@ -18,6 +19,7 @@ const { values } = parseArgs({
     ejecutar: { type: 'boolean', default: false },
     publicar: { type: 'boolean', default: false },
     despublicar: { type: 'boolean', default: false },
+    jardin: { type: 'boolean', default: false },
     'permitir-faltantes': { type: 'boolean', default: false },
     credenciales: { type: 'string', default: join(RAIZ, 'dev/fotos/subida.env') },
     senderos: { type: 'string', default: join(RAIZ, 'dev/mock-api/fixtures/senderos.local.json') },
@@ -40,14 +42,15 @@ function leerCredenciales(): { url: string; clave: string } {
 
 async function principal(): Promise<void> {
   if (values.publicar && values.despublicar) throw new Error('Elige --publicar o --despublicar, no los dos.');
+  if (values.jardin && (values.publicar || values.despublicar)) throw new Error('--jardin solo sube voces: no va con --publicar ni --despublicar.');
   const salida = resolve(values.salida);
-  const senderos = componerSenderos({ senderos: resolve(values.senderos), relatos: resolve(values.relatos), historia: resolve(values.historia) });
+  const senderos = values.jardin ? [] : componerSenderos({ senderos: resolve(values.senderos), relatos: resolve(values.relatos), historia: resolve(values.historia) });
 
   // 1. Audios vigentes: solo valen si se generaron con el texto de hoy y el archivo sigue intacto.
   const registro = leerRegistro(salida);
   const audios = new Map<string, { archivo: string; datos: Uint8Array<ArrayBuffer> }>();
   const faltan: string[] = [];
-  for (const pieza of piezasDe(senderos)) {
+  for (const pieza of values.jardin ? piezasDelJardin(join(import.meta.dirname, 'jardin.json')) : piezasDe(senderos)) {
     const archivo = registro.vigentes[claveDe(pieza)];
     const anotado = archivo ? registro.audios[archivo] : undefined;
     const ruta = join(salida, archivo ?? '');
@@ -62,12 +65,12 @@ async function principal(): Promise<void> {
   }
   const megas = [...audios.values()].reduce((total, { datos }) => total + datos.length, 0) / 1e6;
   const destino = values.publicar ? 'PUBLICADOS (visibles en la app)' : values.despublicar ? 'OCULTOS' : 'BORRADOR (la app no los ve)';
-  console.log(`${values.ejecutar ? 'SUBIENDO' : 'SIMULACIÓN (no se conecta)'}: ${senderos.length} senderos como ${destino}, ${audios.size} audios (${megas.toFixed(1)} MB).`);
+  console.log(`${values.ejecutar ? 'SUBIENDO' : 'SIMULACIÓN (no se conecta)'}: ${values.jardin ? 'la historia del jardín' : `${senderos.length} senderos como ${destino}`}, ${audios.size} audios (${megas.toFixed(1)} MB).`);
   for (const s of senderos) console.log(`  · ${s.name}: ${s.stops.length} paradas, ${s.interludes.length} relatos entre paradas`);
   if (faltan.length) {
     console.log(`Faltan ${faltan.length} audios (ahí la app lee con la voz del teléfono):`);
     for (const f of faltan) console.log(`  ! ${f}`);
-    if (values.publicar && !values['permitir-faltantes']) throw new Error('No se publica con audios pendientes. Genera los que faltan o agrega --permitir-faltantes.');
+    if ((values.publicar || values.jardin) && !values['permitir-faltantes']) throw new Error('No se publica con audios pendientes. Genera los que faltan o agrega --permitir-faltantes.');
   }
   if (!values.ejecutar) { console.log('Para hacerlo: repite el comando con --ejecutar.'); return; }
 
@@ -91,7 +94,7 @@ async function principal(): Promise<void> {
 
   // 2. Estado actual. También confirma que la tabla y el bucket existen antes de subir nada.
   const ids = `_id=in.(${senderos.map((s) => s._id).join(',')})`;
-  const actuales = await (await pedir(`/rest/v1/senderos?select=_id,publicado&${ids}`)).json() as { _id: string; publicado: boolean }[];
+  const actuales = values.jardin ? [] : await (await pedir(`/rest/v1/senderos?select=_id,publicado&${ids}`)).json() as { _id: string; publicado: boolean }[];
   await pedir(`/storage/v1/bucket/${BUCKET}`);
   if (!values.publicar && !values.despublicar && actuales.some((s) => s.publicado)) {
     throw new Error('Estos senderos ya están publicados y un borrador los sacaría de la app. Usa --publicar para actualizarlos o --despublicar para ocultarlos.');
@@ -111,6 +114,11 @@ async function principal(): Promise<void> {
     console.log(`  ✓ ${archivo}`);
   }
   console.log(`Audios: ${subidos} subidos, ${audios.size - subidos} ya estaban.`);
+  if (values.jardin) {
+    for (const { archivo, datos } of audios.values()) if (await pesoPublicado(archivo) !== datos.length) throw new Error(`${archivo} no se puede descargar.`);
+    console.log(`✓ Verificado: ${audios.size} audios descargables. Los senderos no se tocaron.`);
+    return;
+  }
 
   // 4. Senderos, en una sola petición: quedan todos o ninguno.
   const conAudio = <T extends { _id: string }>(texto: T): T & { audio?: Audio } => {
