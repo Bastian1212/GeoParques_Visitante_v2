@@ -72,6 +72,7 @@ export async function ejecutarSmoke(): Promise<void> {
     assert.equal(await page.evaluate(() => window.__gps.active), 1);
     assert.equal(await page.evaluate(() => window.__gps.oneshot), 0);
     assert.equal(await page.getByRole('searchbox').count(), 0, 'El buscador deja libre el mapa');
+    await page.getByRole('navigation').waitFor({ state: 'hidden' });
     // El mapa acompaña al visitante, deja de hacerlo si lo mueve a mano y vuelve con «Centrar».
     const puntoAzul = async () => {
       const caja = await page.locator('.leaflet-overlay-pane path[fill="#1A73E8"][fill-opacity="1"]').boundingBox();
@@ -102,6 +103,7 @@ export async function ejecutarSmoke(): Promise<void> {
     await page.screenshot({ path: captura('cercania.png') });
     await page.getByRole('button', { name: 'Detener', exact: true }).click();
     await page.getByRole('searchbox').waitFor();
+    await page.getByRole('navigation').waitFor();
     assert.equal(await page.evaluate(() => window.__gps.active), 0);
     await page.evaluate(() => { window.__gps.denied = true; });
     await page.getByRole('button', { name: 'Mostrar mi ubicación', exact: true }).click();

@@ -8,6 +8,11 @@ import { esTipoHitoGuiable, validarFichaId } from '../components/Mapa/estadoMapa
 // de margen, el centro se corre (400 + 16) / 2 = 208 px.
 const CENTRO_SOBRE_MAPA = 'lg:left-[calc(50%+208px)]';
 
+// «Cerca de mí» en teléfono: la barra baja y se esconde mientras su lista está en pantalla, para dejar
+// más mapa a la vista. Vuelve al tocar «Detener».
+const OCULTA_EN_CERCANIA = 'max-lg:transition-[translate,opacity,visibility] max-lg:duration-300 motion-reduce:transition-none '
+  + 'max-lg:group-has-[[data-panel-cercania]]/app:invisible max-lg:group-has-[[data-panel-cercania]]/app:translate-y-[140%] max-lg:group-has-[[data-panel-cercania]]/app:opacity-0';
+
 export default function LayoutPrincipal() {
   const { t } = useTranslation();
   const { pathname, search } = useLocation();
@@ -28,7 +33,7 @@ export default function LayoutPrincipal() {
   const espacioBarra = pantallaCompleta ? '' : `pb-[calc(108px+env(safe-area-inset-bottom))] lg:pb-0 ${conPortada ? '' : 'pt-[env(safe-area-inset-top)] lg:pt-24'}`;
 
   return (
-    <div className="min-h-screen bg-liquen text-tinta">
+    <div className="group/app min-h-screen bg-liquen text-tinta">
       {/* La app instalada en iPhone muestra la hora en blanco sobre el contenido: este degradado la
           hace legible sobre el mapa o una pantalla clara sin tapar lo que hay detrás. Donde no hay
           zona segura (Android, computador) mide 0 y no se ve.
@@ -47,7 +52,7 @@ export default function LayoutPrincipal() {
             especies: t('app.nav.especies'),
             qr: t('app.nav.escanear'),
           }}
-          className={`mx-auto max-w-2xl ${enMapa ? CENTRO_SOBRE_MAPA : 'lg:left-1/2'}`}
+          className={`mx-auto max-w-2xl ${OCULTA_EN_CERCANIA} ${enMapa ? CENTRO_SOBRE_MAPA : 'lg:left-1/2'}`}
         />
       )}
     </div>

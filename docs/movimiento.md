@@ -27,6 +27,7 @@ Se consultó la guía; no se instaló globalmente ni se añadieron dependencias.
   ruta la línea se transforma en ella (750 ms).
 - Cerca de mí: el mapa acompaña al visitante. Espera a que se aleje 24 px del centro y se desliza en
   1600 ms; si lo mueve a mano se detiene hasta tocar «Centrar». Con movimiento reducido se centra sin deslizar.
+- Cerca de mí en teléfono: la barra de navegación baja y se esconde (300 ms); vuelve al detener.
 - Sugerencias: al enviar la postal, el timbre con la fecha cae sobre la estampilla (420 ms). Es el único
   movimiento propio de esa pantalla.
 - Video de portada: solo sin movimiento reducido ni ahorro de datos, y se pausa al salir de la pantalla.
