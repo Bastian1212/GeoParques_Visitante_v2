@@ -270,6 +270,7 @@ export default function MapaPrincipal({
       zoom={17}
       minZoom={14}
       zoomControl={false}
+      attributionControl={false}
       className="h-full w-full bg-musgo"
       style={{ background: '#E6F0E7' }}
     >

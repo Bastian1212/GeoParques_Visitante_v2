@@ -80,7 +80,7 @@ export default function MapaRuta({ preparada, avanceM = 0, desdeM = 0, visitadas
   if (!guiando && desde) setDesde(null);
 
   return (
-    <MapContainer center={CENTRO_JARDIN} zoom={17} minZoom={14} zoomSnap={0.25} zoomControl={false} className={`bg-musgo ${className}`} style={{ background: '#E6F0E7' }}>
+    <MapContainer center={CENTRO_JARDIN} zoom={17} minZoom={14} zoomSnap={0.25} zoomControl={false} attributionControl={false} className={`bg-musgo ${className}`} style={{ background: '#E6F0E7' }}>
       <CapaBase />
       <Encuadre trazado={ruta.trazado} margen={margen} conPanel={conPanel} incluir={desde} />
       {recorriendo ? (
