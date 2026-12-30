@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { divIcon, DomEvent, latLngBounds } from 'leaflet';
+import { divIcon, DomEvent, latLngBounds, type LeafletKeyboardEvent } from 'leaflet';
 import { Circle, CircleMarker, MapContainer, Marker, Pane, Polygon, Polyline, useMap, useMapEvents } from 'react-leaflet';
 import CapaBase, { CENTRO_JARDIN } from './CapaBase';
 import 'leaflet/dist/leaflet.css';
@@ -19,7 +19,9 @@ import type { ArbolMapa, DestinoMapa, FiltrosMapa, HitoMapa, MarcadorMapa, Posic
 interface Props {
   arboles: ArbolMapa[]; hitos: MarcadorMapa[]; filtros: FiltrosMapa; especieId: string; encuadrarEspecie: boolean;
   destacadoId?: string; posicion: PosicionMapa | null; cercania: boolean; destino: DestinoMapa | null;
-  solicitudCentro: number; onArbol: (arbol: ArbolMapa) => void;
+  solicitudCentro: number;
+  /** En «Cerca de mí»: true mientras el mapa acompaña al visitante, false desde que lo mueve a mano. */
+  onSeguir: (siguiendo: boolean) => void; onArbol: (arbol: ArbolMapa) => void;
   onHito: (info: HitoMapa, tipo: TipoFichaMapa) => void; textoUbicacion: string; nombreArbol: (arbol: ArbolMapa) => string;
   /** Hacia dónde mira el teléfono (grados desde el norte); dibuja un cono sobre el punto azul. */
   orientacion?: number | null;
@@ -79,6 +81,12 @@ const RADIO_JARDIN_M = 1000;
 // Con el radio de «Cerca de mí» el círculo ocupa casi todo el ancho de un teléfono y los pines se separan.
 const ZOOM_CERCANIA = 19;
 
+// El mapa acompaña al visitante sin que se note: espera a que se aleje unos pasos del centro (así no
+// tiembla con el error del GPS) y recién entonces se desliza, lento y a velocidad casi pareja.
+const HOLGURA_SEGUIR_PX = 24;
+const DESLIZAR = { duration: 1.6, easeLinearity: 0.5 };
+const sinMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /** Píxeles desde el centro de lo que dejan libre los controles y la lista hasta el centro del mapa. */
 function desvioCercania(contenedor: HTMLElement): [number, number] {
   const mapa = contenedor.getBoundingClientRect();
@@ -92,9 +100,12 @@ function desvioCercania(contenedor: HTMLElement): [number, number] {
   return [alCostado ? (mapa.right - lista.left) / 2 : 0, (mapa.top + mapa.bottom - controles.bottom - libreHasta) / 2];
 }
 
-function CentrarMapa({ posicion, cercania, solicitudCentro, destino, arboles, especieId, destacadoId, encuadrarEspecie, conPanel }: Pick<Props, 'posicion' | 'cercania' | 'solicitudCentro' | 'destino' | 'arboles' | 'especieId' | 'destacadoId' | 'encuadrarEspecie'> & { conPanel: boolean }) {
+function CentrarMapa({ posicion, cercania, solicitudCentro, onSeguir, destino, arboles, especieId, destacadoId, encuadrarEspecie, conPanel }: Pick<Props, 'posicion' | 'cercania' | 'solicitudCentro' | 'onSeguir' | 'destino' | 'arboles' | 'especieId' | 'destacadoId' | 'encuadrarEspecie'> & { conPanel: boolean }) {
   const mapa = useMap();
   const ultimaSolicitud = useRef(-1);
+  const yaCentrado = useRef(false);
+  // Dónde estaba el visitante la última vez que se centró; null si el mapa no lo está siguiendo.
+  const seguido = useRef<[number, number] | null>(null);
   const ultimoDestino = useRef<string | null>(null);
   const ultimoEncuadre = useRef<{ id: string; arboles: ArbolMapa[]; conPanel: boolean; inferior: number } | null>(null);
   useEffect(() => {
@@ -133,8 +144,44 @@ function CentrarMapa({ posicion, cercania, solicitudCentro, destino, arboles, es
     const zoom = cercania ? ZOOM_CERCANIA : 18;
     // En teléfono, la lista de «Cerca de mí» taparía la mitad del círculo: se centra en lo que queda libre.
     const desvio: [number, number] = conPanel ? [-ANCHO_PANEL_PX / 2, 0] : cercania ? desvioCercania(mapa.getContainer()) : [0, 0];
-    mapa.setView(mapa.unproject(mapa.project(punto, zoom).add(desvio), zoom), zoom, { animate: false });
-  }, [mapa, posicion, cercania, solicitudCentro, conPanel]);
+    const centro = mapa.unproject(mapa.project(punto, zoom).add(desvio), zoom);
+    if (cercania && yaCentrado.current && mapa.getZoom() === zoom && !sinMovimiento()) mapa.panTo(centro, DESLIZAR);
+    else mapa.setView(centro, zoom, { animate: false });
+    yaCentrado.current = cercania;
+    seguido.current = cercania ? punto : null;
+    onSeguir(cercania);
+  }, [mapa, posicion, cercania, solicitudCentro, conPanel, onSeguir]);
+  useEffect(() => {
+    if (!cercania) { seguido.current = null; yaCentrado.current = false; return; }
+    if (!posicion || !seguido.current) return;
+    const punto: [number, number] = [posicion.lat, posicion.lng];
+    const zoom = mapa.getZoom();
+    const enMapa = mapa.project(punto, zoom);
+    if (enMapa.distanceTo(mapa.project(seguido.current, zoom)) < HOLGURA_SEGUIR_PX) return;
+    seguido.current = punto;
+    const desvio: [number, number] = conPanel ? [-ANCHO_PANEL_PX / 2, 0] : desvioCercania(mapa.getContainer());
+    mapa.panTo(mapa.unproject(enMapa.add(desvio), zoom), sinMovimiento() ? { animate: false } : DESLIZAR);
+  }, [mapa, posicion, cercania, conPanel]);
+  // Si el visitante mueve el mapa, manda su mano: se deja de seguir hasta que toque «Centrar».
+  useEffect(() => {
+    const contenedor = mapa.getContainer();
+    const soltar = () => {
+      if (!seguido.current) return;
+      seguido.current = null;
+      mapa.stop();
+      onSeguir(false);
+    };
+    const dosDedos = (evento: TouchEvent) => { if (evento.touches.length > 1) soltar(); };
+    const flechas = ({ originalEvent }: LeafletKeyboardEvent) => { if (originalEvent.key.startsWith('Arrow')) soltar(); };
+    mapa.on('dragstart', soltar);
+    mapa.on('keydown', flechas);
+    contenedor.addEventListener('touchstart', dosDedos, { passive: true });
+    return () => {
+      mapa.off('dragstart', soltar);
+      mapa.off('keydown', flechas);
+      contenedor.removeEventListener('touchstart', dosDedos);
+    };
+  }, [mapa, onSeguir]);
   useEffect(() => {
     if (!destino) {
       ultimoDestino.current = null;
@@ -211,7 +258,7 @@ function PinesArboles({ arboles, cercania, especieId, destacadoId, nombreArbol, 
 
 export default function MapaPrincipal({
   arboles, hitos, filtros, especieId, destacadoId, posicion, cercania, destino,
-  solicitudCentro, onArbol, onHito, textoUbicacion, nombreArbol, encuadrarEspecie, escritorio = null, orientacion = null, senderos = null,
+  solicitudCentro, onSeguir, onArbol, onHito, textoUbicacion, nombreArbol, encuadrarEspecie, escritorio = null, orientacion = null, senderos = null,
 }: Props) {
   // Durante una guía solo se ve el destino: el árbol elegido o el hito (tótem o mirador).
   const visibles = destino ? (destino.tipo === 'arbol' ? [destino.arbol] : []) : arboles;
@@ -227,7 +274,7 @@ export default function MapaPrincipal({
       style={{ background: '#E6F0E7' }}
     >
       <CapaBase />
-      <CentrarMapa posicion={posicion} cercania={cercania} solicitudCentro={solicitudCentro} destino={destino} arboles={arboles} especieId={especieId} destacadoId={destacadoId} encuadrarEspecie={encuadrarEspecie} conPanel={Boolean(escritorio)} />
+      <CentrarMapa posicion={posicion} cercania={cercania} solicitudCentro={solicitudCentro} onSeguir={onSeguir} destino={destino} arboles={arboles} especieId={especieId} destacadoId={destacadoId} encuadrarEspecie={encuadrarEspecie} conPanel={Boolean(escritorio)} />
       {escritorio && <ControlesEscritorio {...escritorio} />}
       {/* Capa propia bajo las demás figuras (overlayPane = 400): el cono llega después que el punto
           azul y, en la misma capa, quedaría encima de él. */}

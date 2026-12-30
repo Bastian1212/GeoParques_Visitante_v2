@@ -82,6 +82,8 @@ export default function PaginaMapa() {
   const [llegado, setLlegado] = useState(false);
   const [intentoGps, setIntentoGps] = useState(0);
   const [solicitudCentro, setSolicitudCentro] = useState(0);
+  // En «Cerca de mí» el mapa acompaña al visitante hasta que lo mueve a mano.
+  const [siguiendo, setSiguiendo] = useState(false);
   const [consulta, setConsulta] = useState('');
   const [buscando, setBuscando] = useState(false);
   const [errorFicha, setErrorFicha] = useState(false);
@@ -365,10 +367,10 @@ export default function PaginaMapa() {
         <MapaPrincipal
           arboles={arbolesVisibles} hitos={hitos} filtros={filtros} especieId={especieId} encuadrarEspecie={!quiereGuiar}
           destacadoId={destacadoId} posicion={posicion} cercania={modo === 'cerca'} destino={destino} orientacion={orientacion}
-          solicitudCentro={solicitudCentro} onArbol={(arbol) => { void abrirArbol(arbol); }} onHito={abrirHito}
+          solicitudCentro={solicitudCentro} onSeguir={setSiguiendo} onArbol={(arbol) => { void abrirArbol(arbol); }} onHito={abrirHito}
           senderos={senderos} textoUbicacion={t('app.mapa.miUbicacion')} nombreArbol={(arbol) => nombreFicha(porFicha.get(arbol.treeCard)) || t('app.mapa.tipos.arboles')}
           escritorio={esEscritorio ? {
-            onUbicacion: pedirUbicacionEscritorio, ubicacionActiva: modo !== 'inactivo',
+            onUbicacion: pedirUbicacionEscritorio, ubicacionActiva: modo === 'cerca' ? siguiendo : modo !== 'inactivo',
             textos: { grupo: t('app.mapa.controles'), acercar: t('app.mapa.acercar'), alejar: t('app.mapa.alejar'), ubicacion: t(modo === 'inactivo' ? 'app.mapa.miUbicacion' : 'app.mapa.centrar') },
           } : null}
         />
@@ -439,7 +441,7 @@ export default function PaginaMapa() {
 
       {!sendero && modo === 'cerca' && !quiereGuiar && (
         <section data-panel-cercania className={`mov-panel absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-600 max-h-[36vh] overflow-y-auto rounded-3xl bg-white px-5 py-4 shadow-flotante max-lg:lateral:left-auto max-lg:lateral:w-[46%] lg:max-h-none lg:min-h-0 lg:flex-1 ${EN_PANEL}`} aria-labelledby="especies-cercanas">
-          <div className="flex items-center justify-between gap-2"><h1 id="especies-cercanas" className="font-display text-2xl font-bold font-stretch-75%" aria-live="polite">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : estado !== 'activo' && !cercanos.especies.length ? 'app.mapa.cercaDeMi' : 'app.cerca.especies', { count: cercanos.especies.length })}</h1><Boton variante="secundario" soloIcono icono={LocateFixed} className="lg:hidden" aria-label={t('app.mapa.centrar')} onClick={() => setSolicitudCentro((actual) => actual + 1)} /></div>
+          <div className="flex items-center justify-between gap-2"><h1 id="especies-cercanas" className="font-display text-2xl font-bold font-stretch-75%" aria-live="polite">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : estado !== 'activo' && !cercanos.especies.length ? 'app.mapa.cercaDeMi' : 'app.cerca.especies', { count: cercanos.especies.length })}</h1><Boton variante="secundario" soloIcono icono={LocateFixed} aria-pressed={siguiendo} className={`lg:hidden ${siguiendo ? 'text-ubicacion!' : ''}`} aria-label={t('app.mapa.centrar')} onClick={() => setSolicitudCentro((actual) => actual + 1)} /></div>
           <p className="mt-1 text-xs text-tinta-suave">{t('app.cerca.actualiza')}</p>
           {cercanos.especies.map(({ fichaId, arbol, distancia: metros }: { fichaId: string; arbol: ArbolMapa; distancia: number }) => {
             const ficha = porFicha.get(fichaId);

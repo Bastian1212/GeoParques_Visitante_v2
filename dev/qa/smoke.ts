@@ -71,6 +71,32 @@ export async function ejecutarSmoke(): Promise<void> {
     assert.equal(calls.filter((ruta) => ruta === '/api/arboles').length, 1, 'La lista completa se pide una vez y solo al activar «Cerca de mí»');
     assert.equal(await page.evaluate(() => window.__gps.active), 1);
     assert.equal(await page.evaluate(() => window.__gps.oneshot), 0);
+    // El mapa acompaña al visitante, deja de hacerlo si lo mueve a mano y vuelve con «Centrar».
+    const puntoAzul = async () => {
+      const caja = await page.locator('.leaflet-overlay-pane path[fill="#1A73E8"][fill-opacity="1"]').boundingBox();
+      assert.ok(caja);
+      return { x: caja.x + caja.width / 2, y: caja.y + caja.height / 2 };
+    };
+    const alejado = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+    const centrar = page.getByRole('button', { name: 'Centrar en mi ubicación', exact: true });
+    const centrado = await puntoAzul();
+    assert.equal(await centrar.getAttribute('aria-pressed'), 'true');
+    await page.evaluate(() => window.__emitGPS(-39.80387, -73.2503));
+    await page.waitForTimeout(200);
+    assert.ok(alejado(await puntoAzul(), centrado) < 4, 'El mapa debe seguir al visitante');
+    await page.mouse.move(centrado.x + 60, centrado.y + 60);
+    await page.mouse.down();
+    await page.mouse.move(centrado.x + 60, centrado.y + 20, { steps: 5 });
+    await page.mouse.up();
+    await page.waitForTimeout(300);
+    assert.equal(await centrar.getAttribute('aria-pressed'), 'false');
+    const suelto = await puntoAzul();
+    await page.evaluate(() => window.__emitGPS(-39.8040, -73.2503));
+    await page.waitForTimeout(200);
+    assert.ok(alejado(await puntoAzul(), suelto) > 40, 'Tras moverlo a mano, el mapa se queda quieto');
+    await centrar.click();
+    await page.waitForTimeout(200);
+    assert.ok(alejado(await puntoAzul(), centrado) < 4, '«Centrar» vuelve a seguir al visitante');
     await noOverflow();
     await page.screenshot({ path: captura('cercania.png') });
     await page.getByRole('button', { name: 'Detener', exact: true }).click();
