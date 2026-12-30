@@ -15,6 +15,7 @@ services:
         VITE_MAPA_SIN_TESELAS: "0"
         VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
         VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:-}
+        VITE_ESPEJO_G02: ${VITE_ESPEJO_G02:-}
     ports:
       - "5005:5005"
     restart: unless-stopped

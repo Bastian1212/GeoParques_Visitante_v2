@@ -33,6 +33,11 @@ Compose toma los argumentos con
 `VITE_QR_ALLOWED_HOSTS` y `VITE_GEO_RADIO_M` son opcionales. El host actual y, por defecto,
 `geoparques.robleaustral.cl` se admiten al leer los QR.
 
+`VITE_ESPEJO_G02=1` activa el respaldo: si GeoApi (G02) no responde, la app lee su copia en Supabase
+(tabla `espejo_g02`, ver `dev/espejo`). Necesita también `VITE_SUPABASE_URL` y
+`VITE_SUPABASE_PUBLISHABLE_KEY`. Se define en el `.env.production.local` del servidor, donde se
+construye la imagen, y se aplica al volver a construirla.
+
 Las URLs no necesitan configurarse: dentro de la imagen son `/geo-recursos` y `/geo-visitante`.
 El Nginx del contenedor reenvía esas rutas a las APIs oficiales:
 

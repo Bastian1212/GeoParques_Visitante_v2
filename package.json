@@ -9,6 +9,7 @@
     "dev:real": "GEO_SOLO_LECTURA=1 npm run dev:oficial",
     "mock-api": "node dev/mock-api/server.js",
     "dev:mock": "VITE_APP_HOST=127.0.0.1 VITE_APP_PORT=5173 VITE_BACKEND_URL=http://127.0.0.1:4010 VITE_BACKEND_URL3=http://127.0.0.1:4010 VITE_MAPA_SIN_TESELAS=1 vite",
+    "dev:espejo": "VITE_SUPABASE_URL=http://localhost:4010 VITE_SUPABASE_PUBLISHABLE_KEY=prueba VITE_ESPEJO_G02=1 npm run dev:mock",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint src dev/qa dev/proxyOficial.ts --max-warnings 0",
     "test": "node --test \"src/**/*.test.ts\" \"dev/qa/*.test.ts\"",

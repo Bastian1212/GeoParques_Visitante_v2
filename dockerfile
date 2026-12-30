@@ -14,6 +14,8 @@ ARG VITE_MAPA_SIN_TESELAS=0
 # Rutas narradas. La clave publicable es pública por diseño; nunca poner aquí la de servicio.
 ARG VITE_SUPABASE_URL=
 ARG VITE_SUPABASE_PUBLISHABLE_KEY=
+# 1 = si GeoApi no responde, leer su copia en Supabase (tabla espejo_g02).
+ARG VITE_ESPEJO_G02=
 RUN npm run build
 
 FROM nginx:stable-alpine AS production

@@ -59,3 +59,18 @@ se usó el modo sin teselas y se bloquearon todos los hosts externos en el naveg
 La ubicación se pide únicamente desde Mi ubicación, Cerca de mí o Iniciar recorrido.
 El seguimiento lee la última posición consentida vigente o envía null, sin pedir GPS adicional.
 La cámara se usa únicamente en el escáner y se libera al salir u ocultar la pestaña.
+
+## Probar una caída de GeoApi (G02)
+
+`MOCK_G02` hace fallar solo las rutas `/api/`; el espejo (`/rest/v1/espejo_g02`) sigue contestando:
+
+```sh
+MOCK_G02=colgada npm run mock-api   # también: error (503) o sin-base (400, G02 sin MongoDB)
+npm run dev:espejo                  # la app de prueba con el respaldo activado
+```
+
+Con `colgada`, la primera carga tarda unos 5 segundos y después la app usa el espejo directamente.
+Con `npm run dev:mock` el respaldo está apagado: sirve para comparar.
+
+`dev:espejo` llega al espejo por `localhost` y a G02 por `127.0.0.1` a propósito: el navegador abre unas
+6 conexiones por servidor, y con G02 colgado las consultas al espejo quedarían en la misma fila.

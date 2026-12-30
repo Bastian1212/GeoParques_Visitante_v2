@@ -21,6 +21,13 @@ const SENDEROS_REALES = path.join(DIR_FIXTURES, 'senderos.local.json');
 const usarReales = process.env.MOCK_SENDEROS !== 'ficticios' && fs.existsSync(SENDEROS_REALES);
 
 const puerto = leerPuerto(process.env.MOCK_API_PORT);
+
+// Simula una caída de GeoApi (G02), solo en /api/: «colgada» no contesta nunca, «error» responde 503 y
+// «sin-base» responde 400, como el back real cuando pierde MongoDB. El espejo sigue disponible.
+const CAIDA_G02 = process.env.MOCK_G02 || '';
+if (!['', 'colgada', 'error', 'sin-base'].includes(CAIDA_G02)) {
+  throw new Error(`MOCK_G02 inválido: "${CAIDA_G02}". Usa colgada, error o sin-base.`);
+}
 const ORIGEN_PROPIO = `http://${HOST}:${puerto}`;
 
 // Solo el front que corre en esta máquina puede leer las respuestas: a cualquier otro origen
@@ -329,6 +336,21 @@ async function atender(req, res, rutaPedida) {
     return;
   }
 
+  // El espejo de G02 en Supabase: una fila por consulta, con la lista en `datos`.
+  if (rutaPedida === '/rest/v1/espejo_g02' && req.method === 'GET') {
+    if (!req.headers.apikey) { enviarError(res, 401, 'Falta la cabecera apikey'); return; }
+    const recurso = /^eq\.([a-z-]+)$/.exec(new URL(req.url, ORIGEN_PROPIO).searchParams.get('recurso') ?? '')?.[1];
+    const lista = rutas.find(({ metodo, regex, nombres }) => metodo === 'GET' && nombres.length === 0 && regex.test(`/api/${recurso}`));
+    enviarJson(res, 200, lista ? [{ datos: lista.responder({}, req) }] : []);
+    return;
+  }
+
+  if (CAIDA_G02 && rutaPedida.startsWith('/api/')) {
+    if (CAIDA_G02 === 'colgada') return;
+    enviarError(res, CAIDA_G02 === 'error' ? 503 : 400, 'Caída simulada de G02');
+    return;
+  }
+
   const coincidencias = rutas
     .map((definicion) => ({ definicion, resultado: definicion.regex.exec(rutaPedida) }))
     .filter(({ resultado }) => resultado !== null);
@@ -401,5 +423,6 @@ servidor.on('error', (error) => {
 
 servidor.listen(puerto, HOST, () => {
   console.log(`API de prueba (solo desarrollo) escuchando en ${ORIGEN_PROPIO}`);
+  if (CAIDA_G02) console.log(`G02 caído a propósito (${CAIDA_G02}): /api/ no entrega datos.`);
   console.log(`Fichas: ${datos.fichas.length} · Árboles: ${datos.arboles.length} · Imágenes: ${imagenes.size} · Audios: ${audios.size}`);
 });
