@@ -21,6 +21,7 @@ const PaginaAgendarVisita = lazy(() => import('./pages/PaginaAgendarVisita'));
 const PaginaLogin = lazy(() => import('./pages/PaginaLogin'));
 const PaginaRegistro = lazy(() => import('./pages/PaginaRegistro'));
 const Post = lazy(() => import('./components/post/Post'));
+const PaginaHistoria = lazy(() => import('./pages/PaginaHistoria'));
 const PaginaRutas = lazy(() => import('./pages/PaginaRutas'));
 const PaginaRuta = lazy(() => import('./pages/PaginaRuta'));
 
@@ -34,6 +35,7 @@ function Pantallas() {
         <Route path="mapa/ficha-arbol/:id" element={<PaginaMapa />} />
         <Route path="especies" element={<PaginaTodasEspecies />} />
         <Route path="qr" element={<PaginaQR />} />
+        <Route path="historia" element={<PaginaHistoria />} />
         <Route path="rutas" element={<PaginaRutas />} />
         <Route path="rutas/:id" element={<PaginaRuta />} />
         <Route path="pruebaqr" element={<Navigate to="/qr" replace />} />

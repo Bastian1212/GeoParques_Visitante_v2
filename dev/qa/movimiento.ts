@@ -157,7 +157,7 @@ export async function ejecutarMovimiento(): Promise<void> {
     assert.ok(Object.values(segundoPaso).every((veces) => veces === 1));
     comprobaciones.push('secciones aparecen al entrar en viewport y se revelan una sola vez');
 
-    const rutas = ['/', '/mapa', '/especies', '/qr', '/sugerencias', '/agendar-visita', '/inicio-de-sesion', '/registro', '/geo-blog/6650f20000000000000000a1'];
+    const rutas = ['/', '/mapa', '/especies', '/qr', '/sugerencias', '/agendar-visita', '/inicio-de-sesion', '/registro', '/historia', '/geo-blog/6650f20000000000000000a1'];
     for (const ruta of rutas) {
       if (new URL(page.url()).pathname === ruta) {
         await navegar(page, '/especies');

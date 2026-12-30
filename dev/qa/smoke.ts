@@ -162,6 +162,29 @@ export async function ejecutarSmoke(): Promise<void> {
     await senderos.click();
     await page.locator('.pin-hito').first().waitFor();
     assert.equal(await tarjetas.count(), 0);
+    await page.goto(`${base}/`);
+    await page.getByRole('link', { name: /Conocer la historia/ }).click();
+    await page.waitForURL(`${base}/historia`);
+    await page.getByRole('heading', { name: 'La historia del jardín', level: 1 }).waitFor();
+    await page.evaluate(() => {
+      const reproducir = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function play() { Object.assign(window, { __audio: this }); return reproducir.call(this); };
+    });
+    await page.getByRole('button', { name: 'Escuchar desde «Cuando el jardín quedó solo»', exact: true }).click();
+    const reproductor = page.getByRole('region', { name: 'Audio de la historia' });
+    await reproductor.getByText('13 de 14').waitFor();
+    await page.waitForFunction(() => { const { __audio: audio } = window as unknown as { __audio: HTMLAudioElement }; return !audio.paused && audio.duration > 20 && audio.currentTime > 0.1; });
+    await page.getByRole('navigation').waitFor({ state: 'hidden' });
+    await noOverflow();
+    // Al terminar un capítulo sigue el otro, sin tocar nada, y la página lo acompaña.
+    await page.evaluate(() => { const { __audio: audio } = window as unknown as { __audio: HTMLAudioElement }; audio.currentTime = audio.duration - 0.2; });
+    await reproductor.getByText('14 de 14').waitFor();
+    await page.waitForFunction(() => Math.abs([...document.querySelectorAll('.hi-capitulo')].at(-1)?.getBoundingClientRect().top ?? 999) < 60);
+    await page.screenshot({ path: captura('historia.png') });
+    await reproductor.getByRole('button', { name: 'Cerrar el audio' }).click();
+    assert.equal(await page.evaluate(() => (window as unknown as { __audio: HTMLAudioElement }).__audio.paused), true);
+    await page.getByRole('navigation').waitFor();
+    await page.locator('footer').getByRole('link', { name: 'robleaustral.cl' }).waitFor();
     await page.goto(`${base}/sugerencias`);
     const enviar = page.getByRole('button', { name: 'Enviar', exact: true });
     await enviar.click();
@@ -183,7 +206,7 @@ export async function ejecutarSmoke(): Promise<void> {
     await page.screenshot({ path: captura('qr.png') });
     assert.deepEqual(errors, []);
     assert.deepEqual(blocked, []);
-    console.log(JSON.stringify({ suite: 'smoke', status: 'PASS', viewport: '375x812', flows: ['inicio API', 'ES/EN', '6 especies', 'origen', 'familia', 'ficha', 'senderos desde el mapa', 'reporte anidado Escape', 'GPS sin permiso implícito', 'cercanía', 'detener', 'GPS denegado/reintentar', 'guiado explícito', 'llegada', 'QR impreso', 'alias escáner', 'error cámara', 'opinión: errores y envío'], runtimeErrors: errors, externalRequests: blocked, screenshots: directorioCapturas, localRequests: calls.length }, null, 2));
+    console.log(JSON.stringify({ suite: 'smoke', status: 'PASS', viewport: '375x812', flows: ['inicio API', 'ES/EN', '6 especies', 'origen', 'familia', 'ficha', 'senderos desde el mapa', 'reporte anidado Escape', 'GPS sin permiso implícito', 'cercanía', 'detener', 'GPS denegado/reintentar', 'guiado explícito', 'llegada', 'historia del jardín narrada', 'QR impreso', 'alias escáner', 'error cámara', 'opinión: errores y envío'], runtimeErrors: errors, externalRequests: blocked, screenshots: directorioCapturas, localRequests: calls.length }, null, 2));
   } finally {
     await browser.close();
   }

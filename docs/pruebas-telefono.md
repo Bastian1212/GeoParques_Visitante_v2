@@ -187,6 +187,17 @@ grabaciones se prueban con datos cuyos MP3 estén en una dirección `https`.
 | R10d | Mirar el mapa en el detalle de una ruta y durante el recorrido. | Los puntos del sendero avanzan suave de la parada 1 a la última. Con «Reducir movimiento» (iPhone) o «Quitar animaciones» (Android) quedan quietos. |
 | R11 | Recargar la página a mitad de la ruta y tocar «Continuar recorrido». | No se repiten las paradas ni las historias ya escuchadas. |
 
+## La historia del jardín
+
+1. En Inicio, bajar a «Conoce más» y tocar «Conocer la historia».
+2. Tocar «Escuchar la historia». En iPhone, repetir con el modo silencio activado.
+3. Sin tocar nada, comprobar que el texto sube con la voz y que al terminar pasa al capítulo 2.
+4. Mover la página con el dedo: el audio sigue y la página ya no se mueve sola. Tocar el nombre del
+   capítulo en el reproductor la devuelve a lo que suena.
+5. Bloquear la pantalla a mitad de un capítulo y anotar si el audio sigue y si pasa al siguiente.
+6. Acostar el teléfono: la foto queda a la izquierda y el texto a la derecha.
+7. Cambiar a inglés en Inicio y volver a la historia: textos y voces en inglés.
+
 ## Cámara, linterna y QR
 
 Preparar un QR de ejemplo con una ficha presente en el mock:

@@ -31,6 +31,7 @@ export {
   Minus,
   Play,
   Pause,
+  SkipForward,
   RotateCcw,
   Route,
   Headphones,

@@ -8,10 +8,10 @@ import { esTipoHitoGuiable, validarFichaId } from '../components/Mapa/estadoMapa
 // de margen, el centro se corre (400 + 16) / 2 = 208 px.
 const CENTRO_SOBRE_MAPA = 'lg:left-[calc(50%+208px)]';
 
-// «Cerca de mí» en teléfono: la barra baja y se esconde mientras su lista está en pantalla, para dejar
-// más mapa a la vista. Vuelve al tocar «Detener».
-const OCULTA_EN_CERCANIA = 'max-lg:transition-[translate,opacity,visibility] max-lg:duration-300 motion-reduce:transition-none '
-  + 'max-lg:group-has-[[data-panel-cercania]]/app:invisible max-lg:group-has-[[data-panel-cercania]]/app:translate-y-[140%] max-lg:group-has-[[data-panel-cercania]]/app:opacity-0';
+// En teléfono la barra baja y se esconde mientras un panel ocupa su lugar: la lista de «Cerca de mí»
+// (vuelve al tocar «Detener») y el reproductor de la historia del jardín.
+const OCULTA_CON_PANEL = 'max-lg:transition-[translate,opacity,visibility] max-lg:duration-300 motion-reduce:transition-none '
+  + 'max-lg:group-has-[[data-tapa-barra]]/app:invisible max-lg:group-has-[[data-tapa-barra]]/app:translate-y-[140%] max-lg:group-has-[[data-tapa-barra]]/app:opacity-0';
 
 export default function LayoutPrincipal() {
   const { t } = useTranslation();
@@ -26,9 +26,9 @@ export default function LayoutPrincipal() {
   // Una ruta (detalle y recorrido) ocupa toda la pantalla y lleva sus propios controles.
   const enRuta = /^\/rutas\/[^/]+/.test(pathname);
   const pantallaCompleta = enMapa || enRuta || pathname === '/qr' || pathname === '/sugerencias';
-  // Inicio y Especies abren con una portada que queda bajo la barra; el resto necesita espacio
+  // Inicio, Especies y la historia abren con una portada que queda bajo la barra; el resto necesita espacio
   // arriba cuando la barra sube al borde superior (lg).
-  const conPortada = pathname === '/' || pathname === '/especies';
+  const conPortada = pathname === '/' || pathname === '/especies' || pathname === '/historia';
   // En iPhone las pantallas sin portada bajan su contenido para no quedar bajo la hora y la isla.
   const espacioBarra = pantallaCompleta ? '' : `pb-[calc(108px+env(safe-area-inset-bottom))] lg:pb-0 ${conPortada ? '' : 'pt-[env(safe-area-inset-top)] lg:pt-24'}`;
 
@@ -52,7 +52,7 @@ export default function LayoutPrincipal() {
             especies: t('app.nav.especies'),
             qr: t('app.nav.escanear'),
           }}
-          className={`mx-auto max-w-2xl ${OCULTA_EN_CERCANIA} ${enMapa ? CENTRO_SOBRE_MAPA : 'lg:left-1/2'}`}
+          className={`mx-auto max-w-2xl ${OCULTA_CON_PANEL} ${enMapa ? CENTRO_SOBRE_MAPA : 'lg:left-1/2'}`}
         />
       )}
     </div>
