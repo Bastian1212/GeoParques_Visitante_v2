@@ -8,6 +8,8 @@ test('en pantalla los años y medidas van con cifras', () => {
   assert.equal(textoDePantalla('Fue el año dos mil siete, con el incendio.', 'es'), 'Fue el año 2007, con el incendio.');
   assert.equal(textoDePantalla('Mide entre veinte y treinta metros; tres mil seiscientos años.', 'es'), 'Mide entre 20 y 30 metros; 3.600 años.');
   assert.equal(textoDePantalla('In nineteen fifty-five. More than two thousand years, forty-five meters.', 'en'), 'In 1955. More than 2,000 years, 45 meters.');
+  assert.equal(textoDePantalla('El veintidós de mayo, treinta y dos hectáreas.', 'es'), 'El 22 de mayo, 32 hectáreas.');
+  assert.equal(textoDePantalla('The twenty-second of May, thirty-two hectares.', 'en'), 'The 22nd of May, 32 hectares.');
 });
 
 test('las décadas en español y las palabras que contienen un número no cambian', () => {

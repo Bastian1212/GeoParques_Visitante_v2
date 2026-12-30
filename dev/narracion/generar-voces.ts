@@ -16,7 +16,7 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parseArgs, parseEnv } from 'node:util';
 import {
-  IDIOMAS, RAIZ, archivoDe, claveDe, componerSenderos, escribirAtomico, guardarRegistro, leerRegistro, piezasDe, segundosDeMp3, servidor, sha256,
+  IDIOMAS, RAIZ, archivoDe, claveDe, componerSenderos, escribirAtomico, guardarRegistro, leerRegistro, piezasDe, piezasDelJardin, segundosDeMp3, servidor, sha256,
   type Pieza, type Receta,
 } from './comun.ts';
 
@@ -31,6 +31,7 @@ const { values } = parseArgs({
     senderos: { type: 'string', default: join(RAIZ, 'dev/mock-api/fixtures/senderos.local.json') },
     relatos: { type: 'string', default: join(import.meta.dirname, 'relatos.json') },
     historia: { type: 'string', default: join(import.meta.dirname, 'historia.json') },
+    jardin: { type: 'string', default: join(import.meta.dirname, 'jardin.json') },
     salida: { type: 'string', default: join(import.meta.dirname, 'salida') },
   },
 });
@@ -110,7 +111,10 @@ async function generar(pieza: Pieza): Promise<{ datos: Uint8Array; costo: number
 }
 
 async function principal(): Promise<void> {
-  const todas = piezasDe(componerSenderos({ senderos: resolve(values.senderos), relatos: resolve(values.relatos), historia: resolve(values.historia) }));
+  const todas = [
+    ...piezasDe(componerSenderos({ senderos: resolve(values.senderos), relatos: resolve(values.relatos), historia: resolve(values.historia) })),
+    ...piezasDelJardin(resolve(values.jardin)),
+  ];
   const piezas = todas.filter((p) => (!values.solo || p._id === values.solo) && (!values.idioma || p.idioma === values.idioma));
   if (piezas.length === 0) throw new Error(`Ningún texto tiene el id ${values.solo}.`);
   const largas = piezas.filter((p) => p.texto.length > MAXIMO_POR_TEXTO);

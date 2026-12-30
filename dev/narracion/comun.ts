@@ -106,6 +106,14 @@ export function componerSenderos(rutas: { senderos: string; relatos: string; his
 export const piezasDe = (senderos: Sendero[]): Pieza[] => senderos.flatMap((s) => [...s.stops, ...s.interludes].flatMap(({ _id, name, story }) => (
   IDIOMAS.map((idioma) => ({ _id, idioma, nombre: name[idioma], sendero: s.name, texto: story[idioma] })))));
 
+/** Capítulos de la página «La historia del jardín» que no son relatos de una ruta. */
+export const piezasDelJardin = (ruta: string): Pieza[] => lista(ruta).flatMap((c) => {
+  const id = idDe(c._id, 'jardín');
+  const nombre = bilingue(c.name, `jardín ${id}, nombre`);
+  const texto = bilingue(c.story, `jardín ${id}, texto`);
+  return IDIOMAS.map((idioma) => ({ _id: id, idioma, nombre: nombre[idioma], sendero: 'La historia del jardín', texto: texto[idioma] }));
+});
+
 // --- Registro de MP3 --------------------------------------------------------------------------
 
 export interface Receta { voz: string; modelo: string; formato: string }

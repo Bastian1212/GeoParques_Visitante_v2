@@ -8,6 +8,7 @@ scripts **simulan por defecto**; solo actúan con `--ejecutar`.
 | `relatos.json` | Nombre y relato de cada parada, en español e inglés. |
 | `descripciones.json` | Descripción de cada sendero (solo se lee, no se graba). |
 | `historia.json` | Relatos que suenan caminando entre paradas, con sus fuentes. |
+| `jardin.json` | Capítulos de la página `/historia` que no son relatos de una ruta, con sus fuentes. |
 | `pantalla.ts` | Pasa a cifras los números escritos en palabras, solo en el texto que muestra la app. |
 | `senderos.sql` | Tabla `senderos` y bucket `audios-rutas`. |
 | `generar-voces.ts` | Textos → MP3 en `salida/` (no se versiona). |
@@ -48,6 +49,15 @@ Desde la raíz del repo. Revisa los textos **antes** de grabar: cambiar uno desp
    node dev/narracion/publicar.ts --publicar --ejecutar
    node dev/narracion/publicar.ts --despublicar --ejecutar
    ```
+
+## La historia del jardín (`/historia`)
+
+Tiene 14 capítulos: nueve son relatos de `historia.json` y usan el audio ya publicado en Supabase; los de
+`jardin.json` llevan su MP3 dentro de la app, en `src/assets/historia/voz/<idioma>/`. Lo que se lee en
+pantalla está en `src/components/historia/capitulos.json`, y una prueba falla si no calza con lo grabado.
+
+Para cambiar un capítulo de `jardin.json`: edita el texto en los dos archivos, genera su voz
+(`--solo=<_id> --ejecutar`), copia el MP3 nuevo de `salida/` a `voz/` y borra ahí el anterior.
 
 ## Para tener en cuenta
 
