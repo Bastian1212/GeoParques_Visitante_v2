@@ -275,3 +275,8 @@
   .sd-portada-larga .sd-titular > span { font-size: calc(10vw * var(--ajuste)); }
   .sd-portada-larga .sd-copia { display: block; margin: 0; }
 }
+
+/* Tablet y teléfono acostado: la barra sigue abajo, así que los créditos del pie quedan por encima. */
+@media (820px <= width < 64rem) {
+  .sd-pie { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
+}
