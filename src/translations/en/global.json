@@ -330,6 +330,8 @@
         "genero": "Genus",
         "especie": "Species"
       },
+      "conservacionEscala": "Conservation scale, from lower to higher risk",
+      "conservacionPista": "Tap a code to see what it means.",
       "taxonomiaPista": "Tap a name to see what it means.",
       "queEsGrupo": "What is {{grupo}}?",
       "enElJardin": "Also in the garden: {{nombres}}.",
@@ -350,6 +352,17 @@
       "foto": "Photo of {{nombre}}",
       "sinFoto": "This species doesn't have a photo yet.",
       "fotoNoDisponible": "This species' photo isn't available right now."
+    },
+    "conservacionAyuda": {
+      "LC": "It has been assessed and is not at risk for now. It is usually abundant or grows in many places.",
+      "NT": "It is not threatened yet, but it could be soon if it is not cared for.",
+      "VU": "It has a high risk of disappearing from the wild.",
+      "EN": "It has a very high risk of disappearing from the wild.",
+      "CR": "It has an extremely high risk of disappearing. It is the last level before becoming extinct in the wild.",
+      "EW": "It no longer grows in the wild. Only cultivated plants, or plants outside the place where it lived, remain.",
+      "EX": "There are no living specimens left.",
+      "DD": "There is not enough information to know whether it is at risk. It does not mean it is safe.",
+      "NE": "Its risk of disappearing has not been studied yet."
     },
     "conservacion": {
       "LC": "Least Concern",

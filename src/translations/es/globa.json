@@ -332,6 +332,8 @@
         "genero": "Género",
         "especie": "Especie"
       },
+      "conservacionEscala": "Escala de conservación, de menor a mayor riesgo",
+      "conservacionPista": "Toca una sigla para saber qué significa.",
       "taxonomiaPista": "Toca un nombre para saber qué significa.",
       "queEsGrupo": "¿Qué es {{grupo}}?",
       "enElJardin": "En el jardín también: {{nombres}}.",
@@ -352,6 +354,17 @@
       "foto": "Foto de {{nombre}}",
       "sinFoto": "Esta especie todavía no tiene foto.",
       "fotoNoDisponible": "La foto de esta especie no está disponible por ahora."
+    },
+    "conservacionAyuda": {
+      "LC": "Se evaluó y por ahora no está en riesgo. Suele ser abundante o crecer en muchos lugares.",
+      "NT": "Todavía no está amenazada, pero podría estarlo pronto si no se cuida.",
+      "VU": "Tiene un riesgo alto de desaparecer de la naturaleza.",
+      "EN": "Tiene un riesgo muy alto de desaparecer de la naturaleza.",
+      "CR": "Tiene un riesgo extremadamente alto de desaparecer. Es el último nivel antes de extinguirse en la naturaleza.",
+      "EW": "Ya no crece libre en la naturaleza. Solo quedan ejemplares cultivados o fuera del lugar donde vivía.",
+      "EX": "Ya no queda ningún ejemplar vivo.",
+      "DD": "Falta información para saber si está en riesgo. No significa que esté a salvo.",
+      "NE": "Todavía no se ha estudiado si está en riesgo de desaparecer."
     },
     "conservacion": {
       "LC": "Preocupación menor",

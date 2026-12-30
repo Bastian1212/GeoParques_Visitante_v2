@@ -20,7 +20,7 @@ type PopupProps = {
 };
 // Panel izquierdo en lg: mismo lugar y ancho que el panel del mapa, a toda la altura.
 const EN_PANEL_IZQUIERDO = 'lg:inset-x-auto lg:left-4 lg:top-4 lg:bottom-4 lg:w-[400px] lg:max-w-none lg:max-h-none lg:translate-x-0 lg:rounded-3xl';
-const EN_PANEL_CATALOGO = 'lg:inset-x-auto lg:inset-y-0 lg:left-0 lg:w-[440px] lg:max-w-none lg:max-h-none lg:translate-x-0 lg:rounded-none lg:shadow-[16px_0_64px_rgba(8,18,13,0.22)] lg:[&>div:first-child]:hidden lg:[&>div:last-child]:pb-0 lg:[&>div:last-child]:[scrollbar-width:none] lg:[&>div:last-child::-webkit-scrollbar]:hidden lg:[&>div:last-child>img]:h-[240px]';
+const EN_PANEL_CATALOGO = 'lg:inset-x-auto lg:inset-y-0 lg:left-0 lg:w-[440px] lg:max-w-none lg:max-h-none lg:translate-x-0 lg:rounded-none lg:shadow-[16px_0_64px_rgba(8,18,13,0.22)] lg:[&>div:first-child]:hidden lg:[&>div:last-child]:[scrollbar-width:none] lg:[&>div:last-child::-webkit-scrollbar]:hidden';
 export default function PopupHandler({ type, info, closePopup, lateral = false, modal, onIrAArbol, onIrAHito }: PopupProps) {
   const { t } = useTranslation();
   const esEscritorio = useEsEscritorio();

@@ -36,7 +36,7 @@ Se consultó la guía; no se instaló globalmente ni se añadieron dependencias.
   o la cabecera siguen al dedo (`transform`): al soltarlas se cierran o vuelven en 220 ms.
 - Botones, chips, tarjetas y enlaces: al presionar se hunden en 80 ms (controles al 96 %,
   tarjetas-enlace al 98 %) y vuelven en 160 ms. Con puntero preciso, las tarjetas suben 4 px
-  y su foto se amplía al 105 %; la taxonomía rota su indicador al desplegarse.
+  y su foto se amplía al 105 %. La taxonomía de la ficha está siempre abierta.
 - Diálogo de configuración: opacidad y escala breve, conservando controles, cierre nativo y
   nombres accesibles. (La encuesta de visita se retiró en noviembre de 2026.)
 

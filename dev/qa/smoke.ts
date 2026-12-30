@@ -41,9 +41,22 @@ export async function ejecutarSmoke(): Promise<void> {
     await page.getByRole('button', { name: 'Ver ficha de Roble', exact: true }).click();
     await page.getByRole('dialog', { name: 'Roble', exact: true }).waitFor();
     await page.screenshot({ path: captura('ficha.png') });
+    const ficha = page.getByRole('dialog');
+    await ficha.getByRole('region', { name: 'Clasificación taxonómica' }).getByText('Nothofagus obliqua', { exact: true }).waitFor();
+    await ficha.getByRole('button', { name: 'VU, Vulnerable' }).click();
+    await ficha.getByText('riesgo alto de desaparecer', { exact: false }).waitFor();
+    await ficha.getByRole('button', { name: '¿Qué es la familia?' }).click();
+    await ficha.getByText('como un apellido que comparten', { exact: false }).waitFor();
+    assert.ok(await ficha.getByRole('link', { name: 'Ver en el mapa', exact: true }).evaluate((nodo) => nodo.getBoundingClientRect().bottom <= innerHeight), 'El botón del mapa debe quedar siempre a la vista');
     await page.getByRole('button', { name: 'Reportar un problema con esta ficha' }).click();
     assert.equal(await page.getByRole('dialog').count(), 2);
+    // Escape cierra de arriba hacia abajo: el reporte, el globo de conservación y la ficha.
+    const siglaAbierta = ficha.locator('[role="group"] [aria-expanded="true"]');
     await page.keyboard.press('Escape');
+    assert.equal(await page.getByRole('dialog').count(), 1);
+    assert.equal(await siglaAbierta.count(), 1);
+    await page.keyboard.press('Escape');
+    assert.equal(await siglaAbierta.count(), 0);
     assert.equal(await page.getByRole('dialog').count(), 1);
     await page.keyboard.press('Escape');
     assert.equal(await page.getByRole('dialog').count(), 0);

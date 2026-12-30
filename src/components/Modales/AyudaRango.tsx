@@ -9,7 +9,7 @@ interface PropsBoton {
   onCambiar: (abierta: boolean) => void;
   /** id de la `ExplicacionRango` que controla este botón. */
   idExplicacion: string;
-  /** «etiqueta»: nombre del rango, en gris. «valor»: el grupo de esta especie, en el color del texto. */
+  /** «etiqueta»: nombre del rango, más tenue. «valor»: el grupo de esta especie, en blanco. */
   tono?: 'etiqueta' | 'valor';
   className?: string;
 }
@@ -21,15 +21,15 @@ interface PropsBoton {
  * botón. Solo una abierta a la vez: el estado lo lleva quien la usa.
  */
 export default function AyudaRango({ etiqueta, pregunta, abierta, onCambiar, idExplicacion, tono = 'etiqueta', className = '' }: PropsBoton) {
-  const colorCerrada = tono === 'valor' ? 'text-tinta decoration-tinta-suave/40 hover:text-bosque-900' : 'text-tinta-suave decoration-tinta-suave/40 hover:text-bosque-900';
+  const colorCerrada = `${tono === 'valor' ? 'text-white' : 'text-white/80'} decoration-white/50 hover:text-ambar`;
   const boton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!abierta) return undefined;
     // En captura sobre window: así Escape cierra solo la explicación y no llega a la hoja de la
-    // ficha, que también se cierra con Escape.
+    // ficha, que también se cierra con Escape. Si encima hay otra hoja (el reporte), la tecla es suya.
     function alTeclear(evento: KeyboardEvent) {
-      if (evento.key !== 'Escape') return;
+      if (evento.key !== 'Escape' || !boton.current?.closest('[role="dialog"]')?.contains(evento.target as Node)) return;
       evento.stopPropagation();
       onCambiar(false);
       boton.current?.focus();
@@ -56,8 +56,8 @@ export default function AyudaRango({ etiqueta, pregunta, abierta, onCambiar, idE
       onClick={() => onCambiar(!abierta)}
       // El ::after amplía el área táctil hacia arriba y abajo sin cambiar el diseño.
       className={'mov-control relative rounded-sm text-left underline decoration-dotted decoration-1 underline-offset-4 '
-        + 'after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[""] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bosque-700 '
-        + (abierta ? 'text-bosque-900 decoration-bosque-700 ' : `${colorCerrada} `) + className}
+        + 'after:absolute after:-inset-x-1 after:-inset-y-1 after:content-[""] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambar '
+        + (abierta ? 'text-ambar decoration-ambar ' : `${colorCerrada} `) + className}
     >
       {etiqueta}
     </button>
@@ -67,7 +67,7 @@ export default function AyudaRango({ etiqueta, pregunta, abierta, onCambiar, idE
 /**
  * Explicación de un rango, en línea bajo su fila (empuja las siguientes en vez de taparlas).
  * Es un <dd> extra del mismo término y una región `status`: el lector de pantalla la anuncia al
- * abrirse. Ocupa las columnas de la fila (`col-span-full`).
+ * abrirse.
  */
 export function ExplicacionRango({ id, pregunta, texto, abierta }: { id: string; pregunta: string; texto: string; abierta: boolean }) {
   const caja = useRef<HTMLSpanElement>(null);
@@ -77,9 +77,9 @@ export function ExplicacionRango({ id, pregunta, texto, abierta }: { id: string;
     if (abierta) caja.current?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }, [abierta]);
   return (
-    <dd id={id} role="status" className="col-span-full">
+    <dd id={id} role="status">
       {abierta && (
-        <span ref={caja} className="mt-2 mb-1 block scroll-mb-28 rounded-2xl bg-bosque-900 p-4 text-sm not-italic leading-relaxed text-white motion-safe:animate-velo-aparecer">
+        <span ref={caja} className="mt-3 mb-1 block scroll-mb-28 rounded-2xl bg-white p-4 text-base not-italic leading-relaxed text-tinta motion-safe:animate-velo-aparecer">
           <span className="mb-1 block font-bold">{pregunta}</span>
           {texto}
         </span>
