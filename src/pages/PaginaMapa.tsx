@@ -281,6 +281,8 @@ export default function PaginaMapa() {
       setArbolSeleccionado(objetivo);
       actualizarConsulta(objetivo.treeCard, true, objetivo._id);
     } else if (modoNuevo === 'cerca') {
+      setConsulta('');
+      setBuscando(false);
       actualizarConsulta('');
     }
   }
@@ -391,7 +393,8 @@ export default function PaginaMapa() {
           </CapsulaVidrio>
         ) : (
           <>
-            <div className="pointer-events-auto relative">
+            {/* En teléfono el buscador le quitaría mapa a «Cerca de mí»: vuelve al detenerla. */}
+            <div className={`pointer-events-auto relative ${modo === 'cerca' ? 'max-lg:hidden' : ''}`}>
               <div className="flex h-14 items-center gap-3 rounded-full bg-white px-4 shadow-flotante lg:h-[52px] lg:bg-liquen lg:shadow-none">
                 <Search aria-hidden="true" size={22} className="shrink-0 text-bosque-700" />
                 <input
