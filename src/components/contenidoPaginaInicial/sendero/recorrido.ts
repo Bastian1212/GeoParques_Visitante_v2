@@ -101,7 +101,7 @@ export function trazarRecorrido(raiz: HTMLElement, vh: number, grosor: number, f
     }
   }
 
-  // 2. Cerca de mí: se vuelve el círculo de los 50 metros, entra al centro y sale por abajo.
+  // 2. Cerca de mí: se vuelve su círculo, entra al centro y sale por abajo.
   const radioCerca = cajaSi('.sd-radio');
   const cerca = cajaSi('.sd-cerca');
   if (radioCerca && cerca) {

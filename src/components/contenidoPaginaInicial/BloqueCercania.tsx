@@ -9,7 +9,7 @@ import type { EspecieInicio } from './EspeciesInicio';
 const LUGARES = [{ left: '73%', top: '62%' }, { left: '48%', top: '77%' }, { left: '25%', top: '36.5%' }, { left: '47%', top: '24%' }];
 
 /**
- * «Cerca de mí» en Inicio: el sendero se vuelve el círculo de los 50 metros y, al rodearlo, van
+ * «Cerca de mí» en Inicio: el sendero se vuelve su círculo y, al rodearlo, van
  * apareciendo los árboles de adentro. El dibujo es decorativo: el texto ya explica la función.
  */
 export default function BloqueCercania({ especies, onFotoRota, onActivar }: { especies: EspecieInicio[]; onFotoRota: (foto: string) => void; onActivar: () => void }) {

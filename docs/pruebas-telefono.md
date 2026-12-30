@@ -81,9 +81,9 @@ no guardar coordenadas personales en capturas ni en el informe.
 | --- | --- | --- |
 | G1 | Abrir Inicio, Especies y luego Mapa con permisos restablecidos. | No aparece una petición de ubicación hasta tocar una acción de ubicación. |
 | G2 | Tocar «Mi ubicación», aceptar y esperar una lectura válida. | Aparece el punto azul y el mapa se centra. No se abren solicitudes repetidas de permiso. |
-| G3 | Tocar «Cerca de mí», también probar su acceso desde Inicio. | Aparece el círculo de 50 m, el control «Detener» y la lista agrupada por especie, con distancias. |
-| G4 | Caminar hacia un punto ficticio desde fuera del radio. | El árbol entra al aproximarse a 50 m; la lista cambia mientras se camina, sin necesidad de recargar. |
-| G5 | Alejarse de ese punto desde dentro del radio. | Un árbol ya incluido se mantiene entre 50 y 65 m y sale después de 65 m. Al volver desde fuera, entra de nuevo a 50 m. |
+| G3 | Tocar «Cerca de mí», también probar su acceso desde Inicio. | Aparece el círculo de 25 m con un pin por especie, el control «Detener» y la lista agrupada por especie, con distancias. |
+| G4 | Caminar hacia un punto ficticio desde fuera del radio. | El árbol entra al aproximarse a 25 m; la lista cambia mientras se camina, sin necesidad de recargar. |
+| G5 | Alejarse de ese punto desde dentro del radio. | Un árbol ya incluido se mantiene entre 25 y 35 m y sale después de 35 m. Al volver desde fuera, entra de nuevo a 25 m. |
 | G6 | Tocar «Detener» mientras todavía se busca señal. | Se abandona cercanía y vuelven los árboles generales. Una lectura tardía no reactiva el modo. |
 | G7 | Buscar una especie y tocar «Ir a la especie». | Se elige un árbol de esa especie, se oculta la barra inferior y aparecen distancia, rumbo y línea punteada. |
 | G8 | Caminar hacia el destino y pasar por un lugar donde otro árbol de la especie sea más cercano. | El árbol destino permanece fijo durante el recorrido; las distancias y el avance se actualizan. |

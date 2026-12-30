@@ -33,8 +33,8 @@ de la imagen Docker (`.dockerignore`).
 
 ## Qué incluye
 
-- `fixtures/*.json`: 6 especies, 25 árboles en el Jardín Botánico UACh (3 de ellos a menos de
-  50 m entre sí, para probar "Cerca de mí"), 2 fichas informativas, 1 tótem con su sendero,
+- `fixtures/*.json`: 6 especies, 25 árboles en el Jardín Botánico UACh más 2 no
+  habilitados que solo aparecen en "Cerca de mí", 2 fichas informativas, 1 tótem con su sendero,
   1 mirador, portada y tarjetas A/B en `es` y `en`, 2 eventos y las opciones de discapacidad.
   Los textos que en la realidad edita el administrador están marcados como "de ejemplo".
 - `imagenes/`: imágenes servidas en `http://127.0.0.1:4010/imagenes/<archivo>`.

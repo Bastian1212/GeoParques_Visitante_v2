@@ -1,0 +1,26 @@
+[
+  {
+    "_id": "6650b20000000000000000b1",
+    "treeCard": "6650a10000000000000000a4",
+    "habilitado": false,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -73.25035,
+        -39.8039
+      ]
+    }
+  },
+  {
+    "_id": "6650b20000000000000000b2",
+    "treeCard": "6650a10000000000000000a6",
+    "habilitado": false,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        -73.2505,
+        -39.80415
+      ]
+    }
+  }
+]

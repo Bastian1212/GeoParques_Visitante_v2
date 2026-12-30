@@ -15,6 +15,7 @@ import useConfiguracion from '../hooks/configuracion/useConfiguracion';
 import useSistemaTrack from '../hooks/sistemaTrack/useSistemaTrack';
 import useGeolocalizacion from '../hooks/geo/useGeolocalizacion';
 import useCercania from '../hooks/geo/useCercania';
+import useArbolesCercania from '../hooks/arboles/useArbolesCercania';
 import useBrujula, { solicitarPermisoBrujula, type PermisoBrujula } from '../hooks/geo/useBrujula';
 import useEsEscritorio from '../hooks/useEsEscritorio';
 import useRutas from '../hooks/rutas/useRutas';
@@ -27,6 +28,7 @@ import { buscarFichas, claveDestinoHito, crearDestino, crearDestinoHito, distanc
 import type { ArbolMapa, DestinoMapa, FichaMapa, FiltrosMapa, HitoMapa, MarcadorMapa, TipoFichaMapa, TipoHitoMapa } from '../components/Mapa/estadoMapa';
 
 type Modo = 'inactivo' | 'ubicacion' | 'cerca' | 'guiar';
+const SIN_ARBOLES: ArbolMapa[] = [];
 const TIPOS: [TipoHitoMapa, string][] = [['arbol', 'arboles'], ['info', 'informacion'], ['totem', 'totems'], ['mirador', 'miradores']];
 const ESTADOS_GPS: Record<string, string> = {
   buscando: 'buscando', 'precision-baja': 'precisionBaja', 'sin-senal': 'sinSenal',
@@ -92,7 +94,11 @@ export default function PaginaMapa() {
   const { estado, posicion } = useGeolocalizacion(modo !== 'inactivo', intentoGps);
   const orientacion = useBrujula(modo === 'guiar' && permisoBrujula === 'concedido');
   const arbolesGenerales = useMemo<ArbolMapa[]>(() => Array.isArray(treesData) ? treesData : [], [treesData]);
-  const arboles = especieId ? seleccion.arboles : arbolesGenerales;
+  // «Cerca de mí» busca entre todos los árboles; el mapa general muestra solo los habilitados.
+  const enCercania = modo === 'cerca' && !especieId;
+  const todos = useArbolesCercania(enCercania);
+  const esperandoTodos = enCercania && !todos.arboles && !todos.error;
+  const arboles = especieId ? seleccion.arboles : enCercania ? todos.arboles ?? (esperandoTodos ? SIN_ARBOLES : arbolesGenerales) : arbolesGenerales;
   const idElegido = !quiereGuiar && arbolSeleccionado && (!especieId || arbolSeleccionado.treeCard === especieId) ? arbolSeleccionado._id : arbolId;
   const arbolElegido = arboles.find(arbol => arbol._id === idElegido && (!especieId || arbol.treeCard === especieId)) ?? null;
   const fichas = useMemo<FichaMapa[]>(() => Array.isArray(fichaArbolData) ? fichaArbolData : [], [fichaArbolData]);
@@ -199,12 +205,13 @@ export default function PaginaMapa() {
   const hitoDePopup = popup && popup.type !== 'TreeCard'
     ? hitos.find(({ tipo, tipoFicha, info }) => tipoFicha === popup.type && info._id === popup.info._id && esTipoHitoGuiable(tipo) && posicionDeArbol(info)) ?? null
     : null;
-  const arbolesVisibles = modo === 'cerca' ? cercanos.arboles.map(({ arbol }: { arbol: ArbolMapa }) => arbol) : arboles;
+  // Un pin por especie, el de su árbol más cercano: con todos los árboles los pines se taparían entre sí.
+  const arbolesVisibles = modo === 'cerca' ? cercanos.especies.map(({ arbol }: { arbol: ArbolMapa }) => arbol) : arboles;
   const resultados = buscarFichas(fichas, consulta).slice(0, 8);
   const lugares = consulta.trim() ? hitos.filter(({ info }) => normalizarBusqueda(info.name).includes(normalizarBusqueda(consulta))).slice(0, 4) : [];
   const mensajeGps = ESTADOS_GPS[estado] ? t(`app.cerca.estados.${ESTADOS_GPS[estado]}`) : '';
-  const errorCatalogos = errorFichas || (especieId ? seleccion.error : errorArboles);
-  const cargandoCatalogos = (cargandoFichas && !fichas.length) || (especieId ? seleccion.cargando : cargandoArboles && !arboles.length);
+  const errorCatalogos = errorFichas || (especieId ? seleccion.error : errorArboles && !(enCercania && todos.arboles));
+  const cargandoCatalogos = (cargandoFichas && !fichas.length) || (especieId ? seleccion.cargando : esperandoTodos || (cargandoArboles && !arboles.length));
   const nombre = nombreFicha(fichaElegida);
   // Nombre de lo que se busca durante la guía: la especie o el hito.
   const nombreGuia = guiaHito ? hitoDestino?.info.name || t(`app.irAHito.sinNombre.${tipoHito}`) : nombre;
@@ -370,7 +377,7 @@ export default function PaginaMapa() {
       {/* En teléfono `contents` no crea caja y cada tarjeta se posiciona sola sobre el mapa; en
           computador (lg) este contenedor es el panel izquierdo y las tarjetas se apilan dentro. */}
       <div aria-label={esEscritorio ? t('app.mapa.panel') : undefined} role={esEscritorio ? 'region' : undefined} className="contents lg:absolute lg:inset-y-4 lg:left-4 lg:z-600 lg:flex lg:w-[400px] lg:flex-col lg:overflow-hidden lg:rounded-3xl lg:bg-white lg:shadow-flotante">
-      <div className="mov-panel pointer-events-none absolute inset-x-4 top-[calc(16px+env(safe-area-inset-top))] z-600 space-y-3 lg:static lg:inset-auto lg:shrink-0 lg:p-5 lg:pb-4">
+      <div data-controles-mapa className="mov-panel pointer-events-none absolute inset-x-4 top-[calc(16px+env(safe-area-inset-top))] z-600 space-y-3 lg:static lg:inset-auto lg:shrink-0 lg:p-5 lg:pb-4">
         <Link to="/" className="mov-enlace pointer-events-auto hidden w-fit items-center gap-2.5 rounded-full pr-2 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-bosque-700 lg:flex">
           <img src={LOGO} alt="" className="h-8 w-8" />
           <span className="font-display text-[19px] font-bold text-bosque-900">GeoParques</span>
@@ -402,7 +409,7 @@ export default function PaginaMapa() {
                 </div>
               )}
             </div>
-            <div className={`pointer-events-auto flex gap-2 overflow-x-auto pb-1 lg:flex-wrap ${modo === 'cerca' ? 'lg:hidden' : ''}`} role="group" aria-label={t('app.mapa.filtrosGrupo')}>
+            <div className={`pointer-events-auto flex gap-2 overflow-x-auto pb-1 lg:flex-wrap ${modo === 'cerca' ? 'hidden' : ''}`} role="group" aria-label={t('app.mapa.filtrosGrupo')}>
               {/* No es un filtro más: abre los senderos, y mientras están a la vista los pines sobran. */}
               {rutas.length > 0 && (
                 <Chip activo={Boolean(sendero)} icono={Route} onCambio={() => verSendero(sendero ? null : rutas[0].id)} className={sendero ? 'bg-bosque-900! text-white! shadow-none!' : 'border-transparent! bg-white/92! text-tinta! shadow-suave'}>
@@ -431,7 +438,7 @@ export default function PaginaMapa() {
       )}
 
       {!sendero && modo === 'cerca' && !quiereGuiar && (
-        <section className={`mov-panel absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-600 max-h-[36vh] overflow-y-auto rounded-3xl bg-white px-5 py-4 shadow-flotante lg:max-h-none lg:min-h-0 lg:flex-1 ${EN_PANEL}`} aria-labelledby="especies-cercanas">
+        <section data-panel-cercania className={`mov-panel absolute inset-x-4 bottom-[calc(108px+env(safe-area-inset-bottom))] z-600 max-h-[36vh] overflow-y-auto rounded-3xl bg-white px-5 py-4 shadow-flotante max-lg:lateral:left-auto max-lg:lateral:w-[46%] lg:max-h-none lg:min-h-0 lg:flex-1 ${EN_PANEL}`} aria-labelledby="especies-cercanas">
           <div className="flex items-center justify-between gap-2"><h1 id="especies-cercanas" className="font-display text-2xl font-bold font-stretch-75%" aria-live="polite">{t(errorCatalogos ? 'app.general.errorCarga' : cargandoCatalogos ? 'app.general.cargando' : estado !== 'activo' && !cercanos.especies.length ? 'app.mapa.cercaDeMi' : 'app.cerca.especies', { count: cercanos.especies.length })}</h1><Boton variante="secundario" soloIcono icono={LocateFixed} className="lg:hidden" aria-label={t('app.mapa.centrar')} onClick={() => setSolicitudCentro((actual) => actual + 1)} /></div>
           <p className="mt-1 text-xs text-tinta-suave">{t('app.cerca.actualiza')}</p>
           {cercanos.especies.map(({ fichaId, arbol, distancia: metros }: { fichaId: string; arbol: ArbolMapa; distancia: number }) => {

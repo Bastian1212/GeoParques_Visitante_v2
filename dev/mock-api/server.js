@@ -89,6 +89,7 @@ function cargarSenderosReales() {
 const datos = {
   fichas: cargarFixture('fichas'),
   arboles: cargarFixture('arboles'),
+  arbolesNoHabilitados: cargarFixture('arboles-no-habilitados'),
   fichasInformativas: cargarFixture('fichas-informativas'),
   totems: cargarFixture('totems'),
   // fixtures/senderos.local.json (datos reales, no versionado; ver senderos-geoar.mjs) reemplaza
@@ -155,6 +156,8 @@ const aceptarYDescartar = () => ({ codigo: 201, cuerpo: { ok: true, status: true
 const rutas = [
   // GeoApi: `${VITE_BACKEND_URL}/api`
   ruta('GET', '/api/arboles-habilitados', () => datos.arboles),
+  // Como la API real: la lista completa trae también los que el mapa general no muestra.
+  ruta('GET', '/api/arboles', () => [...datos.arboles, ...datos.arbolesNoHabilitados]),
   ruta('GET', '/api/arboles-filter-ficha/:id', ({ id }) => datos.arboles.filter((arbol) => arbol.treeCard === id), { id: ID_MONGO }),
   ruta('GET', '/api/fichas', () => datos.fichas),
   ruta('GET', '/api/fichas/:id', ({ id }) => buscarPorId(datos.fichas, id), { id: ID_MONGO }),

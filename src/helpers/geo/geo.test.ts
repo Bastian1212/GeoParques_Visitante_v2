@@ -1,6 +1,7 @@
 import type { Position, GPSPosition } from '../../types.ts';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { pinesSinTaparse } from './pines.ts';
 
 import { CONFIG_GEO } from './config.ts';
 import {
@@ -122,6 +123,18 @@ describe('cercanía', () => {
     assert.equal(avanceRecorrido(0, 10), 0);
     assert.equal(avanceRecorrido(100, 150), 0);
     assert.equal(avanceRecorrido(100, 0), 1);
+  });
+});
+
+describe('pines que no se tapan', () => {
+  it('deja el pin al primero y convierte en punto al que choca', () => {
+    const puntos = [{ id: 'cerca', x: 0, y: 0 }, { id: 'pegado', x: 10, y: 5 }, { id: 'al-lado', x: 26, y: 0 }, { id: 'arriba', x: 0, y: -32 }];
+    assert.deepEqual([...pinesSinTaparse(puntos)], ['cerca', 'al-lado', 'arriba']);
+  });
+
+  it('un árbol sin pin no le quita el lugar a otro', () => {
+    const puntos = [{ id: 'a', x: 0, y: 0 }, { id: 'b', x: 20, y: 0 }, { id: 'c', x: 40, y: 0 }];
+    assert.deepEqual([...pinesSinTaparse(puntos)], ['a', 'c']);
   });
 });
 

@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { DomEvent, latLngBounds } from 'leaflet';
-import { Circle, CircleMarker, MapContainer, Marker, Pane, Polygon, Polyline, useMap } from 'react-leaflet';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { divIcon, DomEvent, latLngBounds } from 'leaflet';
+import { Circle, CircleMarker, MapContainer, Marker, Pane, Polygon, Polyline, useMap, useMapEvents } from 'react-leaflet';
 import CapaBase, { CENTRO_JARDIN } from './CapaBase';
 import 'leaflet/dist/leaflet.css';
 import { LocateFixed, Minus, Plus } from '../ui/iconos';
 import { crearIconoHito } from '../Iconos/pinesHito';
 import { CONFIG_GEO } from '../../helpers/geo/config';
 import { posicionDeArbol, puntosCercaDe } from '../../helpers/geo/distancia';
+import { pinesSinTaparse } from '../../helpers/geo/pines';
 import { conoOrientacion } from '../../helpers/geo/orientacion';
 import { protegerDesmontajeMapa } from './protegerDesmontaje';
 import LineaSendero from '../rutas/LineaSendero';
@@ -69,11 +70,29 @@ function ControlesEscritorio({ onUbicacion, ubicacionActiva, textos }: Controles
 
 const ICONOS = Object.fromEntries((['arbol', 'info', 'totem', 'mirador'] as TipoHitoMapa[]).map((tipo) => [tipo, crearIconoHito(tipo)]));
 const ICONO_DESTINO = crearIconoHito('arbol', { destacado: true });
+// El área que se toca (28 px) es mayor que el punto que se ve (14 px).
+const ICONO_PUNTO = divIcon({ html: '<span class="block h-3.5 w-3.5 rounded-full border-2 border-white bg-bosque-700 shadow-suave"></span>', className: 'pin-hito grid place-items-center', iconSize: [28, 28] });
 
 // Todo lo que está dentro del jardín queda a menos de esto de su centro.
 const RADIO_JARDIN_M = 1000;
 
-function CentrarMapa({ posicion, solicitudCentro, destino, arboles, especieId, destacadoId, encuadrarEspecie, conPanel }: Pick<Props, 'posicion' | 'solicitudCentro' | 'destino' | 'arboles' | 'especieId' | 'destacadoId' | 'encuadrarEspecie'> & { conPanel: boolean }) {
+// Con el radio de «Cerca de mí» el círculo ocupa casi todo el ancho de un teléfono y los pines se separan.
+const ZOOM_CERCANIA = 19;
+
+/** Píxeles desde el centro de lo que dejan libre los controles y la lista hasta el centro del mapa. */
+function desvioCercania(contenedor: HTMLElement): [number, number] {
+  const mapa = contenedor.getBoundingClientRect();
+  const lista = document.querySelector('[data-panel-cercania]')?.getBoundingClientRect();
+  const controles = document.querySelector('[data-controles-mapa]')?.getBoundingClientRect();
+  if (!lista || !controles) return [0, 0];
+  // Con el teléfono acostado la lista va al costado; si no, abajo. Crece al llegar las especies:
+  // cuenta su alto máximo (36vh).
+  const alCostado = lista.left - mapa.left > 100;
+  const libreHasta = alCostado ? lista.bottom : Math.min(lista.top, lista.bottom - window.innerHeight * 0.36);
+  return [alCostado ? (mapa.right - lista.left) / 2 : 0, (mapa.top + mapa.bottom - controles.bottom - libreHasta) / 2];
+}
+
+function CentrarMapa({ posicion, cercania, solicitudCentro, destino, arboles, especieId, destacadoId, encuadrarEspecie, conPanel }: Pick<Props, 'posicion' | 'cercania' | 'solicitudCentro' | 'destino' | 'arboles' | 'especieId' | 'destacadoId' | 'encuadrarEspecie'> & { conPanel: boolean }) {
   const mapa = useMap();
   const ultimaSolicitud = useRef(-1);
   const ultimoDestino = useRef<string | null>(null);
@@ -111,8 +130,11 @@ function CentrarMapa({ posicion, solicitudCentro, destino, arboles, especieId, d
     const punto: [number, number] = [posicion.lat, posicion.lng];
     // Con el panel izquierdo el centro visible está corrido a la derecha la mitad de su ancho:
     // se centra en un punto que queda esa distancia a la izquierda del visitante.
-    mapa.setView(conPanel ? mapa.unproject(mapa.project(punto, 18).subtract([ANCHO_PANEL_PX / 2, 0]), 18) : punto, 18, { animate: false });
-  }, [mapa, posicion, solicitudCentro, conPanel]);
+    const zoom = cercania ? ZOOM_CERCANIA : 18;
+    // En teléfono, la lista de «Cerca de mí» taparía la mitad del círculo: se centra en lo que queda libre.
+    const desvio: [number, number] = conPanel ? [-ANCHO_PANEL_PX / 2, 0] : cercania ? desvioCercania(mapa.getContainer()) : [0, 0];
+    mapa.setView(mapa.unproject(mapa.project(punto, zoom).add(desvio), zoom), zoom, { animate: false });
+  }, [mapa, posicion, cercania, solicitudCentro, conPanel]);
   useEffect(() => {
     if (!destino) {
       ultimoDestino.current = null;
@@ -152,6 +174,41 @@ function EncuadrarSenderos({ todos, conPanel }: { todos: RutaNarrada[]; conPanel
   return null;
 }
 
+function PinesArboles({ arboles, cercania, especieId, destacadoId, nombreArbol, onArbol }: Pick<Props, 'arboles' | 'cercania' | 'especieId' | 'destacadoId' | 'nombreArbol' | 'onArbol'>) {
+  const mapa = useMap();
+  const [zoom, setZoom] = useState(() => mapa.getZoom());
+  // Estable a propósito: si cambiara en cada dibujo, se volvería a suscribir justo cuando CentrarMapa
+  // acerca el mapa y ese cambio de zoom se perdería.
+  useMapEvents(useMemo(() => ({ zoomend: () => setZoom(mapa.getZoom()) }), [mapa]));
+  // En «Cerca de mí» hay especies casi pegadas: la más cercana lleva el pin y las que taparía van
+  // como punto, que también se toca. Al acercar el mapa se separan y pasan a ser pines.
+  const conPin = useMemo(() => cercania ? pinesSinTaparse(arboles.flatMap((arbol) => {
+    const punto = posicionDeArbol(arbol);
+    return punto ? [{ id: arbol._id, ...mapa.project([punto.lat, punto.lng], zoom) }] : [];
+  })) : null, [mapa, arboles, cercania, zoom]);
+  return arboles.map((arbol) => {
+    const punto = posicionDeArbol(arbol);
+    if (!punto) return null;
+    const destacado = arbol._id === destacadoId;
+    const comoPunto = conPin !== null && !destacado && !conPin.has(arbol._id);
+    const nombre = nombreArbol(arbol);
+    return (
+      <Marker
+        // Leaflet no cambia el nombre de un pin ya creado, y las fichas pueden llegar después.
+        key={`${arbol._id}-${nombre}`}
+        position={punto}
+        icon={destacado ? ICONO_DESTINO : comoPunto ? ICONO_PUNTO : ICONOS.arbol}
+        opacity={especieId && arbol.treeCard !== especieId ? 0.25 : 1}
+        // El punto va sobre los pines vecinos: si no, el cuerpo de uno podría esconderlo.
+        zIndexOffset={destacado ? 500 : comoPunto ? 300 : 0}
+        title={nombre}
+        alt={nombre}
+        eventHandlers={{ click: () => onArbol(arbol) }}
+      />
+    );
+  });
+}
+
 export default function MapaPrincipal({
   arboles, hitos, filtros, especieId, destacadoId, posicion, cercania, destino,
   solicitudCentro, onArbol, onHito, textoUbicacion, nombreArbol, encuadrarEspecie, escritorio = null, orientacion = null, senderos = null,
@@ -170,7 +227,7 @@ export default function MapaPrincipal({
       style={{ background: '#E6F0E7' }}
     >
       <CapaBase />
-      <CentrarMapa posicion={posicion} solicitudCentro={solicitudCentro} destino={destino} arboles={arboles} especieId={especieId} destacadoId={destacadoId} encuadrarEspecie={encuadrarEspecie} conPanel={Boolean(escritorio)} />
+      <CentrarMapa posicion={posicion} cercania={cercania} solicitudCentro={solicitudCentro} destino={destino} arboles={arboles} especieId={especieId} destacadoId={destacadoId} encuadrarEspecie={encuadrarEspecie} conPanel={Boolean(escritorio)} />
       {escritorio && <ControlesEscritorio {...escritorio} />}
       {/* Capa propia bajo las demás figuras (overlayPane = 400): el cono llega después que el punto
           azul y, en la misma capa, quedaría encima de él. */}
@@ -196,25 +253,7 @@ export default function MapaPrincipal({
           {paradas.map(({ id, punto, icono }) => <Marker key={id} position={punto} icon={icono} interactive={false} keyboard={false} />)}
         </>
       )}
-      {!senderos && filtros.arbol && visibles.map((arbol) => {
-        const punto = posicionDeArbol(arbol);
-        if (!punto) return null;
-        const destacado = arbol._id === destacadoId;
-        const nombre = nombreArbol(arbol);
-        return (
-          <Marker
-            // Leaflet no cambia el nombre de un pin ya creado, y las fichas pueden llegar después.
-            key={`${arbol._id}-${nombre}`}
-            position={punto}
-            icon={destacado ? ICONO_DESTINO : ICONOS.arbol}
-            opacity={especieId && arbol.treeCard !== especieId ? 0.25 : 1}
-            zIndexOffset={destacado ? 500 : 0}
-            title={nombre}
-            alt={nombre}
-            eventHandlers={{ click: () => onArbol(arbol) }}
-          />
-        );
-      })}
+      {!senderos && filtros.arbol && <PinesArboles arboles={visibles} cercania={cercania} especieId={especieId} destacadoId={destacadoId} nombreArbol={nombreArbol} onArbol={onArbol} />}
       {!senderos && destacadoId && visibles.filter((arbol) => arbol._id === destacadoId).map((arbol) => {
         const punto = posicionDeArbol(arbol);
         return punto && filtros.arbol ? <CircleMarker key={`anillo-${arbol._id}`} center={punto} radius={19} interactive={false} pathOptions={{ color: '#245C42', weight: 2, fillOpacity: 0.05, className: 'motion-safe:animate-pulse' }} /> : null;

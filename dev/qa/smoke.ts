@@ -64,7 +64,11 @@ export async function ejecutarSmoke(): Promise<void> {
     await page.getByRole('button', { name: 'Cerca de mí', exact: true }).waitFor();
     assert.equal(await page.evaluate(() => window.__gps.calls), 0);
     await page.getByRole('button', { name: 'Cerca de mí', exact: true }).click();
-    await page.getByRole('heading', { name: /especies cerca de ti/ }).waitFor();
+    // 2 habilitadas dentro del radio y 2 que solo vienen en la lista completa.
+    await page.getByRole('heading', { name: '4 especies cerca de ti' }).waitFor();
+    await page.getByRole('region', { name: '4 especies cerca de ti' }).getByRole('button', { name: /Ulmo/ }).waitFor();
+    assert.equal(await page.locator('.leaflet-marker-icon').count(), 4, 'Un pin por especie');
+    assert.equal(calls.filter((ruta) => ruta === '/api/arboles').length, 1, 'La lista completa se pide una vez y solo al activar «Cerca de mí»');
     assert.equal(await page.evaluate(() => window.__gps.active), 1);
     assert.equal(await page.evaluate(() => window.__gps.oneshot), 0);
     await noOverflow();

@@ -9,10 +9,10 @@ function numeroPositivo(valor: unknown, porDefecto: number) {
 
 export const CONFIG_GEO = Object.freeze({
   // Radio de "Cerca de mí".
-  radioEntradaM: numeroPositivo(env.VITE_GEO_RADIO_M, 50),
+  radioEntradaM: numeroPositivo(env.VITE_GEO_RADIO_M, 25),
   // Un árbol que ya está en la lista solo sale al superar radio + margen,
   // así no aparece y desaparece con el error normal del GPS.
-  margenSalidaM: 15,
+  margenSalidaM: 10,
   // Distancia a la que se considera que el visitante llegó a la especie.
   radioLlegadaM: 10,
   // Bajo copas densas el GPS empeora: lecturas con un error mayor se ignoran.

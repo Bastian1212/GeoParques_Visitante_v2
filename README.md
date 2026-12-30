@@ -48,7 +48,7 @@ Para desarrollo configurable, copia `.env.development.local.example` a `.env.dev
 y usa `npm run dev`. El mapa base acepta `VITE_MAPBOX_TOKEN`; para habilitarlo configura
 `VITE_MAPA_SIN_TESELAS=0`. La lista adicional de hosts QR usa `VITE_QR_ALLOWED_HOSTS`
 (separados por coma, host exacto y puerto cuando corresponda). El host actual siempre se admite.
-`VITE_GEO_RADIO_M` configura el radio de Cercanía; el valor por defecto es 50 m.
+`VITE_GEO_RADIO_M` configura el radio de Cercanía; el valor por defecto es 25 m.
 
 ## Arrancar con las APIs oficiales
 
@@ -76,6 +76,12 @@ El acceso directo desde otro origen al servidor oficial sigue necesitando que Ng
 las cabeceras CORS correspondientes. El proxy local no modifica
 `/etc/nginx/sites-available/mi-sitio`; para ajustar ese archivo hay que revisar sus bloques
 actuales y validar la configuración con `nginx -t` antes de recargar el servicio.
+
+## Cerca de mí
+
+El mapa general usa `GET /api/arboles-habilitados`. «Cerca de mí» usa `GET /api/arboles`, la lista
+completa, y la pide una sola vez al activarse. El mapa muestra un pin por especie, el de su árbol
+más cercano, para que no se tapen. Si falla, sigue con los habilitados y reintenta sola.
 
 ## Localizar y elegir un árbol
 

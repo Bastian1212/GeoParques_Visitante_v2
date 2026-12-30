@@ -16,7 +16,7 @@ Se consultó la guía; no se instaló globalmente ni se añadieron dependencias.
   Agendar visita, Inicio de sesión, Registro y artículos del blog. Cambiar la consulta de
   una misma ruta no repite la entrada ni remonta la pantalla.
 - Inicio «El sendero»: una línea parte en el video de portada, rodea el título y avanza con el scroll. Se
-  vuelve el círculo de los 50 metros de Cerca de mí, el camino real de la ruta elegida, pasa por debajo de
+  vuelve el círculo de Cerca de mí, el camino real de la ruta elegida, pasa por debajo de
   cada especie, timbra la postal y termina dando la vuelta al logo del pie. Lo que toca se abre: árboles, paradas y estampilla. Las fotos no la
   esperan: entran como un círculo y se abren cuando casi la mitad está en pantalla. En Especies, una sola
   foto fija y el color de fondo cambian con el nombre que se está mirando.

@@ -9,7 +9,7 @@ ARG VITE_BACKEND_URL=/geo-recursos
 ARG VITE_BACKEND_URL3=/geo-visitante
 ARG VITE_MAPBOX_TOKEN
 ARG VITE_QR_ALLOWED_HOSTS=geoparques.robleaustral.cl
-ARG VITE_GEO_RADIO_M=50
+ARG VITE_GEO_RADIO_M=25
 ARG VITE_MAPA_SIN_TESELAS=0
 # Rutas narradas. La clave publicable es pública por diseño; nunca poner aquí la de servicio.
 ARG VITE_SUPABASE_URL=
